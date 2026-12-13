@@ -24,3 +24,9 @@ l09 6 4.48
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
 l10 6 5.04
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l11 6 4.56
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l12 6 2.8
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l13 6 2.8
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
