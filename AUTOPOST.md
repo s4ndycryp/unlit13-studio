@@ -15,3 +15,8 @@ Reuse: engines live in src/videos/<name>/ (ring1 = detailed night bedroom + land
 and Windsor's free plan allows 1 YouTube upload a day (resets midnight Pacific = 08:00 UK). The user posts TikTok by hand from the sent files.
 Until Windsor answers support ticket 71871896 (verified upload location / FILE_UPLOAD for TikTok): skip the TikTok API call,
 send the user the mp4 + TikTok caption to post by hand, and keep YouTube on Windsor (1 upload a day).
+
+2026-12-13 look change (user chose it): captions, punch words and the A/B end card come from HyperFrames, not ASS/Remotion.
+Each project needs <proj>/hf.json (words, hook, dur, vend, phone ranges, embeds, q/a/b); assemble runs
+`python3 scripts/hf_overlay.py <proj> body` and `... hook` and overlays out/<proj>/ov_*.mov. Do not draw A/B chips in Short.tsx.
+Keep captions at y 1180 (1080 scale) or higher: lower sits in TikTok/Shorts' button zone.
