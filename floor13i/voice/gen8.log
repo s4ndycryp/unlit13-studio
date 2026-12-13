@@ -1,0 +1,49 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1875.18it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l01 57.5 5.76
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l02 35.8 6.400041666666667
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l03 21.3 3.28
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l04 22.3 3.04
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l06 34.3 5.84
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l07 23.6 3.2
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l08 122.2 3.2
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l09 128.0 5.28
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l10 16.7 2.48
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l11 58.1 8.96
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l12 136.0 6.88
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l13 29.7 5.12
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l14 28.5 4.72
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l15 20.2 2.96
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+hook 36.0 6.56
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2286.97it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l05 2.88
+GEN_DONE

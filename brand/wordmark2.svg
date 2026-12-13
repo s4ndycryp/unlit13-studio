@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 768" width="2048" height="768">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1433"/><stop offset="1" stop-color="#07050d"/></linearGradient>
+    <filter id="soft2"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="2048" height="768" fill="url(#bg2)"/>
+  <image href="icon2_core.svg" x="90" y="40" width="660" height="660"/>
+  <text x="760" y="440" font-family="Inter Display" font-weight="900" font-size="250" letter-spacing="6" fill="#ece6d8" stroke="#241726" stroke-width="16" paint-order="stroke">UNLIT</text>
+  <text x="1630" y="440" font-family="Inter Display" font-weight="900" font-size="250" fill="#ffb35a" filter="url(#soft2)" opacity="0.7">13</text>
+  <text x="1630" y="440" font-family="Inter Display" font-weight="900" font-size="250" fill="#ffd08a" stroke="#241726" stroke-width="16" paint-order="stroke">13</text>
+  <text x="768" y="548" font-family="Inter" font-weight="600" font-size="50" letter-spacing="9" fill="#9b93b8">ANIMATED HORROR STORIES</text>
+  <text x="768" y="618" font-family="Inter" font-weight="600" font-size="40" letter-spacing="7" fill="#6f678c">YOU CHOOSE WHAT HAPPENS NEXT</text>
+</svg>

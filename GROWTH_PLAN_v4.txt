@@ -1,0 +1,112 @@
+UNLIT13: WHY WE'RE STUCK AT ~200 VIEWS, AND THE FIX (growth plan v4, 10 Dec 2026)
+
+Data: TikTok analytics through Windsor.ai for all 10 videos (29 Nov to 9 Dec), plus YouTube.
+The free Windsor plan only reaches back 30 days, which covers every video.
+
+=====================================================================
+1. WHAT THE NUMBERS SAY
+=====================================================================
+
+Video                 Views  Avg watched  Watched to end  Still watching at 2 s / 5 s / 10 s
+Floor 13 Part 1        200      6.5 s          2.2 %          44 / 25 / 14 %
+Floor 13 Part 2        538     15.1 s          4.4 %          54 / 36 / 25 %   <- best
+Floor 13 Part 3        503      7.7 s          3.1 %          48 / 27 / 17 %
+Floor 13 Part 4        292     10.5 s          3.6 %          56 / 29 / 18 %
+Floor 13 Part 5        203      9.3 s          3.4 %          44 / 19 / 14 %
+Floor 13 Part 6        188     12.5 s          4.3 %          57 / 33 / 21 %
+Floor 13 Part 7        183      7.9 s          2.5 %          43 / 25 / 13 %
+Floor 13 Part 8        219      9.6 s          2.1 %          53 / 29 / 16 %
+Hide and Seek Part 1   233      8.6 s          4.4 %          45 / 28 / 14 %
+Hide and Seek Part 2   192      7.5 s          2.0 %          44 / 25 / 13 %
+
+- On 9 of the 10 videos, 90 to 95 % of views come from the For You page (Part 1: 56 %). So TikTok IS showing your videos to new people.
+  The "200 view jail" is not a ban: TikTok shows each new video to a small test group (roughly 150 to 300 people)
+  and only pushes it further if that group keeps watching. Ours don't, so each video stops at the test group.
+  (The "200" number is folk wisdom from creators, not an official TikTok rule, but our data fits it exactly.)
+- THE PROBLEM IS THE FIRST 2 SECONDS. On every video, about half the viewers are gone by second 2
+  (43 to 57 % still watching) and only 13 to 25 % are left at 10 s. People watch 7 to 15 s of a 61 to 69 s video,
+  and only 2 to 4 % reach the end.
+- The people who DO stay like it: likes are 4.5 to 14 % of views (Hide and Seek Part 2: 27 likes on 192 views).
+  The story isn't the problem. The opening is.
+- Comments: 4 in total across 10 videos, even though every video asks "A or B?". The voting mechanic isn't working yet,
+  because almost nobody watching is a follower (13 followers, flat since 3 Dec) and most never reach the question at the end.
+- "Part 2 / Part 7" hurts. Almost every viewer is a stranger who never saw Part 1. Our openings showed a
+  "PART 2" banner; a stranger reads "I missed something" and swipes. (Floor 13 Part 6 had no part label on its opening
+  and had the best 2-second hold, 57 %. That's one data point, not proof.)
+- Brightness of the opening did NOT clearly matter (bright and dark openings both lost ~half by 2 s), so the issue
+  is WHAT is on screen in second 1, not how bright it is.
+- YouTube: only 1 Short is uploaded ("I Never Pressed 13…", 29 Nov). 13 views, but viewers watched 49 % of it on average
+  (45 s), far better than TikTok. Nine finished videos have never been posted there.
+
+=====================================================================
+2. WHAT WE CHANGE IN THE VIDEOS (starting with the next one)
+=====================================================================
+
+A. The first 2 seconds (the most important change)
+   - Frame 0 = the villain's face, close, already moving toward camera, with a LOUD sound hit. No black frames, no title,
+     no "Part N" banner, no slow zoom from darkness.
+   - Spoken hook finishes by 1.5 s, short and concrete: "She's been standing in my hallway for three nights." beats
+     "What if you played hide and seek and...". Fewer words, a picture that matches them.
+   - Big caption from frame 0, mid-screen, not covering the face.
+   - Target in analytics: 65 %+ still watching at 2 s, 45 %+ at 5 s.
+
+B. A scarier, realistic villain (test made: villain_test.jpg)
+   - A tall (2 m), thin, pale woman with real human proportions, long wet black hair, bloodshot eyes with white showing
+     all around the iris, hollow cheeks, too-long grey fingers. Three stages: STARE (looks almost normal: wrong),
+     SMILE (closed lips stretched almost to the ears), GRIN (black eyes, red pinpricks, two rows of long teeth).
+   - She is painted realistically while the kids stay cartoon: that contrast is what makes her feel wrong.
+   - Our own design (no gore). Built as src/videos/hide2/creep.ts and already working in the 3D hallway.
+
+C. More tension, more pauses
+   - Every video gets 3 "held breath" moments: 0.8 to 1.5 s of near silence + a slow push-in before a reveal,
+     then a hard sound hit on the reveal. Silence is what makes the hit land.
+   - One new scare every 5 to 7 s (a sound, a movement in the background, a face where there wasn't one).
+   - The villain is seen early and often, a little closer each time (doorway → end of hall → behind the kid → face).
+   - Story told so a stranger understands it from second 1: one place, one rule, one twist. Each video complete.
+
+D. Louder sound
+   - Hits (taps, knocks, bangs, stings) go UP to full level instead of the old -6 dB; music ducks 6 dB under each hit
+     and under the voice. Taps get a deeper wood thud and a room echo so they're felt on phone speakers.
+   - Mix check: hits peak near -1 dB, voice always clear, final loudness -14 LUFS (TikTok's level).
+
+E. Length: your decision
+   - Your rule is "over 60 s" for TikTok Creator Rewards. But Creator Rewards also needs 10,000 followers, and we have 13,
+     so the 60 s length earns nothing yet, and our viewers leave around 10 s.
+   - Recommendation: make the next 2 to 3 weeks of videos 30 to 40 s (more finish = TikTok pushes them), then go back to
+     61 s+ once views climb. If you'd rather keep 61 s+, keep it, and the hook and pacing changes still apply.
+
+=====================================================================
+3. GROWTH PLAN (4 weeks)
+=====================================================================
+
+Week 1
+- Make one new standalone story with the new villain, hook, pauses and sound. No "Part" label on screen.
+- Upload ALL existing videos to YouTube Shorts (1 per day, titles = the hook line + #shorts). It's free, and YouTube viewers
+  already watch longer.
+- Post on TikTok between 6 and 8 pm (your followers are most active 17:00 to 21:00).
+
+Weeks 2 to 3
+- Post 1 video a day if possible (minimum 4 a week). More test groups = more chances to break out.
+- Test 2 hook styles across stories: (1) villain face + a sound hit, (2) a one-line "I shouldn't have..." confession.
+  Keep the winner.
+- Reply to every comment within the first hour (with a question back) and pin a comment that asks something easy:
+  "Would you have opened the door? 👀".
+
+Week 4
+- Read the numbers again (I can pull them for you any time). Keep what raised the 2-second hold, drop what didn't.
+- If a story gets 1,000+ views, make its sequel straight away and start the sequel with a 3-second recap, so strangers can follow.
+
+What "working" looks like
+- 2-second hold 65 %+, 5-second 45 %+, average watch 20 s+, views per video 500+ and climbing.
+
+=====================================================================
+4. CAPTIONS AND HASHTAGS
+=====================================================================
+- First line = the hook as a sentence people would search: "my neighbour stood in my hallway for 3 nights".
+- 3 to 5 hashtags: #scarystories #horrorstory #animation #creepy + one about the story (#hideandseek).
+- Turn on the AI-generated label as before.
+
+Sources on the TikTok test group and the early-seconds drop-off (marketing blogs, not official TikTok):
+- https://www.lilachbullock.com/why-tiktok-views-stop-at-200/
+- https://www.sendible.com/insights/how-does-tiktok-algorithm-work
+- https://influencermarketinghub.com/how-to-get-more-views-on-tiktok/

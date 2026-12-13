@@ -1,0 +1,35 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter Display Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,3,0,1,8,4,2,200,200,620,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.28,0:00:01.23,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}So I asked him.
+Dialogue: 0,0:00:01.28,0:00:02.74,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}What happened to me?
+Dialogue: 0,0:00:03.28,0:00:06.38,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}You went up to thirteen, Mr. Hayes.
+Dialogue: 0,0:00:06.91,0:00:08.10,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}Three years ago.
+Dialogue: 0,0:00:08.92,0:00:10.42,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}You never came down.
+Dialogue: 0,0:00:11.26,0:00:12.95,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Then my phone buzzed.
+Dialogue: 0,0:00:13.14,0:00:15.60,Sub,,0,0,0,,{\an8\pos(720,110)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}A text, from an unknown number.
+Dialogue: 0,0:00:18.55,0:00:19.39,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}I looked up.
+Dialogue: 0,0:00:19.50,0:00:21.11,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}The doorman was smiling.
+Dialogue: 0,0:00:21.22,0:00:22.92,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}He hadn't smiled once.
+Dialogue: 0,0:00:23.54,0:00:24.55,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}Mr. Hayes...
+Dialogue: 0,0:00:24.99,0:00:26.55,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}someone's been waiting for you.
+Dialogue: 0,0:00:27.07,0:00:27.98,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}Downstairs.
+Dialogue: 0,0:00:28.89,0:00:29.93,Sub,,0,0,0,,{\an8\pos(720,110)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Another text.
+Dialogue: 0,0:00:34.54,0:00:36.61,Sub,,0,0,0,,{\an8\pos(720,110)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Then one more message came in.
+Dialogue: 0,0:00:36.74,0:00:38.81,Sub,,0,0,0,,{\an8\pos(720,110)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}And this time, I knew the number.
+Dialogue: 0,0:00:39.02,0:00:40.13,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}It was mine.
+Dialogue: 0,0:00:45.57,0:00:47.09,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}So what do I do?
+Dialogue: 0,0:00:47.28,0:00:47.80,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}A:
+Dialogue: 0,0:00:47.87,0:00:49.79,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}follow the doorman to the basement.
+Dialogue: 0,0:00:49.93,0:00:50.90,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Or B:
+Dialogue: 0,0:00:51.00,0:00:53.40,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}trust the texts, and run for the street.
+Dialogue: 0,0:00:53.54,0:00:56.18,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Comment A or B for part four.

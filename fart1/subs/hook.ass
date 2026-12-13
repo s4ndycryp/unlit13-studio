@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CapBox,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H00140C1C,0,0,0,0,100,100,3,0,3,22,0,5,150,150,0,1
+Style: HCap,Inter Display Black,128,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,12,6,5,110,110,0,1
+Style: Cap,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,10,5,5,150,150,0,1
+Style: Tag,Inter Display Black,72,&H001C0C14,&H00FFFFFF,&H0047B5FF,&H0047B5FF,0,0,0,0,100,100,4,0,3,16,0,8,0,0,0,1
+Style: Hook,Inter Display Black,100,&H00E6F1F6,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,2,0,1,12,6,8,80,80,0,1
+Style: Chip,Inter Display Black,82,&H00E6F1F6,&H00FFFFFF,&H001C0A0E,&H00000000,0,0,0,0,100,100,1,0,3,18,0,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.20,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}WHAT{\c&H00FFFFFF&\fscx100\fscy100} IF EVERYONE IN THIS
+Dialogue: 0,0:00:00.20,0:00:00.36,CapBox,,0,0,0,,{\an5\pos(720,2090)}WHAT {\c&H004DD8FF&\fscx108\fscy108}IF{\c&H00FFFFFF&\fscx100\fscy100} EVERYONE IN THIS
+Dialogue: 0,0:00:00.36,0:00:00.66,CapBox,,0,0,0,,{\an5\pos(720,2090)}WHAT IF {\c&H004DD8FF&\fscx108\fscy108}EVERYONE{\c&H00FFFFFF&\fscx100\fscy100} IN THIS
+Dialogue: 0,0:00:00.66,0:00:00.90,CapBox,,0,0,0,,{\an5\pos(720,2090)}WHAT IF EVERYONE {\c&H004DD8FF&\fscx108\fscy108}IN{\c&H00FFFFFF&\fscx100\fscy100} THIS
+Dialogue: 0,0:00:00.90,0:00:01.04,CapBox,,0,0,0,,{\an5\pos(720,2090)}WHAT IF EVERYONE IN {\c&H004DD8FF&\fscx108\fscy108}THIS{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.04,0:00:01.32,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}ROOM{\c&H00FFFFFF&\fscx100\fscy100} COULDN'T
+Dialogue: 0,0:00:01.32,0:00:02.34,CapBox,,0,0,0,,{\an5\pos(720,2090)}ROOM {\c&H004DD8FF&\fscx108\fscy108}COULDN'T{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.34,0:00:02.52,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}STOP{\c&H00FFFFFF&\fscx100\fscy100} FARTING?
+Dialogue: 0,0:00:02.52,0:00:03.67,CapBox,,0,0,0,,{\an5\pos(720,2090)}STOP {\c&H004DD8FF&\fscx108\fscy108}FARTING?{\c&H00FFFFFF&\fscx100\fscy100}

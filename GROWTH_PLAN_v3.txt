@@ -1,0 +1,62 @@
+UNLIT13 GROWTH PLAN v3 (6 Dec 2026), built on your REAL TikTok stats (pulled through Windsor.ai)
+YouTube Shorts is now connected in Windsor, but Windsor's shared daily YouTube quota was used up on 6 Dec (it resets at midnight Pacific).
+Ask me again tomorrow and I'll add your YouTube numbers. Until then this plan is built on TikTok's numbers, and the same rules apply to Shorts.
+
+YOUR NUMBERS (6 videos, 29 Nov to 5 Dec)
+Part | posted      | views | likes | shares | comments | avg watch | watched to end | new followers
+1    | 29 Nov 12:12 |  197  |   9   |   6    |    0     |   9.1 s   |  2.2 %         | 2
+2    | 30 Nov 18:09 |  533  |  53   |   5    |    0     |  17.2 s   |  4.5 %         | 3
+3    |  1 Dec 16:50 |  502  |  62   |   4    |    0     |   8.4 s   |  3.1 %         | 0
+4    |  2 Dec 16:56 |  292  |  43   |   4    |    0     |  10.6 s   |  3.6 %         | 2
+5    |  3 Dec 19:47 |  202  |  19   |   4    |    0     |   9.4 s   |  3.5 %         | 1
+6    |  5 Dec 18:11 |  179  |  22   |   3    |    1     |  13.2 s   |  4.6 %         | 1
+Total followers: 13. Views come 91–95 % from the For You page and 0 % from the Following feed.
+
+Share of viewers still watching (from TikTok's retention graph):
+Part |  1 s  |  3 s  |  5 s  | 10 s  | 30 s
+1    | 63 %  | 36 %  | 25 %  | 14 %  |  5 %
+2    | 71 %  | 44 %  | 36 %  | 25 %  | 13 %
+3    | 68 %  | 41 %  | 27 %  | 17 %  |  7 %
+4    | 74 %  | 43 %  | 30 %  | 18 %  |  8 %
+5    | 61 %  | 30 %  | 19 %  | 14 %  |  8 %
+6    | 73 %  | 42 %  | 35 %  | 23 %  | 13 %
+
+WHAT THE NUMBERS SAY
+1. Most viewers are gone by 3 seconds (56–70 % of them). This is still the biggest problem.
+   Part 6 (the new hook: missing poster flips to his face, spoken line on frame 1) held 35 % at 5 s, against 19–30 % for Parts 3–5.
+   Its average watch rose to 13.2 s, the second best after Part 2. So the hook work is paying off: keep pushing it.
+2. Almost nobody comments: 1 comment across 6 videos. The A/B vote is the whole idea of the series, and it isn't happening.
+   Why: the question is only asked at the end, and only 3–5 % of viewers reach the end.
+3. Almost nobody sees the next part through following: 0 % Following-feed views. Every view is a stranger on the For You page.
+   So every part must make sense to someone who has never seen Part 1.
+4. Shares are good for your size (3–6 per video). People send it to friends; that's worth building on.
+5. Your followers are most active 5–9 pm (peak 6 pm). Part 2, your best, went out at 18:09. Part 1 at 12:12 did worst.
+
+THE PLAN (in order of impact)
+1. Win the first 3 seconds (Part 7 is built this way):
+   - Frame 1 must already MOVE and show a face plus a big question. No title, no "Part 7", no slow fade-in.
+   - Open on the scariest image of the part, with the line spoken immediately.
+   - Change the picture every 1–2 s for the first 5 s.
+2. Ask for the comment at the START, not only at the end:
+   - Put a small "YOU DECIDE WHAT I DO NEXT 👇" tag on screen from second 1 to second 4.
+   - Ask once more in the middle, at the scariest moment ("What would YOU do?").
+   - Pinned comment the moment you post: "A or B? The most liked answer happens in the next part."
+   - Reply to the first 10 comments within the hour. Even "A" with one letter counts.
+3. Make every part a standalone story for strangers: a one-line "who/what" in the first 5 s (Part 7: "Floor thirteen doesn't exist... so why is there a door with my name on it?").
+4. Post at 6 pm your time (between 5 and 7 pm), every day or every other day.
+5. Clips between parts (more For You chances):
+   - The day after each part, post a 20–30 s clip of its scariest moment with text "full story on my page".
+   - Short clips get watched to the end far more often, which TikTok rewards. They also send people to your profile.
+6. When the story ends (Part 8), post "FLOOR 13: THE FULL STORY" (Parts 1–8, re-cut, about 3–4 min) and pin it. A finished series earns follows for months.
+7. Profile: playlist "FLOOR 13 (start here)" with Parts 1–8 in order. Pin Part 1, the newest part and the full story.
+8. YouTube Shorts: upload the same file the same day, same title pattern "... (Part N)", add it to a "Floor 13" playlist and set "Related video" to the previous part.
+   YouTube is connected now; I'll pull its numbers once the quota resets.
+
+TARGETS FOR PARTS 7 AND 8
+- 5 s retention above 40 % (Part 6: 35 %). Average watch above 15 s.
+- At least 10 comments per part (currently 0–1).
+- 5 or more new followers per part.
+
+CREATOR REWARDS (unchanged)
+You need 10,000 followers and 100,000 views in 30 days. At 13 followers that's a long way off, so for now the job is retention and comments:
+those are what make TikTok push a video to thousands instead of hundreds.

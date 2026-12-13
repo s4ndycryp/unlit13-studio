@@ -1,0 +1,20 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+[transformers] `Siglip2ImageProcessor` requires torchvision (not installed); falling back to `Siglip2ImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `Siglip2ImageProcessorPil` directly to silence this warning.
+/tmp/claude-0/-home-user/13c9564c-8f32-523f-b9d0-418e718be64f/scratchpad/sd/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+/tmp/claude-0/-home-user/13c9564c-8f32-523f-b9d0-418e718be64f/scratchpad/sd/lib/python3.13/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s][A
+Loading weights:  15%|█▌        | 80/517 [00:00<00:00, 762.27it/s][A
+Loading weights:  30%|███       | 157/517 [00:00<00:00, 762.88it/s][A
+Loading weights:  48%|████▊     | 248/517 [00:00<00:00, 766.25it/s][A
+Loading weights:  63%|██████▎   | 325/517 [00:00<00:00, 760.71it/s][A
+Loading weights:  78%|███████▊  | 402/517 [00:00<00:00, 734.80it/s][A
+Loading weights:  92%|█████████▏| 476/517 [00:00<00:00, 648.82it/s][ALoading weights: 100%|██████████| 517/517 [00:00<00:00, 714.63it/s]
+Loading pipeline components...:  14%|█▍        | 1/7 [00:01<00:06,  1.13s/it]Loading pipeline components...:  29%|██▊       | 2/7 [00:04<00:13,  2.68s/it]Loading pipeline components...:  57%|█████▋    | 4/7 [00:04<00:03,  1.03s/it]Loading pipeline components...:  71%|███████▏  | 5/7 [00:05<00:01,  1.29it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][A
+Loading weights:  72%|███████▏  | 141/196 [00:00<00:00, 1409.95it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 1458.78it/s]
+Loading pipeline components...:  86%|████████▌ | 6/7 [00:05<00:00,  1.67it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:05<00:00,  1.30it/s]
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:02<00:08,  2.86s/it] 50%|█████     | 2/4 [00:05<00:05,  2.64s/it]

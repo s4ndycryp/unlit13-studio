@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HCap,Inter Display Black,128,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,12,6,5,110,110,0,1
+Style: Cap,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,10,5,5,150,150,0,1
+Style: Tag,Inter Display Black,72,&H001C0C14,&H00FFFFFF,&H0047B5FF,&H0047B5FF,0,0,0,0,100,100,4,0,3,16,0,8,0,0,0,1
+Style: Hook,Inter Display Black,100,&H00E6F1F6,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,2,0,1,12,6,8,80,80,0,1
+Style: Chip,Inter Display Black,82,&H00E6F1F6,&H00FFFFFF,&H001C0A0E,&H00000000,0,0,0,0,100,100,1,0,3,18,0,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.48,HCap,,0,0,0,,{\an5\pos(720,330)\fscx80\fscy80\t(0,90,\fscx100\fscy100)}{\c&H004DD8FF&\fscx110\fscy110}MY{\c&H00FFFFFF&\fscx100\fscy100} OWN NUMBER
+Dialogue: 0,0:00:00.48,0:00:00.72,HCap,,0,0,0,,{\an5\pos(720,330)}MY {\c&H004DD8FF&\fscx110\fscy110}OWN{\c&H00FFFFFF&\fscx100\fscy100} NUMBER
+Dialogue: 0,0:00:00.72,0:00:01.12,HCap,,0,0,0,,{\an5\pos(720,330)}MY OWN {\c&H004DD8FF&\fscx110\fscy110}NUMBER{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.12,0:00:01.36,HCap,,0,0,0,,{\an5\pos(720,330)\fscx80\fscy80\t(0,90,\fscx100\fscy100)}{\c&H004DD8FF&\fscx110\fscy110}JUST{\c&H00FFFFFF&\fscx100\fscy100} TEXTED ME...
+Dialogue: 0,0:00:01.36,0:00:01.76,HCap,,0,0,0,,{\an5\pos(720,330)}JUST {\c&H004DD8FF&\fscx110\fscy110}TEXTED{\c&H00FFFFFF&\fscx100\fscy100} ME...
+Dialogue: 0,0:00:01.76,0:00:02.47,HCap,,0,0,0,,{\an5\pos(720,330)}JUST TEXTED {\c&H004DD8FF&\fscx110\fscy110}ME...{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.47,0:00:02.88,HCap,,0,0,0,,{\an5\pos(720,330)\fscx80\fscy80\t(0,90,\fscx100\fscy100)\3c&H00101090&}{\c&H004DD8FF&\fscx110\fscy110}"DON'T{\c&H00FFFFFF&\fscx100\fscy100} GET ON
+Dialogue: 0,0:00:02.88,0:00:03.04,HCap,,0,0,0,,{\an5\pos(720,330)\3c&H00101090&}"DON'T {\c&H004DD8FF&\fscx110\fscy110}GET{\c&H00FFFFFF&\fscx100\fscy100} ON
+Dialogue: 0,0:00:03.04,0:00:03.20,HCap,,0,0,0,,{\an5\pos(720,330)\3c&H00101090&}"DON'T GET {\c&H004DD8FF&\fscx110\fscy110}ON{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.20,0:00:03.48,HCap,,0,0,0,,{\an5\pos(720,330)\fscx80\fscy80\t(0,90,\fscx100\fscy100)\3c&H00101090&}{\c&H004DD8FF&\fscx110\fscy110}THE{\c&H00FFFFFF&\fscx100\fscy100} BUS."
+Dialogue: 0,0:00:03.48,0:00:03.73,HCap,,0,0,0,,{\an5\pos(720,330)\3c&H00101090&}THE {\c&H004DD8FF&\fscx110\fscy110}BUS."{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.58,0:00:04.68,HCap,,0,0,0,,{\an5\pos(720,1860)\fscx80\fscy80\t(0,90,\fscx100\fscy100)}{\c&H004DD8FF&\fscx110\fscy110}BUT{\c&H00FFFFFF&\fscx100\fscy100} SHE'S
+Dialogue: 0,0:00:04.68,0:00:05.08,HCap,,0,0,0,,{\an5\pos(720,1860)}BUT {\c&H004DD8FF&\fscx110\fscy110}SHE'S{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.08,0:00:05.36,HCap,,0,0,0,,{\an5\pos(720,1860)\fscx80\fscy80\t(0,90,\fscx100\fscy100)}{\c&H004DD8FF&\fscx110\fscy110}ALREADY{\c&H00FFFFFF&\fscx100\fscy100} ON IT.
+Dialogue: 0,0:00:05.36,0:00:05.52,HCap,,0,0,0,,{\an5\pos(720,1860)}ALREADY {\c&H004DD8FF&\fscx110\fscy110}ON{\c&H00FFFFFF&\fscx100\fscy100} IT.
+Dialogue: 0,0:00:05.52,0:00:05.77,HCap,,0,0,0,,{\an5\pos(720,1860)}ALREADY ON {\c&H004DD8FF&\fscx110\fscy110}IT.{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 1,0:00:05.77,0:00:06.10,Tag,,0,0,0,,{\an8\pos(720,250)} UNLIT13 · PART 4 

@@ -1,0 +1,67 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1881.06it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+w15 1.44
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+w15b 1.76
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+m19 1.76
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+m19b 2.4
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1725.87it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l01 55.9 5.84
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l02 8.6 0.96
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l03 30.5 5.2
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l04 26.0 3.6
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l05 86.3 4.24
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l06 35.4 5.04
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l07 24.2 4.08
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l08 17.8 2.72
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l09 105.1 5.92
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l10 27.4 4.8
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l11 20.4 3.36
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l12 20.0 3.36
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l13 12.6 1.76
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l14 18.9 3.2
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l15 16.7 2.64
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l16 21.0 3.44
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l17 17.6 2.8
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l18 14.9 2.24
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l19 20.3 3.44
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l20 20.2 3.68
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+hook 24.9 4.0
+GEN_DONE

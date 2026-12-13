@@ -1,0 +1,33 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CapBox,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H00140C1C,0,0,0,0,100,100,3,0,3,22,0,5,150,150,0,1
+Style: HCap,Inter Display Black,128,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,12,6,5,110,110,0,1
+Style: Cap,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,10,5,5,150,150,0,1
+Style: Tag,Inter Display Black,72,&H001C0C14,&H00FFFFFF,&H0047B5FF,&H0047B5FF,0,0,0,0,100,100,4,0,3,16,0,8,0,0,0,1
+Style: Hook,Inter Display Black,100,&H00E6F1F6,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,2,0,1,12,6,8,80,80,0,1
+Style: Chip,Inter Display Black,82,&H00E6F1F6,&H00FFFFFF,&H001C0A0E,&H00000000,0,0,0,0,100,100,1,0,3,18,0,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.80,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}WHAT{\c&H00FFFFFF&\fscx100\fscy100} IF
+Dialogue: 0,0:00:00.80,0:00:00.90,CapBox,,0,0,0,,{\an5\pos(720,2090)}WHAT {\c&H004DD8FF&\fscx108\fscy108}IF{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:00.90,0:00:01.07,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100} RAN
+Dialogue: 0,0:00:01.07,0:00:01.32,CapBox,,0,0,0,,{\an5\pos(720,2090)}YOU {\c&H004DD8FF&\fscx108\fscy108}RAN{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.32,0:00:01.54,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}FOR{\c&H00FFFFFF&\fscx100\fscy100} THE FRONT DOOR
+Dialogue: 0,0:00:01.54,0:00:01.67,CapBox,,0,0,0,,{\an5\pos(720,2090)}FOR {\c&H004DD8FF&\fscx108\fscy108}THE{\c&H00FFFFFF&\fscx100\fscy100} FRONT DOOR
+Dialogue: 0,0:00:01.67,0:00:01.85,CapBox,,0,0,0,,{\an5\pos(720,2090)}FOR THE {\c&H004DD8FF&\fscx108\fscy108}FRONT{\c&H00FFFFFF&\fscx100\fscy100} DOOR
+Dialogue: 0,0:00:01.85,0:00:02.16,CapBox,,0,0,0,,{\an5\pos(720,2090)}FOR THE FRONT {\c&H004DD8FF&\fscx108\fscy108}DOOR{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:02.16,0:00:02.96,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}AND{\c&H00FFFFFF&\fscx100\fscy100} HEARD
+Dialogue: 0,0:00:02.96,0:00:03.12,CapBox,,0,0,0,,{\an5\pos(720,2090)}AND {\c&H004DD8FF&\fscx108\fscy108}HEARD{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.12,0:00:03.43,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}SOMEONE{\c&H00FFFFFF&\fscx100\fscy100} OUTSIDE
+Dialogue: 0,0:00:03.43,0:00:03.94,CapBox,,0,0,0,,{\an5\pos(720,2090)}SOMEONE {\c&H004DD8FF&\fscx108\fscy108}OUTSIDE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.94,0:00:04.60,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}NAILING{\c&H00FFFFFF&\fscx100\fscy100} IT SHUT?
+Dialogue: 0,0:00:04.60,0:00:04.74,CapBox,,0,0,0,,{\an5\pos(720,2090)}NAILING {\c&H004DD8FF&\fscx108\fscy108}IT{\c&H00FFFFFF&\fscx100\fscy100} SHUT?
+Dialogue: 0,0:00:04.74,0:00:05.23,CapBox,,0,0,0,,{\an5\pos(720,2090)}NAILING IT {\c&H004DD8FF&\fscx108\fscy108}SHUT?{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 1,0:00:01.00,0:00:04.00,Chip,,0,0,0,,{\an8\pos(720,230)\fscx70\fscy70\t(0,120,\fscx100\fscy100)} HIDE AND SEEK · PART 2 

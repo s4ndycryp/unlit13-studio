@@ -1,0 +1,749 @@
+{
+"words": [
+{
+"text": "Three",
+"start": 0.0,
+"end": 0.38
+},
+{
+"text": "years",
+"start": 0.38,
+"end": 0.66
+},
+{
+"text": "ago,",
+"start": 0.66,
+"end": 1.06
+},
+{
+"text": "I",
+"start": 1.36,
+"end": 1.58
+},
+{
+"text": "took",
+"start": 1.58,
+"end": 1.74
+},
+{
+"text": "an",
+"start": 1.74,
+"end": 1.92
+},
+{
+"text": "elevator",
+"start": 1.92,
+"end": 2.34
+},
+{
+"text": "to",
+"start": 2.34,
+"end": 2.62
+},
+{
+"text": "a",
+"start": 2.62,
+"end": 2.8
+},
+{
+"text": "floor",
+"start": 2.8,
+"end": 3.1
+},
+{
+"text": "that",
+"start": 3.1,
+"end": 3.34
+},
+{
+"text": "doesn't",
+"start": 3.34,
+"end": 3.76
+},
+{
+"text": "exist,",
+"start": 3.76,
+"end": 4.18
+},
+{
+"text": "and",
+"start": 4.76,
+"end": 5.08
+},
+{
+"text": "I",
+"start": 5.08,
+"end": 5.22
+},
+{
+"text": "never",
+"start": 5.22,
+"end": 5.54
+},
+{
+"text": "came",
+"start": 5.54,
+"end": 5.82
+},
+{
+"text": "back",
+"start": 5.82,
+"end": 6.1
+},
+{
+"text": "down.",
+"start": 6.1,
+"end": 6.48
+},
+{
+"text": "So",
+"start": 6.92,
+"end": 7.2
+},
+{
+"text": "I",
+"start": 7.2,
+"end": 7.38
+},
+{
+"text": "ran,",
+"start": 7.38,
+"end": 7.68
+},
+{
+"text": "passed",
+"start": 8.12,
+"end": 8.46
+},
+{
+"text": "the",
+"start": 8.46,
+"end": 8.66
+},
+{
+"text": "doorman,",
+"start": 8.66,
+"end": 8.96
+},
+{
+"text": "threw",
+"start": 9.28,
+"end": 9.5
+},
+{
+"text": "the",
+"start": 9.5,
+"end": 9.66
+},
+{
+"text": "glass",
+"start": 9.66,
+"end": 9.88
+},
+{
+"text": "doors",
+"start": 9.88,
+"end": 10.26
+},
+{
+"text": "out",
+"start": 10.26,
+"end": 10.7
+},
+{
+"text": "into",
+"start": 10.7,
+"end": 10.96
+},
+{
+"text": "the",
+"start": 10.96,
+"end": 11.1
+},
+{
+"text": "street,",
+"start": 11.1,
+"end": 11.42
+},
+{
+"text": "and",
+"start": 11.8,
+"end": 12.02
+},
+{
+"text": "it",
+"start": 12.02,
+"end": 12.12
+},
+{
+"text": "was",
+"start": 12.12,
+"end": 12.24
+},
+{
+"text": "night,",
+"start": 12.24,
+"end": 12.56
+},
+{
+"text": "2am,",
+"start": 13.04,
+"end": 13.5
+},
+{
+"text": "the",
+"start": 14.04,
+"end": 14.12
+},
+{
+"text": "same",
+"start": 14.12,
+"end": 14.46
+},
+{
+"text": "night",
+"start": 14.46,
+"end": 14.72
+},
+{
+"text": "I",
+"start": 14.72,
+"end": 14.88
+},
+{
+"text": "took",
+"start": 14.88,
+"end": 15.02
+},
+{
+"text": "the",
+"start": 15.02,
+"end": 15.18
+},
+{
+"text": "elevator.",
+"start": 15.18,
+"end": 15.62
+},
+{
+"text": "The",
+"start": 16.02,
+"end": 16.14
+},
+{
+"text": "street",
+"start": 16.14,
+"end": 16.42
+},
+{
+"text": "lights",
+"start": 16.42,
+"end": 16.66
+},
+{
+"text": "were",
+"start": 16.66,
+"end": 16.88
+},
+{
+"text": "buzzing.",
+"start": 16.88,
+"end": 17.28
+},
+{
+"text": "Then",
+"start": 17.74,
+"end": 18.0
+},
+{
+"text": "I",
+"start": 18.0,
+"end": 18.4
+},
+{
+"text": "heard",
+"start": 18.4,
+"end": 18.58
+},
+{
+"text": "an",
+"start": 18.58,
+"end": 18.72
+},
+{
+"text": "engine.",
+"start": 18.72,
+"end": 19.08
+},
+{
+"text": "The",
+"start": 19.56,
+"end": 19.66
+},
+{
+"text": "bus,",
+"start": 19.66,
+"end": 19.96
+},
+{
+"text": "the",
+"start": 20.44,
+"end": 20.6
+},
+{
+"text": "empty",
+"start": 20.6,
+"end": 20.96
+},
+{
+"text": "one,",
+"start": 20.96,
+"end": 21.26
+},
+{
+"text": "with",
+"start": 21.44,
+"end": 21.64
+},
+{
+"text": "no",
+"start": 21.64,
+"end": 21.98
+},
+{
+"text": "one",
+"start": 21.98,
+"end": 22.22
+},
+{
+"text": "behind",
+"start": 22.22,
+"end": 22.52
+},
+{
+"text": "the",
+"start": 22.52,
+"end": 22.68
+},
+{
+"text": "wheel.",
+"start": 22.68,
+"end": 22.92
+},
+{
+"text": "It",
+"start": 23.28,
+"end": 23.42
+},
+{
+"text": "stopped",
+"start": 23.42,
+"end": 23.78
+},
+{
+"text": "right",
+"start": 23.78,
+"end": 24.14
+},
+{
+"text": "in",
+"start": 24.14,
+"end": 24.32
+},
+{
+"text": "front",
+"start": 24.32,
+"end": 24.48
+},
+{
+"text": "of",
+"start": 24.48,
+"end": 24.62
+},
+{
+"text": "me,",
+"start": 24.62,
+"end": 24.84
+},
+{
+"text": "and",
+"start": 24.84,
+"end": 25.18
+},
+{
+"text": "the",
+"start": 25.18,
+"end": 25.32
+},
+{
+"text": "doors",
+"start": 25.32,
+"end": 25.64
+},
+{
+"text": "opened.",
+"start": 25.64,
+"end": 26.2
+},
+{
+"text": "My",
+"start": 26.58,
+"end": 26.7
+},
+{
+"text": "phone",
+"start": 26.7,
+"end": 26.98
+},
+{
+"text": "buzzed.",
+"start": 26.98,
+"end": 27.64
+},
+{
+"text": "My",
+"start": 27.78,
+"end": 27.88
+},
+{
+"text": "own",
+"start": 27.88,
+"end": 28.18
+},
+{
+"text": "number.",
+"start": 28.18,
+"end": 28.6
+},
+{
+"text": "Again.",
+"start": 28.98,
+"end": 29.3
+},
+{
+"text": "Don't",
+"start": 29.86,
+"end": 30.12
+},
+{
+"text": "get",
+"start": 30.12,
+"end": 30.3
+},
+{
+"text": "on.",
+"start": 30.3,
+"end": 30.64
+},
+{
+"text": "Then",
+"start": 31.14,
+"end": 31.32
+},
+{
+"text": "I",
+"start": 31.32,
+"end": 31.46
+},
+{
+"text": "saw",
+"start": 31.46,
+"end": 31.76
+},
+{
+"text": "her,",
+"start": 31.76,
+"end": 32.0
+},
+{
+"text": "Mrs.",
+"start": 32.44,
+"end": 32.62
+},
+{
+"text": "Okafor,",
+"start": 32.82,
+"end": 33.24
+},
+{
+"text": "in",
+"start": 33.46,
+"end": 33.66
+},
+{
+"text": "the",
+"start": 33.66,
+"end": 33.78
+},
+{
+"text": "back",
+"start": 33.78,
+"end": 34.02
+},
+{
+"text": "seat,",
+"start": 34.02,
+"end": 34.36
+},
+{
+"text": "waving",
+"start": 34.8,
+"end": 35.02
+},
+{
+"text": "at",
+"start": 35.02,
+"end": 35.34
+},
+{
+"text": "me.",
+"start": 35.34,
+"end": 35.58
+},
+{
+"text": "I",
+"start": 35.86,
+"end": 36.0
+},
+{
+"text": "turned",
+"start": 36.0,
+"end": 36.2
+},
+{
+"text": "around.",
+"start": 36.2,
+"end": 36.58
+},
+{
+"text": "The",
+"start": 36.98,
+"end": 37.1
+},
+{
+"text": "doorman",
+"start": 37.1,
+"end": 37.42
+},
+{
+"text": "was",
+"start": 37.42,
+"end": 37.66
+},
+{
+"text": "standing",
+"start": 37.66,
+"end": 37.98
+},
+{
+"text": "in",
+"start": 37.98,
+"end": 38.18
+},
+{
+"text": "the",
+"start": 38.18,
+"end": 38.28
+},
+{
+"text": "doorway,",
+"start": 38.28,
+"end": 38.7
+},
+{
+"text": "smiling,",
+"start": 39.0,
+"end": 39.52
+},
+{
+"text": "and",
+"start": 40.02,
+"end": 40.12
+},
+{
+"text": "holding",
+"start": 40.12,
+"end": 40.38
+},
+{
+"text": "a",
+"start": 40.38,
+"end": 40.6
+},
+{
+"text": "phone",
+"start": 40.6,
+"end": 40.82
+},
+{
+"text": "to",
+"start": 40.82,
+"end": 41.04
+},
+{
+"text": "his",
+"start": 41.04,
+"end": 41.2
+},
+{
+"text": "ear.",
+"start": 41.2,
+"end": 41.44
+},
+{
+"text": "So",
+"start": 41.96,
+"end": 42.12
+},
+{
+"text": "what",
+"start": 42.12,
+"end": 42.48
+},
+{
+"text": "do",
+"start": 42.48,
+"end": 42.6
+},
+{
+"text": "I",
+"start": 42.6,
+"end": 42.7
+},
+{
+"text": "do?",
+"start": 42.7,
+"end": 42.98
+},
+{
+"text": "A.",
+"start": 43.6,
+"end": 43.8
+},
+{
+"text": "Get",
+"start": 44.3,
+"end": 44.4
+},
+{
+"text": "on",
+"start": 44.4,
+"end": 44.54
+},
+{
+"text": "the",
+"start": 44.54,
+"end": 44.68
+},
+{
+"text": "bus",
+"start": 44.68,
+"end": 44.92
+},
+{
+"text": "with",
+"start": 44.92,
+"end": 45.18
+},
+{
+"text": "Mrs.",
+"start": 45.18,
+"end": 45.5
+},
+{
+"text": "Okafor.",
+"start": 45.7,
+"end": 46.14
+},
+{
+"text": "Or",
+"start": 46.44,
+"end": 46.64
+},
+{
+"text": "B.",
+"start": 46.64,
+"end": 47.0
+},
+{
+"text": "Call",
+"start": 47.4,
+"end": 47.58
+},
+{
+"text": "my",
+"start": 47.58,
+"end": 47.8
+},
+{
+"text": "own",
+"start": 47.8,
+"end": 48.1
+},
+{
+"text": "number",
+"start": 48.1,
+"end": 48.46
+},
+{
+"text": "and",
+"start": 48.46,
+"end": 48.84
+},
+{
+"text": "see",
+"start": 48.84,
+"end": 49.06
+},
+{
+"text": "who",
+"start": 49.06,
+"end": 49.22
+},
+{
+"text": "picks",
+"start": 49.22,
+"end": 49.42
+},
+{
+"text": "up.",
+"start": 49.42,
+"end": 49.74
+},
+{
+"text": "Comment",
+"start": 50.34,
+"end": 50.36
+},
+{
+"text": "A",
+"start": 50.36,
+"end": 50.74
+},
+{
+"text": "or",
+"start": 50.74,
+"end": 51.0
+},
+{
+"text": "B",
+"start": 51.0,
+"end": 51.32
+},
+{
+"text": "for",
+"start": 51.32,
+"end": 51.6
+},
+{
+"text": "part",
+"start": 51.6,
+"end": 51.82
+},
+{
+"text": "5.",
+"start": 51.82,
+"end": 52.2
+}
+]
+}

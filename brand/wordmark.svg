@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 768" width="2048" height="768">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1433"/><stop offset="1" stop-color="#0a0714"/></linearGradient>
+    <filter id="soft2"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="2048" height="768" fill="url(#bg2)"/>
+  <image href="icon_core.svg" x="150" y="134" width="500" height="500"/>
+  <text x="720" y="470" font-family="Inter Display" font-weight="900" font-size="250" letter-spacing="6" fill="#ece6d8" stroke="#241726" stroke-width="16" paint-order="stroke">UNLIT</text>
+  <text x="1590" y="470" font-family="Inter Display" font-weight="900" font-size="250" fill="#ffb35a" filter="url(#soft2)" opacity="0.8">13</text>
+  <text x="1590" y="470" font-family="Inter Display" font-weight="900" font-size="250" fill="#ffd08a" stroke="#241726" stroke-width="16" paint-order="stroke">13</text>
+  <text x="726" y="580" font-family="Inter" font-weight="600" font-size="50" letter-spacing="9" fill="#9b93b8">YOU CHOOSE WHAT HAPPENS NEXT</text>
+</svg>

@@ -1,0 +1,38 @@
+import React from "react";
+import { Composition } from "remotion";
+import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
+import { Floor13Short, FLOOR13_FRAMES } from "./videos/floor13/Short";
+import { Floor13BShort, FLOOR13B_FRAMES } from "./videos/floor13b/Short";
+import { Floor13CShort, FLOOR13C_FRAMES } from "./videos/floor13c/Short";
+import { Floor13DShort, FLOOR13D_FRAMES } from "./videos/floor13d/Short";
+import { Floor13EShort, FLOOR13E_FRAMES } from "./videos/floor13e/Short";
+import { Floor13FShort, FLOOR13F_FRAMES } from "./videos/floor13f/Short";
+import { Floor13GShort, FLOOR13G_FRAMES } from "./videos/floor13g/Short";
+import { Floor13HShort, FLOOR13H_FRAMES } from "./videos/floor13h/Short";
+import { Floor13IShort, FLOOR13I_FRAMES } from "./videos/floor13i/Short";
+import { Call1Short, CALL1_FRAMES } from "./videos/call1/Short";
+import { Hide1Short, HIDE1_FRAMES } from "./videos/hide1/Short";
+import { Hide2Short, HIDE2_FRAMES } from "./videos/hide2/Short";
+import { Hide3Short, HIDE3_FRAMES } from "./videos/hide3/Short";
+import { MomShort, MOM_FRAMES } from "./videos/mom1/Short";
+import { FartShort, FART_FRAMES } from "./videos/fart1/Short";
+import { StickTest, STICK_FRAMES } from "./videos/stick/StickTest";
+export const Root: React.FC = () => (<>
+  <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13" component={Floor13Short} durationInFrames={FLOOR13_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13B" component={Floor13BShort} durationInFrames={FLOOR13B_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13C" component={Floor13CShort} durationInFrames={FLOOR13C_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13F" component={Floor13FShort} durationInFrames={FLOOR13F_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="StickTest" component={StickTest} durationInFrames={STICK_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13G" component={Floor13GShort} durationInFrames={FLOOR13G_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13H" component={Floor13HShort} durationInFrames={FLOOR13H_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13I" component={Floor13IShort} durationInFrames={FLOOR13I_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Call1" component={Call1Short} durationInFrames={CALL1_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Hide1" component={Hide1Short} durationInFrames={HIDE1_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Hide2" component={Hide2Short} durationInFrames={HIDE2_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Mom1" component={MomShort} durationInFrames={MOM_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Hide3" component={Hide3Short} durationInFrames={HIDE3_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Fart1" component={FartShort} durationInFrames={FART_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13E" component={Floor13EShort} durationInFrames={FLOOR13E_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Floor13D" component={Floor13DShort} durationInFrames={FLOOR13D_FRAMES} fps={30} width={1080} height={1920} />
+</>);

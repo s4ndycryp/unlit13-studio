@@ -1,0 +1,179 @@
+{
+"frames": 1726,
+"phrases": [
+{
+"who": "N",
+"a": 0.25,
+"b": 1.25,
+"text": "So I asked him."
+},
+{
+"who": "N",
+"a": 1.25,
+"b": 2.59,
+"text": "What happened to me?"
+},
+{
+"who": "D",
+"a": 3.25,
+"b": 6.23,
+"text": "You went up to thirteen, Mr. Hayes."
+},
+{
+"who": "D",
+"a": 6.88,
+"b": 7.95,
+"text": "Three years ago."
+},
+{
+"who": "D",
+"a": 8.89,
+"b": 10.27,
+"text": "You never came down."
+},
+{
+"who": "N",
+"a": 11.23,
+"b": 12.8,
+"text": "Then my phone buzzed."
+},
+{
+"who": "N",
+"a": 13.11,
+"b": 15.45,
+"text": "A text, from an unknown number."
+},
+{
+"who": "N",
+"a": 16.52,
+"b": 17.71,
+"text": "\"Don't listen to him.\""
+},
+{
+"who": "N",
+"a": 18.52,
+"b": 19.24,
+"text": "I looked up."
+},
+{
+"who": "N",
+"a": 19.47,
+"b": 20.96,
+"text": "The doorman was smiling."
+},
+{
+"who": "N",
+"a": 21.19,
+"b": 22.77,
+"text": "He hadn't smiled once."
+},
+{
+"who": "D",
+"a": 23.51,
+"b": 24.4,
+"text": "Mr. Hayes..."
+},
+{
+"who": "D",
+"a": 24.96,
+"b": 26.4,
+"text": "someone's been waiting for you."
+},
+{
+"who": "D",
+"a": 27.04,
+"b": 27.83,
+"text": "Downstairs."
+},
+{
+"who": "N",
+"a": 28.86,
+"b": 29.78,
+"text": "Another text."
+},
+{
+"who": "N",
+"a": 30.71,
+"b": 31.96,
+"text": "\"He isn't the doorman.\""
+},
+{
+"who": "N",
+"a": 32.24,
+"b": 33.59,
+"text": "\"Don't go to the basement.\""
+},
+{
+"who": "N",
+"a": 34.51,
+"b": 36.46,
+"text": "Then one more message came in."
+},
+{
+"who": "N",
+"a": 36.71,
+"b": 38.66,
+"text": "And this time, I knew the number."
+},
+{
+"who": "N",
+"a": 38.99,
+"b": 39.98,
+"text": "It was mine."
+},
+{
+"who": "N",
+"a": 41.16,
+"b": 41.78,
+"text": "\"It's me.\""
+},
+{
+"who": "N",
+"a": 42.05,
+"b": 43.12,
+"text": "\"Three years ago.\""
+},
+{
+"who": "N",
+"a": 43.49,
+"b": 44.02,
+"text": "\"Run.\""
+},
+{
+"who": "N",
+"a": 45.54,
+"b": 46.94,
+"text": "So what do I do?"
+},
+{
+"who": "N",
+"a": 47.25,
+"b": 47.65,
+"text": "A:"
+},
+{
+"who": "N",
+"a": 47.84,
+"b": 49.64,
+"text": "follow the doorman to the basement."
+},
+{
+"who": "N",
+"a": 49.9,
+"b": 50.75,
+"text": "Or B:"
+},
+{
+"who": "N",
+"a": 50.97,
+"b": 53.25,
+"text": "trust the texts, and run for the street."
+},
+{
+"who": "N",
+"a": 53.51,
+"b": 55.78,
+"text": "Comment A or B for part four."
+}
+]
+}

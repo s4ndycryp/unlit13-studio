@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CapBox,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H00140C1C,0,0,0,0,100,100,3,0,3,22,0,5,150,150,0,1
+Style: HCap,Inter Display Black,128,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,12,6,5,110,110,0,1
+Style: Cap,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,10,5,5,150,150,0,1
+Style: Tag,Inter Display Black,72,&H001C0C14,&H00FFFFFF,&H0047B5FF,&H0047B5FF,0,0,0,0,100,100,4,0,3,16,0,8,0,0,0,1
+Style: Hook,Inter Display Black,100,&H00E6F1F6,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,2,0,1,12,6,8,80,80,0,1
+Style: Chip,Inter Display Black,82,&H00E6F1F6,&H00FFFFFF,&H001C0A0E,&H00000000,0,0,0,0,100,100,1,0,3,18,0,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.76,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}WHAT{\c&H00FFFFFF&\fscx100\fscy100} IF YOU
+Dialogue: 0,0:00:00.76,0:00:00.89,CapBox,,0,0,0,,{\an5\pos(720,2090)}WHAT {\c&H004DD8FF&\fscx108\fscy108}IF{\c&H00FFFFFF&\fscx100\fscy100} YOU
+Dialogue: 0,0:00:00.89,0:00:01.01,CapBox,,0,0,0,,{\an5\pos(720,2090)}WHAT IF {\c&H004DD8FF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.01,0:00:01.23,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}PLAYED{\c&H00FFFFFF&\fscx100\fscy100} HIDE-AND-SEEK
+Dialogue: 0,0:00:01.23,0:00:01.81,CapBox,,0,0,0,,{\an5\pos(720,2090)}PLAYED {\c&H004DD8FF&\fscx108\fscy108}HIDE-AND-SEEK{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.81,0:00:02.00,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}IN{\c&H00FFFFFF&\fscx100\fscy100} AN ABANDONED HOUSE,
+Dialogue: 0,0:00:02.00,0:00:02.09,CapBox,,0,0,0,,{\an5\pos(720,2090)}IN {\c&H004DD8FF&\fscx108\fscy108}AN{\c&H00FFFFFF&\fscx100\fscy100} ABANDONED HOUSE,
+Dialogue: 0,0:00:02.09,0:00:02.40,CapBox,,0,0,0,,{\an5\pos(720,2090)}IN AN {\c&H004DD8FF&\fscx108\fscy108}ABANDONED{\c&H00FFFFFF&\fscx100\fscy100} HOUSE,
+Dialogue: 0,0:00:02.40,0:00:03.32,CapBox,,0,0,0,,{\an5\pos(720,2090)}IN AN ABANDONED {\c&H004DD8FF&\fscx108\fscy108}HOUSE,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.32,0:00:03.41,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}AND{\c&H00FFFFFF&\fscx100\fscy100} WHEN YOU
+Dialogue: 0,0:00:03.41,0:00:03.54,CapBox,,0,0,0,,{\an5\pos(720,2090)}AND {\c&H004DD8FF&\fscx108\fscy108}WHEN{\c&H00FFFFFF&\fscx100\fscy100} YOU
+Dialogue: 0,0:00:03.54,0:00:03.67,CapBox,,0,0,0,,{\an5\pos(720,2090)}AND WHEN {\c&H004DD8FF&\fscx108\fscy108}YOU{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:03.67,0:00:03.94,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}COUNTED{\c&H00FFFFFF&\fscx100\fscy100} EVERYONE
+Dialogue: 0,0:00:03.94,0:00:04.23,CapBox,,0,0,0,,{\an5\pos(720,2090)}COUNTED {\c&H004DD8FF&\fscx108\fscy108}EVERYONE{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:04.23,0:00:04.43,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}AT{\c&H00FFFFFF&\fscx100\fscy100} THE END,
+Dialogue: 0,0:00:04.43,0:00:04.58,CapBox,,0,0,0,,{\an5\pos(720,2090)}AT {\c&H004DD8FF&\fscx108\fscy108}THE{\c&H00FFFFFF&\fscx100\fscy100} END,
+Dialogue: 0,0:00:04.58,0:00:05.32,CapBox,,0,0,0,,{\an5\pos(720,2090)}AT THE {\c&H004DD8FF&\fscx108\fscy108}END,{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:05.32,0:00:05.41,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}THERE{\c&H00FFFFFF&\fscx100\fscy100} WAS ONE EXTRA?
+Dialogue: 0,0:00:05.41,0:00:05.54,CapBox,,0,0,0,,{\an5\pos(720,2090)}THERE {\c&H004DD8FF&\fscx108\fscy108}WAS{\c&H00FFFFFF&\fscx100\fscy100} ONE EXTRA?
+Dialogue: 0,0:00:05.54,0:00:05.76,CapBox,,0,0,0,,{\an5\pos(720,2090)}THERE WAS {\c&H004DD8FF&\fscx108\fscy108}ONE{\c&H00FFFFFF&\fscx100\fscy100} EXTRA?
+Dialogue: 0,0:00:05.76,0:00:06.30,CapBox,,0,0,0,,{\an5\pos(720,2090)}THERE WAS ONE {\c&H004DD8FF&\fscx108\fscy108}EXTRA?{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 1,0:00:01.00,0:00:04.00,Chip,,0,0,0,,{\an8\pos(720,230)\fscx70\fscy70\t(0,120,\fscx100\fscy100)} HIDE AND SEEK · PART 1 

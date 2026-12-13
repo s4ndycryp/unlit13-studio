@@ -1,0 +1,74 @@
+{
+"words": [
+{
+"text": "You",
+"start": 0.0,
+"end": 0.9
+},
+{
+"text": "chose",
+"start": 0.9,
+"end": 1.14
+},
+{
+"text": "A.",
+"start": 1.14,
+"end": 1.5
+},
+{
+"text": "I",
+"start": 2.02,
+"end": 2.34
+},
+{
+"text": "grabbed",
+"start": 2.34,
+"end": 2.62
+},
+{
+"text": "Mrs.",
+"start": 2.62,
+"end": 2.98
+},
+{
+"text": "Okafor's",
+"start": 3.16,
+"end": 3.62
+},
+{
+"text": "hand",
+"start": 3.62,
+"end": 3.88
+},
+{
+"text": "and",
+"start": 3.88,
+"end": 4.28
+},
+{
+"text": "we",
+"start": 4.28,
+"end": 4.42
+},
+{
+"text": "ran",
+"start": 4.42,
+"end": 4.68
+},
+{
+"text": "for",
+"start": 4.68,
+"end": 4.92
+},
+{
+"text": "the",
+"start": 4.92,
+"end": 5.04
+},
+{
+"text": "stairs.",
+"start": 5.04,
+"end": 5.36
+}
+]
+}

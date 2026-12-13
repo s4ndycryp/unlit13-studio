@@ -1,0 +1,47 @@
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2778.60it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l05 1.76
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l11 1.28
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l13 2.24
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2451.38it/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l01 61.5 6.0
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l02 52.3 4.96
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l03 73.9 7.44
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l04 32.9 2.96
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l06 42.7 4.4
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l07 43.7 4.56
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l08 68.0 7.28
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l09 32.1 2.96
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l10 17.2 1.36
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l12 22.7 2.0
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l14 32.8 3.2
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+hook 70.4 6.88
+GEN_DONE

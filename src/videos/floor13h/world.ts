@@ -1,0 +1,1151 @@
+// "Floor Thirteen" world: one three.js scene holding four sets far apart (night street, lobby, elevator cab +
+// floor-13 hallway), posed per frame from story.ts. Look pipeline is the bridge short's: two-tone world shading
+// (shade.ts), painted Canvas2D textures, ink pass on layer 0, flat lit character cards (cardshade.ts) on NOINK.
+import * as THREE from "three";
+import { ctex, rng } from "./paint";
+import { TONE, CHAR, twoTone, untone } from "./shade";
+import { NOINK } from "./ink";
+import { cardShade, blobMaterial, CARD_K } from "./cardshade";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, Expr, FrontOpts, SideOpts, INK } from "./toon";
+import { LIGHTS, LightName } from "./lights";
+import {
+  FPS, SHOTS, HALL, LOB, HALL_LEN, OKAFOR_Z, V3, camAt, doorOpen, crackL, flicker, dispPulse, handAt, btnAt,
+  clamp01, smooth, strideLock, NARR_CU, DOORMAN, DOORMAN_FG, runPos, running, busFront, busDoor, DOORWAY, PAVE_Y,
+  SH, DANNY, dmPos, dmWalking, DM_STEP, dmPhoneK, dmRinging, CAP_OFF, winLight, okaforWin13, posterDanny, TOP_COL, STAIRS_Z,
+  danPos, danPhase, danSpeed, segAt, doormanAt, doorGlow, setWinZ, OKAFOR_Z as OKZ,
+  STAIR, stairY, stairLit, stairK, climbPos, climbing, danHall, hallStairDoor, okaReal, copyAt, copyMoving, door1211, OKA_H,
+} from "./story";
+
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+type Mat = THREE.MeshLambertMaterial;
+const matCache = new Map<string, Mat>();
+const lam = (key: string, p: THREE.MeshLambertMaterialParameters, liftK = 1): Mat => {
+  let m = matCache.get(key);
+  if (!m) { m = twoTone(new THREE.MeshLambertMaterial(p), liftK); matCache.set(key, m); }
+  return m;
+};
+const basic = (col: THREE.ColorRepresentation, extra: THREE.MeshBasicMaterialParameters = {}) => new THREE.MeshBasicMaterial({ color: col, ...extra });
+/** emissive colour in HDR (bloom threshold is 1.0): an sRGB hex times an intensity */
+const hdr = (hex: string, k: number) => new THREE.Color(hex).multiplyScalar(k);
+
+/** axis-aligned box mesh from min/max corners; uv tiles in metres when `tile` > 0 */
+const boxMesh = (parent: THREE.Object3D, a: V3, b: V3, m: THREE.Material, tile = 0) => {
+  const g = new THREE.BoxGeometry(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  if (tile > 0) {
+    const pos = g.attributes.position as THREE.BufferAttribute, nor = g.attributes.normal as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i) + (a[0] + b[0]) / 2, y = pos.getY(i) + (a[1] + b[1]) / 2, z = pos.getZ(i) + (a[2] + b[2]) / 2;
+      const nx = Math.abs(nor.getX(i)), ny = Math.abs(nor.getY(i));
+      if (ny > 0.5) uv.setXY(i, x / tile, z / tile); else if (nx > 0.5) uv.setXY(i, z / tile, y / tile); else uv.setXY(i, x / tile, y / tile);
+    }
+  }
+  const mesh = new THREE.Mesh(g, m);
+  mesh.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+};
+/** a flat rectangle facing +normal axis: "x+" / "x-" / "z+" / "z-" / "y+" */
+const plane = (parent: THREE.Object3D, c: V3, w: number, h: number, face: "x+" | "x-" | "z+" | "z-" | "y+" | "y-", m: THREE.Material) => {
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+  mesh.position.set(...c);
+  const r = { "z+": [0, 0], "z-": [0, Math.PI], "x+": [0, Math.PI / 2], "x-": [0, -Math.PI / 2], "y+": [-Math.PI / 2, 0], "y-": [Math.PI / 2, 0] }[face];
+  mesh.rotation.set(r[0], r[1], 0, "YXZ");
+  if (face === "y+" || face === "y-") mesh.rotation.set(r[0], 0, 0);
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+};
+const cyl = (parent: THREE.Object3D, c: V3, r: number, h: number, m: THREE.Material, seg = 16, axis: "y" | "x" | "z" = "y") => {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m);
+  mesh.position.set(...c);
+  if (axis === "x") mesh.rotation.z = Math.PI / 2; if (axis === "z") mesh.rotation.x = Math.PI / 2;
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+};
+
+// ---------------- painted textures ----------------
+const asphalt = () => ctex("f13asphalt", 1024, 1024, (g, r) => {
+  g.fillStyle = "#4a4d63"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 900; i++) { g.fillStyle = r() < 0.5 ? "rgba(30,32,48,.35)" : "rgba(110,112,140,.22)"; g.beginPath(); g.arc(r() * 1024, r() * 1024, 2 + r() * 9, 0, 7); g.fill(); }
+  g.strokeStyle = "rgba(25,25,38,.6)"; g.lineWidth = 3;
+  for (let i = 0; i < 6; i++) { g.beginPath(); let x = r() * 1024, y = r() * 1024; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (r() - 0.5) * 120; y += (r() - 0.5) * 120; g.lineTo(x, y); } g.stroke(); }
+});
+const paving = () => ctex("f13paving", 1024, 1024, (g, r) => {
+  g.fillStyle = "#585a72"; g.fillRect(0, 0, 1024, 1024);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+    const c = ["#8d8ea6", "#8487a0", "#9596ad", "#7f8199"][Math.floor(r() * 4)];
+    g.fillStyle = c; g.fillRect(x * 128 + 4, y * 128 + 4, 120, 120);
+    g.fillStyle = "rgba(255,255,255,.06)"; g.fillRect(x * 128 + 10, y * 128 + 10, 50, 20);
+  }
+});
+const roadMarks = () => ctex("f13marks", 128, 1024, (g) => {
+  g.clearRect(0, 0, 128, 1024); g.fillStyle = "#e9dfa8"; g.fillRect(44, 0, 40, 560);
+});
+/** facade of one building: albedo + emissive (lit windows), cols x rows of 3 m x 3.2 m cells; row 0 = shops */
+const facade = (seed: number, cols: number, rows: number, wall: string, shop: boolean, dark = false, shopName?: string) => {
+  const C = 96, W = cols * C, Hh = rows * C;
+  const lit: boolean[] = [], tv: boolean[] = [];
+  const r0 = rng(seed * 7 + 3);
+  const hsh = (i: number, k: number) => { const v = Math.sin(seed * 91.3 + i * 13.7 + k * 7.13) * 43758.5453; return v - Math.floor(v); }; // same per window in both passes
+  for (let i = 0; i < cols * rows; i++) { lit.push(r0() < 0.28 && !dark); tv.push(r0() < 0.12); }
+  const paintW = (g: CanvasRenderingContext2D, em: boolean, r: () => number) => {
+    g.fillStyle = em ? "#000" : wall; g.fillRect(0, 0, W, Hh);
+    if (!em) for (let i = 0; i < 260; i++) { g.fillStyle = r() < 0.5 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.04)"; g.fillRect(r() * W, r() * Hh, 6 + r() * 30, 3 + r() * 8); }
+    for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+      const x = col * C, y = Hh - (row + 1) * C, i = row * cols + col;
+      if (row === 0 && shop) {
+        if (col > 0) continue; // one shop spans the whole ground floor
+        const on = seed % 3 !== 0, sw = W - 16, name = shopName ?? SHOPS[seed % SHOPS.length], sc = ["#a8423f", "#2f6f73", "#7a4a8c", "#3d5a96", "#8c6a2a"][seed % 5];
+        if (on) {
+          g.fillStyle = em ? "#ffe9b8" : "#ffe2a0"; g.fillRect(x + 8, y + 30, sw, C - 34);
+          g.fillStyle = em ? "#6a5a40" : "#8a6a48"; for (let k = 0; k < 3; k++) g.fillRect(x + 8, y + 46 + k * 16, sw, 3); // shelves
+          g.fillStyle = em ? "#3a3026" : "#5a4636"; for (let k = 0; k < sw / 9; k++) if (hsh(k, 5) < 0.6) g.fillRect(x + 12 + k * 9, y + 38 + Math.floor(hsh(k, 6) * 3) * 16, 6, 8); // goods
+          g.fillStyle = em ? "#000" : "#2a2436"; g.fillRect(x + 8 + sw * 0.72, y + 30, 22, C - 34); // door
+        } else if (!em) {
+          g.fillStyle = "#5c6072"; g.fillRect(x + 8, y + 30, sw, C - 34); g.fillStyle = "rgba(20,20,30,.35)"; for (let yy = y + 32; yy < y + C - 4; yy += 6) g.fillRect(x + 8, yy, sw, 2); // shutter
+          g.fillStyle = "rgba(230,230,240,.55)"; g.font = "bold 14px Inter, sans-serif"; g.fillText(["CLOSED", "TO LET", "SORRY"][seed % 3], x + 20 + r() * (sw - 90), y + 62); // tag
+        } else { g.fillStyle = "#000"; g.fillRect(x + 8, y + 30, sw, C - 34); }
+        g.fillStyle = em ? (on ? sc : "#000") : sc; g.fillRect(x + 2, y + 8, W - 4, 22); // sign board, lit when open
+        g.fillStyle = em ? (on ? "#fff4d0" : "#000") : "#fff4d0"; g.font = "900 16px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(name, x + W / 2, y + 19); g.textAlign = "left";
+        if (!em && on) { for (let k = 0; k < sw; k += 24) { g.fillStyle = k / 24 % 2 ? sc : "#efe6d2"; g.fillRect(x + 8 + k, y + 30, 24, 7); } } // striped awning edge
+        if (!em) { g.strokeStyle = "rgba(20,15,30,.85)"; g.lineWidth = 3; g.strokeRect(x + 8, y + 30, sw, C - 34); g.strokeRect(x + 2, y + 8, W - 4, 22); }
+        continue;
+      }
+      const wx = x + 22, wy = y + 20, ww = C - 44, wh = C - 36;
+      const on = lit[i], blue = tv[i];
+      const who = on && hsh(i, 1) < 0.22, curt = hsh(i, 2) < 0.5;
+      const figure = (col: string) => { g.fillStyle = col; g.beginPath(); g.ellipse(wx + ww * 0.3, wy + wh * 0.42, 6, 7, 0, 0, 7); g.fill(); g.beginPath(); g.roundRect(wx + ww * 0.3 - 9, wy + wh * 0.55, 18, wh * 0.45, 6); g.fill(); }; // someone standing at the window
+      if (em) {
+        g.fillStyle = on ? (blue ? "#9fc4ff" : "#ffd88a") : "#000"; g.fillRect(wx, wy, ww, wh);
+        if (on) { g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(wx + ww * 0.48, wy, 3, wh); if (curt) { g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(wx, wy, ww * 0.22, wh); g.fillRect(wx + ww * 0.78, wy, ww * 0.22, wh); } if (who) figure("rgba(0,0,0,.85)"); }
+        continue;
+      }
+      g.fillStyle = on ? (blue ? "#bcd4ff" : "#ffe1a0") : "#252845"; g.fillRect(wx, wy, ww, wh);
+      if (!on) { g.fillStyle = "rgba(120,130,200,.25)"; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx + ww * 0.5, wy); g.lineTo(wx + ww * 0.7, wy); g.lineTo(wx + ww * 0.2, wy + wh); g.fill(); }
+      g.fillStyle = "rgba(20,16,34,.85)"; g.fillRect(wx + ww * 0.48, wy, 3, wh);
+      g.strokeStyle = "rgba(20,16,34,.9)"; g.lineWidth = 3; g.strokeRect(wx, wy, ww, wh);
+      if (on && curt) { g.fillStyle = blue ? "rgba(70,90,160,.6)" : "rgba(170,90,60,.55)"; g.fillRect(wx, wy, ww * 0.22, wh); g.fillRect(wx + ww * 0.78, wy, ww * 0.22, wh); }
+      if (who) figure("#1a1426");
+      g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(wx - 5, wy + wh, ww + 10, 6);
+      if (hsh(i, 3) < 0.12) { g.fillStyle = "#c9ccd6"; g.fillRect(wx + ww - 22, wy + wh + 8, 26, 16); g.strokeStyle = "#2a2838"; g.lineWidth = 2; g.strokeRect(wx + ww - 22, wy + wh + 8, 26, 16); } // AC unit
+      else if (hsh(i, 4) < 0.15) { g.fillStyle = "#3d6a3c"; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(wx + 8 + k * 10, wy + wh - 2, 7, Math.PI, 0); g.fill(); } } // window plants
+    }
+    if (!em && seed % 3 === 1) { // fire escape down one side
+      g.strokeStyle = "#22202e"; g.lineWidth = 3;
+      for (let row = 1; row < rows; row++) { const y = Hh - row * C; g.strokeRect(W * 0.62, y - 6, W * 0.3, 6); for (let k = 0; k < 8; k++) g.fillRect(W * 0.62 + k * W * 0.3 / 8, y - 22, 2, 16); g.beginPath(); g.moveTo(W * 0.62, y); g.lineTo(W * 0.92, y - C + 6); g.stroke(); }
+    }
+    if (!em && seed % 2 === 0) { g.fillStyle = "rgba(0,0,0,.07)"; for (let yy = 0; yy < Hh; yy += 8) for (let xx = (yy / 8) % 2 ? 0 : 12; xx < W; xx += 24) g.fillRect(xx, yy, 22, 1.5), g.fillRect(xx, yy, 1.5, 8); } // brick courses
+  };
+  const alb = ctex(`f13fac${seed}${dark ? "d" : ""}${shopName ?? ""}`, W, Hh, (g, r) => paintW(g, false, r));
+  const emi = ctex(`f13facE${seed}${dark ? "d" : ""}${shopName ?? ""}`, W, Hh, (g, r) => paintW(g, true, r));
+  for (const t of [alb, emi]) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; }
+  return { alb, emi };
+};
+const SHOPS = ["24H LAUNDRY", "PHARMACY", "NOODLE BAR", "PAWN & GOLD", "KEBAB HOUSE", "OFF LICENCE", "DRY CLEANERS", "LUCKY STAR", "PHONE REPAIR", "BAKERY"];
+const skyline = () => ctex("f13skyline", 2048, 512, (g, r) => {
+  g.clearRect(0, 0, 2048, 512);
+  let x = 0;
+  while (x < 2048) {
+    const w = 60 + r() * 140, h = 120 + r() * 360;
+    g.fillStyle = ["#1d1f44", "#232552", "#1a1b3c"][Math.floor(r() * 3)]; g.fillRect(x, 512 - h, w, h);
+    for (let yy = 512 - h + 14; yy < 500; yy += 18) for (let xx = x + 8; xx < x + w - 8; xx += 14) if (r() < 0.2) { g.fillStyle = r() < 0.8 ? "#ffd27a" : "#a9c8ff"; g.fillRect(xx, yy, 6, 8); }
+    if (r() < 0.3) { g.fillStyle = "#ff4a4a"; g.beginPath(); g.arc(x + w / 2, 512 - h - 8, 5, 0, 7); g.fill(); }
+    x += w + r() * 10;
+  }
+});
+const tiles = (key: string, a: string, b: string, n = 8) => ctex(key, 1024, 1024, (g, r) => {
+  const s = 1024 / n;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { g.fillStyle = (x + y) % 2 ? a : b; g.fillRect(x * s, y * s, s, s); g.fillStyle = r() < 0.5 ? "rgba(255,255,255,.04)" : "rgba(0,0,0,.04)"; g.fillRect(x * s, y * s, s, s); }
+  g.strokeStyle = "rgba(30,25,40,.5)"; g.lineWidth = 3;
+  for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, 1024); g.moveTo(0, i * s); g.lineTo(1024, i * s); g.stroke(); }
+});
+const plaster = (key: string, col: string) => ctex(key, 512, 512, (g, r) => {
+  g.fillStyle = col; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 300; i++) { g.fillStyle = r() < 0.5 ? "rgba(0,0,0,.035)" : "rgba(255,255,255,.04)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 10 + r() * 40, 6 + r() * 20, r() * 3, 0, 7); g.fill(); }
+});
+const steel = () => ctex("f13steel", 512, 1024, (g, r) => {
+  g.fillStyle = "#9aa3ad"; g.fillRect(0, 0, 512, 1024);
+  for (let i = 0; i < 1400; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.06)"; g.fillRect(r() * 512, r() * 1024, 1 + r() * 2, 40 + r() * 160); }
+  g.strokeStyle = "rgba(40,44,56,.7)"; g.lineWidth = 4; g.strokeRect(6, 6, 500, 1012);
+});
+const mailboxes = () => ctex("f13mail", 1024, 512, (g) => {
+  g.fillStyle = "#6f5a3e"; g.fillRect(0, 0, 1024, 512);
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 10; x++) {
+    const X = 20 + x * 99, Y = 30 + y * 115;
+    g.fillStyle = "#c2a46a"; g.fillRect(X, Y, 88, 100); g.strokeStyle = "#2a1f14"; g.lineWidth = 3; g.strokeRect(X, Y, 88, 100);
+    g.fillStyle = "#2a1f14"; g.fillRect(X + 30, Y + 16, 28, 6); g.beginPath(); g.arc(X + 70, Y + 60, 5, 0, 7); g.fill();
+  }
+});
+const NAMES = ["PARK", "SILVA", "NOVAK", "HALE", "IBRAHIM", "CHEN", "MORENO", "BRANDT", "LYONS", "OKAFOR", "DUBOIS", "KOWAL", "REYES", "FINCH", "ADEYEMI", "ROSS", "MAREK", "TAN", "VOSS", "QUINN"];
+const mailboxesNamed = () => ctex("f13mailN", 2048, 1024, (g, r) => {
+  g.fillStyle = "#6f5a3e"; g.fillRect(0, 0, 2048, 1024);
+  for (let i = 0; i < 260; i++) { g.fillStyle = "rgba(0,0,0,.05)"; g.fillRect(r() * 2048, r() * 1024, 3, 40 + r() * 120); }
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 10; x++) {
+    const X = 40 + x * 198, Y = 60 + y * 230, n = 1196 + y * 10 + x, hit = n === 1212;
+    g.fillStyle = "#c2a46a"; g.fillRect(X, Y, 176, 200); g.strokeStyle = "#2a1f14"; g.lineWidth = 6; g.strokeRect(X, Y, 176, 200);
+    g.fillStyle = "#2a1f14"; g.beginPath(); g.arc(X + 140, Y + 120, 9, 0, 7); g.fill(); g.fillRect(X + 60, Y + 150, 56, 10);
+    g.fillStyle = "#3a2a16"; g.font = "bold 34px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), X + 88, Y + 26);
+    g.fillStyle = "#efe6d0"; g.fillRect(X + 14, Y + 50, 148, 44); g.strokeStyle = "#5a4630"; g.lineWidth = 3; g.strokeRect(X + 14, Y + 50, 148, 44);
+    if (!hit) { g.fillStyle = "#2a2a30"; g.font = "bold 28px sans-serif"; g.fillText(NAMES[(x * 7 + y * 3) % NAMES.length] === "OKAFOR" ? "WEBB" : NAMES[(x * 7 + y * 3) % NAMES.length], X + 88, Y + 73); continue; }
+    // the narrator's own label, gouged out until nothing is readable
+    g.fillStyle = "#2a2a30"; g.font = "bold 28px sans-serif"; g.fillText("R. HAYES", X + 88, Y + 73);
+    for (let k = 0; k < 18; k++) { const a = X + 14 + r() * 148, b = Y + 52 + r() * 40; g.strokeStyle = k % 3 ? "rgba(235,228,214,.7)" : "#6b6258"; g.lineWidth = 1.5 + r() * 2; g.beginPath(); g.moveTo(a, b); g.lineTo(a + 30 + r() * 50, b + (r() - 0.5) * 30); g.stroke(); }
+    // ... and her name, freshly painted across the door in red, with drips
+    g.save(); g.translate(X + 88, Y + 112); g.rotate(-0.08);
+    g.fillStyle = "#c81e1e"; g.font = "900 40px sans-serif"; g.fillText("OKAFOR", 0, 0); g.restore();
+    g.fillStyle = "#c81e1e";
+    for (const [dx, len] of [[34, 46], [70, 70], [108, 30], [140, 58]] as [number, number][]) { g.fillRect(X + dx, Y + 118, 5, len); g.beginPath(); g.arc(X + dx + 2.5, Y + 118 + len, 5, 0, 7); g.fill(); }
+  }
+});
+const wallpaper = () => ctex("f13paper", 512, 1024, (g, r) => {
+  g.fillStyle = "#8a9a62"; g.fillRect(0, 0, 512, 1024);
+  for (let x = 0; x < 512; x += 64) { g.fillStyle = "#77874f"; g.fillRect(x, 0, 22, 1024); g.fillStyle = "rgba(240,235,170,.25)"; g.fillRect(x + 30, 0, 4, 1024); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(60,50,20,.08)"; g.beginPath(); g.ellipse(r() * 512, r() * 760, 20 + r() * 60, 30 + r() * 90, 0, 0, 7); g.fill(); }
+  g.fillStyle = "#4b2f2a"; g.fillRect(0, 760, 512, 264); // wainscot
+  g.fillStyle = "#3a231f"; g.fillRect(0, 760, 512, 14);
+  for (let x = 0; x < 512; x += 128) { g.strokeStyle = "rgba(20,10,10,.6)"; g.lineWidth = 4; g.strokeRect(x + 14, 800, 100, 190); }
+});
+const carpet = () => ctex("f13carpet", 512, 512, (g, r) => {
+  g.fillStyle = "#6e2633"; g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = "#8f3a45"; g.lineWidth = 6;
+  for (let y = 0; y < 512; y += 128) for (let x = 0; x < 512; x += 128) { g.beginPath(); g.moveTo(x + 64, y + 14); g.lineTo(x + 114, y + 64); g.lineTo(x + 64, y + 114); g.lineTo(x + 14, y + 64); g.closePath(); g.stroke(); g.fillStyle = "#c89a4a"; g.beginPath(); g.arc(x + 64, y + 64, 6, 0, 7); g.fill(); }
+  for (let i = 0; i < 400; i++) { g.fillStyle = "rgba(0,0,0,.08)"; g.fillRect(r() * 512, r() * 512, 3, 3); }
+});
+const doorWood = () => ctex("f13door", 256, 512, (g) => {
+  g.fillStyle = "#5b3b2c"; g.fillRect(0, 0, 256, 512);
+  g.strokeStyle = "#3a2418"; g.lineWidth = 6; g.strokeRect(30, 30, 196, 200); g.strokeRect(30, 270, 196, 210);
+  g.fillStyle = "#d9b45a"; g.beginPath(); g.arc(212, 270, 10, 0, 7); g.fill();
+});
+const plaque = (n: number) => ctex("f13plq" + n, 256, 128, (g) => {
+  g.fillStyle = "#c9a85a"; g.fillRect(0, 0, 256, 128); g.strokeStyle = "#5a4320"; g.lineWidth = 8; g.strokeRect(4, 4, 248, 120);
+  g.fillStyle = "#3a2810"; g.font = "bold 80px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), 128, 68);
+});
+/** the cab's button panel: 1..12 in two columns, "13" above 12 fading in (k 0..1), 12 lit or not */
+const panelTex = (k13: number, on12: boolean, crack = false) => ctex(`f13panel_${k13.toFixed(2)}_${on12 ? 1 : 0}_${crack ? 1 : 0}`, 512, 1024, (g, r) => {
+  g.fillStyle = "#b3bbc4"; g.fillRect(0, 0, 512, 1024);
+  for (let i = 0; i < 500; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.05)"; g.fillRect(r() * 512, r() * 1024, 2, 60 + r() * 120); }
+  g.strokeStyle = "#3a3f4c"; g.lineWidth = 8; g.strokeRect(8, 8, 496, 1008);
+  const btn = (cx: number, cy: number, label: string, lit: number, ghost = 1) => {
+    g.globalAlpha = ghost;
+    g.fillStyle = "#2b2f3a"; g.beginPath(); g.arc(cx, cy, 52, 0, 7); g.fill();
+    g.fillStyle = lit > 0 ? `rgb(${Math.round(200 + 55 * lit)},${Math.round(200 - 40 * lit)},${Math.round(200 - 150 * lit)})` : "#d8dde3";
+    g.beginPath(); g.arc(cx, cy, 42, 0, 7); g.fill();
+    g.fillStyle = lit > 0 ? "#2a1000" : "#2b2f3a"; g.font = "bold 50px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(label, cx, cy + 2);
+    g.globalAlpha = 1;
+  };
+  // rows from the bottom: L, (1, 2) ... (11, 12); 13 above 12
+  btn(256, 930, "L", 0);
+  for (let i = 0; i < 6; i++) { const y = 815 - i * 115; btn(170, y, String(2 * i + 1), 0); btn(342, y, String(2 * i + 2), i === 5 && on12 ? 1 : 0); }
+  if (k13 > 0) btn(342, 815 - 6 * 115, "13", k13, Math.min(1, k13 * 1.6));
+  if (crack) { // the cracked lobby button: dark fracture lines from the impact point + a chip of missing face
+    g.strokeStyle = "#1c1f28"; g.lineWidth = 5; g.lineCap = "round";
+    const cx = 248, cy = 922, arms: [number, number][] = [[-50, -30], [44, -46], [52, 22], [-12, 50], [-48, 30], [18, -54]];
+    for (const [dx, dy] of arms) { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + dx * 0.5 + (dy > 0 ? 6 : -6), cy + dy * 0.5); g.lineTo(cx + dx, cy + dy); g.stroke(); }
+    g.fillStyle = "#4a505e"; g.beginPath(); g.moveTo(cx + 18, cy - 20); g.lineTo(cx + 40, cy - 8); g.lineTo(cx + 26, cy + 6); g.fill();
+  }
+});
+const panelEmi = (k13: number, on12: boolean) => ctex(`f13panelE_${k13.toFixed(2)}_${on12 ? 1 : 0}`, 512, 1024, (g) => {
+  g.fillStyle = "#000"; g.fillRect(0, 0, 512, 1024);
+  const glow = (cx: number, cy: number, a: number, label: string) => {
+    g.fillStyle = `rgba(255,170,60,${a})`; g.beginPath(); g.arc(cx, cy, 42, 0, 7); g.fill();
+    g.fillStyle = "#000"; g.font = "bold 44px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(label, cx, cy + 2); // keep the number dark inside the glow
+  };
+  if (on12) glow(342, 815 - 5 * 115, 1, "12");
+  if (k13 > 0) glow(342, 815 - 6 * 115, k13, "13");
+});
+const displayTex = (v: string) => ctex("f13disp" + v, 256, 128, (g) => {
+  g.fillStyle = "#14060a"; g.fillRect(0, 0, 256, 128);
+  g.fillStyle = v === "13" ? "#ff3b2a" : "#ff8a2a"; g.font = "bold 92px monospace"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(v, 128, 70);
+});
+/** bus side windows: lit interior with rows of EMPTY seats (no one aboard) */
+const busWin = () => ctex("f13buswin", 1024, 256, (g) => {
+  g.fillStyle = "#cfe8d8"; g.fillRect(0, 0, 1024, 256);
+  for (let x = 30; x < 1024; x += 128) {
+    g.fillStyle = "#3f7d8a"; g.beginPath(); g.roundRect(x, 120, 70, 120, 14); g.fill();
+    g.fillStyle = "#2c5c66"; g.fillRect(x, 200, 90, 40);
+    g.strokeStyle = "#20323a"; g.lineWidth = 4; g.beginPath(); g.roundRect(x, 120, 70, 120, 14); g.stroke();
+  }
+  g.strokeStyle = "#b8c9c0"; g.lineWidth = 8; g.beginPath(); g.moveTo(0, 40); g.lineTo(1024, 40); g.stroke(); // grab rail
+  for (let x = 0; x < 1024; x += 256) { g.fillStyle = "#2a3238"; g.fillRect(x, 0, 14, 256); }
+});
+const busWinE = () => ctex("f13buswinE", 1024, 256, (g) => {
+  g.fillStyle = "#b9e0c8"; g.fillRect(0, 0, 1024, 256);
+  for (let x = 30; x < 1024; x += 128) { g.fillStyle = "#2c4f56"; g.beginPath(); g.roundRect(x, 120, 70, 120, 14); g.fill(); g.fillRect(x, 200, 90, 40); }
+  for (let x = 0; x < 1024; x += 256) { g.fillStyle = "#000"; g.fillRect(x, 0, 14, 256); }
+});
+/** windshield: the driver's seat and wheel, nobody there */
+const windshield = (em: boolean) => ctex("f13wind" + (em ? "E" : ""), 512, 384, (g) => {
+  g.fillStyle = em ? "#9fd0b4" : "#c4e4d2"; g.fillRect(0, 0, 512, 384);
+  g.fillStyle = em ? "#24464c" : "#3f7d8a"; g.beginPath(); g.roundRect(70, 150, 150, 220, 20); g.fill(); // empty seat
+  if (!em) { g.strokeStyle = "#1c2a30"; g.lineWidth = 5; g.beginPath(); g.roundRect(70, 150, 150, 220, 20); g.stroke(); }
+  g.strokeStyle = em ? "#0c1416" : "#1c2a30"; g.lineWidth = 16; g.beginPath(); g.ellipse(250, 300, 80, 40, -0.2, 0, 7); g.stroke(); // wheel
+  g.fillStyle = em ? "#000" : "#2a3238"; g.fillRect(0, 0, 512, 34); g.fillRect(250, 0, 12, 384);
+});
+/** Mrs. Okafor seen through the bus's back window (k = 0 / 1: the waving hand down / up) */
+const okaforWin = (k: number) => ctex("f13okawin" + k, 256, 320, (g) => {
+  g.clearRect(0, 0, 256, 320); g.lineWidth = 9; g.strokeStyle = "#241726"; g.lineJoin = "round";
+  g.fillStyle = "#6b3f86"; g.beginPath(); g.ellipse(128, 330, 92, 120, 0, 0, Math.PI * 2); g.fill(); g.stroke();          // dress
+  g.fillStyle = "#e0b43a"; g.beginPath(); g.ellipse(128, 222, 60, 20, 0, 0, Math.PI * 2); g.fill(); g.stroke();           // collar
+  g.fillStyle = "#8a5a3c"; g.beginPath(); g.ellipse(128, 150, 58, 62, 0, 0, Math.PI * 2); g.fill(); g.stroke();           // face
+  g.fillStyle = "#9a9aa6"; g.beginPath(); g.ellipse(128, 104, 62, 34, 0, Math.PI, 0); g.fill(); g.stroke();                 // headwrap
+  g.lineWidth = 6; g.beginPath(); g.arc(106, 146, 9, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.beginPath(); g.arc(150, 146, 9, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); // happy eyes
+  g.beginPath(); g.arc(128, 168, 20, 0.2, Math.PI - 0.2); g.stroke();                                                       // smile
+  const hx = 214, hy = k ? 92 : 128; g.lineWidth = 9; g.fillStyle = "#8a5a3c";
+  g.beginPath(); g.moveTo(186, 250); g.lineTo(hx - 6, hy + 30); g.stroke(); g.beginPath(); g.arc(hx, hy, 17, 0, Math.PI * 2); g.fill(); g.stroke(); // arm + hand
+  g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(255,236,190,0.22)"; g.fillRect(0, 0, 256, 320);        // lit by the bus lights
+});
+/** bus body: panel seams, rivet rows, grime toward the bottom (repeats every 2 m along the side) */
+const busBody = () => { const t = ctex("f13busbody", 512, 512, (g, r) => {
+  g.fillStyle = "#e4ddc4"; g.fillRect(0, 0, 512, 512);
+  const gr = g.createLinearGradient(0, 300, 0, 512); gr.addColorStop(0, "rgba(90,80,60,0)"); gr.addColorStop(1, "rgba(90,80,60,.35)"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "rgba(40,36,30,.55)"; g.fillRect(0, 0, 4, 512); g.fillRect(0, 200, 512, 3);
+  g.fillStyle = "rgba(40,36,30,.35)"; for (let x = 14; x < 512; x += 22) { g.beginPath(); g.arc(x, 210, 2.5, 0, 7); g.fill(); g.beginPath(); g.arc(x, 12, 2.5, 0, 7); g.fill(); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(80,70,50,${0.05 + r() * 0.08})`; g.fillRect(r() * 512, 380 + r() * 130, 20 + r() * 80, 3 + r() * 6); }
+}); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+/** what you see through the open folding door: lit steps, a yellow grab pole, the first seat */
+const busDoorTex = () => ctex("f13busdoor", 256, 512, (g) => {
+  g.fillStyle = "#e9dcb8"; g.fillRect(0, 0, 256, 512);
+  g.fillStyle = "#3f7d8a"; g.beginPath(); g.roundRect(150, 170, 120, 170, 16); g.fill(); g.fillStyle = "#2c5c66"; g.fillRect(150, 300, 120, 60); // seat
+  g.fillStyle = "#c9b98e"; g.fillRect(0, 380, 256, 132); g.fillStyle = "#4a4436"; for (const y of [380, 440]) g.fillRect(0, y, 256, 10); // steps
+  g.fillStyle = "#f2c232"; g.fillRect(70, 0, 16, 512); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(82, 0, 4, 512); // grab pole
+  g.fillStyle = "#cfe8d8"; g.fillRect(0, 0, 256, 30); // ceiling light strip
+});
+const signTex = () => ctex("f13bussign", 512, 96, (g) => {
+  g.fillStyle = "#120a0a"; g.fillRect(0, 0, 512, 96);
+  g.fillStyle = "#ff9a2e"; g.font = "900 64px Inter, sans-serif"; g.textBaseline = "middle"; g.fillText("13", 24, 50);
+  g.font = "800 40px Inter, sans-serif"; g.fillText("ONE STOP", 140, 50);
+  g.fillStyle = "rgba(0,0,0,.45)"; for (let x = 0; x < 512; x += 6) g.fillRect(x, 0, 2, 96); for (let y = 0; y < 96; y += 6) g.fillRect(0, y, 512, 2); // LED dot grid
+});
+const textTex = (key: string, w: number, h: number, bg: string, fg: string, lines: [string, number][]) => ctex(key, w, h, (g) => {
+  g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle";
+  let y = 0; const tot = lines.reduce((a, l) => a + l[1] * 1.15, 0); y = (h - tot) / 2;
+  for (const [s, px] of lines) { g.font = `900 ${px}px Inter, sans-serif`; g.fillText(s, w / 2, y + px * 0.6); y += px * 1.15; }
+});
+/** part 6: the same poster, now with Danny's face */
+const missingDanny = () => ctex("f13missingD", 256, 384, (g) => {
+  g.fillStyle = "#f1ecdf"; g.fillRect(0, 0, 256, 384); g.fillStyle = "#b22a2a"; g.font = "900 44px Inter, sans-serif"; g.textAlign = "center"; g.fillText("MISSING", 128, 52);
+  g.fillStyle = "#cfc6b4"; g.fillRect(48, 72, 160, 170); g.lineWidth = 7; g.strokeStyle = "#241726";
+  g.fillStyle = "#2f8f8a"; g.beginPath(); g.ellipse(128, 250, 70, 40, 0, Math.PI, 0); g.fill(); g.stroke();                      // teal hoodie
+  g.fillStyle = "#f5c9a0"; g.beginPath(); g.ellipse(128, 160, 50, 56, 0, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = "#2a1f1c"; g.beginPath(); g.ellipse(128, 124, 56, 34, 0, Math.PI, 0); g.fill(); g.stroke();                      // messy dark hair
+  for (const x of [92, 112, 136, 158]) { g.beginPath(); g.moveTo(x, 122); g.lineTo(x + 10, 140); g.lineTo(x + 18, 122); g.fill(); }
+  g.fillStyle = "#241726"; g.beginPath(); g.arc(110, 162, 6, 0, 7); g.arc(146, 162, 6, 0, 7); g.fill(); g.lineWidth = 5; g.beginPath(); g.moveTo(114, 186); g.lineTo(142, 186); g.stroke();
+  g.fillStyle = "#241726"; g.font = "900 26px Inter, sans-serif"; g.fillText("DANNY HAYES", 128, 280); g.font = "700 17px Inter, sans-serif"; g.fillText("Last seen: Floor 12", 128, 310); g.fillText("3 years ago, 2:00 A.M.", 128, 334);
+  g.fillStyle = "rgba(0,0,0,.08)"; for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 256, (i * 53) % 384, 30, 2);
+});
+/** part 6: the REAL Mrs. Okafor in the floor-13 window: thin, grey, not smiling, hand on the glass; k = 1 mouths "help" */
+const realOkaforWin = (k: number) => ctex("f13realoka" + k, 256, 320, (g) => {
+  const gr = g.createRadialGradient(128, 140, 10, 128, 160, 190); gr.addColorStop(0, "#c9b27a"); gr.addColorStop(1, "#2a2416");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 320);                                                                                       // a dim bulb behind her
+  g.lineWidth = 8; g.strokeStyle = "#241726"; g.lineJoin = "round";
+  g.fillStyle = "#5a4a66"; g.beginPath(); g.ellipse(128, 340, 78, 115, 0, 0, Math.PI * 2); g.fill(); g.stroke();                    // faded cardigan
+  g.fillStyle = "#7a5038"; g.beginPath(); g.ellipse(128, 150, 44, 60, 0, 0, Math.PI * 2); g.fill(); g.stroke();                    // thin face
+  g.fillStyle = "#c9c7cc"; g.beginPath(); g.ellipse(128, 104, 52, 30, 0, Math.PI, 0); g.fill(); g.stroke();                        // grey hair, loose
+  g.lineWidth = 5; for (const [x, d] of [[80, -1], [176, 1]]) { g.beginPath(); g.moveTo(x, 104); g.quadraticCurveTo(x + d * 10, 150, x + d * 4, 190); g.stroke(); }
+  g.fillStyle = "rgba(40,20,30,.45)"; g.beginPath(); g.ellipse(110, 156, 13, 9, 0, 0, 7); g.ellipse(146, 156, 13, 9, 0, 0, 7); g.fill(); // dark circles
+  g.fillStyle = "#f4f0e6"; g.beginPath(); g.ellipse(110, 146, 9, 8, 0, 0, 7); g.ellipse(146, 146, 9, 8, 0, 0, 7); g.fill(); g.lineWidth = 4; g.stroke();
+  g.fillStyle = "#241726"; g.beginPath(); g.arc(110, 147, 4, 0, 7); g.arc(146, 147, 4, 0, 7); g.fill();                          // wide, scared eyes
+  g.lineWidth = 5; g.beginPath(); g.moveTo(96, 128); g.lineTo(122, 134); g.moveTo(160, 128); g.lineTo(134, 134); g.stroke();       // worried brows
+  if (k === 1) { g.fillStyle = "#241726"; g.beginPath(); g.ellipse(128, 184, 9, 13, 0, 0, 7); g.fill(); }                                 // "help"
+  else { g.beginPath(); g.moveTo(116, 184); g.lineTo(140, 184); g.stroke(); }
+  if (k === 2) return;
+  g.fillStyle = "#8a5a40"; g.lineWidth = 7; g.beginPath(); g.ellipse(206, 132, 30, 38, 0, 0, 7); g.fill(); g.stroke();             // palm flat on the glass
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(184 + i * 15, 86 - (i % 3 ? 6 : 0), 7, 18, 0, 0, 7); g.fill(); g.stroke(); }
+  g.fillStyle = "rgba(255,255,255,.12)"; g.beginPath(); g.ellipse(206, 132, 40, 48, 0, 0, 7); g.fill();                             // breath fog on the glass
+});
+const stairsDoor = () => ctex("f13stairs", 256, 512, (g) => {
+  g.fillStyle = "#2c4a3a"; g.fillRect(0, 0, 256, 512); g.strokeStyle = "#16241c"; g.lineWidth = 10; g.strokeRect(14, 70, 228, 430);
+  g.fillStyle = "#cfd6cc"; g.fillRect(40, 250, 40, 14);                                                                             // push bar
+  g.fillStyle = "#1a7a3a"; g.fillRect(28, 8, 200, 52); g.fillStyle = "#eafff0"; g.font = "900 34px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("STAIRS ↑", 128, 35);
+  g.fillStyle = "rgba(0,0,0,.15)"; for (let i = 0; i < 30; i++) g.fillRect((i * 71) % 256, 70 + (i * 37) % 430, 24, 2);
+});
+/** missing-person poster in the bus shelter: Mrs. Okafor's face */
+const missingTex = () => ctex("f13missing", 256, 384, (g) => {
+  g.fillStyle = "#f1ecdf"; g.fillRect(0, 0, 256, 384); g.fillStyle = "#b22a2a"; g.font = "900 44px Inter, sans-serif"; g.textAlign = "center"; g.fillText("MISSING", 128, 52);
+  g.fillStyle = "#cfc6b4"; g.fillRect(48, 72, 160, 170); g.lineWidth = 7; g.strokeStyle = "#241726";
+  g.fillStyle = "#8a5a3c"; g.beginPath(); g.ellipse(128, 160, 50, 56, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#9a9aa6"; g.beginPath(); g.ellipse(128, 118, 54, 28, 0, Math.PI, 0); g.fill(); g.stroke();
+  g.fillStyle = "#241726"; g.beginPath(); g.arc(110, 158, 6, 0, 7); g.arc(146, 158, 6, 0, 7); g.fill(); g.lineWidth = 5; g.beginPath(); g.arc(128, 178, 15, 0.2, Math.PI - 0.2); g.stroke();
+  g.fillStyle = "#241726"; g.font = "900 26px Inter, sans-serif"; g.fillText("A. OKAFOR", 128, 280); g.font = "700 17px Inter, sans-serif"; g.fillText("Last seen: Floor 12", 128, 310); g.fillText("3 years ago, 2:00 A.M.", 128, 334);
+  g.fillStyle = "rgba(0,0,0,.08)"; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * 256, Math.random() * 384, 30, 2);
+});
+
+const discTex = () => ctex("f13moon", 256, 256, (g) => {
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.42, "rgba(255,250,230,1)"); gr.addColorStop(0.46, "rgba(255,240,200,.35)"); gr.addColorStop(1, "rgba(255,240,200,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = "rgba(200,190,170,.5)"; g.beginPath(); g.arc(105, 110, 12, 0, 7); g.arc(150, 145, 9, 0, 7); g.arc(140, 95, 6, 0, 7); g.fill();
+});
+const poolTex = () => ctex("f13pool", 256, 256, (g) => {
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, "rgba(255,190,110,.55)"); gr.addColorStop(0.5, "rgba(255,170,90,.22)"); gr.addColorStop(1, "rgba(255,160,80,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+});
+
+// ---------------- part 7 textures ----------------
+/** stairwell paint: green dado to 0.9 m, cream above (texture spans 1.6 m, canvas top = higher) */
+const stairWall = () => ctex("f13stairwall", 512, 512, (g, r) => {
+  g.fillStyle = "#bdb79c"; g.fillRect(0, 0, 512, 512); g.fillStyle = "#43604f"; g.fillRect(0, 224, 512, 288);
+  g.fillStyle = "#2a3a30"; g.fillRect(0, 216, 512, 10);
+  for (let i = 0; i < 260; i++) { g.fillStyle = r() < 0.5 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.04)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 6 + r() * 30, 4 + r() * 16, r() * 3, 0, 7); g.fill(); }
+  g.strokeStyle = "rgba(40,30,20,.18)"; g.lineWidth = 2; for (let i = 0; i < 6; i++) { g.beginPath(); const x = r() * 512; g.moveTo(x, r() * 200); g.lineTo(x + 6, 200 + r() * 300); g.stroke(); }
+});
+/** stencilled floor number on the landing wall */
+const floorNum = (n: number) => ctex("f13flr" + n, 512, 512, (g) => {
+  g.fillStyle = "#bdb79c"; g.fillRect(0, 0, 512, 512); g.fillStyle = "#1f2a24"; g.fillRect(36, 36, 440, 440);
+  g.fillStyle = "#f2eedf"; g.font = "900 300px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), 256, 236);
+  g.font = "900 64px Inter, sans-serif"; g.fillText("FLOOR", 256, 420);
+});
+/** a plain grey fire door on each landing */
+const floorDoor = () => ctex("f13flrdoor", 256, 512, (g, r) => {
+  g.fillStyle = "#5c6168"; g.fillRect(0, 0, 256, 512); g.strokeStyle = "#2c3036"; g.lineWidth = 8; g.strokeRect(12, 12, 232, 488);
+  g.fillStyle = "#9aa6b0"; g.fillRect(70, 60, 116, 130); g.strokeRect(70, 60, 116, 130); g.fillStyle = "#c9ced4"; g.fillRect(30, 270, 196, 16);
+  g.fillStyle = "rgba(0,0,0,.12)"; for (let i = 0; i < 30; i++) g.fillRect(r() * 256, r() * 512, 20, 2);
+});
+/** the grey stair door above 12, "13" daubed on it in red paint, drips running down */
+const door13 = () => ctex("f13door13", 256, 512, (g, r) => {
+  g.fillStyle = "#5c6168"; g.fillRect(0, 0, 256, 512); g.strokeStyle = "#2c3036"; g.lineWidth = 8; g.strokeRect(12, 12, 232, 488);
+  g.fillStyle = "#c9ced4"; g.fillRect(30, 270, 196, 16);
+  g.fillStyle = "#b3121a"; g.font = "900 190px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("13", 128, 150);
+  for (let i = 0; i < 9; i++) { const x = 40 + r() * 176, y = 170 + r() * 50, l = 40 + r() * 170; g.fillRect(x, y, 5 + r() * 4, l); g.beginPath(); g.arc(x + 4, y + l, 5, 0, 7); g.fill(); }
+});
+/** wall clock, stopped at 2:00 */
+const clockTex = () => ctex("f13clock", 256, 256, (g) => {
+  g.fillStyle = "rgba(0,0,0,0)"; g.clearRect(0, 0, 256, 256);
+  g.fillStyle = "#f3eedf"; g.strokeStyle = "#241726"; g.lineWidth = 14; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.fill(); g.stroke();
+  g.lineWidth = 6; for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; g.beginPath(); g.moveTo(128 + 86 * Math.sin(a), 128 - 86 * Math.cos(a)); g.lineTo(128 + 100 * Math.sin(a), 128 - 100 * Math.cos(a)); g.stroke(); }
+  g.lineCap = "round"; g.lineWidth = 12; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + 58 * Math.sin(Math.PI / 3), 128 - 58 * Math.cos(Math.PI / 3)); g.stroke(); // hour: 2
+  g.lineWidth = 8; g.beginPath(); g.moveTo(128, 128); g.lineTo(128, 40); g.stroke();                                                                     // minute: 12
+  g.fillStyle = "#241726"; g.beginPath(); g.arc(128, 128, 10, 0, 7); g.fill();
+});
+const roomPaper = () => ctex("f13roompaper", 512, 512, (g, r) => {
+  g.fillStyle = "#b89a74"; g.fillRect(0, 0, 512, 512);
+  for (let x = 0; x < 512; x += 48) { g.fillStyle = "#a6865e"; g.fillRect(x, 0, 16, 512); }
+  for (let i = 0; i < 30; i++) { g.fillStyle = "rgba(60,40,20,.1)"; g.beginPath(); g.ellipse(r() * 512, r() * 512, 20 + r() * 50, 30 + r() * 70, 0, 0, 7); g.fill(); }
+});
+const nameplate = () => ctex("f13nameplate", 512, 128, (g) => {
+  g.fillStyle = "#c9a85a"; g.fillRect(0, 0, 512, 128); g.strokeStyle = "#5a4320"; g.lineWidth = 8; g.strokeRect(4, 4, 504, 120);
+  g.fillStyle = "#2a1c0c"; g.font = "900 66px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("DANNY HAYES", 256, 68);
+});
+/** a missing poster for one of the people in the rooms */
+const posterOf = (name: string, o: Outfit) => ctex("f13post" + name, 256, 384, (g) => {
+  g.fillStyle = "#f1ecdf"; g.fillRect(0, 0, 256, 384); g.fillStyle = "#b22a2a"; g.font = "900 44px Inter, sans-serif"; g.textAlign = "center"; g.fillText("MISSING", 128, 52);
+  g.fillStyle = "#cfc6b4"; g.fillRect(48, 72, 160, 170); g.lineWidth = 7; g.strokeStyle = "#241726";
+  g.fillStyle = o.hood ?? o.jacket; g.beginPath(); g.ellipse(128, 250, 70, 40, 0, Math.PI, 0); g.fill(); g.stroke();
+  g.fillStyle = o.skin ?? "#f5c9a0"; g.beginPath(); g.ellipse(128, 160, 48, 56, 0, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = o.hat === "cap" ? o.cap ?? "#333" : o.hair ?? "#333"; g.beginPath(); g.ellipse(128, 122, 54, 30, 0, Math.PI, 0); g.fill(); g.stroke();
+  g.fillStyle = "#241726"; g.beginPath(); g.arc(110, 162, 6, 0, 7); g.arc(146, 162, 6, 0, 7); g.fill(); g.lineWidth = 5; g.beginPath(); g.moveTo(116, 188); g.lineTo(140, 188); g.stroke();
+  g.font = "900 28px Inter, sans-serif"; g.fillText(name, 128, 282); g.font = "700 17px Inter, sans-serif"; g.fillText("Last seen: Floor 12", 128, 312); g.fillText("2:00 A.M.", 128, 336);
+  g.fillStyle = "rgba(0,0,0,.08)"; for (let i = 0; i < 40; i++) g.fillRect((i * 97) % 256, (i * 53) % 384, 30, 2);
+});
+/** the grab: a thin grey-brown hand closing round his wrist (teal hoodie cuff), drawn on a 1000x1000 card */
+const drawGrab = (p: Pen) => {
+  const g = p.g; g.lineJoin = "round"; g.lineCap = "round"; g.strokeStyle = INK;
+  g.lineWidth = 22; g.fillStyle = "#2f8f8a"; g.beginPath(); g.moveTo(-40, 250); g.lineTo(380, 420); g.lineTo(300, 640); g.lineTo(-40, 520); g.closePath(); g.fill(); g.stroke(); // his sleeve
+  g.fillStyle = "#f2efe6"; g.beginPath(); g.moveTo(380, 420); g.lineTo(420, 436); g.lineTo(340, 656); g.lineTo(300, 640); g.closePath(); g.fill(); g.stroke(); // cuff
+  g.fillStyle = "#f5c9a0"; g.beginPath(); g.moveTo(420, 436); g.lineTo(820, 560); g.quadraticCurveTo(900, 640, 820, 720); g.lineTo(340, 656); g.closePath(); g.fill(); g.stroke(); // his wrist + hand
+  g.fillStyle = "#7a5038"; g.beginPath(); g.moveTo(560, 1040); g.lineTo(600, 760); g.quadraticCurveTo(470, 720, 440, 600); g.quadraticCurveTo(450, 470, 520, 470); g.quadraticCurveTo(600, 520, 690, 590); g.lineTo(760, 1040); g.closePath(); g.fill(); g.stroke(); // her hand from below
+  for (let i = 0; i < 4; i++) { const x = 470 + i * 62, y = 470 + i * 26; g.beginPath(); g.moveTo(x + 30, y + 140); g.quadraticCurveTo(x - 10, y - 40, x + 40, y - 70); g.quadraticCurveTo(x + 70, y - 60, x + 64, y - 20); g.lineWidth = 20; g.stroke(); g.lineWidth = 40; g.strokeStyle = "#7a5038"; g.stroke(); g.strokeStyle = INK; g.lineWidth = 22; }
+  g.fillStyle = "#5a4a66"; g.beginPath(); g.moveTo(520, 1040); g.lineTo(560, 900); g.lineTo(800, 900); g.lineTo(820, 1040); g.closePath(); g.fill(); g.stroke(); // her cardigan cuff
+  g.strokeStyle = "rgba(36,23,38,.5)"; g.lineWidth = 6; for (const [x, y] of [[520, 640], [600, 660], [560, 720]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 40, y + 10); g.stroke(); } // knuckle creases
+};
+
+// ---------------- the cast ----------------
+const NARR: Outfit = { hood: "#f2efe6", jacket: "#2f8f8a", pants: "#2e3350", boots: "#ece8e0", hat: "hair", hair: "#2a1f1c", skin: "#f5c9a0" };
+const DOORMAN_O: Outfit = { jacket: "#7a2a36", pants: "#23283a", boots: "#17161c", hat: "cap", cap: "#23283a", buttons: "#e8c45a", epaulettes: "#e8c45a", moustache: "#d6d2ca", skin: "#f5c9a0", build: "stout" }; // part 5: he is Danny, three years older (same skin + head seed)
+const OKAFOR: Outfit = { jacket: "#d39b2e", pants: "#3b3f52", boots: "#4a3426", hat: "hair", hair: "#8e8c99", skin: "#8a5a3c", dress: "#6a4c8c", build: "stout" };
+const PED1: Outfit = { jacket: "#4a5a7a", pants: "#2a2a33", boots: "#3a2a22", hat: "hair", hair: "#6a3b2a", skin: "#e8b48c", dress: "#3c4a6a" };
+const PED2: Outfit = { jacket: "#6a5a3a", pants: "#2c3040", boots: "#1c1c22", hat: "cap", cap: "#8c2f39", skin: "#c99067" };
+const PED3: Outfit = { hood: "#9a9aa6", jacket: "#3a3a44", pants: "#22222a", boots: "#1c1c22", hat: "hair", hair: "#15131a", skin: "#d6b08e" };
+const DOORMAN_OLD: Outfit = { ...DOORMAN_O, hat: "hair", hair: "#4a4448", moustache: "#9a9496", wrinkles: true, cap: "#23283a" };
+// part 7: the REAL Mrs. Okafor (thin, grey, faded cardigan) and the missing people sitting in the rooms
+const OKA_REAL: Outfit = { jacket: "#5a4a66", pants: "#3b3f52", boots: "#3a2e28", hat: "hair", hair: "#c9c7cc", skin: "#7a5038", dress: "#8a8590", build: "adult", wrinkles: true };
+const MISS1: Outfit = { jacket: "#7a3b2e", pants: "#2a2a33", boots: "#2a1e18", hat: "hair", hair: "#c8a060", skin: "#f0c8a0" };
+const MISS2: Outfit = { jacket: "#3e6a4a", pants: "#30303a", boots: "#1c1c22", hat: "hair", hair: "#1a1418", skin: "#5a3a28" };
+const MISS3: Outfit = { jacket: "#8c7aa0", pants: "#3a3040", boots: "#2a2228", hat: "hair", hair: "#7a4a2a", skin: "#e8b48c", dress: "#6a5a7a" };
+const CAST: Record<Who, [Outfit, number]> = { narr: [NARR, 3], doorman: [DOORMAN_O, 3], doormanOld: [DOORMAN_OLD, 3], okafor: [OKAFOR, 6], ped1: [PED1, 11], ped2: [PED2, 14], ped3: [PED3, 17],
+  okaReal: [OKA_REAL, 21], miss1: [MISS1, 23], miss2: [MISS2, 26], miss3: [MISS3, 29] };
+/** who sits in which floor-13 room (side:n) */
+export const ROOMS: Record<string, Who> = { "-1:0": "miss1", "1:0": "ped3", "-1:1": "miss2", "1:1": "ped1", "-1:2": "miss3", "1:2": "ped2", "-1:3": "ped1", "1:3": "miss1" };
+const POSTERS: [string, Who][] = [["J. PARK", "miss1"], ["M. SILVA", "miss2"], ["R. NOVAK", "miss3"], ["T. HALE", "ped3"]];
+const tier = (d: number): [number, number, number] => d < 2.2 ? [1800, 3000, 3.0] : d < 5 ? [1080, 1800, 1.8] : d < 14 ? [600, 1000, 1.0] : [300, 500, 0.5];
+const LID = [0.5, 1, 1, 0.5];
+const lidAt = (f: number, seed: number) => {
+  let s = (seed * 37) % 50;
+  for (let n = 0; s <= f && n < 400; n++) { const k = f - s; if (k >= 0 && k < 4) return LID[k]; s += 18 + ((n * 53 + seed * 17) % 50); }
+  return 0;
+};
+const q = (v: number) => Math.round(v * 60) / 60;
+const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" ? q(v) : v));
+type Req = { key: string; w: number; h: number; k: number; draw: (p: Pen) => void; tex?: THREE.CanvasTexture };
+class Pool {
+  private live = new Map<string, { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; w: number; h: number }>();
+  private reqs: Req[] = [];
+  req(key: string, w: number, h: number, k: number, draw: (p: Pen) => void) { const r = { key: `${w}x${h}|${key}`, w, h, k, draw }; this.reqs.push(r); return r as Req; }
+  flush() {
+    const want = new Set(this.reqs.map((r) => r.key));
+    for (const k of [...this.live.keys()]) if (!want.has(k)) { this.live.get(k)!.tex.dispose(); this.live.delete(k); }
+    for (const r of this.reqs) {
+      let e = this.live.get(r.key);
+      if (!e) {
+        const cv = document.createElement("canvas"); cv.width = r.w; cv.height = r.h;
+        const g = cv.getContext("2d")!; g.setTransform(r.k, 0, 0, r.k, 0, 0); r.draw(new Pen(g));
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        e = { cv, tex, w: r.w, h: r.h }; this.live.set(r.key, e);
+      }
+      r.tex = e.tex;
+    }
+    this.reqs = [];
+  }
+}
+const SU = 0.00216; // metres per design unit (1000 units = 2.16 m)
+const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
+const blank = (() => { const c = document.createElement("canvas"); c.width = c.height = 2; return new THREE.CanvasTexture(c); })();
+class Card {
+  mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; r: Req | null = null;
+  constructor(parent: THREE.Object3D) {
+    this.mat = cardShade(new THREE.MeshLambertMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide }));
+    this.mesh = new THREE.Mesh(BODY, this.mat);
+    this.mesh.onBeforeRender = (r) => { const rt = r.getRenderTarget(); CARD_K.uPx.value = (rt ? rt.height : r.domElement.height) / 1920; };
+    this.mesh.receiveShadow = true; this.mesh.visible = false; this.mesh.renderOrder = 1; this.mesh.layers.set(NOINK);
+    parent.add(this.mesh);
+  }
+}
+class Flat { // unlit cut-out card (the pressing hand) or a multiply contact blob
+  mesh: THREE.Mesh; r: Req | null = null; cut: THREE.MeshBasicMaterial; blob: THREE.MeshBasicMaterial;
+  constructor(parent: THREE.Object3D) {
+    this.cut = new THREE.MeshBasicMaterial({ map: blank, alphaTest: 0.5, side: THREE.DoubleSide });
+    this.blob = blobMaterial(blank);
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.cut);
+    this.mesh.visible = false; this.mesh.layers.set(NOINK); parent.add(this.mesh);
+  }
+}
+
+type Who = "narr" | "okafor" | "doorman" | "doormanOld" | "ped1" | "ped2" | "ped3" | "okaReal" | "miss1" | "miss2" | "miss3";
+const BUS_X = 2.5;
+type Stand = { who: Who; pos: V3; side?: { mirror: boolean; phase: number; run?: boolean; dir?: 1 | -1 }; fo?: FrontOpts; scale?: number };
+
+const drawHand = (p: Pen) => {
+  p.stroke([[40, 980], [330, 560], [470, 330]], 26, INK);
+  p.dot(482, 312, 44, INK);
+};
+
+export class World {
+  root = new THREE.Group();
+  private key: THREE.DirectionalLight; private hemi: THREE.HemisphereLight;
+  private fog = new THREE.Fog("#2c2d5c", 30, 240);
+  private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial; private moon: THREE.Sprite;
+  private pool = new Pool(); private cards: Card[] = []; private flats: Flat[] = [];
+  private bus = new THREE.Group(); private busDoorM!: THREE.MeshBasicMaterial; private okaMats: THREE.MeshBasicMaterial[] = []; private okaPlane!: THREE.Mesh; private floorWins: { row: number; col: number; mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial }[] = []; private poster!: THREE.MeshBasicMaterial; private dwy!: THREE.MeshBasicMaterial; private realOka!: THREE.Mesh; private realOkaM: THREE.MeshBasicMaterial[] = [];
+  private amber!: THREE.MeshBasicMaterial; private lampMats: THREE.MeshLambertMaterial[] = []; private lampBulbs: THREE.MeshBasicMaterial[] = [];
+  private cabLight!: THREE.MeshBasicMaterial; private hallLights: THREE.MeshBasicMaterial[] = []; private herLight!: THREE.MeshBasicMaterial;
+  private doorL!: THREE.Mesh; private doorR!: THREE.Mesh; private lobDoorL!: THREE.Mesh; private lobDoorR!: THREE.Mesh;
+  private panel!: THREE.MeshLambertMaterial; private disp!: THREE.MeshBasicMaterial;
+  private stair = new THREE.Group(); private stairLights: { n: number; mid: boolean; m: THREE.MeshBasicMaterial; pool: THREE.MeshBasicMaterial }[] = [];
+  private d1211!: THREE.Mesh; private pool1211!: THREE.MeshBasicMaterial; private hallStair!: THREE.Mesh;
+  private lobbyBack = new THREE.Group(); private hall = new THREE.Group(); private street = new THREE.Group(); private lobby = new THREE.Group();
+  private v = new THREE.Vector3();
+
+  constructor() {
+    const R = this.root;
+    this.hemi = new THREE.HemisphereLight("#8090ff", "#302040", 0.4); R.add(this.hemi);
+    this.key = new THREE.DirectionalLight("#ffc890", 2.6);
+    this.key.castShadow = true; this.key.shadow.mapSize.set(2048, 2048);
+    R.add(this.key); R.add(this.key.target);
+    // ---- sky dome: night gradient, city glow at the horizon, stars ----
+    this.skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { cTop: { value: new THREE.Color() }, cMid: { value: new THREE.Color() }, cHor: { value: new THREE.Color() } },
+      vertexShader: "varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: `varying vec3 vD; uniform vec3 cTop, cMid, cHor;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        void main(){ float e = max(vD.y, 0.0);
+          vec3 c = mix(cHor, cMid, smoothstep(0.0, 0.18, e)); c = mix(c, cTop, smoothstep(0.15, 0.7, e));
+          vec2 g = vec2(atan(vD.z, vD.x) * 140.0, e * 260.0); vec2 id = floor(g); vec2 fr = fract(g) - 0.5;
+          float s = step(0.985, h(id)) * smoothstep(0.12, 0.0, length(fr)) * smoothstep(0.08, 0.3, e);
+          c += vec3(0.9, 0.9, 1.0) * s * 1.2;
+          gl_FragColor = vec4(c, 1.0); }`,
+    });
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), this.skyMat);
+    this.sky.layers.set(NOINK); this.sky.renderOrder = -10; R.add(this.sky);
+    this.moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: discTex(), color: new THREE.Color(2.4, 2.3, 2.0), fog: false, depthWrite: false }));
+    this.moon.layers.set(NOINK); R.add(this.moon);
+    this.buildStreet(); this.buildLobby(); this.buildCabHall(); this.buildStair();
+    R.add(this.street, this.lobby, this.hall, this.lobbyBack, this.stair);
+  }
+
+  // ---------------- street ----------------
+  private buildStreet() {
+    const S = this.street;
+    const road = lam("road", { map: (() => { const t = asphalt().clone(); t.repeat.set(1, 1); return t; })() });
+    boxMesh(S, [-6, -0.2, -220], [6, 0, 80], road, 8);
+    const pave = lam("pave", { map: paving() });
+    boxMesh(S, [6, -0.2, -220], [10, 0.15, 80], pave, 4);
+    boxMesh(S, [-10, -0.2, -220], [-6, 0.15, 80], pave, 4);
+    const curb = lam("curb", { color: "#9a9cb2" });
+    boxMesh(S, [5.85, -0.1, -220], [6.05, 0.17, 80], curb); boxMesh(S, [-6.05, -0.1, -220], [-5.85, 0.17, 80], curb);
+    // centre dashes
+    const mk = new THREE.MeshLambertMaterial({ map: roadMarks(), transparent: true, depthWrite: false });
+    twoTone(mk);
+    for (let z = -220; z < 80; z += 7) { const m = plane(S, [0, 0.012, z], 0.22, 3.8, "y+", mk); m.layers.set(NOINK); }
+    // buildings both sides
+    const walls = ["#7a6a8c", "#8a7062", "#6a7896", "#946a62", "#7c8670", "#8c7c5a", "#6c6290"];
+    for (const side of [1, -1]) {
+      let z = 70, i = side > 0 ? 0 : 50, prevHis = false;
+      while (z > -210) {
+        const r = rng(i * 13 + 7), cols = 3 + Math.floor(r() * 3), w = cols * 3, rows0 = 5 + Math.floor(r() * 9), his = side > 0 && z >= 0 && z - w <= 0, rows = his ? 14 : rows0, h = rows * 3.2, d = 14, afterHis = side > 0 && prevHis; prevHis = his;
+        const x0 = side > 0 ? 10 : -10 - d, x1 = side > 0 ? 10 + d : -10;
+        const wall = walls[i % walls.length];
+        const body = lam("bw" + wall, { color: new THREE.Color(wall).multiplyScalar(0.85) });
+        boxMesh(S, [x0, 0, z - w], [x1, h, z], body);
+        const { alb, emi } = facade(i + 1, cols, rows, wall, true, his, afterHis ? "24H LAUNDRY" : undefined);
+        if (his) for (let row = 1; row < rows; row++) for (let c = 0; c < cols; c++) { // his building's windows, switched on floor by floor
+          const m = basic(hdr("#ffd88a", 0)); const pl = plane(S, [9.95, row * 3.2 + 1.53, z - w + c * 3 + 1.5], 1.62, 2.0, "x-", m); pl.layers.set(NOINK); pl.visible = false; this.floorWins.push({ row, col: c, mesh: pl, mat: m });
+          if (row === 13 && c === TOP_COL) { setWinZ(z - w + c * 3 + 1.5); this.realOkaM = [0, 1, 2].map((k) => new THREE.MeshBasicMaterial({ map: realOkaforWin(k), color: hdr("#ffffff", 1.1) })); this.realOka = plane(S, [9.93, row * 3.2 + 1.53, z - w + c * 3 + 1.5], 1.62, 2.0, "x-", this.realOkaM[0]); this.realOka.layers.set(NOINK); }
+        }
+        const fm = new THREE.MeshLambertMaterial({ map: alb, emissiveMap: emi, emissive: hdr("#ffffff", 1.25) });
+        twoTone(fm);
+        plane(S, [side > 0 ? 10 - 0.02 : -10 + 0.02, h / 2, z - w / 2], w, h, side > 0 ? "x-" : "x+", fm);
+        // cornice
+        boxMesh(S, [side > 0 ? 9.6 : -10 - d, h, z - w], [side > 0 ? 10 + d : -9.6, h + 0.5, z], lam("cor", { color: "#4a4466" }));
+        z -= w + 0.2 + r() * 0.4; i++;
+      }
+    }
+    // far skyline card at the end of the street
+    const sk = new THREE.Mesh(new THREE.PlaneGeometry(520, 130), new THREE.MeshBasicMaterial({ map: skyline(), transparent: true, depthWrite: false, fog: false, color: new THREE.Color(1.1, 1.1, 1.2) }));
+    sk.position.set(0, 55, -330); sk.layers.set(NOINK); S.add(sk);
+    const sk2 = sk.clone(); sk2.position.set(0, 55, 260); sk2.rotation.y = Math.PI; S.add(sk2);
+    // street lamps (right pavement), arm over the road, warm pools
+    const pole = lam("pole", { color: "#2c2e44" });
+    const head = new THREE.MeshLambertMaterial({ color: "#3a3c56", emissive: hdr("#ffb860", 0.0) }); twoTone(head);
+    this.lampMats.push(head);
+    for (const z of [22, 4, -14.2, -32, -50, -68, -86, -104]) {
+      cyl(S, [6.4, 2.9, z], 0.09, 5.8, pole, 10);
+      boxMesh(S, [5.3, 5.65, z - 0.05], [6.45, 5.75, z + 0.05], pole);
+      boxMesh(S, [5.05, 5.5, z - 0.22], [5.6, 5.72, z + 0.22], head);
+      const bulb = basic(hdr("#ffcf8a", 3.2), { fog: false }); this.lampBulbs.push(bulb);
+      const b = plane(S, [5.32, 5.49, z], 0.5, 0.4, "y-", bulb); b.layers.set(NOINK);
+      const pm = new THREE.MeshBasicMaterial({ map: poolTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+      const pool = plane(S, [5.6, 0.17, z], 7, 7, "y+", pm); pool.layers.set(NOINK); pool.renderOrder = 2;
+      const pool2 = plane(S, [3.5, 0.02, z], 6, 6, "y+", pm); pool2.layers.set(NOINK); pool2.renderOrder = 2;
+    }
+    // pavement props: bins + a hydrant + a bus stop sign
+    const bin = lam("bin", { color: "#3d6a4c" });
+    for (const z of [12, -22, -58]) cyl(S, [9.2, 0.6, z], 0.34, 0.9, bin, 14);
+    cyl(S, [6.6, 0.45, -3], 0.16, 0.6, lam("hyd", { color: "#c4403c" }), 12);
+    // parked cars on the far kerb (x = -4.6) and one beyond the stop on the near side
+    const carCols = ["#8c2f39", "#2f5f8c", "#d8d4c8", "#3a3a44", "#6a8c4a", "#c98a2e"];
+    const glass = lam("carGlass", { color: "#1c2236" }), tyre = lam("tyre", { color: "#15151a" }), hub = lam("hub", { color: "#b8bcc6" });
+    const car = (x: number, z: number, k: number) => {
+      const G = new THREE.Group(); G.position.set(x, 0, z); S.add(G);
+      const body = lam("car" + k, { color: carCols[k % carCols.length] });
+      boxMesh(G, [-0.9, 0.32, -2.1], [0.9, 0.9, 2.1], body); boxMesh(G, [-0.8, 0.9, -1.0], [0.8, 1.42, 1.1], body);
+      for (const sx of [-1, 1]) { plane(G, [sx * 0.805, 1.16, 0.05], 1.9, 0.42, sx > 0 ? "x+" : "x-", glass); for (const wz of [-1.35, 1.35]) { cyl(G, [sx * 0.82, 0.34, wz], 0.34, 0.24, tyre, 14, "x"); cyl(G, [sx * 0.95, 0.34, wz], 0.16, 0.02, hub, 10, "x"); } }
+      plane(G, [0, 1.16, -1.06], 1.5, 0.48, "z-", glass); plane(G, [0, 1.16, 1.16], 1.5, 0.46, "z+", glass);
+      for (const sx of [-0.62, 0.62]) { plane(G, [sx, 0.72, -2.11], 0.34, 0.14, "z-", basic("#f3ead0")); plane(G, [sx, 0.72, 2.11], 0.3, 0.14, "z+", basic(hdr("#d0302c", 1.2))); }
+      plane(G, [0, 0.5, 2.11], 0.52, 0.12, "z+", basic("#e9e4d2")); // plate
+    };
+    [[-4.6, 30, 0], [-4.6, 22.5, 1], [-4.6, 9, 2], [-4.6, -12, 3], [-4.6, -19.5, 4], [-4.6, -41, 5], [-4.6, -48.5, 0], [-4.6, -70, 1], [4.6, -30, 2], [4.6, -52, 4]].forEach(([x, z, k]) => car(x, z, k));
+    // street trees in pits between the lamps
+    const bark = lam("bark", { color: "#3a2c2a" }), leaf = lam("leaf", { color: "#2f5a46" }), leaf2 = lam("leaf2", { color: "#3d6e52" });
+    for (const z of [16, -24, -44, -80]) {
+      cyl(S, [7.2, 1.6, z], 0.13, 3.2, bark, 8);
+      for (const [dx, dy, dz, rr, m] of [[0, 3.6, 0, 1.3, leaf], [0.5, 4.3, 0.4, 0.9, leaf2], [-0.5, 4.1, -0.5, 1.0, leaf2], [0.2, 4.9, -0.1, 0.8, leaf]] as const) {
+        const b = new THREE.Mesh(new THREE.IcosahedronGeometry(rr, 1), m); b.position.set(7.2 + dx, dy, z + dz); b.castShadow = true; S.add(b);
+      }
+      boxMesh(S, [6.6, 0.15, z - 0.6], [7.8, 0.18, z + 0.6], lam("pit", { color: "#2a2620" }));
+    }
+    // bus shelter just past where he waits, with the MISSING poster and a "13" stop flag
+    const frame = lam("shelterF", { color: "#2c3040" }), shGlass = new THREE.MeshLambertMaterial({ color: "#9fb4d0", transparent: true, opacity: 0.25 });
+    for (const [x, z] of [[8.4, -17.8], [9.7, -17.8], [8.4, -14.2], [9.7, -14.2]]) boxMesh(S, [x - 0.04, 0.15, z - 0.04], [x + 0.04, 2.6, z + 0.04], frame);
+    boxMesh(S, [8.2, 2.6, -18.0], [9.9, 2.72, -14.0], frame);
+    plane(S, [9.68, 1.4, -16.0], 3.6, 2.2, "x-", shGlass);
+    const post = new THREE.MeshBasicMaterial({ map: missingTex(), color: hdr("#ffffff", 1.15) }); this.poster = post; const pm2 = plane(S, [9.64, 1.45, -16.9], 0.9, 1.35, "x-", post); pm2.layers.set(NOINK);
+    const adv = new THREE.MeshBasicMaterial({ map: textTex("f13adv", 256, 384, "#20304a", "#ffd88a", [["NIGHT", 54], ["LINE", 54], ["WE NEVER", 30], ["STOP", 30]]), color: hdr("#ffffff", 1.3) });
+    const pa = plane(S, [9.64, 1.45, -15.1], 0.9, 1.35, "x-", adv); pa.layers.set(NOINK);
+    boxMesh(S, [8.6, 0.15, -17.4], [9.4, 0.6, -14.6], lam("bench", { color: "#5a4636" }));
+    cyl(S, [6.5, 1.4, -18.6], 0.05, 2.5, frame, 8);
+    const flag = new THREE.MeshBasicMaterial({ map: textTex("f13stopflag", 256, 256, "#c9302c", "#ffffff", [["BUS", 44], ["13", 110]]) });
+    const fl = plane(S, [6.5, 2.85, -18.6], 0.55, 0.55, "x-", flag); fl.layers.set(NOINK); const fl2 = plane(S, [6.5, 2.85, -18.6], 0.55, 0.55, "x+", flag); fl2.layers.set(NOINK);
+    // overhead wires, a blinking amber signal at the far junction, puddles reflecting the lamps
+    const wire = lam("wire", { color: "#16161e" });
+    for (const [z, y] of [[10, 7.2], [-20, 7.6], [-55, 7.0]]) { const c = cyl(S, [0, y, z], 0.015, 20, wire, 4, "x"); c.castShadow = false; }
+    cyl(S, [-6.4, 2.6, -62], 0.1, 5.2, frame, 8); boxMesh(S, [-6.6, 4.4, -62.3], [-6.2, 5.6, -61.9], frame);
+    this.amber = basic(hdr("#ffb030", 3)); const am = plane(S, [-6.4, 5.2, -61.88], 0.24, 0.24, "z+", this.amber); am.layers.set(NOINK);
+    const pud = new THREE.MeshBasicMaterial({ color: hdr("#8aa0d8", 0.35), transparent: true, opacity: 0.55, depthWrite: false });
+    for (const [x, z, s] of [[3.8, -4, 1.6], [-2.5, -16, 2.2], [4.4, 7, 1.2], [-1, -34, 1.8]]) { const p2 = new THREE.Mesh(new THREE.CircleGeometry(s, 24), pud); p2.rotation.x = -Math.PI / 2; p2.scale.set(1, 0.55, 1); p2.position.set(x, 0.015, z); p2.layers.set(NOINK); S.add(p2); }
+    // the bus
+    const B = this.bus, L = 11.5, W = 2.55;
+    const bodyM = lam("bus", { map: busBody() }), stripe = lam("busS", { color: "#2f7d80" }), dark = lam("busD", { color: "#23262e" });
+    boxMesh(B, [-W / 2, 0.45, 0], [W / 2, 3.25, L], bodyM, 2.8);
+    boxMesh(B, [-W / 2 - 0.01, 0.75, 0.05], [W / 2 + 0.01, 1.05, L - 0.05], stripe);
+    boxMesh(B, [-W / 2 + 0.05, 3.25, 0.4], [W / 2 - 0.05, 3.45, L - 1], bodyM);
+    const winM = new THREE.MeshLambertMaterial({ map: busWin(), emissiveMap: busWinE(), emissive: hdr("#ffffff", 1.2) }); twoTone(winM);
+    const winM2 = winM.clone(); twoTone(winM2); winM2.map = busWin(); winM2.emissiveMap = busWinE();
+    plane(B, [-W / 2 - 0.02, 2.2, L / 2 + 0.6], L - 2.4, 1.5, "x-", winM);
+    plane(B, [W / 2 + 0.02, 2.2, L / 2 + 0.6], L - 2.4, 1.5, "x+", winM2);
+    const ws = new THREE.MeshLambertMaterial({ map: windshield(false), emissiveMap: windshield(true), emissive: hdr("#ffffff", 1.15) }); twoTone(ws);
+    plane(B, [0, 2.05, -0.02], W - 0.25, 1.85, "z-", ws);
+    const sg = new THREE.MeshBasicMaterial({ map: signTex(), color: hdr("#ffffff", 1.8) }); const sgm = plane(B, [0, 3.05, -0.03], 1.9, 0.34, "z-", sg); sgm.layers.set(NOINK);
+    const sgs = plane(B, [W / 2 + 0.02, 2.98, 3.4], 1.6, 0.28, "x+", sg); sgs.layers.set(NOINK); // side route sign
+    const chrome = lam("busChrome", { color: "#b8bcc6" }), rubber = lam("busRub", { color: "#16171c" });
+    boxMesh(B, [-W / 2 - 0.02, 0.18, -0.16], [W / 2 + 0.02, 0.62, 0.12], rubber); // bumper
+    plane(B, [0, 0.62, -0.04], 1.2, 0.3, "z-", lam("grille", { color: "#2a2d36" }));
+    const plate = new THREE.MeshBasicMaterial({ map: textTex("f13plate", 256, 64, "#f2ecd2", "#1a1a22", [["N13 GHT", 40]]) }); plane(B, [0, 0.4, -0.17], 0.62, 0.16, "z-", plate);
+    for (const x of [-0.9, 0.9]) cyl(B, [x, 0.85, -0.02], 0.2, 0.06, chrome, 16, "z"); // headlight rims
+    for (const sx of [-1, 1]) { // windscreen pillars + mirrors on stalks
+      boxMesh(B, [sx * (W / 2) - 0.06, 1.1, -0.07], [sx * (W / 2) + 0.06, 3.0, 0.01], rubber);
+      boxMesh(B, [sx > 0 ? W / 2 : -W / 2 - 0.42, 2.55, 0.05], [sx > 0 ? W / 2 + 0.42 : -W / 2, 2.6, 0.12], rubber);
+      boxMesh(B, [sx > 0 ? W / 2 + 0.34 : -W / 2 - 0.46, 1.95, 0.0], [sx > 0 ? W / 2 + 0.46 : -W / 2 - 0.34, 2.55, 0.18], rubber);
+    }
+    for (const x of [-0.5, 0.45]) boxMesh(B, [x - 0.4, 1.17, -0.06], [x + 0.4, 1.21, -0.04], rubber); // wipers
+    boxMesh(B, [-0.7, 3.45, 3.0], [0.7, 3.75, 6.0], lam("busAC", { color: "#cfc9b6" })); // roof unit
+    boxMesh(B, [-W / 2 - 0.012, 0.45, 0.05], [W / 2 + 0.012, 0.72, L - 0.05], lam("busSkirt", { color: "#2a5f62" })); // lower skirt
+    const ad = new THREE.MeshLambertMaterial({ map: textTex("f13busad", 1024, 160, "#1f2c44", "#ffd88a", [["NIGHT LINE  ·  WE NEVER STOP", 64]]) }); twoTone(ad);
+    plane(B, [-W / 2 - 0.02, 1.08, 6.4], 5.2, 0.5, "x-", ad); plane(B, [W / 2 + 0.02, 1.08, 6.8], 4.4, 0.5, "x+", ad);
+    for (const z of [1.8, L - 2.2]) for (const sx of [-1, 1]) {
+      plane(B, [sx * (W / 2 + 0.013), 0.72, z], 1.3, 0.62, sx > 0 ? "x+" : "x-", rubber); // wheel arch
+      cyl(B, [sx * (W / 2 + 0.03), 0.48, z], 0.24, 0.04, chrome, 14, "x"); // hub
+    }
+    plane(B, [0, 2.1, L + 0.02], W - 0.5, 1.2, "z+", ws); // rear window
+    void signTex;
+    const hl = basic(hdr("#fff2d0", 3.5), { fog: false });
+    for (const x of [-0.9, 0.9]) { const m = plane(B, [x, 0.85, -0.03], 0.32, 0.2, "z-", hl); m.layers.set(NOINK); }
+    const tail = basic(hdr("#ff3030", 2.0)); for (const x of [-1.0, 1.0]) plane(B, [x, 0.9, L + 0.03], 0.25, 0.3, "z+", tail);
+    for (const z of [1.8, L - 2.2]) for (const x of [-W / 2 + 0.15, W / 2 - 0.15]) cyl(B, [x, 0.48, z], 0.48, 0.32, dark, 18, "x");
+    boxMesh(B, [-W / 2 + 0.02, 0.2, 0.2], [W / 2 - 0.02, 0.5, L - 0.2], dark);
+    // part 4: the bus door (right side near the front) and Mrs. Okafor in the back window
+    this.busDoorM = new THREE.MeshBasicMaterial({ map: busDoorTex(), color: new THREE.Color("#1b1e26") });
+    const dp = plane(B, [W / 2 + 0.03, 1.75, 1.1], 1.0, 2.3, "x+", this.busDoorM); dp.layers.set(NOINK);
+    boxMesh(B, [W / 2, 0.45, 0.55], [W / 2 + 0.05, 2.95, 0.6], dark); boxMesh(B, [W / 2, 0.45, 1.6], [W / 2 + 0.05, 2.95, 1.65], dark);
+    boxMesh(B, [W / 2, 0.6, 1.07], [W / 2 + 0.05, 2.9, 1.11], dark); boxMesh(B, [W / 2, 2.9, 0.55], [W / 2 + 0.05, 2.95, 1.65], dark); // folding-door split + header
+    this.okaMats = [0, 1].map((k) => { const m = new THREE.MeshBasicMaterial({ map: okaforWin(k), transparent: true, fog: true }); return m; });
+    this.okaPlane = plane(B, [W / 2 + 0.035, 2.12, 9.4], 1.0, 1.25, "x+", this.okaMats[0]); this.okaPlane.layers.set(NOINK);
+    S.add(B);
+    { const sd = new THREE.MeshBasicMaterial({ map: stairsDoor(), color: hdr("#ffffff", 0.9) }); const p2 = plane(S, [9.95, 1.25, STAIRS_Z], 1.0, 2.0, "x-", sd); p2.layers.set(NOINK); }
+    // his building's doorway on the right facade (z = 0): warm light, a frame, a step
+    const dwy = basic(hdr("#ffd9a0", 1.6)); this.dwy = dwy; const dwp = plane(S, [DOORWAY[0], DOORWAY[1] + 0.05, DOORWAY[2]], 1.5, 2.7, "x-", dwy); dwp.layers.set(NOINK);
+    const fr = lam("dwFrame", { color: "#2a2430" });
+    boxMesh(S, [9.85, 0.15, -0.85], [10.02, 2.85, -0.75], fr); boxMesh(S, [9.85, 0.15, 0.75], [10.02, 2.85, 0.85], fr); boxMesh(S, [9.85, 2.75, -0.85], [10.02, 2.9, 0.85], fr);
+  }
+
+  // ---------------- lobby ----------------
+  private buildLobby() {
+    const G = this.lobby, o = LOB;
+    const P = (x: number, y: number, z: number): V3 => [o[0] + x, o[1] + y, o[2] + z];
+    const floor = lam("lobF", { map: tiles("f13lobtile", "#d8ccb4", "#5d4c5c") });
+    boxMesh(G, P(-5, -0.2, -6), P(5, 0, 6), floor, 2.4);
+    const wall = lam("lobW", { map: plaster("f13lobwall", "#c7a98a") });
+    boxMesh(G, P(-5.2, 0, -6.2), P(-5, 4, 6.2), wall, 3); boxMesh(G, P(5, 0, -6.2), P(5.2, 4, 6.2), wall, 3);
+    boxMesh(G, P(-5, 0, -6.2), P(5, 4, -6), wall, 3);
+    boxMesh(G, P(-5, 4, -6.2), P(5, 4.2, 6.2), lam("lobC", { color: "#a89480" }));
+    // front wall with glass doors onto the night street
+    boxMesh(G, P(-5, 0, 6), P(-1.6, 4, 6.2), wall, 3); boxMesh(G, P(1.6, 0, 6), P(5, 4, 6.2), wall, 3); boxMesh(G, P(-1.6, 2.7, 6), P(1.6, 4, 6.2), wall, 3);
+    const glass = basic(new THREE.Color("#1d2350").multiplyScalar(1.0)); plane(G, P(0, 1.35, 6.05), 3.2, 2.7, "z-", glass);
+    const frame = lam("lobFr", { color: "#2a2430" });
+    boxMesh(G, P(-1.65, 0, 5.95), P(-1.55, 2.75, 6.1), frame); boxMesh(G, P(1.55, 0, 5.95), P(1.65, 2.75, 6.1), frame); boxMesh(G, P(-0.05, 0, 5.95), P(0.05, 2.7, 6.1), frame);
+    const lampGlow = basic(hdr("#ffcf8a", 2.6)); const m = plane(G, P(0.8, 2.2, 6.3), 0.5, 0.5, "z-", lampGlow); m.layers.set(NOINK); // street lamp seen through the glass
+    // mailboxes on the right-hand wall (x = -5 seen from the elevator), bench + plant
+    const mail = lam("mail", { map: mailboxes() });
+    plane(G, P(-4.98, 1.6, 1.5), 4.0, 2.0, "x+", mail);
+    boxMesh(G, P(3.6, 0, 1.0), P(4.6, 0.48, 3.6), lam("bench", { color: "#5a3e2e" }));
+    cyl(G, P(4.1, 0.35, 4.6), 0.35, 0.7, lam("pot", { color: "#9a4a3a" }), 14);
+    const leaf = lam("leaf", { color: "#3c7a4a" });
+    for (let i = 0; i < 6; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.42 - i * 0.03, 12, 10), leaf); s.position.set(...P(4.1 + Math.sin(i * 2.1) * 0.22, 0.95 + i * 0.22, 4.6 + Math.cos(i * 2.1) * 0.22)); s.castShadow = true; G.add(s); }
+    // ceiling light panels
+    const cl = basic(hdr("#fff0d0", 2.2));
+    for (const z of [-3, 1, 5]) { const p = plane(G, P(0, 3.98, z), 1.4, 0.6, "y-", cl); p.layers.set(NOINK); }
+    // elevator in the back wall: frame + open doors + lit cab beyond (behind the camera in shot 6, kept for safety)
+    const st = lam("steelL", { map: steel() });
+    boxMesh(G, P(-0.8, 0, -6.05), P(-0.6, 2.4, -5.9), st); boxMesh(G, P(0.6, 0, -6.05), P(0.8, 2.4, -5.9), st); boxMesh(G, P(-0.8, 2.3, -6.05), P(0.8, 2.5, -5.9), st);
+    this.lobDoorL = boxMesh(G, P(-1.15, 0, -6.15), P(-0.6, 2.3, -6.1), st); this.lobDoorR = boxMesh(G, P(0.6, 0, -6.15), P(1.15, 2.3, -6.1), st);
+  }
+
+  // ---------------- elevator cab + floor 13 ----------------
+  private buildCabHall() {
+    const G = this.root, o = HALL;
+    const P = (x: number, y: number, z: number): V3 => [o[0] + x, o[1] + y, o[2] + z];
+    const st = lam("steel", { map: steel() });
+    // cab: floor, walls, ceiling, handrail, light
+    boxMesh(G, P(-1.1, -0.2, 0), P(1.1, 0, 2.3), lam("cabF", { map: tiles("f13cabtile", "#6a6e78", "#7a7e88", 6) }), 1.1);
+    boxMesh(G, P(-1.2, 0, 0), P(-1.1, 2.6, 2.3), st, 1.2); boxMesh(G, P(1.1, 0, 0), P(1.2, 2.6, 2.3), st, 1.2);
+    boxMesh(G, P(-1.1, 0, 2.2), P(1.1, 2.6, 2.3), st, 1.2);
+    boxMesh(G, P(-1.2, 2.6, -0.1), P(1.2, 2.75, 2.3), lam("cabC", { color: "#5c606c" }));
+    boxMesh(G, P(-0.9, 0.95, 2.12), P(0.9, 1.0, 2.17), lam("rail", { color: "#d9dde3" }));
+    this.cabLight = basic(hdr("#eef6ff", 2.4));
+    const cl = plane(G, P(0, 2.59, 1.15), 1.5, 1.4, "y-", this.cabLight); cl.layers.set(NOINK);
+    // front wall around the door opening (x -0.55..0.55, y 0..2.15)
+    boxMesh(G, P(-1.2, 0, -0.1), P(-0.55, 2.6, 0), st, 1.2); boxMesh(G, P(0.55, 0, -0.1), P(1.2, 2.6, 0), st, 1.2); boxMesh(G, P(-0.55, 2.15, -0.1), P(0.55, 2.6, 0), st, 1.2);
+    this.doorL = boxMesh(G, P(-0.56, 0, -0.07), P(0.005, 2.15, -0.03), st, 1.2);
+    this.doorR = boxMesh(G, P(-0.005, 0, -0.07), P(0.56, 2.15, -0.03), st, 1.2);
+    // button panel + floor display (inside face)
+    this.panel = new THREE.MeshLambertMaterial({ map: panelTex(0, false), emissiveMap: panelEmi(0, false), emissive: hdr("#ffffff", 2.0) }); twoTone(this.panel);
+    plane(G, P(0.8, 1.32, 0.012), 0.34, 0.68, "z+", this.panel);
+    this.disp = basic(new THREE.Color(1, 1, 1)); this.disp.map = displayTex("L");
+    const dm = plane(G, P(0, 2.36, 0.012), 0.32, 0.16, "z+", this.disp); dm.layers.set(NOINK);
+    // part 2 (60 s cut): the same display on the lobby side, above the doors
+    boxMesh(G, P(-0.22, 2.27, -0.13), P(0.22, 2.49, -0.1), lam("dispBezel", { color: "#2a2430" }));
+    const dl = plane(G, P(0, 2.38, -0.132), 0.36, 0.18, "z-", this.disp); dl.layers.set(NOINK);
+    // outside the door before floor 13: a sliver of the lobby (shots 7-8)
+    const LB = this.lobbyBack;
+    boxMesh(LB, P(-3, -0.2, -3), P(3, 0, -0.1), lam("lobF2", { map: tiles("f13lobtile", "#d8ccb4", "#5d4c5c") }), 2.4);
+    plane(LB, P(0, 1.6, -2.6), 6, 3.2, "z+", lam("mail2", { map: mailboxesNamed() }));
+    // part 2: the lobby by day. Side walls, a tall window pouring cold daylight in on the left, a plant, a desk
+    const lw = lam("lobW2", { map: plaster("f13lobwall", "#c7a98a") });
+    boxMesh(LB, P(-3.2, 0, -3), P(-3, 3.1, 0), lw, 3); boxMesh(LB, P(3, 0, -3), P(3.2, 3.1, 0), lw, 3);
+    boxMesh(LB, P(-3, 0, -0.12), P(-0.75, 3.1, -0.05), lw, 3); boxMesh(LB, P(0.75, 0, -0.12), P(3, 3.1, -0.05), lw, 3);
+    const day = basic(hdr("#eef5ff", 2.3), { fog: false });
+    const win = plane(LB, P(-2.98, 1.55, -1.5), 2.0, 2.3, "x+", day); win.layers.set(NOINK);
+    const mull = lam("mull", { color: "#2a2430" });
+    boxMesh(LB, P(-3.0, 0.38, -2.55), P(-2.94, 2.74, -2.45), mull); boxMesh(LB, P(-3.0, 0.38, -0.55), P(-2.94, 2.74, -0.45), mull);
+    boxMesh(LB, P(-3.0, 1.5, -2.5), P(-2.94, 1.6, -0.5), mull);
+    boxMesh(LB, P(1.6, 0, -2.4), P(2.9, 1.05, -1.7), lam("desk", { color: "#5a3e2e" })); // doorman's desk
+    cyl(LB, P(-2.4, 0.3, -2.2), 0.3, 0.6, lam("pot2", { color: "#9a4a3a" }), 14);
+    const leaf2 = lam("leaf2", { color: "#3c7a4a" });
+    for (let i = 0; i < 5; i++) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.36 - i * 0.03, 12, 10), leaf2); sp.position.set(...P(-2.4 + Math.sin(i * 2.1) * 0.18, 0.8 + i * 0.2, -2.2 + Math.cos(i * 2.1) * 0.18)); sp.castShadow = true; LB.add(sp); }
+    boxMesh(LB, P(-3, 3.0, -3), P(3, 3.1, -0.1), lam("lobC", { color: "#a89480" }));
+    // part 3: the basement door (right wall, z -0.45 .. -1.25), ajar on a black gap, a sign above it
+    const bd = lam("bsmtDoor", { color: "#4a4f5c" });
+    const gap = basic(new THREE.Color(0, 0, 0)); gap.fog = false;
+    const gp = plane(LB, P(2.985, 1.05, -0.85), 0.8, 2.1, "x-", gap); gp.layers.set(NOINK);
+    boxMesh(LB, P(2.25, 0, -1.31), P(2.98, 2.1, -1.25), bd, 1.2); // the door leaf, swung fully open into the lobby
+    boxMesh(LB, P(2.9, 2.1, -1.32), P(3.0, 2.2, -0.38), lam("bsmtFrame", { color: "#2a2430" }));
+    boxMesh(LB, P(2.9, 0, -1.32), P(3.0, 2.2, -1.25), lam("bsmtFrame", { color: "#2a2430" })); boxMesh(LB, P(2.9, 0, -0.45), P(3.0, 2.2, -0.38), lam("bsmtFrame", { color: "#2a2430" }));
+    const sign = basic(new THREE.Color(1, 1, 1)); sign.map = ctex("f13bsmt", 512, 160, (g) => {
+      g.fillStyle = "#1d2a22"; g.fillRect(0, 0, 512, 160); g.strokeStyle = "#e9e4d6"; g.lineWidth = 8; g.strokeRect(10, 10, 492, 140);
+      g.fillStyle = "#e9e4d6"; g.font = "bold 74px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("BASEMENT \u2193", 256, 84);
+    });
+    const sm = plane(LB, P(2.97, 2.42, -0.85), 0.62, 0.19, "x-", sign); sm.layers.set(NOINK);
+    // ---- the hallway (z 0 .. -HALL_LEN) ----
+    const Hh = this.hall, Wd = 1.3, Ht = 2.7;
+    boxMesh(Hh, P(-Wd, -0.2, -HALL_LEN), P(Wd, 0, -0.1), lam("carpet", { map: carpet() }), 1.6);
+    boxMesh(Hh, P(-Wd - 0.2, Ht, -HALL_LEN), P(Wd + 0.2, Ht + 0.15, -0.1), lam("hallC", { color: "#5c5640" }));
+    { const pe = lam("paperEnd", { map: wallpaper() }), L = HALL_LEN; // the end wall: door 1211 (Mrs. Okafor's number, on the wrong floor)
+      boxMesh(Hh, P(-Wd - 0.2, 0, -L - 0.2), P(-0.5, Ht, -L), pe, 2.0); boxMesh(Hh, P(0.5, 0, -L - 0.2), P(Wd + 0.2, Ht, -L), pe, 2.0); boxMesh(Hh, P(-0.5, 2.1, -L - 0.2), P(0.5, Ht, -L), pe, 2.0);
+      const dg = new THREE.BoxGeometry(0.98, 2.08, 0.04); dg.translate(0.49, 1.04, 0);
+      this.d1211 = new THREE.Mesh(dg, lam("door", { map: doorWood() })); this.d1211.castShadow = true; this.d1211.position.set(...P(-0.5, 0, -L - 0.1)); Hh.add(this.d1211);
+      const fr = lam("dframe", { color: "#3a2418" });
+      boxMesh(Hh, P(-0.56, 0, -L - 0.02), P(-0.48, 2.16, -L + 0.03), fr); boxMesh(Hh, P(0.48, 0, -L - 0.02), P(0.56, 2.16, -L + 0.03), fr); boxMesh(Hh, P(-0.56, 2.1, -L - 0.02), P(0.56, 2.18, -L + 0.03), fr);
+      plane(Hh, P(0.8, 1.6, -L + 0.035), 0.26, 0.13, "z+", lam("plq1211", { map: plaque(1211) }));
+      const warm = (k: number) => basic(hdr("#ffb468", k), { map: roomPaper() });
+      plane(Hh, P(0, 1.2, -L - 3.2), 2.6, 2.4, "z+", warm(1.25)); plane(Hh, P(-1.3, 1.2, -L - 1.7), 3.0, 2.4, "x+", warm(0.8)); plane(Hh, P(1.3, 1.2, -L - 1.7), 3.0, 2.4, "x-", warm(0.8));
+      plane(Hh, P(0, 0.001, -L - 1.7), 2.6, 3.0, "y+", basic(hdr("#8a5a3a", 0.9))); plane(Hh, P(0, 2.4, -L - 1.7), 2.6, 3.0, "y-", basic(hdr("#6a4a30", 0.6)));
+      this.pool1211 = new THREE.MeshBasicMaterial({ map: poolTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 });
+      const pm = plane(Hh, P(0, 0.014, -L + 1.2), 1.8, 2.6, "y+", this.pool1211); pm.layers.set(NOINK);
+    }
+    // the door with his name on it (left wall, opposite the stair door), a line of warm light under it
+    plane(Hh, P(-Wd + 0.006, 1.04, -1.6), 0.95, 2.08, "x+", lam("door", { map: doorWood() }));
+    { const fr = lam("dframe", { color: "#3a2418" });
+      boxMesh(Hh, P(-Wd - 0.02, 0, -1.13), P(-Wd + 0.03, 2.15, -1.03), fr); boxMesh(Hh, P(-Wd - 0.02, 0, -2.17), P(-Wd + 0.03, 2.15, -2.07), fr); boxMesh(Hh, P(-Wd - 0.02, 2.08, -2.17), P(-Wd + 0.03, 2.16, -1.03), fr); }
+    const np = plane(Hh, P(-Wd + 0.012, 1.58, -1.6), 0.44, 0.11, "x+", basic(new THREE.Color(1, 1, 1), { map: nameplate() })); np.layers.set(NOINK);
+    const ul = plane(Hh, P(-Wd + 0.012, 0.018, -1.6), 0.9, 0.03, "x+", basic(hdr("#ffc070", 2.4))); ul.layers.set(NOINK);
+    // the stair door on the hall side, hinged at z -1.1, swings into the hall; the stairwell behind it is dark now
+    { const dg = new THREE.BoxGeometry(0.04, 2.08, 0.98); dg.translate(0, 1.04, -0.49);
+      this.hallStair = new THREE.Mesh(dg, lam("stairsDoorH", { map: stairsDoor() })); this.hallStair.castShadow = true; this.hallStair.position.set(...P(Wd + 0.1, 0, -1.1)); Hh.add(this.hallStair);
+      const bk = plane(Hh, P(Wd + 0.35, 1.05, -1.6), 1.0, 2.1, "x-", basic("#030305")); bk.layers.set(NOINK); }
+    // missing posters taped by the elevator: the faces in the rooms
+    POSTERS.forEach(([nm, w], i) => { const pp = plane(Hh, P(i < 2 ? -Wd + 0.008 : Wd - 0.008, 1.55 + (i % 2) * 0.05, -0.5 - (i % 2) * 0.42), 0.3, 0.45, i < 2 ? "x+" : "x-", basic(new THREE.Color(0.9, 0.9, 0.9), { map: posterOf(nm, CAST[w][0]) })); pp.rotation.z += (i % 2 ? 0.04 : -0.03); });
+    const paper = lam("paper", { map: wallpaper() });
+    const DOORS = [-3.2, -7.4, -11.6, -15.8, -20.0];
+    const voidM = basic("#05030a");
+    const wood = lam("door", { map: doorWood() });
+    for (const side of [-1, 1]) {
+      const xw0 = side > 0 ? Wd : -Wd - 0.2, xw1 = side > 0 ? Wd + 0.2 : -Wd;
+      let z = -0.1, n = 0;
+      for (const dz0 of DOORS) {
+        const dz = dz0 + (side > 0 ? -1.0 : 0); // staggered
+        if (side > 0 && n === 0) { // part 7: the stair door he comes through, at z -1.1 .. -2.1
+          boxMesh(Hh, P(xw0, 0, -1.1), P(xw1, Ht, z), paper, 2.0); boxMesh(Hh, P(xw0, 0, dz + 0.5), P(xw1, Ht, -2.1), paper, 2.0); boxMesh(Hh, P(xw0, 2.1, -2.1), P(xw1, Ht, -1.1), paper, 2.0);
+        } else boxMesh(Hh, P(xw0, 0, dz + 0.5), P(xw1, Ht, z), paper, 2.0);          // wall up to the door
+        boxMesh(Hh, P(xw0, 2.1, dz - 0.5), P(xw1, Ht, dz + 0.5), paper, 2.0); // lintel
+        // the open doorway: pitch-black room beyond, door swung inward
+        const xr0 = side > 0 ? Wd + 0.2 : -Wd - 2.4, xr1 = side > 0 ? Wd + 2.4 : -Wd - 0.2;
+        void xr0; void xr1; void voidM; this.room(Hh, side, dz, n);
+        const dg = new THREE.BoxGeometry(0.04, 2.08, 0.98); dg.translate(0, 1.04, 0.49);
+        const door = new THREE.Mesh(dg, wood); door.castShadow = true; door.receiveShadow = true;
+        door.position.set(...P(side > 0 ? Wd + 0.2 : -Wd - 0.2, 0, dz - 0.5)); door.rotation.y = side * -1.35; // swung into the dark room
+        Hh.add(door);
+        const fr = lam("dframe", { color: "#3a2418" });
+        boxMesh(Hh, P(side > 0 ? Wd - 0.03 : -Wd - 0.02, 0, dz + 0.45), P(side > 0 ? Wd + 0.02 : -Wd + 0.03, 2.15, dz + 0.55), fr);
+        boxMesh(Hh, P(side > 0 ? Wd - 0.03 : -Wd - 0.02, 0, dz - 0.55), P(side > 0 ? Wd + 0.02 : -Wd + 0.03, 2.15, dz - 0.45), fr);
+        boxMesh(Hh, P(side > 0 ? Wd - 0.03 : -Wd - 0.02, 2.1, dz - 0.55), P(side > 0 ? Wd + 0.02 : -Wd + 0.03, 2.18, dz + 0.55), fr);
+        const pq = lam("plq" + side + n, { map: plaque(1301 + n * 2 + (side > 0 ? 1 : 0)) });
+        plane(Hh, P(side > 0 ? Wd - 0.035 : -Wd + 0.035, 1.6, dz + 0.78), 0.26, 0.13, side > 0 ? "x-" : "x+", pq);
+        z = dz - 0.5; n++;
+      }
+      boxMesh(Hh, P(xw0, 0, -HALL_LEN), P(xw1, Ht, z), paper, 2.0);
+    }
+    // ceiling lights every 3 m; the one above her flickers on its own
+    for (let z = -1.6; z > -HALL_LEN; z -= 3) {
+      const m = basic(hdr("#f4f2b8", 2.1)); this.hallLights.push(m);
+      if (Math.abs(z - (OKAFOR_Z + 0.4)) < 1.5) this.herLight = m;
+      const p = plane(Hh, P(0, Ht - 0.01, z), 0.7, 0.35, "y-", m); p.layers.set(NOINK);
+    }
+    if (!this.herLight) this.herLight = this.hallLights[this.hallLights.length - 1];
+    // outer elevator frame on the hall side
+    boxMesh(Hh, P(-0.75, 0, -0.16), P(-0.56, 2.3, -0.08), st); boxMesh(Hh, P(0.56, 0, -0.16), P(0.75, 2.3, -0.08), st); boxMesh(Hh, P(-0.75, 2.15, -0.16), P(0.75, 2.32, -0.08), st);
+    boxMesh(Hh, P(-Wd - 0.2, 0, -0.12), P(-0.75, Ht, -0.05), paper, 2.0); boxMesh(Hh, P(0.75, 0, -0.12), P(Wd + 0.2, Ht, -0.05), paper, 2.0); boxMesh(Hh, P(-0.75, 2.32, -0.12), P(0.75, Ht, -0.05), paper, 2.0);
+  }
+
+  /** a floor-13 room behind an open door: lamp-lit, a chair, a clock stopped at 2:00 */
+  private room(G: THREE.Group, s: number, dz: number, n: number) {
+    const P = (x: number, y: number, z: number): V3 => [HALL[0] + x, HALL[1] + y, HALL[2] + z];
+    const xb = s * 3.7, xm = s * 2.6, k = n > 3 ? 0.25 : 1;
+    const wm = basic(hdr("#d0a878", 0.55 * k), { map: roomPaper() });
+    plane(G, P(xb, 1.2, dz), 3.2, 2.4, s > 0 ? "x-" : "x+", wm);
+    plane(G, P(xm, 1.2, dz + 1.6), 2.2, 2.4, "z-", wm); plane(G, P(xm, 1.2, dz - 1.6), 2.2, 2.4, "z+", wm);
+    plane(G, P(xm, 0.001, dz), 2.2, 3.2, "y+", basic(hdr("#5a3a2a", 0.7 * k))); plane(G, P(xm, 2.4, dz), 2.2, 3.2, "y-", basic(hdr("#3a2a22", 0.5 * k)));
+    if (n > 3) return;
+    const ck = plane(G, P(xb - s * 0.012, 1.9, dz + 0.15), 0.4, 0.4, s > 0 ? "x-" : "x+", new THREE.MeshBasicMaterial({ map: clockTex(), transparent: true, color: hdr("#ffffff", 0.95) })); ck.layers.set(NOINK);
+    const tb = s * 3.35; // side table + lamp in the far corner
+    boxMesh(G, P(tb - 0.2, 0, dz - 1.45), P(tb + 0.2, 0.62, dz - 1.05), basic(hdr("#4a3020", 0.8)));
+    const sh = cyl(G, P(tb, 0.86, dz - 1.25), 0.14, 0.24, basic(hdr("#ffd59a", 2.2)), 14); sh.castShadow = false;
+    const cx = s * 2.75; // the chair (they sit facing the door)
+    const cm = basic(hdr("#3c2618", 0.9));
+    boxMesh(G, P(cx - 0.25, 0.4, dz - 0.15), P(cx + 0.25, 0.48, dz + 0.35), cm); boxMesh(G, P(cx + s * 0.2 - 0.03, 0.48, dz - 0.15), P(cx + s * 0.2 + 0.03, 1.05, dz + 0.35), cm);
+    for (const [ax, az] of [[-0.21, -0.11], [0.21, -0.11], [-0.21, 0.31], [0.21, 0.31]]) boxMesh(G, P(cx + ax - 0.025, 0, dz + az - 0.025), P(cx + ax + 0.025, 0.4, dz + az + 0.025), cm);
+  }
+
+  // ---------------- part 7: the stairwell (floors 9..13, switchback flights, the door above 12) ----------------
+  private buildStair() {
+    const G = this.stair, P = (x: number, y: number, z: number): V3 => [STAIR[0] + x, STAIR[1] + y, STAIR[2] + z];
+    const conc = lam("stairConc", { map: tiles("f13stairstep", "#8a8a86", "#7e7e7a", 4) });
+    const wall = lam("stairWall", { map: stairWall() }), nose = lam("stairNose", { color: "#c8a83a" }), rail = lam("stairRail", { color: "#2c3a32" });
+    const slant = (x: number, y0: number, z0: number, y1: number, z1: number) => {
+      const L = Math.hypot(y1 - y0, z1 - z0), m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, L), rail);
+      m.position.set(...P(x, (y0 + y1) / 2, (z0 + z1) / 2)); m.rotation.x = Math.atan2(-(y1 - y0), z1 - z0); m.castShadow = true; G.add(m);
+    };
+    for (let n = 9; n <= 13; n++) {
+      const y = stairY(n);
+      boxMesh(G, P(-1.5, y - 0.2, 0), P(1.5, y, 1.5), conc, 1.5);
+      // the floor door + light on the back wall (z = 1.5)
+      if (n < 13) {
+        plane(G, P(-0.8, 1.04 + y, 1.49), 0.95, 2.08, "z-", lam("flDoor", { map: floorDoor() }));
+        const fnm = plane(G, P(0.75, y + 1.65, 1.49), 0.95, 0.95, "z-", basic(new THREE.Color(0.95, 0.95, 0.95), { map: floorNum(n) })); fnm.layers.set(NOINK);
+      } else {
+        plane(G, P(-0.2, 1.04 + y, 1.49), 0.95, 2.08, "z-", basic(new THREE.Color(1, 1, 1), { map: door13() }));
+        boxMesh(G, P(-0.73, y, 1.45), P(-0.67, y + 2.16, 1.5), rail); boxMesh(G, P(0.27, y, 1.45), P(0.33, y + 2.16, 1.5), rail); boxMesh(G, P(-0.73, y + 2.1, 1.45), P(0.33, y + 2.16, 1.5), rail);
+      }
+      const spool = () => new THREE.MeshBasicMaterial({ map: poolTex(), color: new THREE.Color("#bfffe0"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      const lm = basic(hdr("#dff4e6", 2.2)), lpo = spool(); this.stairLights.push({ n, mid: false, m: lm, pool: lpo });
+      plane(G, P(0, y + 0.012, 0.8), 3.0, 1.5, "y+", lpo).layers.set(NOINK);
+      const lp = plane(G, P(0.1, y + 2.6, 1.48), 0.55, 0.16, "z-", lm); lp.layers.set(NOINK);
+      if (n === 13) break;
+      for (let i = 0; i < 10; i++) {
+        boxMesh(G, P(-1.5, y - 0.25 + 0.16 * i, -0.4 * (i + 1)), P(-0.35, y + 0.16 * (i + 1), -0.4 * i), conc, 1.5);
+        boxMesh(G, P(-1.5, y + 0.16 * (i + 1) - 0.02, -0.4 * i - 0.05), P(-0.35, y + 0.16 * (i + 1) + 0.005, -0.4 * i), nose);
+        const yb = y + 1.6;
+        boxMesh(G, P(0.35, yb - 0.25 + 0.16 * i, -4.0 + 0.4 * i), P(1.5, yb + 0.16 * (i + 1), -4.0 + 0.4 * (i + 1)), conc, 1.5);
+        boxMesh(G, P(0.35, yb + 0.16 * (i + 1) - 0.02, -4.0 + 0.4 * i), P(1.5, yb + 0.16 * (i + 1) + 0.005, -4.0 + 0.4 * i + 0.05), nose);
+      }
+      boxMesh(G, P(-1.5, y + 1.4, -5.5), P(1.5, y + 1.6, -4.0), conc, 1.5);
+      slant(-0.38, y + 0.95, 0.2, y + 2.55, -4.0); slant(0.38, y + 2.55, -4.0, y + 4.15, 0.2);
+      for (let k = 0; k < 5; k++) { const z = -0.4 - 0.8 * k, ys = y + 0.16 * Math.ceil(-z / 0.4); boxMesh(G, P(-0.4, ys, z - 0.02), P(-0.35, ys + 0.95, z + 0.02), rail); }
+      for (let k = 0; k < 5; k++) { const z = -3.6 + 0.8 * k, ys = y + 1.6 + 0.16 * Math.ceil((z + 4.0) / 0.4); boxMesh(G, P(0.35, ys, z - 0.02), P(0.4, ys + 0.95, z + 0.02), rail); }
+      const mm = basic(hdr("#dff4e6", 2.2)), mpo = spool(); this.stairLights.push({ n, mid: true, m: mm, pool: mpo });
+      plane(G, P(0, y + 1.612, -4.75), 3.0, 1.5, "y+", mpo).layers.set(NOINK);
+      const mp = plane(G, P(0, y + 1.6 + 2.2, -5.49), 0.55, 0.16, "z+", mm); mp.layers.set(NOINK);
+    }
+    const top = stairY(13) + 3.0;
+    boxMesh(G, P(-1.7, -2.0, -5.7), P(-1.5, top, 1.7), wall, 1.6); boxMesh(G, P(1.5, -2.0, -5.7), P(1.7, top, 1.7), wall, 1.6);
+    boxMesh(G, P(-1.7, -2.0, 1.5), P(1.7, top, 1.7), wall, 1.6); boxMesh(G, P(-1.7, -2.0, -5.7), P(1.7, top, -5.5), wall, 1.6);
+    boxMesh(G, P(-1.7, top, -5.7), P(1.7, top + 0.2, 1.7), conc); boxMesh(G, P(-1.7, -2.2, -5.7), P(1.7, -2.0, 1.7), conc);
+  }
+
+  private card(i: number) { while (this.cards.length <= i) this.cards.push(new Card(this.root)); return this.cards[i]; }
+  private flat(i: number) { while (this.flats.length <= i) this.flats.push(new Flat(this.root)); return this.flats[i]; }
+
+  /** part 7: the stairwell montage and floor 13 */
+  private stage7(id: number, t: number): Stand[] {
+    const s = SHOTS[id - 1], st: Stand[] = [], t0 = s.a / FPS;
+    const H3 = (p: V3): V3 => [HALL[0] + p[0], HALL[1] + p[1], HALL[2] + p[2]];
+    if (s.place === "stairs") {
+      if (![2, 6, 10, 11].includes(id)) {
+        const mv = climbing(t), p = climbPos(t);
+        st.push({ who: "narr", pos: [STAIR[0] + p[0], STAIR[1] + p[1], STAIR[2] + p[2]], fo: { mode: mv ? "march" : "stand", phase: mv ? strideLock(climbPos, Math.max(t0, t - 3), t, 0.4) : 0, expr: id === 7 ? "shock" : "nervous", lift: 75 } });
+      }
+      return st;
+    }
+    const ROOMZ = [-3.2, -7.4, -11.6, -15.8, -20.0];
+    for (const [k, who] of Object.entries(ROOMS)) {
+      const [sd, n] = k.split(":").map(Number), dz = ROOMZ[n] + (sd > 0 ? -1.0 : 0);
+      st.push({ who, pos: H3([sd * 2.45, 0, dz + 0.1]), fo: { mode: "sit", expr: "dazed", blink: false } });
+    }
+    const talking = (w: [number, number][]) => w.some(([a, b]) => t >= a && t < b) && Math.floor(t * 7) % 2 === 0;
+    if (t >= 18.55) {
+      const dx: Expr = t < 26 ? "nervous" : t < 28.6 ? "shock" : t < 30.28 ? "nervous" : t < 33.1 ? "shock" : t < 46.5 ? "nervous" : t < 49.85 ? "shock" : "nervous";
+      st.push({ who: "narr", pos: H3(danHall(t)), fo: { mode: t < 19.5 ? "stroll" : "stand", phase: strideLock(danHall, 18.55, Math.min(t, 19.5), 0.5), expr: dx } });
+    }
+    const okP = (u: number): V3 => okaReal(u) ?? OKA_H, ok = okaReal(t);
+    if (ok) st.push({ who: "okaReal", pos: H3(ok), fo: { mode: t < 30.2 ? "stroll" : "stand", phase: strideLock(okP, 28.95, Math.min(t, 30.2), 0.42),
+      expr: t > 46.5 ? "shock" : talking([[33.14, 34.9], [35.5, 36.6], [37.56, 38.6], [39.16, 40.8]]) ? "nervous_talk" : "nervous", headTilt: -0.04 } });
+    const cpP = (u: number): V3 => copyAt(u) ?? [0, 0, -26.6], cp = copyAt(t);
+    if (cp) st.push({ who: "okafor", pos: H3(cp), fo: { mode: copyMoving(t) ? "stroll" : "stand", phase: strideLock(cpP, t < 49.8 ? 44.35 : 49.8, t, 0.4),
+      expr: talking([[47.5, 48.1], [48.34, 49.3]]) ? "creep_talk" : "creep", blink: false, headTilt: 0.07 } });
+    return st;
+  }
+
+  /** who stands where in shot id at time t */
+  private stage(id: number, t: number, f: number): { stands: Stand[]; hand?: { px: [number, number]; u: number } } {
+    if (SHOTS[id - 1].place === "hall" || SHOTS[id - 1].place === "stairs") return { stands: this.stage7(id, t) };
+    const H3 = (x: number, y: number, z: number): V3 => [HALL[0] + x, HALL[1] + y, HALL[2] + z];
+    const her = (fo: FrontOpts): Stand => ({ who: "okafor", pos: H3(0, 0, OKAFOR_Z), fo });
+    const st: Stand[] = [];
+    const narr = (fo: FrontOpts, pos: V3 = NARR_CU): Stand => ({ who: "narr", pos, fo });
+    const door = (fo: FrontOpts, pos: V3 = DOORMAN): Stand => ({ who: "doorman", pos, fo });
+    void f;
+    const at = (who: "narr" | "doorman", fo: FrontOpts): Stand => (who === "narr" ? narr(fo) : door(fo));
+    const creep = (talkOn: boolean): FrontOpts => ({ mode: "stand", expr: talkOn && Math.floor(t * 7) % 2 ? "creep_talk" : "creep", blink: false, headTilt: 0.07 });
+    void at; void creep; void narr; void door; void dmWalking; void DM_STEP; void dmPhoneK; void dmRinging; void CAP_OFF; void DANNY; void OKZ;
+    // Danny: running (side-on when the lens is beside him, front-on otherwise) or standing
+    const sg = segAt(t), sp = danSpeed(t), ph = danPhase(t), dp = danPos(t);
+    const dan = (expr: Expr, extra: FrontOpts = {}): Stand => sp > 1.2
+      ? { who: "narr", pos: dp, side: { mirror: false, phase: ph, run: true, dir: sg.dir }, fo: { mode: "march", phase: ph, expr, lift: 95, ...extra } }
+      : { who: "narr", pos: dp, fo: { mode: sp > 0.3 ? "stroll" : "stand", phase: ph, expr, ...extra } };
+    // the doorman: old Danny, cap back on, at the door. Steps aside when the lobby door opens
+    const dmS = (expr: Expr): Stand => ({ who: "doorman", pos: doormanAt(t), fo: { mode: t > 48.6 && t < 49.8 ? "stroll" : "stand", phase: strideLock(doormanAt, 48.6, t, 0.5), expr, blink: false, headTilt: 0.06 } });
+    const phoneHeld: FrontOpts = { prop: ["phone", 0, 0] };
+    const dExpr: Expr = t < 1.0 ? "shock" : t < 24.8 ? "shock" : t < 29.9 ? "nervous" : "shock";
+    if (SHOTS[id - 1].place === "street") {
+      if (![20, 22, 23, 24].includes(id) && id !== 19) st.push(dan(dExpr, t >= 18.2 && t < 24.8 ? phoneHeld : id === 18 || id === 21 || id === 25 ? { look: 1, headTilt: -0.05 } : {}));
+      if (![9, 10, 20, 22, 23, 24].includes(id)) st.push(dmS(id === 7 || id === 11 ? "creep" : "creep"));
+    }
+    if (id === 33) st.push(her({ mode: "stand", expr: "creep", blink: false, wave: 1, headTilt: 0.06 }));
+    void running;
+    if (SHOTS[id - 1].place === "street") { // people on the street: a woman by the far kerb, a man walking, a hooded figure on the shelter bench
+      st.push({ who: "ped1", pos: [-7.8, PAVE_Y, -15], fo: { mode: "stand", expr: "neutral", look: 1 } });
+      const wz = 28 - ((1.3 * t) % 60);
+      st.push({ who: "ped2", pos: [-8.3, PAVE_Y, wz], side: { mirror: false, phase: ((1.3 * t) / 1.2) % 1 }, fo: { mode: "stroll", phase: ((1.3 * t) / 1.2) % 1, expr: "neutral" } });
+      st.push({ who: "ped3", pos: [9.0, PAVE_Y, -15.4], fo: { mode: "sit", expr: "dazed" } });
+    }
+    const hnd = id === 2 || id === 5 ? handAt(f) : null;
+    return { stands: st, ...(hnd ? { hand: hnd } : {}) };
+  }
+
+  update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
+    const t = f / FPS, s = SHOTS[id - 1], L = LIGHTS[s.light as LightName];
+    const c = camAt(id, f);
+    cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);
+    cam.fov = c.fov; cam.near = 0.05; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.layers.enable(NOINK);
+    const focus = V(...c.look);
+    // ---- sets: only the one in use is visible (keeps the ink pass and shadows cheap) ----
+    this.street.visible = s.place === "street";
+    this.lobby.visible = false;
+    const cabVisible = s.place === "cab" || s.place === "hall";
+    this.hall.visible = s.place === "hall"; this.stair.visible = s.place === "stairs";
+    this.lobbyBack.visible = s.place === "day";
+    void cabVisible;
+    // ---- key light: camera-relative, frozen per shot ----
+    const sc = camAt(id, s.a), fwd = V(sc.look[0] - sc.pos[0], 0, sc.look[2] - sc.pos[2]).normalize(), rt = V(-fwd.z, 0, fwd.x);
+    const az = THREE.MathUtils.degToRad(L.az), el = THREE.MathUtils.degToRad(L.el);
+    const dir = fwd.clone().multiplyScalar(Math.cos(az)).addScaledVector(rt, Math.sin(az)).multiplyScalar(Math.cos(el)).add(V(0, Math.sin(el), 0)).normalize();
+    const fl = flicker(t);
+    this.key.color.set(L.sunCol); this.key.intensity = L.sunI;
+    const dist = cam.position.distanceTo(focus), Rr = THREE.MathUtils.clamp(dist * 1.2 + 4, 6, (s.place as string) === "street" ? 70 : 20);
+    this.key.position.copy(focus).addScaledVector(dir, 120); this.key.target.position.copy(focus); this.key.target.updateMatrixWorld();
+    const shc = this.key.shadow.camera as THREE.OrthographicCamera;
+    shc.left = -Rr; shc.right = Rr; shc.top = Rr; shc.bottom = -Rr; shc.near = 60; shc.far = 200; shc.updateProjectionMatrix();
+    this.key.shadow.bias = L.bias; this.key.shadow.normalBias = L.normalBias * (Rr / 10);
+    const k = fl * (s.place === "stairs" ? stairK(t) : 1);
+    TONE.uLitCol.value.set(L.lit[0] * k, L.lit[1] * k, L.lit[2] * k); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
+    TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(0, 0, 0); TONE.uSat.value = L.sat;
+    CHAR.uCharTint.value.set(L.charTint[0] * (0.55 + 0.45 * k), L.charTint[1] * (0.55 + 0.45 * k), L.charTint[2] * (0.55 + 0.45 * k));
+    CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad; CHAR.uBodyGrad.value = L.bodyGrad; CHAR.uSideTint.value.set(...L.sideTint);
+    // ---- sky / fog ----
+    untone("#0b1030", this.skyMat.uniforms.cTop.value); untone("#1b1d4a", this.skyMat.uniforms.cMid.value); untone("#47386e", this.skyMat.uniforms.cHor.value);
+    this.sky.position.copy(cam.position); this.sky.visible = (s.place as string) === "street";
+    this.moon.visible = (s.place as string) === "street";
+    this.moon.position.copy(cam.position).add(V(-260, 330, -620)); this.moon.scale.setScalar(70);
+    untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog;
+    scene.background = new THREE.Color(s.place === "day" ? "#b9c6d6" : s.place === "street" ? "#0b1030" : s.place === "stairs" ? "#05090a" : "#0a080e");
+    // ---- lamps / lights ----
+    for (const m of this.lampBulbs) m.color.copy(hdr("#ffcf8a", 3.2 * (id === 5 ? fl : 1)));
+    this.cabLight.color.copy(hdr("#eef6ff", 2.4 * k));
+    for (const m of this.hallLights) m.color.copy(hdr("#f4f2b8", 2.1 * k));
+    for (const L7 of this.stairLights) { const on = stairLit(L7.n, L7.mid, t); L7.m.color.copy(hdr("#dff4e6", 0.03 + 2.2 * on)); L7.pool.opacity = 0.42 * on; }
+    const o13 = door1211(t); this.d1211.rotation.y = 1.45 * o13; this.pool1211.opacity = 0.6 * o13;
+    this.hallStair.rotation.y = 1.3 * hallStairDoor(t);
+
+    // ---- bus ----
+    this.amber.color.copy(hdr("#ffb030", Math.floor(t * 1.25) % 2 ? 3 : 0.12));
+    const bz = busFront(t); this.bus.visible = s.place === "street" && bz < 59; this.bus.position.set(BUS_X, 0, bz);
+    const bd = busDoor(t); this.busDoorM.color.copy(bd > 0 ? hdr("#ffe3b0", 0.12 + 1.6 * bd) : new THREE.Color("#1b1e26"));
+    this.okaPlane.visible = true; this.okaPlane.material = this.okaMats[Math.floor(t * 3.2) % 2];
+    // his building: floors 1..12 switch on one by one, 13 burns red (with a flicker)
+    for (const w of this.floorWins) {
+      const a = winLight(w.row, w.col, t); w.mesh.visible = a > 0;
+      if (a > 0) w.mat.color.copy(hdr("#ffcf7a", 1.4 * a));
+    }
+    if (this.realOka) { const k = okaforWin13(t); this.realOka.visible = k >= 0; if (k >= 0) this.realOka.material = this.realOkaM[k]; }
+    this.poster.map = posterDanny(t) ? missingDanny() : missingTex();
+    this.dwy.color.copy(hdr("#ffd9a0", 1.6 * doorGlow(t)));
+    // ---- cab doors, panel, display ----
+    const o = doorOpen(t);
+    this.doorL.position.x = HALL[0] - 0.2775 - 0.54 * o; this.doorR.position.x = HALL[0] + 0.2775 + 0.54 * o;
+    const cr = crackL(t);
+    this.panel.map = panelTex(1, false, cr); this.panel.emissiveMap = panelEmi(1, false);
+    this.disp.map = displayTex("13"); this.disp.color.setScalar(1.3 * dispPulse(t) * (0.25 + 0.75 * Math.min(1, fl * 1.5)));
+    // ---- cast ----
+    const { stands, hand } = this.stage(id, t, f);
+    const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
+    const sx = dir.dot(right), sy = -dir.y; const light = Math.round(Math.atan2(sy, sx) / (Math.PI / 4)) * (Math.PI / 4);
+    let ci = 0, fi = 0;
+    const usedC: Card[] = [], usedF: Flat[] = [];
+    for (const p of stands) {
+      const [o2, seed] = CAST[p.who];
+      const d = cam.position.distanceTo(this.v.set(p.pos[0], p.pos[1] + 1.3, p.pos[2]));
+      const [w, h, kk] = tier(d);
+      const blink = lidAt(f, seed);
+      // side view only when walking across the lens (street tracking shot)
+      const tx = cam.position.x - p.pos[0], tz = cam.position.z - p.pos[2], tl = Math.hypot(tx, tz) || 1;
+      const sideView = !!p.side && Math.abs(-tz / tl) < 0.6;
+      let key: string, draw: (pn: Pen) => void, mirror = false;
+      if (sideView) {
+        const run = !!p.side!.run, so: SideOpts = { mode: "march", phase: p.side!.phase, stride: run ? 0.95 : 0.75, run, light, seed, blink, expr: p.fo?.expr ?? "neutral", stomp: run ? 1.7 : 0.6 };
+        mirror = (right.z > 0) !== (p.side!.dir === 1); // he faces the way he runs along z
+        key = `S|${p.who}|${fkey(so)}`; draw = (pn) => bodySide(pn, o2, so);
+      } else {
+        const fo: FrontOpts = { ...p.fo, light, seed, blink };
+        key = `F|${p.who}|${fkey(fo)}`; draw = (pn) => bodyFront(pn, o2, fo);
+      }
+      const a = this.card(ci++);
+      a.r = this.pool.req(key, w, h, kk, draw);
+      a.mesh.visible = true; a.mesh.position.set(...p.pos);
+      a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.pos[0], cam.position.z - p.pos[2]), 0);
+      const scl = p.scale ?? 1; a.mesh.scale.set(mirror ? -scl : scl, scl, scl);
+      usedC.push(a);
+      // contact blob
+      const b = this.flat(fi++);
+      const cc = "#" + L.blob.map((v) => Math.round(255 * v).toString(16).padStart(2, "0")).join("");
+      b.r = this.pool.req(`blob|${cc}`, 128, 128, 1, (pn) => fxContact(pn, cc));
+      b.mesh.visible = true; b.mesh.position.set(p.pos[0], p.pos[1] + 0.012, p.pos[2]); b.mesh.rotation.set(-Math.PI / 2, 0, 0); b.mesh.scale.set(0.62, 0.46, 1);
+      b.mesh.renderOrder = 0.5; usedF.push(b);
+    }
+    if (hand !== undefined) {
+      const b = this.flat(fi++);
+      b.r = this.pool.req("hand", 512, 512, 1, (pn) => { pn.g.scale(0.5, 0.5); drawHand(pn); });
+      // the dot hand lands on button 12 (card 0.5 m; the dot sits at (482, 312) of 1000)
+      const u = smooth(hand.u), off = 0.25 * (1 - u), BT = btnAt(hand.px[0], hand.px[1]);
+      b.mesh.visible = true; b.mesh.rotation.set(0, 0, 0);
+      b.mesh.position.set(BT[0] - (0.482 - 0.5) * 0.5 + off * 0.6, BT[1] - (0.5 - 0.312) * 0.5 - off, BT[2] + 0.04);
+      b.mesh.scale.set(0.5, 0.5, 1); b.mesh.renderOrder = 3; usedF.push(b);
+    }
+    if (id === 20) { // the grab: a cold hand closes round his wrist
+      const b = this.flat(fi++); b.r = this.pool.req("grab", 1024, 1024, 1.024, drawGrab);
+      b.mesh.visible = true; b.mesh.rotation.set(0, 0, -0.08); b.mesh.position.set(HALL[0] + 0.3, HALL[1] + 1.0, HALL[2] - 1.5); b.mesh.scale.set(0.84, 0.84, 1); b.mesh.renderOrder = 3; usedF.push(b);
+    }
+    for (let i = ci; i < this.cards.length; i++) this.cards[i].mesh.visible = false;
+    for (let i = fi; i < this.flats.length; i++) this.flats[i].mesh.visible = false;
+    this.pool.flush();
+    for (const a of usedC) if (a.r?.tex) a.mat.map = a.r.tex;
+    for (const b of usedF) if (b.r?.tex) {
+      if (b.r.key.includes("|blob|")) { const tx = b.r.tex; if (tx.generateMipmaps) { tx.generateMipmaps = false; tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true; } b.blob.map = tx; b.mesh.material = b.blob; }
+      else { b.cut.map = b.r.tex; b.mesh.material = b.cut; }
+    }
+    return focus;
+  }
+}
+void HALL_LEN;

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#251a3e"/><stop offset="0.55" stop-color="#140d24"/><stop offset="1" stop-color="#07050d"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#4a4f63"/><stop offset="0.7" stop-color="#262a3a"/><stop offset="1" stop-color="#1a1c28"/>
+    </radialGradient>
+    <radialGradient id="ember" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb35a" stop-opacity="0.45"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5d6470"/><stop offset="0.45" stop-color="#b8c0ca"/><stop offset="1" stop-color="#5d6470"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  
+  <!-- eyes in the dark, low left, half-lidded (watching) -->
+  <defs>
+    <clipPath id="eL"><ellipse cx="0" cy="0" rx="54" ry="38"/></clipPath>
+  </defs>
+  <g transform="translate(250 745) rotate(4)">
+    <g><ellipse cx="0" cy="0" rx="54" ry="38" fill="#efe9da"/><g clip-path="url(#eL)"><circle cx="14" cy="8" r="16" fill="#241726"/><rect x="-60" y="-50" width="120" height="44" fill="#140d24"/></g>
+      <ellipse cx="0" cy="0" rx="54" ry="38" fill="none" stroke="#241726" stroke-width="11"/><line x1="-56" y1="-6" x2="56" y2="-6" stroke="#241726" stroke-width="11" stroke-linecap="round"/></g>
+    <g transform="translate(130 -6)"><ellipse cx="0" cy="0" rx="54" ry="38" fill="#efe9da"/><g clip-path="url(#eL)"><circle cx="14" cy="8" r="16" fill="#241726"/><rect x="-60" y="-50" width="120" height="44" fill="#140d24"/></g>
+      <ellipse cx="0" cy="0" rx="54" ry="38" fill="none" stroke="#241726" stroke-width="11"/><line x1="-56" y1="-6" x2="56" y2="-6" stroke="#241726" stroke-width="11" stroke-linecap="round"/></g>
+  </g>
+  <g transform="translate(585 -50) scale(1.18) translate(-478 0)">
+  <!-- cord -->
+  <path d="M 470 0 C 472 90, 476 150, 478 214" fill="none" stroke="#241726" stroke-width="22" stroke-linecap="round"/>
+  <path d="M 470 0 C 472 90, 476 150, 478 214" fill="none" stroke="#3b3550" stroke-width="10" stroke-linecap="round"/>
+  <!-- the bulb, hanging slightly tilted -->
+  <g transform="rotate(-7 478 214)">
+    <!-- screw base -->
+    <rect x="418" y="214" width="120" height="96" rx="14" fill="url(#base)" stroke="#241726" stroke-width="16"/>
+    <g stroke="#241726" stroke-width="8"><line x1="424" y1="246" x2="532" y2="246"/><line x1="424" y1="278" x2="532" y2="278"/></g>
+    <!-- glass -->
+    <path d="M 432 306 C 432 350, 300 390, 300 520 C 300 650, 390 730, 478 730 C 566 730, 656 650, 656 520 C 656 390, 524 350, 524 306 Z"
+          fill="url(#glass)" stroke="#241726" stroke-width="20" stroke-linejoin="round"/>
+    <!-- faint ember: about to come on -->
+    <circle cx="478" cy="540" r="150" fill="url(#ember)"/>
+    <!-- filament wires + the 13 -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 455 312 L 455 470 M 501 312 L 501 470" stroke="#7a7f90" stroke-width="7"/>
+      <g stroke="#ffb35a" stroke-width="18" filter="url(#soft)" opacity="0.85">
+        <path d="M 392 500 L 420 478 L 420 610"/>
+        <path d="M 470 488 C 500 466, 560 470, 556 512 C 552 544, 516 548, 500 548 C 524 548, 566 556, 562 596 C 556 640, 492 640, 466 614"/>
+      </g>
+      <g stroke="#ffd59a" stroke-width="8">
+        <path d="M 392 500 L 420 478 L 420 610"/>
+        <path d="M 470 488 C 500 466, 560 470, 556 512 C 552 544, 516 548, 500 548 C 524 548, 566 556, 562 596 C 556 640, 492 640, 466 614"/>
+      </g>
+    </g>
+    <!-- cartoon gloss -->
+    <path d="M 352 470 C 356 420, 390 392, 420 380" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>

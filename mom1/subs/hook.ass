@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: CapBox,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H00140C1C,0,0,0,0,100,100,3,0,3,22,0,5,150,150,0,1
+Style: HCap,Inter Display Black,128,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,12,6,5,110,110,0,1
+Style: Cap,Inter Display Black,112,&H00FFFFFF,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,3,0,1,10,5,5,150,150,0,1
+Style: Tag,Inter Display Black,72,&H001C0C14,&H00FFFFFF,&H0047B5FF,&H0047B5FF,0,0,0,0,100,100,4,0,3,16,0,8,0,0,0,1
+Style: Hook,Inter Display Black,100,&H00E6F1F6,&H00FFFFFF,&H00140C1C,&H96000000,0,0,0,0,100,100,2,0,1,12,6,8,80,80,0,1
+Style: Chip,Inter Display Black,82,&H00E6F1F6,&H00FFFFFF,&H001C0A0E,&H00000000,0,0,0,0,100,100,1,0,3,18,0,8,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.19,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}IF{\c&H00FFFFFF&\fscx100\fscy100} YOUR MOM
+Dialogue: 0,0:00:00.19,0:00:00.31,CapBox,,0,0,0,,{\an5\pos(720,2090)}IF {\c&H004DD8FF&\fscx108\fscy108}YOUR{\c&H00FFFFFF&\fscx100\fscy100} MOM
+Dialogue: 0,0:00:00.31,0:00:00.57,CapBox,,0,0,0,,{\an5\pos(720,2090)}IF YOUR {\c&H004DD8FF&\fscx108\fscy108}MOM{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:00.57,0:00:00.85,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}KNOCKS{\c&H00FFFFFF&\fscx100\fscy100} TONIGHT, DO
+Dialogue: 0,0:00:00.85,0:00:01.65,CapBox,,0,0,0,,{\an5\pos(720,2090)}KNOCKS {\c&H004DD8FF&\fscx108\fscy108}TONIGHT,{\c&H00FFFFFF&\fscx100\fscy100} DO
+Dialogue: 0,0:00:01.65,0:00:01.73,CapBox,,0,0,0,,{\an5\pos(720,2090)}KNOCKS TONIGHT, {\c&H004DD8FF&\fscx108\fscy108}DO{\c&H00FFFFFF&\fscx100\fscy100}
+Dialogue: 0,0:00:01.73,0:00:02.01,CapBox,,0,0,0,,{\an5\pos(720,2090)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H004DD8FF&\fscx108\fscy108}NOT{\c&H00FFFFFF&\fscx100\fscy100} LET HER IN.
+Dialogue: 0,0:00:02.01,0:00:02.23,CapBox,,0,0,0,,{\an5\pos(720,2090)}NOT {\c&H004DD8FF&\fscx108\fscy108}LET{\c&H00FFFFFF&\fscx100\fscy100} HER IN.
+Dialogue: 0,0:00:02.23,0:00:02.39,CapBox,,0,0,0,,{\an5\pos(720,2090)}NOT LET {\c&H004DD8FF&\fscx108\fscy108}HER{\c&H00FFFFFF&\fscx100\fscy100} IN.
+Dialogue: 0,0:00:02.39,0:00:03.47,CapBox,,0,0,0,,{\an5\pos(720,2090)}NOT LET HER {\c&H004DD8FF&\fscx108\fscy108}IN.{\c&H00FFFFFF&\fscx100\fscy100}

@@ -1,0 +1,54 @@
+{
+"words": [
+{
+"text": "I",
+"start": 0.0,
+"end": 0.72
+},
+{
+"text": "didn't",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "trust",
+"start": 1.04,
+"end": 1.18
+},
+{
+"text": "the",
+"start": 1.18,
+"end": 1.4
+},
+{
+"text": "elevator,",
+"start": 1.4,
+"end": 1.76
+},
+{
+"text": "so",
+"start": 2.06,
+"end": 2.3
+},
+{
+"text": "I",
+"start": 2.3,
+"end": 2.42
+},
+{
+"text": "took",
+"start": 2.42,
+"end": 2.56
+},
+{
+"text": "the",
+"start": 2.56,
+"end": 2.74
+},
+{
+"text": "stairs.",
+"start": 2.74,
+"end": 3.04
+}
+]
+}

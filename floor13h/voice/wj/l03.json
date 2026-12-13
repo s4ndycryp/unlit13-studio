@@ -1,0 +1,99 @@
+{
+"words": [
+{
+"text": "Above",
+"start": 0.0,
+"end": 0.4
+},
+{
+"text": "twelve,",
+"start": 0.4,
+"end": 0.82
+},
+{
+"text": "there",
+"start": 1.52,
+"end": 1.68
+},
+{
+"text": "should",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "have",
+"start": 1.92,
+"end": 2.06
+},
+{
+"text": "been",
+"start": 2.06,
+"end": 2.22
+},
+{
+"text": "the",
+"start": 2.22,
+"end": 2.38
+},
+{
+"text": "roof.",
+"start": 2.38,
+"end": 2.7
+},
+{
+"text": "Instead,",
+"start": 3.38,
+"end": 3.76
+},
+{
+"text": "there",
+"start": 4.26,
+"end": 4.52
+},
+{
+"text": "was",
+"start": 4.52,
+"end": 4.66
+},
+{
+"text": "a",
+"start": 4.66,
+"end": 4.82
+},
+{
+"text": "door,",
+"start": 4.82,
+"end": 5.1
+},
+{
+"text": "painted",
+"start": 5.84,
+"end": 6.18
+},
+{
+"text": "on",
+"start": 6.18,
+"end": 6.4
+},
+{
+"text": "it,",
+"start": 6.4,
+"end": 6.64
+},
+{
+"text": "in",
+"start": 7.02,
+"end": 7.1
+},
+{
+"text": "red,",
+"start": 7.1,
+"end": 7.36
+},
+{
+"text": "thirteen.",
+"start": 8.12,
+"end": 8.46
+}
+]
+}

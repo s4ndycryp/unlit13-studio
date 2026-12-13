@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Inter Display Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,3,0,1,8,4,2,200,200,620,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.27,0:00:01.75,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}I got back in the elevator.
+Dialogue: 0,0:00:01.80,0:00:03.48,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}That was my first mistake.
+Dialogue: 0,0:00:03.53,0:00:06.37,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}I hit the lobby button so hard it cracked,
+Dialogue: 0,0:00:06.42,0:00:07.90,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}and we started going down.
+Dialogue: 0,0:00:07.95,0:00:10.09,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}But the screen said thirteen.
+Dialogue: 0,0:00:10.14,0:00:11.54,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Then thirteen.
+Dialogue: 0,0:00:11.59,0:00:12.97,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Then... thirteen.
+Dialogue: 0,0:00:13.02,0:00:14.56,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}I pressed every button:
+Dialogue: 0,0:00:14.61,0:00:15.27,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Twelve.
+Dialogue: 0,0:00:15.32,0:00:15.90,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Six.
+Dialogue: 0,0:00:15.95,0:00:16.43,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}One.
+Dialogue: 0,0:00:16.48,0:00:17.46,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Nothing lit up.
+Dialogue: 0,0:00:17.51,0:00:19.10,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Except thirteen.
+Dialogue: 0,0:00:20.27,0:00:20.78,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Ding.
+Dialogue: 0,0:00:21.47,0:00:23.17,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}The doors opened on my lobby,
+Dialogue: 0,0:00:23.22,0:00:24.56,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}but it was daytime,
+Dialogue: 0,0:00:24.61,0:00:26.99,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}and there was a doorman I'd never seen before.
+Dialogue: 0,0:00:27.04,0:00:28.49,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}I asked him what day it was.
+Dialogue: 0,0:00:28.55,0:00:30.70,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}He stared at me for a long time.
+Dialogue: 0,0:00:31.16,0:00:32.18,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}Sir...
+Dialogue: 0,0:00:32.32,0:00:35.95,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004A6BFF\bord5}DOORMAN\N{\fs96\c&H00FFFFFF&\bord8}Nobody's lived in 1212 for three years.
+Dialogue: 0,0:00:36.50,0:00:39.31,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}On the mailboxes, my name was scratched out,
+Dialogue: 0,0:00:39.40,0:00:41.83,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}and painted over it was Mrs. Okafor's.
+Dialogue: 0,0:00:42.20,0:00:45.15,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Behind me, the elevator doors were still open,
+Dialogue: 0,0:00:46.03,0:00:47.00,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}waiting for me.
+Dialogue: 0,0:00:47.18,0:00:49.43,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}The screen above them said thirteen.
+Dialogue: 0,0:00:49.80,0:00:51.21,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}From somewhere inside,
+Dialogue: 0,0:00:51.41,0:00:53.54,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}I heard Mrs. Okafor call my name.
+Dialogue: 0,0:00:54.10,0:00:55.39,Sub,,0,0,0,,{\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}So what do I do?
+Dialogue: 0,0:00:55.44,0:00:55.85,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}A:
+Dialogue: 0,0:00:56.06,0:00:57.96,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}go back up and check my apartment.
+Dialogue: 0,0:00:58.01,0:00:58.65,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Or B:
+Dialogue: 0,0:00:58.70,0:01:00.54,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}ask the doorman what happened to me.
+Dialogue: 0,0:01:00.59,0:01:03.05,Sub,,0,0,0,,{\an8\pos(720,330)\fad(50,60)\fscx92\fscy92\t(0,90,\fscx100\fscy100)}{\fs54\c&H004DD8FF\bord5}NARRATOR\N{\fs96\c&H00FFFFFF&\bord8}Comment A or B for part three.
