@@ -143,14 +143,14 @@ const mmss = (s: number) => { const x = Math.max(0, Math.floor(s)); return `${St
 const PhoneShot: React.FC<{ which: 1 | 2 | 3 | 4 | 9; a: number }> = ({ which, a }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps, P = PHONE_T;
   const ringing = which === 1, bz = ringing ? (Math.floor(t * 2.2) % 2 === 0 ? (f % 2 ? 1 : -1) * 7 : 0) : 0;
-  const sway = Math.sin(t * 1.3) * 6, bob = Math.sin(t * 0.9) * 8, zoomK = 1 + 0.0009 * (f - a), pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 2.2);
+  const sway = Math.sin(t * 1.3) * 6, bob = Math.sin(t * 0.9) * 8, zoomK = 0.8 * (1 + 0.0004 * (f - a)), pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 2.2);
   const talking = P.talk.some(([x, y]) => t >= x && t < y), wave = (i: number) => talking ? 0.25 + 0.75 * Math.abs(Math.sin(t * 17 + i * 1.7) * Math.sin(t * 6.3 + i * 0.9)) : 0.06;
   const factK = popIn(f, P.fact, fps);
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <Img src={staticFile(which === 3 ? "ring1/bg_tent.jpg" : "ring1/bg_room.jpg")} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", filter: "blur(16px) brightness(0.55) saturate(1.1)", transform: `scale(${1.12 + 0.0004 * (f - a)})` }} />
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(120,170,255,${which === 3 ? 0.3 : 0.16}) 15%, rgba(0,0,0,0.75) 100%)` }} />
-      <div style={{ position: "absolute", left: 100, top: 300, width: 880, height: 1520, transform: `translate(${bz + sway}px, ${bob}px) rotate(${-2.5 + sway * 0.08}deg) scale(${zoomK})`, transformOrigin: "50% 20%" }}>
+      <div style={{ position: "absolute", left: 100, top: 300, width: 880, height: 1520, transform: `translate(${bz + sway}px, ${bob}px) rotate(${-2.5 + sway * 0.08}deg) scale(${zoomK})`, transformOrigin: "50% 42%" }}>
         {[0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: -94, top: 880 + i * 140, width: 112, height: 112, borderRadius: 56, background: "#f5c9a0", border: `9px solid ${INKC}`, zIndex: 2 }} />)}
         <div style={{ position: "absolute", inset: 0, borderRadius: 120, background: "#0b0b0e", border: `12px solid ${INKC}`, boxShadow: "0 40px 80px rgba(0,0,0,0.7)" }}>
           <div style={{ position: "absolute", inset: 22, borderRadius: 96, overflow: "hidden", display: "flex", flexDirection: "column", alignItems: "center",

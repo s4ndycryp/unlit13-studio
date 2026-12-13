@@ -302,8 +302,12 @@ const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
   if (punch > rate) for (let i = 0; i < Math.min(x, n); i++) s += (punch - rate) * Math.max(0, Math.min(1, (i + 0.5) / 8, (n - i - 0.5) / 8));
   return Math.exp(-s);
 };
-const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
-  ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
+// breathing room: any camera closer than 2.2 m to its subject is eased back (1.25 m -> 1.87 m), wides untouched
+const breathe = (d: number) => (d < 2.2 ? (2.2 - (2.2 - d) * 0.35) / d : 1);
+const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot => {
+  const d0 = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]), m = k * breathe(d0);
+  return { pos: [look[0] + (pos[0] - look[0]) * m, look[1] + (pos[1] - look[1]) * m, look[2] + (pos[2] - look[2]) * m], look, ...rest };
+};
 const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
 const punchAt = (f: number, f0: number, g = 0.008, n = 22) => (f >= f0 ? pushK(f, f0, 0, g, n) : 1);
@@ -364,9 +368,9 @@ const CAMS: Record<number, Key[]> = {
   // 2 your phone lights up: the room from the foot of the bed, you sit up
   2: [{ f: F(lc(1, 1.25)), s: (f) => dolly(RM(0.55, 1.75, 1.5), RM(-0.35, 0.85, -2.4), pushK(f, F(lc(1, 1.25)), 0.003), { fov: 52, roll: 0.03 }) }],
   // 4 you answer: medium on you in bed, phone at your ear
-  4: [{ f: F(lc(4)), s: (f) => dolly(off(yE(T(f)), [0.7, 0.2, 2.2]), off(yE(T(f)), [0, -0.3, 0]), pushK(f, F(lc(4)), 0.003, 0.009, 12), { fov: 46, roll: -0.03 }) }],
+  4: [{ f: F(lc(4)), s: (f) => dolly(off(yE(T(f)), [0.7, 0.2, 2.2]), off(yE(T(f)), [0, -0.05, 0]), pushK(f, F(lc(4)), 0.003, 0.009, 12), { fov: 46, roll: -0.03 }) }],
   // 6 your voice: close on your face
-  6: [{ f: F(lc(6)), s: (f) => dolly(off(yE(T(f)), [-0.5, 0.12, 1.9]), off(yE(T(f)), [0, -0.22, 0]), pushK(f, F(lc(6)), 0.004), { fov: 40, roll: 0.04 }) }],
+  6: [{ f: F(lc(6)), s: (f) => dolly(off(yE(T(f)), [-0.5, 0.12, 1.9]), off(yE(T(f)), [0, 0.05, 0]), pushK(f, F(lc(6)), 0.004), { fov: 40, roll: 0.04 }) }],
   // 7 you look at the door: over your shoulder, across the room
   7: [{ f: F(lc(7)), s: (f) => dolly(RM(-0.3, 1.4, -1.3), DOORW, pushK(f, F(lc(7)), 0.003), { fov: 46, roll: -0.03 }) }],
   // 8 it's open: the gap, pushing in
@@ -380,9 +384,9 @@ const CAMS: Record<number, Key[]> = {
   // 13 the footsteps stop, the door creaks: from inside the tent toward the door
   13: [{ f: F(lc(12)), s: (f) => dolly(RM(-0.85, 1.25, -1.35), RM(-1.25, 1.1, -3.3), pushK(f, F(lc(12)), 0.003), { fov: 50, roll: -0.04 }) }],
   // 14 from the doorway: you, standing there
-  14: [{ f: F(lc(13)), s: (f) => dolly(off(oE2(T(f)), [0.55, -0.1, 1.9]), off(oE2(T(f)), [0, -0.25, 0]), pushK(f, F(lc(13)), 0.004), { fov: 44, roll: 0.03 }) }],
+  14: [{ f: F(lc(13)), s: (f) => dolly(off(oE2(T(f)), [0.55, -0.1, 1.9]), off(oE2(T(f)), [0, -0.02, 0]), pushK(f, F(lc(13)), 0.004), { fov: 44, roll: 0.03 }) }],
   // 15 "who are you talking to?": close, it grins with your face
-  15: [{ f: F(lc(14)), s: (f) => dolly(off(oE2(T(f)), [0.3, -0.04, 1.25]), off(oE2(T(f)), [0, -0.12, 0]), pushK(f, F(lc(14)), 0.006) * punchAt(f, F(lc(14)), 0.01, 14), { fov: 40, roll: -0.04 }) }],
+  15: [{ f: F(lc(14)), s: (f) => dolly(off(oE2(T(f)), [0.3, -0.04, 1.25]), off(oE2(T(f)), [0, -0.02, 0]), pushK(f, F(lc(14)), 0.006) * punchAt(f, F(lc(14)), 0.01, 14), { fov: 40, roll: -0.04 }) }],
   // 16 the phone whispers: back under the covers, eyes wide
   16: [{ f: F(lc(15)), s: (f) => dolly(off(yE(T(f)), [-0.15, 0.3, 2.1]), off(yE(T(f)), [0, 0.06, 0]), pushK(f, F(lc(15)), 0.004), { fov: 46, roll: -0.02 }) }],
   // 17 one of you on the phone, one in the doorway: high wide two-shot
@@ -390,7 +394,7 @@ const CAMS: Record<number, Key[]> = {
   // 18 "the voice...": the glow under the covers
   18: [{ f: F(lc(17)), s: (f) => dolly(off(yE(T(f)), [0.45, 0.3, 2.15]), off(yE(T(f)), [0, 0.06, 0]), pushK(f, F(lc(17)), 0.004), { fov: 46, roll: 0.03 }) }],
   // 19 "...or the face?": it, close. It doesn't blink.
-  19: [{ f: F(T_INSIDE), s: (f) => dolly(off(oE2(T(f)), [0.25, -0.02, 1.15]), off(oE2(T(f)), [0, -0.1, 0]), pushK(f, F(T_INSIDE), 0.007), { fov: 40, roll: -0.03 }) }],
+  19: [{ f: F(T_INSIDE), s: (f) => dolly(off(oE2(T(f)), [0.3, 0.02, 1.7]), off(oE2(T(f)), [0, 0.0, 0]), pushK(f, F(T_INSIDE), 0.007), { fov: 44, roll: -0.03 }) }],
   // 20 end card: the wide two-shot
   20: [{ f: F(VEND), s: (f) => dolly(RM(0.6, 1.9, 1.5), RM(-0.45, 0.8, -2.5), pushK(f, F(VEND), 0.002), { fov: 50, roll: 0.03 }) }],
 };
