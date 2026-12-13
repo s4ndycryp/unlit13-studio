@@ -1,26 +1,27 @@
 # unlit13 idea queue. One idea per line, top = next. The daily run takes the first line, makes it, and moves it to DONE.
 # (Send ideas to Claude in chat; it adds them here.)
+# Hooks speak to the viewer (YOU). Every video drops its one real fact mid-story.
 
-The 3AM Call From Your Own Number | HOOK: "Your phone rings at 3AM. The caller ID is YOU." | A: answer it / B: let it ring
-What If the Moon Disappeared Tonight? | HOOK: "At 9:41 PM the Moon just... switched off." | A: stay inside / B: go look at the sky
-The Stairs That Weren't There Yesterday | HOOK: "There's a new staircase in my house. It goes DOWN." | A: go down / B: brick it up
-What If You Fell Into a Black Hole? | HOOK: "You have 0.2 seconds left. Here's what you'd see." | A: fall feet first / B: head first
-The Babysitter Rule: Never Look in the Mirror After Midnight | HOOK: "Rule 1: don't look at the mirror. Rule 2: if it looks first, run." | A: cover the mirror / B: smash it
-What If the Sun Went Out for 8 Minutes? | HOOK: "You wouldn't even know yet. Light takes 8 minutes." | A: hide underground / B: drive to the coast
-The Smiling Neighbour Who Never Blinks | HOOK: "He's been smiling at my window for 6 hours." | A: call police / B: close the curtains
-What If Everyone Vanished Except You? | HOOK: "I woke up. 8 billion people were gone." | A: search the city / B: follow the one light still on
-The Last Train Has One Extra Stop | HOOK: "The board said 13 stops. The train stopped at 14." | A: get off / B: stay on
-What If Earth Stopped Spinning for One Second? | HOOK: "Everything not bolted down is now flying at 1,000 mph." | A: hold on / B: jump
-The Voicemail From Tomorrow | HOOK: "New voicemail. Sent: tomorrow, 3:14 AM. It's me, screaming." | A: delete it / B: listen to the end
-What If You Could Hear Every Thought Around You? | HOOK: "On day one, I heard what my best friend REALLY thinks." | A: tell them / B: keep the secret
-The Elevator Button You Must Never Press | HOOK: "Floor 0 isn't on the building plans." | A: press it / B: take the stairs
-What If Gravity Flipped for 10 Seconds? | HOOK: "Ten seconds. Then it comes back on." | A: grab the ceiling / B: grab a tree
-Don't Let It In: The Thing Wearing the Delivery Driver | HOOK: "Package for you. Please open the door. Please. Please." | A: sign for it / B: hide
-What If a Second Moon Appeared? | HOOK: "Last night, there were TWO moons. Tonight it's closer." | A: run inland / B: take a photo
-The House Where Every Room Is Your Bedroom | HOOK: "I opened my bedroom door. My bedroom was behind it." | A: keep opening doors / B: climb out the window
-What If You Woke Up 1,000 Years in the Future? | HOOK: "The first thing I saw was my own statue. It was crying." | A: find out why / B: go back to sleep
-The Game Your Shadow Wants to Play | HOOK: "My shadow moved. I didn't." | A: play the game / B: turn on every light
-What If the Oceans Disappeared Overnight? | HOOK: "You wake up. The sea is a 10 km deep canyon." | A: climb down / B: stay on the cliff
+The 3AM Call From Your Own Number | HOOK: "Your phone is ringing. Look at the name. It's YOU." | FACT (say it in the video): Caller ID can be faked in seconds - it's called spoofing. | A/B: answer it / let it ring
+What If the Moon Disappeared Tonight? | HOOK: "Look up tonight. If the Moon is gone, you have 3 minutes to get away from the sea." | FACT (say it in the video): Without the Moon, tides shrink to about a third, and Earth's tilt can wobble over millions of years. | A/B: stay inside / go look
+The Stairs That Weren't There Yesterday | HOOK: "You know every step in your house. So who built the one going DOWN?" | FACT (say it in the video): The Winchester House in California has a staircase that leads straight into the ceiling. | A/B: go down / brick it up
+What If You Fell Into a Black Hole? | HOOK: "You're falling. To you, it takes a second. To everyone watching, you NEVER land." | FACT (say it in the video): To someone outside, you would slow down, turn red and fade at the edge forever. | A/B: feet first / head first
+Never Look in the Mirror After Midnight | HOOK: "Stare at your face in a dark mirror for 10 minutes. It stops being your face." | FACT (say it in the video): The strange-face illusion is real: in dim light, faces in a mirror warp after a few minutes. | A/B: cover it / smash it
+What If the Sun Went Out? | HOOK: "The Sun just died. You won't find out for 8 minutes." | FACT (say it in the video): Sunlight takes about 8 minutes 20 seconds to reach you; Earth would keep orbiting nothing for those 8 minutes too. | A/B: hide underground / drive to the coast
+The Neighbour Who Never Blinks | HOOK: "You blink 15 times a minute. The man at your window hasn't blinked in 6 hours." | FACT (say it in the video): People blink about 15-20 times a minute. | A/B: call police / close the curtains
+What If Everyone Vanished Except You? | HOOK: "You wake up. Every person on Earth is gone. Except the one who just texted you." | FACT (say it in the video): Without people running power stations, most lights on Earth would go dark within a day or two. | A/B: search the city / answer the text
+The Last Train Has One Extra Stop | HOOK: "You've taken this train 1,000 times. Tonight it stops at a station that closed in 1934." | FACT (say it in the video): The London Underground has about 40 abandoned 'ghost stations'. | A/B: get off / stay on
+What If Earth Stopped Spinning for One Second? | HOOK: "Right now you are moving at 1,000 mph. If Earth stopped, you wouldn't." | FACT (say it in the video): The ground at the equator moves at about 1,670 km/h (1,040 mph). | A/B: hold on / jump
+The Voicemail From Tomorrow | HOOK: "You have one new voicemail. Sent: tomorrow. It's your voice, screaming." | FACT (say it in the video): Your recorded voice sounds strange because you normally hear yourself through your skull bones. | A/B: delete it / listen to the end
+What If You Could Hear Every Thought? | HOOK: "Imagine hearing what your best friend thinks about you. Every. Single. Word." | FACT (say it in the video): One 2020 study estimated people have about 6,000 separate thoughts a day. | A/B: tell them / keep the secret
+The Elevator Button You Must Never Press | HOOK: "Your building has no floor 0. So why is there a button for it?" | FACT (say it in the video): Many buildings skip floor 13, and in parts of Asia floor 4 is skipped too. | A/B: press it / take the stairs
+What If Gravity Flipped for 10 Seconds? | HOOK: "If gravity flips, in 10 seconds you're higher than the Eiffel Tower." | FACT (say it in the video): Falling for 10 seconds covers about 490 m; the Eiffel Tower is 330 m. | A/B: grab the ceiling / grab a tree
+The Thing Wearing the Delivery Driver | HOOK: "You didn't order anything. It knows your name anyway." | FACT (say it in the video): The mimic octopus can copy a lionfish, a sea snake and a flatfish. | A/B: sign for it / hide
+What If a Second Moon Appeared? | HOOK: "Look up. Count the moons. If it's two, it's already too late." | FACT (say it in the video): Earth sometimes catches mini-moons: asteroid 2024 PT5 orbited with us for about two months in 2024. | A/B: run inland / take a photo
+Every Room Is Your Bedroom | HOOK: "You open your bedroom door and step out. Into your bedroom." | FACT (say it in the video): 'False awakening' is real: dreaming that you've woken up, sometimes many times in a row. | A/B: keep opening doors / climb out the window
+What If You Woke Up 1,000 Years Later? | HOOK: "You open your eyes in the year 3026. And there's a statue of YOU." | FACT (say it in the video): Astronauts come home from the ISS a few milliseconds younger, because of time dilation. | A/B: find out why / go back to sleep
+The Game Your Shadow Wants to Play | HOOK: "Your shadow just waved. You didn't." | FACT (say it in the video): About 1 in 13 people have sleep paralysis, and many see a dark 'shadow person'. | A/B: play the game / turn on every light
+What If the Oceans Disappeared Overnight? | HOOK: "You wake up and the sea is gone. Your beach is now a cliff 4 km high." | FACT (say it in the video): The average ocean is about 3.7 km deep; the deepest point is nearly 11 km. | A/B: climb down / stay on the cliff
 
 ## DONE
 2026-12-13 Don't Open the Door (mimic mom + emergency alert) -> YouTube _A-ATdHNLd4
