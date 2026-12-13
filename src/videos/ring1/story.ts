@@ -3,7 +3,7 @@
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1793; // ring1: VEND + 4.4 s
+export const TOTAL = 1834; // ring1: VEND + 4.4 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -158,9 +158,9 @@ export const p14 = (t: number) => (t < K14 ? 0 : t < K14 + 0.3 ? (Math.floor((t 
 // ======== DON'T OPEN THE DOOR. Segment starts (s): mom1/voice/starts.json ========
 // 1 alert  2 "emergency alert"  3 laughed  4 knocked  5 DOOR "sweetie"  6 her voice  7 peephole  8 too much smile  9 text
 // 10 stopped  11 DOOR "who are you texting"  12 bedroom door  13 mom stood  14 REAL "I heard it too"  15 voice outside  16 DOOR "not me"  17 two moms  18 which one
-export const LS = [0.25, 2.777, 6.478, 11.552, 14.329, 15.829, 18.76, 22.289, 25.89, 29.834, 33.696, 36.947, 39.682, 42.389, 44.251, 48.023, 51.45];
-export const VEND = 55.361;
-export const T_INSIDE = 54.26; // "...or the face?"
+export const LS = [0.25, 2.777, 6.478, 11.552, 14.329, 15.829, 18.76, 22.289, 25.998, 29.942, 33.805, 37.055, 39.79, 42.497, 44.359, 48.131, 53.076];
+export const VEND = 56.739;
+export const T_INSIDE = 55.56; // "...or the old man?"
 const lc = (i: number, d = 0) => LS[i - 1] + d;
 export const FLAT: V3 = [800, 0, 0];
 const FL = (x: number, y: number, z: number): V3 => [FLAT[0] + x, FLAT[1] + y, FLAT[2] + z];
