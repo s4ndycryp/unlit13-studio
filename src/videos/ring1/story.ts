@@ -231,10 +231,12 @@ export const roomDoor = (t: number) => (t < lc(5) ? 0 : t < lc(12, 0.2) ? -0.9 :
 /** the other you: comes up the stairs one step per footstep, then stands in the doorway */
 export const STEPS: number[] = []; for (let i = 0; i < 6; i++) STEPS.push(lc(9, 0.15 + i * 0.62));
 export const otherPos = (t: number): V3 => {
+  if (t >= FLASH1 && t < FLASH1 + 0.2) return RM(-1.15, 0, -2.55);
   if (t < lc(12, 0.6)) { let n = 0; for (const x of STEPS) if (t >= x) n++; return RM(-1.25, -1.33 + 0.19 * Math.min(n, 6) + (t >= lc(11) ? 0.19 : 0), -5.25 + 0.22 * Math.min(n, 6) + (t >= lc(11) ? 0.22 : 0)); }
   return lerp3(RM(-1.25, 0, -3.9), RM(-1.25, 0, -3.3), smooth((t - lc(12, 0.6)) / 1.6));
 };
-export const otherShown = (t: number) => t >= lc(8, 1.0);
+export const FLASH1 = lc(1, 2.3); // 6 frames: it is already standing in the corner of your room
+export const otherShown = (t: number) => t >= lc(8, 1.0) || (t >= FLASH1 && t < FLASH1 + 0.2);
 export const otherWalking = (t: number) => t > lc(12, 0.6) && t < lc(12, 2.2);
 export const otherExpr = (_t: number): Expr2 => "voidgrin"; // always that grin: your face, stretched too wide
 export const clockStr = (t: number) => (t < lc(12) ? "3:00" : "3:01");
@@ -354,7 +356,7 @@ const BEDD: V3 = FL(0, 1.05, -5.55), FRONT: V3 = FL(0, 1.05, 0.02), PEEPH: V3 = 
 const peep = (f: number, f0: number, rate: number, look: V3 = FL(0.02, 1.38, 1.5)): Shot => zoom(FL(0, 1.58, 0.14), look, 92, pushK(f, f0, rate), { roll: 0 });
 export let WIN3: V3 = [0, 0, 0]; export const setWin3 = (_z: number) => {};
 const KEYH: V3 = PEEPH, GAP: V3 = FL(0.0, 0.08, 0.03); void GAP; void KEYH;
-const yE = (t: number): V3 => eyeOf(youPos(t), 1.0), oE2 = (t: number): V3 => eyeOf(otherPos(t), 1.34);
+const yE = (t: number): V3 => eyeOf(youPos(t), 1.0), oE2 = (t: number): V3 => eyeOf(otherPos(t), 1.43);
 const CLK: V3 = RM(1.22, 0.615, -2.66), DOORW: V3 = RM(-1.25, 1.0, -3.0), BED: V3 = RM(0.15, 0.9, -2.2);
 const CAMS: Record<number, Key[]> = {
   // 1 THREE A.M.: tight on the red clock, pushing in

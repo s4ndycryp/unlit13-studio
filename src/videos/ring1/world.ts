@@ -633,7 +633,7 @@ const SAM: Outfit = { jacket: "#7a5aa8", pants: "#323850", boots: "#2a2228", hat
 const THING: Outfit = { hood: "#34343c", jacket: "#26262e", pants: "#1e1e24", boots: "#141418", skin: "#b7b9ae", build: "kid" };
 const MUM: Outfit = { long: true, jacket: "#b8566a", pants: "#2f3446", boots: "#3a2a26", hat: "hair", hair: "#5a3626", skin: "#f2c6a2", dress: "#3f4f74", build: "adult" };
 const MUMR: Outfit = { long: true, jacket: "#8f86a8", pants: "#5c5470", boots: "#d8cfc4", hat: "hair", hair: "#5a3626", skin: "#f2c6a2", dress: "#9a90b4", build: "adult" }; // same hair, a dressing gown
-const CAST: Record<Who, [Outfit, number]> = { mumr: [MUMR, 33], kidn: [KIDN, 3], maya: [MAYA, 41], leo: [LEO, 43], jay: [JAY, 45], sam: [SAM, 47], thing: [THING, 49], mum: [{ ...KIDN, skin: "#c4c6b8" }, 3], narr: [NARR, 3], doorman: [DOORMAN_O, 3], doormanOld: [DOORMAN_OLD, 3], okafor: [OKAFOR, 6], ped1: [PED1, 11], ped2: [PED2, 14], ped3: [PED3, 17],
+const CAST: Record<Who, [Outfit, number]> = { mumr: [MUMR, 33], kidn: [KIDN, 3], maya: [MAYA, 41], leo: [LEO, 43], jay: [JAY, 45], sam: [SAM, 47], thing: [THING, 49], mum: [{ ...KIDN, skin: "#4b4f60", hood: "#5a5852", jacket: "#15403b", pants: "#11131f", boots: "#33322f", hair: "#0b0909" }, 3], narr: [NARR, 3], doorman: [DOORMAN_O, 3], doormanOld: [DOORMAN_OLD, 3], okafor: [OKAFOR, 6], ped1: [PED1, 11], ped2: [PED2, 14], ped3: [PED3, 17],
   okaReal: [OKA_REAL, 21], miss1: [MISS1, 23], miss2: [MISS2, 26], miss3: [MISS3, 29] };
 /** who sits in which floor-13 room (side:n) */
 export const ROOMS: Record<string, Who> = { "-1:0": "miss1", "1:0": "ped3", "-1:1": "miss2", "1:1": "ped1", "-1:2": "miss3", "1:2": "ped2", "-1:3": "ped1", "1:3": "miss1" };
@@ -1328,7 +1328,7 @@ export class World {
   private stageRoom(t: number): Stand[] {
     const st: Stand[] = [];
     st.push({ who: "kidn", pos: youPos(t), fo: { mode: "stand", expr: youExpr(t) as Expr, look: 0, ...(youPhone(t) ? { prop: ["phone", 0, 0] } : {}) } });
-    if (otherShown(t)) st.push({ who: "mum", pos: otherPos(t), scale: 1.22, fo: { mode: otherWalking(t) ? "stroll" : "stand", phase: strideLock(otherPos, 0, t, 0.5), expr: otherExpr(t) as Expr, blink: false, headTilt: 14 + 8 * Math.min(1, Math.max(0, t - LS[12]) / 6) } });
+    if (otherShown(t)) st.push({ who: "mum", pos: otherPos(t), scale: 1.3, fo: { mode: otherWalking(t) ? "stroll" : "stand", phase: strideLock(otherPos, 0, t, 0.5), expr: otherExpr(t) as Expr, blink: false, headTilt: 14 + 8 * Math.min(1, Math.max(0, t - LS[12]) / 6) } });
     return st;
   }
   private stageCall(id: number, t: number): Stand[] {
