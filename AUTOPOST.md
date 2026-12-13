@@ -34,3 +34,11 @@ Keep captions at y 1180 (1080 scale) or higher: lower sits in TikTok/Shorts' but
 BUFFER (2026-12-13): finished, unposted videos wait in BUFFER.txt (one line: date to post | mp4 | POSTING file).
 Daily run: if BUFFER.txt has a line for today, post that one (YouTube private + publish_at 18:30, TikTok pack to the user)
 and make nothing new. If the buffer has fewer than 2 videos after that, make the next idea and add it to the buffer.
+
+## TikTok via Zernio (2026-12-13, replaces posting TikTok by hand)
+Free plan (2 accounts: TikTok @unlit13 + YouTube @unlit13-stories). Key is a network secret on zernio.com (proxy adds it; never put it in files).
+- Accounts: GET https://zernio.com/api/v1/accounts. TikTok accountId 6b1f224b3328a9865e342c6f, YouTube 6b1f2281d832c4ceeff53e1e.
+- Upload: POST /api/v1/media/presign {"filename","contentType":"video/mp4"} -> PUT the file to uploadUrl -> use publicUrl.
+- Post: POST /api/v1/posts {content, platforms:[{platform:"tiktok",accountId}], mediaItems:[{type:"video",url}], scheduledFor (UTC ISO), tiktokSettings:{privacy_level:"PUBLIC_TO_EVERYONE", allow_comment/duet/stitch:true, commercial_content_type:"none", content_preview_confirmed:true, express_consent_given:true, media_type:"video", auto_add_music:false, video_made_with_ai:false}}.
+- YouTube still goes through Windsor (1/day). Zernio can also post YouTube (title <=100, visibility public) if Windsor fails.
+- Scheduled: The 3AM Call TikTok, post 6b1f2615e35550792cd63126, 2026-12-14 18:30 UK.
