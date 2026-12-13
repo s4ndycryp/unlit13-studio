@@ -209,8 +209,8 @@ const Choice: React.FC = () => {
   };
   return (
     <AbsoluteFill>
-      {chip(CHOICE_A - 0.05, "A", "TRUST THE PHONE", "#9be15d", 1180)}
-      {chip(CHOICE_B - 0.05, "B", "TRUST THE OLD MAN", "#ff5a4e", 1440)}
+      {/* A/B chips now come from the HyperFrames overlay (scripts/hf_overlay.py) */}
+      {false && chip(CHOICE_A - 0.05, "A", "", "#9be15d", 1180)}
     </AbsoluteFill>
   );
 };

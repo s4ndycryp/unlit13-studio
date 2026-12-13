@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1440, height=2560" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --red:#ff1f3d; --green:#38e07b; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:1440px; height:2560px; overflow:hidden; background:transparent; }
+#root { position:relative; width:1440px; height:2560px; overflow:hidden; font-family:"Montserrat","Inter",sans-serif; }
+#ui { position:absolute; left:0; top:0; width:1080px; height:1920px; zoom:1.3333333; }
+.cap { position:absolute; left:0; width:100%; top:1080px; display:flex; justify-content:center; gap:14px; padding:0 130px; flex-wrap:wrap; z-index:10; }
+.cap.up { top:1120px; } .cap.up .w b { font-size:64px; }
+.w { position:relative; display:inline-block; padding:8px 16px 10px; }
+.w i { position:absolute; inset:0; background:linear-gradient(135deg,#ff1f3d,#c4102b); border-radius:12px; transform:scaleX(0); transform-origin:left center; box-shadow:0 0 30px #ff1f3d88; }
+.w b { position:relative; font-weight:900; font-size:92px; color:#fff; line-height:1; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-shadow:0 5px 0 #000, 0 0 18px #000; }
+.emb { position:absolute; top:150px; left:0; width:100%; text-align:center; z-index:12; }
+.emb > div { position:relative; font-weight:900; font-size:100px; line-height:.95; color:#fff; -webkit-text-stroke:4px #000; paint-order:stroke fill; }
+.emb .r, .emb .c { position:absolute; inset:0; mix-blend-mode:screen; -webkit-text-stroke:0; } .emb .r { color:#ff1f3d; } .emb .c { color:#20e6ff; }
+#end { position:absolute; inset:0; z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:410px; gap:20px; }
+#end .q { font-weight:900; font-size:64px; color:#fff; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-align:center; line-height:1; }
+.opt { display:flex; align-items:center; gap:26px; width:760px; padding:22px 30px; border-radius:30px; background:rgba(10,6,18,.88); border:6px solid; font-weight:900; font-size:58px; color:#fff; }
+.opt span { display:flex; align-items:center; justify-content:center; width:96px; height:96px; border-radius:50%; font-size:60px; color:#0b0712; flex:none; }
+#oa { border-color:var(--green); box-shadow:0 0 50px #38e07b66; } #oa span { background:var(--green); }
+#ob { border-color:var(--red); box-shadow:0 0 50px #ff1f3d66; } #ob span { background:var(--red); }
+#bar { width:760px; height:14px; border-radius:7px; background:#ffffff22; overflow:hidden; } #bar i { display:block; height:100%; width:100%; background:#fff; transform-origin:left center; }
+#cta { font-weight:900; font-size:46px; color:#ffd23f; letter-spacing:.08em; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.900" data-width="1440" data-height="2560"><div id="ui">
+<div class="clip cap" id="g0" data-start="0.000" data-duration="0.790" data-track-index="3"><span class="w" id="w0_0"><i></i><b>YOUR</b></span><span class="w" id="w0_1"><i></i><b>PHONE</b></span><span class="w" id="w0_2"><i></i><b>IS</b></span></div><div class="clip cap" id="g1" data-start="0.790" data-duration="0.800" data-track-index="3"><span class="w" id="w1_0"><i></i><b>RINGING.</b></span></div><div class="clip cap" id="g2" data-start="1.590" data-duration="0.420" data-track-index="3"><span class="w" id="w2_0"><i></i><b>LOOK</b></span><span class="w" id="w2_1"><i></i><b>AT</b></span><span class="w" id="w2_2"><i></i><b>THE</b></span></div><div class="clip cap" id="g3" data-start="2.010" data-duration="0.680" data-track-index="3"><span class="w" id="w3_0"><i></i><b>NAME.</b></span></div><div class="clip cap" id="g4" data-start="2.690" data-duration="1.210" data-track-index="3"><span class="w" id="w4_0"><i></i><b>IT&#x27;S</b></span><span class="w" id="w4_1"><i></i><b>YOU.</b></span></div>
+
+
+</div></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#w0_0 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},0.000);tl.fromTo("#w0_0",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},0.000);tl.to("#w0_0",{scale:1,duration:0.12},0.100);tl.to("#w0_0 i",{scaleX:0,transformOrigin:"right center",duration:0.1},0.250);tl.fromTo("#w0_1 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},0.250);tl.fromTo("#w0_1",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},0.250);tl.to("#w0_1",{scale:1,duration:0.12},0.350);tl.to("#w0_1 i",{scaleX:0,transformOrigin:"right center",duration:0.1},0.590);tl.fromTo("#w0_2 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},0.590);tl.fromTo("#w0_2",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},0.590);tl.to("#w0_2",{scale:1,duration:0.12},0.690);tl.fromTo("#w1_0 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},0.790);tl.fromTo("#w1_0",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},0.790);tl.to("#w1_0",{scale:1,duration:0.12},0.890);tl.fromTo("#w2_0 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},1.590);tl.fromTo("#w2_0",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},1.590);tl.to("#w2_0",{scale:1,duration:0.12},1.690);tl.to("#w2_0 i",{scaleX:0,transformOrigin:"right center",duration:0.1},1.730);tl.fromTo("#w2_1 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},1.730);tl.fromTo("#w2_1",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},1.730);tl.to("#w2_1",{scale:1,duration:0.12},1.830);tl.to("#w2_1 i",{scaleX:0,transformOrigin:"right center",duration:0.1},1.870);tl.fromTo("#w2_2 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},1.870);tl.fromTo("#w2_2",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},1.870);tl.to("#w2_2",{scale:1,duration:0.12},1.970);tl.fromTo("#w3_0 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},2.010);tl.fromTo("#w3_0",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},2.010);tl.to("#w3_0",{scale:1,duration:0.12},2.110);tl.fromTo("#w4_0 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},2.690);tl.fromTo("#w4_0",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},2.690);tl.to("#w4_0",{scale:1,duration:0.12},2.790);tl.to("#w4_0 i",{scaleX:0,transformOrigin:"right center",duration:0.1},2.890);tl.fromTo("#w4_1 i",{scaleX:0},{scaleX:1,duration:0.12,ease:"power3.out"},2.890);tl.fromTo("#w4_1",{scale:0.86},{scale:1.08,duration:0.1,ease:"back.out(2)"},2.890);tl.to("#w4_1",{scale:1,duration:0.12},2.990);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script></body></html>

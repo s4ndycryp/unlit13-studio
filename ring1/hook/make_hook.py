@@ -68,5 +68,5 @@ for c0, c1 in chunks:
         lines.append(f"Dialogue: 0,{ts(a)},{ts(b)},CapBox,,0,0,0,,{{\\an5\\pos(720,2090){pop}}}{txt}")
 pp = "\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)"
 open("ring1/subs/hook.ass", "w").write(HDR + EV + "\n".join(lines) + "\n")
-json.dump({"SEGS": SEGS, "L": L, "NT": NT}, open("out/ring1/hook.json", "w"))
+json.dump({"SEGS": SEGS, "L": L, "NT": NT, "W": [[x["text"], x["a"]] for x in words]}, open("out/ring1/hook.json", "w"))
 print("hook", SEGS, round(L, 3), [(w, round(a, 2)) for w, a in W])
