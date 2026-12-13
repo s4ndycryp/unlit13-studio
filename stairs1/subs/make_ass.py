@@ -30,7 +30,7 @@ if __name__ == "__main__":
     VEND = ST["dur"]; END = ST["total_frames"] / 30
     def find(txt, line):
         return next(w for w in W if w["line"] == line and w["text"].strip('".,') == txt)
-    EMB = [("you.", 1, "YOU."), ("open.", 6, "IT'S OPEN"), ("to?", 13, "WHO?")]
+    EMB = []  # stairs: embeds come from the HyperFrames overlay (hf.json)
     EMBED = {}; DROP = set()
     for key, line, show in EMB:
         w = next(w for w in W if w["line"] == line and w["text"].strip('"') == key)
