@@ -6,7 +6,7 @@ a = np.frombuffer(raw, np.float32)
 m = WhisperModel("small.en", device="cpu", compute_type="int8")
 segs, _ = m.transcribe(a, word_timestamps=True)
 H = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
-NUM = {"20": "twenty", "6": "six", "5": "five", "13": "thirteen", "10": "ten", "11": "eleven", "12": "twelve", "2": "two", "1211": "twelveeleven", "7": "seven", "1212": "twelvetwelve", "14": "fourteen", "am": "am", "a.m.": "am", "id": "id", "i.d.": "id", "a": "a", "9": "nine", "400": "fourhundred", "am": "am"}
+NUM = {"20": "twenty", "6": "six", "5": "five", "13": "thirteen", "3": "three", "10": "ten", "11": "eleven", "12": "twelve", "2": "two", "1211": "twelveeleven", "7": "seven", "1212": "twelvetwelve", "14": "fourteen", "am": "am", "a.m.": "am", "id": "id", "i.d.": "id", "a": "a", "9": "nine", "400": "fourhundred", "am": "am"}
 def norm(t): t = re.sub(r"[^a-z0-9']", "", t.lower()); return NUM.get(t, t)
 LINES = [m[2].replace('"', "") for m in (re.match(r"\s*(\d+)\. (.*)", l) for l in open("../SCRIPT.txt").read().splitlines()) if m]
 S = [(li, t) for li, l in enumerate(LINES) for t in l.split()]

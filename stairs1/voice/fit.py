@@ -35,11 +35,11 @@ PHONE = "highpass=f=380,lowpass=f=3200,acompressor=threshold=-20dB:ratio=6,volum
 DOOR = "asetrate=48000*0.9,aresample=48000,atempo=1.0"   # a little lower and slower: your voice, wrong
 ORDER = [f"l{i:02d}" for i in range(1, 18)]
 GAP = [0, 0.4, 0.55, 0.5, 0.45, 0.4, 0.45, 0.4, 0.5, 0.5, 0.4, 0.55, 0.4, 0.3, 0.55, 0.5, 0.6]
-VOL = {"l05": 0.85, "l08": 0.85, "l11": 0.85, "l14": 0.9}
+VOL = {"l14": 0.95}
 segs, starts, ends, t = [], [], [], 0.25
 for i, k in enumerate(ORDER):
     x = load(f"qw/{k}_{PICK.get(k, '6')}.wav"); x = squeeze(x, 0.45 if k == "l17" else 0.32); x = tempo(x, K)
-    if k in ("l05", "l08", "l11"): x = af(x, PHONE)
+    pass  # stairs: no phone lines
     if k == "l14": x = af(x, DOOR)
     x = x / (np.abs(x).max() + 1e-9)
     t += GAP[i]

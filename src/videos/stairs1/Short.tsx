@@ -234,6 +234,15 @@ const Hook: React.FC = () => {
   );
 };
 
+/** REAL FACT card for the stairs story (no phone screen to carry it) */
+const FactCard: React.FC = () => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps, P = PHONE_T, k = popIn(f, P.fact, fps);
+  if (k <= 0 || t >= P.factEnd) return null;
+  return <div style={{ position: "absolute", left: 70, right: 70, top: 120, transform: `translateY(${(1 - k) * -300}px) rotate(-2deg)`, padding: "26px 36px", borderRadius: 34, background: "#ffd23f", color: "#120b1c", fontFamily: "'Arial Black', Arial, sans-serif", boxShadow: "0 20px 50px rgba(0,0,0,0.6)" }}>
+    <div style={{ fontSize: 44, fontWeight: 900, letterSpacing: 3 }}>REAL FACT</div>
+    <div style={{ fontSize: 54, fontWeight: 900, lineHeight: 1.08 }}>The Winchester House in California has a staircase that leads straight into the ceiling.</div>
+  </div>;
+};
 export const StairsShort: React.FC = () => {
   const f = useCurrentFrame();
   const on = toggles();
@@ -245,6 +254,7 @@ export const StairsShort: React.FC = () => {
       {dip > 0 && <AbsoluteFill style={{ background: "#000", opacity: dip }} />}
       {darkAt(f / FPS) > 0 && <AbsoluteFill style={{ background: "#000", opacity: darkAt(f / FPS) }} />}
       {false && <Hook />}
+      <FactCard />
       {on.card && f >= CHOICE_A * FPS - 2 && f < TEASER * FPS && <Choice />}
     </AbsoluteFill>
   );

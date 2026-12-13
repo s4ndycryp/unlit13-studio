@@ -40,7 +40,10 @@ export const builderFront = (g: CanvasRenderingContext2D, o: BuildOpts) => {
   g.save(); g.translate(cx, 300); g.rotate((tilt * Math.PI) / 180); g.translate(-cx, -300);
   g.fillStyle = "#9a9b92"; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 22, 220); g.lineTo(cx - 26, 312); g.lineTo(cx + 26, 312); g.lineTo(cx + 22, 220); g.closePath(); g.fill(); g.stroke();
   const hx = cx, hy = 165, W = 72, H = 112; // long narrow face
-  g.fillStyle = "#0d0a0c"; g.beginPath(); g.moveTo(hx - W - 22, hy - 40); g.quadraticCurveTo(hx - W - 30, hy + 160, hx - W - 8, hy + 230); g.lineTo(hx + W + 8, hy + 230); g.quadraticCurveTo(hx + W + 30, hy + 160, hx + W + 22, hy - 40); g.closePath(); g.fill(); // hair behind
+  g.fillStyle = "#0d0a0c"; g.beginPath(); g.moveTo(hx, hy - H - 10); // hair behind: rounded crown, lank strands to the chest
+  g.bezierCurveTo(hx + W + 34, hy - H - 6, hx + W + 26, hy + 40, hx + W + 20, hy + 150);
+  for (let i = 0; i <= 8; i++) { const x = hx + W + 20 - i * ((2 * W + 40) / 8); g.lineTo(x + (i % 2 ? 6 : -4), hy + 230 + (i % 2 ? -22 : 10) + (i % 3) * 8); }
+  g.bezierCurveTo(hx - W - 26, hy + 40, hx - W - 34, hy - H - 6, hx, hy - H - 10); g.closePath(); g.fill(); // hair behind
   g.fillStyle = rg(g, hx - 18, hy - 40, 10, 150, [[0, "#d9d8cf"], [0.5, "#aeaea4"], [1, "#6c6c64"]]); g.lineWidth = 6;
   g.beginPath(); g.moveTo(hx, hy - H); g.bezierCurveTo(hx + W + 6, hy - H, hx + W, hy + 20, hx + W - 12, hy + 60); g.bezierCurveTo(hx + W - 26, hy + 110, hx + 26, hy + H + 26, hx, hy + H + 26);
   g.bezierCurveTo(hx - 26, hy + H + 26, hx - W + 26, hy + 110, hx - W + 12, hy + 60); g.bezierCurveTo(hx - W, hy + 20, hx - W - 6, hy - H, hx, hy - H); g.closePath(); g.fill(); g.stroke();

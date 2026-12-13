@@ -3,7 +3,7 @@
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1834; // stairs1: VEND + 4.4 s
+export const TOTAL = 2096; // stairs1: VEND + 4.4 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -158,9 +158,9 @@ export const p14 = (t: number) => (t < K14 ? 0 : t < K14 + 0.3 ? (Math.floor((t 
 // ======== DON'T OPEN THE DOOR. Segment starts (s): mom1/voice/starts.json ========
 // 1 alert  2 "emergency alert"  3 laughed  4 knocked  5 DOOR "sweetie"  6 her voice  7 peephole  8 too much smile  9 text
 // 10 stopped  11 DOOR "who are you texting"  12 bedroom door  13 mom stood  14 REAL "I heard it too"  15 voice outside  16 DOOR "not me"  17 two moms  18 which one
-export const LS = [0.25, 2.777, 6.478, 11.552, 14.329, 15.829, 18.76, 22.289, 25.998, 29.942, 33.805, 37.055, 39.79, 42.497, 44.359, 48.131, 53.076];
-export const VEND = 56.739;
-export const T_INSIDE = 55.56; // "...or the old man?"
+export const LS = [0.25, 3.13, 8.072, 14.011, 16.914, 19.298, 21.649, 25.331, 30.563, 33.911, 39.094, 44.72, 47.134, 49.933, 52.933, 56.856, 62.496];
+export const VEND = 65.456;
+export const T_INSIDE = 63.7; // "...or do you brick them up?"
 const lc = (i: number, d = 0) => LS[i - 1] + d;
 export const FLAT: V3 = [800, 0, 0];
 const FL = (x: number, y: number, z: number): V3 => [FLAT[0] + x, FLAT[1] + y, FLAT[2] + z];
@@ -227,7 +227,7 @@ export const youPos = (t: number): V3 => { if (t < lc(1, 1.3)) return LIE; if (!
 export const youExpr = (t: number): Expr2 => t < lc(2) ? "nervous" : t < lc(4) ? "nervous" : t < lc(7) ? "shock" : "shock";
 export const youPhone = (_t: number) => false;
 /** the door: shut; silently ajar by line 7; creaks wide on line 12 */
-export const roomDoor = (t: number) => (t < lc(5) ? 0 : t < lc(12, 0.2) ? -1.3 : -1.3 - 0.35 * smooth((t - lc(12, 0.2)) / 1.6));
+export const roomDoor = (t: number) => (t < lc(2) ? 0 : t < lc(12, 0.2) ? -1.3 : -1.3 - 0.35 * smooth((t - lc(12, 0.2)) / 1.6));
 /** the other you: comes up the stairs one step per footstep, then stands in the doorway */
 export const STEPS: number[] = []; for (let i = 0; i < 6; i++) STEPS.push(lc(9, 0.15 + i * 0.62));
 export const otherPos = (t: number): V3 => {
@@ -399,9 +399,9 @@ const CAMS: Record<number, Key[]> = {
   20: [{ f: F(VEND), s: (f) => dolly(RM(0.6, 1.9, 1.5), RM(-0.45, 0.8, -2.5), pushK(f, F(VEND), 0.002), { fov: 50, roll: 0.03 }) }],
 };
 // STAIRS extra shots: 3 the door is open, stairs beyond / 5 the whole flat-bedroom, wide / 12 through the gap: it, too tall, on the top step
-CAMS[3] = [{ f: F(lc(2)), s: (f) => dolly(RM(-0.55, 1.35, -1.25), RM(-1.25, 0.6, -3.9), pushK(f, F(lc(2)), 0.004), { fov: 44, roll: 0.03 }) }];
+CAMS[3] = [{ f: F(lc(2)), s: (f) => dolly(RM(-0.3, 1.4, -1.3), RM(-1.25, 0.75, -3.6), pushK(f, F(lc(2)), 0.004), { fov: 46, roll: 0.03 }) }];
 CAMS[5] = [{ f: F(lc(5)), s: (f) => dolly(RM(1.0, 1.8, 1.4), RM(-0.3, 0.8, -2.6), pushK(f, F(lc(5)), 0.002), { fov: 54, roll: -0.03 }) }];
-CAMS[12] = [{ f: F(lc(11)), s: (f) => dolly(RM(-1.05, 1.25, -2.2), off(oE2(T(f)), [0, -0.25, 0]), pushK(f, F(lc(11)), 0.004), { fov: 42, roll: -0.03 }) }];
+CAMS[12] = [{ f: F(lc(11)), s: (f) => dolly(RM(-0.8, 1.15, -0.5), off(oE2(T(f)), [0, -0.7, 0]), pushK(f, F(lc(11)), 0.003), { fov: 56, roll: -0.03 }) }];
 void nE; void cpE; void rE; void BEDD; void FRONT; void peep;
 
 // impact kicks (seconds, gain): the knocks, the smile, the face at the lens, the door, "not me"

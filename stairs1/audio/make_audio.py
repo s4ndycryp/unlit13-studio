@@ -1,4 +1,4 @@
-"""The 3AM Call: synthesized score + foley (numpy only, no samples, NO bells/dings). Times from voice/starts.json."""
+"""Stairs: synthesized score + foley (numpy only, no samples, NO bells/dings). Times from voice/starts.json."""
 import json, wave, sys, os
 import numpy as np
 SR = 48000
@@ -134,10 +134,10 @@ def vibrate(d=0.5, g=0.6):  # phone buzzing on a hand/table
 def tick(g=0.25):
     m = int(0.025 * SR); tt = np.arange(m) / SR; return g * np.sin(2 * np.pi * 1100 * tt) * env_ad(m, 0.0005, 0.004)
 
-RING = ls(1, 1.25); ANSWER = ls(4, 0.4); DOORL = ls(7, 1.7); STEPS = [ls(9, 0.15 + i * 0.62) for i in range(6)]
+RING = ls(1, 1.25); ANSWER = ls(4, 0.4); DOORL = ls(2, 0.2); SCARE = ls(1, 2.3); STEPS = [ls(9, 0.15 + i * 0.62) for i in range(6)]
 CREAK = ls(12, 0.2); WHO = ls(14); FLASH = T_INSIDE
 END = DUR
-HITS = [(0.02, 1.0), (DOORL, 1.2), (WHO, 1.8), (FLASH, 1.3)]
+HITS = [(0.02, 1.0), (SCARE, 1.1), (DOORL, 1.0), (WHO, 1.8), (FLASH, 1.3)]
 json.dump({"ring": RING, "answer": ANSWER, "door": DOORL, "creak": CREAK, "who": WHO, "flash": FLASH, "steps": STEPS}, open(HERE + "/beats.json", "w"))
 # ---------------- score ----------------
 drone = (np.sin(2 * np.pi * 41.2 * t_all) + 0.7 * np.sin(2 * np.pi * 41.45 * t_all) + 0.5 * np.sin(2 * np.pi * 61.7 * t_all + 1) + 0.3 * np.sin(2 * np.pi * 87.3 * t_all))
@@ -163,9 +163,7 @@ for t0, g in HITS: add(hits, t0, boom(g))
 # ---------------- SFX ----------------
 sfx += (0.05 * lp_fast(noise(N), 160) + 0.015 * lp_fast(noise(N), 900)) * np.maximum(sil, 0.2)  # room tone
 sfx += 0.04 * lp_fast(hp_fast(noise(N), 200), 700) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.13 * t_all) ** 2)  # wind
-for x in np.arange(RING, ANSWER - 0.3, 1.4): add(sfx, x, vibrate(0.9, 0.75)); add(sfx, x, lp_fast(vibrate(0.9, 0.5), 300))  # the phone buzzing on the nightstand (no ringtone)
-add(sfx, ANSWER, latch(0.2))
-for k, x in enumerate(np.arange(ANSWER + 0.2, ls(5) - 0.1, 0.75)): add(sfx, x, breath(0.45, 0.3, k % 2 == 0) )  # breathing on the line
+add(hits, RING, thump(0.9, 48, 0.4))  # something heavy, below the floor, wakes you
 add(hits, DOORL, creak(0.9, 230, 1.0))
 for x in STEPS: add(hits, x, step(1.1, 1400)); add(sfx, x + 0.03, squeak(0.12))   # one stair at a time
 add(sfx, ls(10, 0.2), whoosh(0.7, 0.5, 200, 2500))  # covers pulled over
@@ -173,6 +171,9 @@ for k, x in enumerate(np.arange(ls(10, 1.0), ls(11), 0.7)): add(sfx, x, breath(0
 add(hits, CREAK, creak(2.0, 200, 2.2)); add(hits, CREAK + 1.0, creak(0.9, 160, 1.1))
 for x in np.arange(ls(12, 0.7), ls(12, 2.2), 0.5): add(sfx, x, step(0.35, 1300))
 add(hits, WHO, fist(0.6))
+for k in range(3):  # mum snoring in the next room, through the wall
+    x0 = ls(15, 1.0 + k * 1.3); n = int(0.9 * SR); tt = np.arange(n) / SR
+    add(sfx, x0, 0.5 * lp_fast(noise(n), 220) * np.sin(np.pi * tt / 0.9) ** 2 * (1 + 0.6 * np.sin(2 * np.pi * 28 * tt)))
 # ---------------- mix ----------------
 voice = read_wav(f"{HERE}/../voice/voice.wav")
 if len(voice) < N: voice = np.pad(voice, (0, N - len(voice)))
