@@ -30,3 +30,7 @@ Keep captions at y 1180 (1080 scale) or higher: lower sits in TikTok/Shorts' but
 - Overlay styles: reelstyles-free kits are available for HyperFrames looks; keep the red-sweep captions unless the user asks.
 - TikTok posting: rizamo / kreatix are installed but need the user's sign-in and may be paid; do not use until the user approves.
 - grill-me: only when the user asks to stress-test a plan.
+
+BUFFER (2026-12-13): finished, unposted videos wait in BUFFER.txt (one line: date to post | mp4 | POSTING file).
+Daily run: if BUFFER.txt has a line for today, post that one (YouTube private + publish_at 18:30, TikTok pack to the user)
+and make nothing new. If the buffer has fewer than 2 videos after that, make the next idea and add it to the buffer.
