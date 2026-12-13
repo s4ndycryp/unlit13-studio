@@ -4,3 +4,7 @@ out/
 *.wav
 !floor13i/voice/c2.wav
 *.raw
+hf3am/node_modules/
+hf3am/.hyperframes/
+hf3am/assets/*.mp4
+hf3am/assets/*.wav
