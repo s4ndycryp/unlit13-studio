@@ -10,3 +10,6 @@ Rules: over 60 s, no bells, no Part N banner, word-by-word captions, end card <=
 If anything fails (render crash, upload refused), don't post a broken video: tell the user what failed.
 Skip rule: if IDEAS.txt DONE already has a line dated today (a video made early and already scheduled for today), make nothing new; just check that day's posts went out.
 Reuse: engines live in src/videos/<name>/ (ring1 = detailed night bedroom + landing + phone call screens; mom1 = flat + peephole; hide3 = old house).
+
+2026-12-13 18:30: TikTok refused raw.githubusercontent.com URLs (not a verified domain) for both the 3AM Call and Don't Open the Door,
+and Windsor's free plan allows 1 YouTube upload a day (resets midnight Pacific = 08:00 UK). The user posts TikTok by hand from the sent files.
