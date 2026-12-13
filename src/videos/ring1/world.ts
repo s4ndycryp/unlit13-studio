@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { ctex, rng } from "./paint";
 import { TONE, CHAR, twoTone, untone } from "./shade";
 import { NOINK } from "./ink";
+import { oldFront } from "./oldman";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 import { Pen, bodyFront, bodySide, fxContact, Outfit, Expr, FrontOpts, SideOpts, INK } from "./toon";
 import { LIGHTS, LightName } from "./lights";
@@ -633,7 +634,7 @@ const SAM: Outfit = { jacket: "#7a5aa8", pants: "#323850", boots: "#2a2228", hat
 const THING: Outfit = { hood: "#34343c", jacket: "#26262e", pants: "#1e1e24", boots: "#141418", skin: "#b7b9ae", build: "kid" };
 const MUM: Outfit = { long: true, jacket: "#b8566a", pants: "#2f3446", boots: "#3a2a26", hat: "hair", hair: "#5a3626", skin: "#f2c6a2", dress: "#3f4f74", build: "adult" };
 const MUMR: Outfit = { long: true, jacket: "#8f86a8", pants: "#5c5470", boots: "#d8cfc4", hat: "hair", hair: "#5a3626", skin: "#f2c6a2", dress: "#9a90b4", build: "adult" }; // same hair, a dressing gown
-const CAST: Record<Who, [Outfit, number]> = { mumr: [MUMR, 33], kidn: [KIDN, 3], maya: [MAYA, 41], leo: [LEO, 43], jay: [JAY, 45], sam: [SAM, 47], thing: [THING, 49], mum: [{ ...KIDN, skin: "#4b4f60", hood: "#5a5852", jacket: "#15403b", pants: "#11131f", boots: "#33322f", hair: "#0b0909" }, 3], narr: [NARR, 3], doorman: [DOORMAN_O, 3], doormanOld: [DOORMAN_OLD, 3], okafor: [OKAFOR, 6], ped1: [PED1, 11], ped2: [PED2, 14], ped3: [PED3, 17],
+const CAST: Record<Who, [Outfit, number]> = { mumr: [MUMR, 33], kidn: [KIDN, 3], maya: [MAYA, 41], leo: [LEO, 43], jay: [JAY, 45], sam: [SAM, 47], thing: [THING, 49], mum: [{ jacket: "#3a3028", pants: "#1e1c22", boots: "#2a2420", hat: null, moustache: "#9c9a92", skin: "#8e9284", dress: "#2e2a2c", build: "adult", wrinkles: true }, 27], narr: [NARR, 3], doorman: [DOORMAN_O, 3], doormanOld: [DOORMAN_OLD, 3], okafor: [OKAFOR, 6], ped1: [PED1, 11], ped2: [PED2, 14], ped3: [PED3, 17],
   okaReal: [OKA_REAL, 21], miss1: [MISS1, 23], miss2: [MISS2, 26], miss3: [MISS3, 29] };
 /** who sits in which floor-13 room (side:n) */
 export const ROOMS: Record<string, Who> = { "-1:0": "miss1", "1:0": "ped3", "-1:1": "miss2", "1:1": "ped1", "-1:2": "miss3", "1:2": "ped2", "-1:3": "ped1", "1:3": "miss1" };
@@ -1328,7 +1329,7 @@ export class World {
   private stageRoom(t: number): Stand[] {
     const st: Stand[] = [];
     st.push({ who: "kidn", pos: youPos(t), fo: { mode: "stand", expr: youExpr(t) as Expr, look: 0, ...(youPhone(t) ? { prop: ["phone", 0, 0] } : {}) } });
-    if (otherShown(t)) st.push({ who: "mum", pos: otherPos(t), scale: 1.3, fo: { mode: otherWalking(t) ? "stroll" : "stand", phase: strideLock(otherPos, 0, t, 0.5), expr: otherExpr(t) as Expr, blink: false, headTilt: 14 + 8 * Math.min(1, Math.max(0, t - LS[12]) / 6) } });
+    if (otherShown(t)) st.push({ who: "mum", pos: otherPos(t), scale: 1.0, fo: { mode: otherWalking(t) ? "stroll" : "stand", phase: strideLock(otherPos, 0, t, 0.5), expr: otherExpr(t) as Expr, blink: false, headTilt: 10 + 8 * Math.min(1, Math.max(0, t - LS[12]) / 6) } });
     return st;
   }
   private stageCall(id: number, t: number): Stand[] {
@@ -1499,7 +1500,8 @@ export class World {
         key = `S|${p.who}|${fkey(so)}`; draw = (pn) => bodySide(pn, o2, so);
       } else {
         const fo: FrontOpts = { ...p.fo, light, seed, blink };
-        if (p.who === "thing") { // the villain is a realistic painted figure, not a cartoon card
+        if (p.who === "mum") { const tl = Math.round(fo.headTilt ?? 0), tk = fo.expr === "talk"; key = `O|${tl}|${tk}`; draw = (pn) => oldFront(pn.g, { tilt: tl, talk: tk }); }
+        else if (p.who === "thing") { // the villain is a realistic painted figure, not a cartoon card
           const ce: CreepExpr = fo.expr === "voidgrin" ? "grin" : fo.expr === "void" ? "smile" : "stare", tl = Math.round((fo.headTilt ?? 0) * 0.6 * 50) / 50;
           key = `C|${ce}|${tl}`; draw = (pn) => creepFront(pn.g, { expr: ce, tilt: tl, seed: 3 });
         } else { key = `F|${p.who}|${fkey(fo)}`; draw = (pn) => bodyFront(pn, o2, fo); }

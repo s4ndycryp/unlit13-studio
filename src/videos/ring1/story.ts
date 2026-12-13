@@ -3,7 +3,7 @@
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1936; // ring1: VEND + 4.4 s
+export const TOTAL = 1793; // ring1: VEND + 4.4 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -158,9 +158,9 @@ export const p14 = (t: number) => (t < K14 ? 0 : t < K14 + 0.3 ? (Math.floor((t 
 // ======== DON'T OPEN THE DOOR. Segment starts (s): mom1/voice/starts.json ========
 // 1 alert  2 "emergency alert"  3 laughed  4 knocked  5 DOOR "sweetie"  6 her voice  7 peephole  8 too much smile  9 text
 // 10 stopped  11 DOOR "who are you texting"  12 bedroom door  13 mom stood  14 REAL "I heard it too"  15 voice outside  16 DOOR "not me"  17 two moms  18 which one
-export const LS = [0.25, 3.3, 7.15, 12.0, 15.25, 17.3, 20.15, 24.2, 28.25, 31.3, 35.95, 39.8, 42.65, 45.5, 47.55, 51.0, 54.85];
-export const VEND = 60.15;
-export const T_INSIDE = LS[16] + 2.4; // "...or the face?"
+export const LS = [0.25, 2.777, 6.478, 11.552, 14.329, 15.829, 18.76, 22.289, 25.89, 29.834, 33.696, 36.947, 39.682, 42.389, 44.251, 48.023, 51.45];
+export const VEND = 55.361;
+export const T_INSIDE = 54.26; // "...or the face?"
 const lc = (i: number, d = 0) => LS[i - 1] + d;
 export const FLAT: V3 = [800, 0, 0];
 const FL = (x: number, y: number, z: number): V3 => [FLAT[0] + x, FLAT[1] + y, FLAT[2] + z];
@@ -238,7 +238,7 @@ export const otherPos = (t: number): V3 => {
 export const FLASH1 = lc(1, 2.3); // 6 frames: it is already standing in the corner of your room
 export const otherShown = (t: number) => t >= lc(8, 1.0) || (t >= FLASH1 && t < FLASH1 + 0.2);
 export const otherWalking = (t: number) => t > lc(12, 0.6) && t < lc(12, 2.2);
-export const otherExpr = (_t: number): Expr2 => "voidgrin"; // always that grin: your face, stretched too wide
+export const otherExpr = (t: number): Expr2 => (t >= lc(14) && t < lc(15) && Math.floor(t * 7) % 2 === 1 ? "talk" : "voidgrin"); // always that grin: your face, stretched too wide
 export const clockStr = (t: number) => (t < lc(12) ? "3:00" : "3:01");
 export let SMASH = 1e9, OUT = 1e9, SMILE = 0, CRACK = 0;
 export const winState = (_t: number) => ({ smash: -1, face: false, k: 0.5 });
@@ -356,7 +356,7 @@ const BEDD: V3 = FL(0, 1.05, -5.55), FRONT: V3 = FL(0, 1.05, 0.02), PEEPH: V3 = 
 const peep = (f: number, f0: number, rate: number, look: V3 = FL(0.02, 1.38, 1.5)): Shot => zoom(FL(0, 1.58, 0.14), look, 92, pushK(f, f0, rate), { roll: 0 });
 export let WIN3: V3 = [0, 0, 0]; export const setWin3 = (_z: number) => {};
 const KEYH: V3 = PEEPH, GAP: V3 = FL(0.0, 0.08, 0.03); void GAP; void KEYH;
-const yE = (t: number): V3 => eyeOf(youPos(t), 1.0), oE2 = (t: number): V3 => eyeOf(otherPos(t), 1.43);
+const yE = (t: number): V3 => eyeOf(youPos(t), 1.0), oE2 = (t: number): V3 => eyeOf(otherPos(t), 1.72);
 const CLK: V3 = RM(1.22, 0.615, -2.66), DOORW: V3 = RM(-1.25, 1.0, -3.0), BED: V3 = RM(0.15, 0.9, -2.2);
 const CAMS: Record<number, Key[]> = {
   // 1 THREE A.M.: tight on the red clock, pushing in

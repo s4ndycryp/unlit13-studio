@@ -12,29 +12,11 @@ SoX could not be found!
     If you do (or think that you should) have SoX, double-check your
     path variables.
     
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1860.83it/s]
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 519.71it/s]
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l06 6 3.28
+l08 6 3.92
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l07 6 4.4
+l16 6 4.96
 Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l08 6 3.68
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l09 6 4.48
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l10 6 5.04
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l11 6 4.56
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l12 6 2.8
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l13 6 2.8
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l14 6 1.76
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l15 6 4.0
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l16 6 3.2
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
-l17 6 5.2
-Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+l17 6 4.64
+GEN_DONE
