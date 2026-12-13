@@ -1,5 +1,26 @@
 # unlit13 idea queue. One idea per line, top = next. The daily run takes the first line, makes it, and moves it to DONE.
 # (Send ideas to Claude in chat; it adds them here.)
 
+The 3AM Call From Your Own Number | HOOK: "Your phone rings at 3AM. The caller ID is YOU." | A: answer it / B: let it ring
+What If the Moon Disappeared Tonight? | HOOK: "At 9:41 PM the Moon just... switched off." | A: stay inside / B: go look at the sky
+The Stairs That Weren't There Yesterday | HOOK: "There's a new staircase in my house. It goes DOWN." | A: go down / B: brick it up
+What If You Fell Into a Black Hole? | HOOK: "You have 0.2 seconds left. Here's what you'd see." | A: fall feet first / B: head first
+The Babysitter Rule: Never Look in the Mirror After Midnight | HOOK: "Rule 1: don't look at the mirror. Rule 2: if it looks first, run." | A: cover the mirror / B: smash it
+What If the Sun Went Out for 8 Minutes? | HOOK: "You wouldn't even know yet. Light takes 8 minutes." | A: hide underground / B: drive to the coast
+The Smiling Neighbour Who Never Blinks | HOOK: "He's been smiling at my window for 6 hours." | A: call police / B: close the curtains
+What If Everyone Vanished Except You? | HOOK: "I woke up. 8 billion people were gone." | A: search the city / B: follow the one light still on
+The Last Train Has One Extra Stop | HOOK: "The board said 13 stops. The train stopped at 14." | A: get off / B: stay on
+What If Earth Stopped Spinning for One Second? | HOOK: "Everything not bolted down is now flying at 1,000 mph." | A: hold on / B: jump
+The Voicemail From Tomorrow | HOOK: "New voicemail. Sent: tomorrow, 3:14 AM. It's me, screaming." | A: delete it / B: listen to the end
+What If You Could Hear Every Thought Around You? | HOOK: "On day one, I heard what my best friend REALLY thinks." | A: tell them / B: keep the secret
+The Elevator Button You Must Never Press | HOOK: "Floor 0 isn't on the building plans." | A: press it / B: take the stairs
+What If Gravity Flipped for 10 Seconds? | HOOK: "Ten seconds. Then it comes back on." | A: grab the ceiling / B: grab a tree
+Don't Let It In: The Thing Wearing the Delivery Driver | HOOK: "Package for you. Please open the door. Please. Please." | A: sign for it / B: hide
+What If a Second Moon Appeared? | HOOK: "Last night, there were TWO moons. Tonight it's closer." | A: run inland / B: take a photo
+The House Where Every Room Is Your Bedroom | HOOK: "I opened my bedroom door. My bedroom was behind it." | A: keep opening doors / B: climb out the window
+What If You Woke Up 1,000 Years in the Future? | HOOK: "The first thing I saw was my own statue. It was crying." | A: find out why / B: go back to sleep
+The Game Your Shadow Wants to Play | HOOK: "My shadow moved. I didn't." | A: play the game / B: turn on every light
+What If the Oceans Disappeared Overnight? | HOOK: "You wake up. The sea is a 10 km deep canyon." | A: climb down / B: stay on the cliff
+
 ## DONE
 2026-12-13 Don't Open the Door (mimic mom + emergency alert) -> YouTube _A-ATdHNLd4
