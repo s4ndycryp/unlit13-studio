@@ -13,3 +13,5 @@ Reuse: engines live in src/videos/<name>/ (ring1 = detailed night bedroom + land
 
 2026-12-13 18:30: TikTok refused raw.githubusercontent.com URLs (not a verified domain) for both the 3AM Call and Don't Open the Door,
 and Windsor's free plan allows 1 YouTube upload a day (resets midnight Pacific = 08:00 UK). The user posts TikTok by hand from the sent files.
+Until Windsor answers support ticket 71871896 (verified upload location / FILE_UPLOAD for TikTok): skip the TikTok API call,
+send the user the mp4 + TikTok caption to post by hand, and keep YouTube on Windsor (1 upload a day).
