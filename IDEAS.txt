@@ -2,7 +2,6 @@
 # (Send ideas to Claude in chat; it adds them here.)
 # Hooks speak to the viewer (YOU). Every video drops its one real fact mid-story.
 
-The 3AM Call From Your Own Number | HOOK: "Your phone is ringing. Look at the name. It's YOU." | FACT (say it in the video): Caller ID can be faked in seconds - it's called spoofing. | A/B: answer it / let it ring
 What If the Moon Disappeared Tonight? | HOOK: "Look up tonight. If the Moon is gone, this is the darkest night of your life - and the sea starts to change." | FACT (say it in the video): Without the Moon, tides shrink to about a third, and Earth's tilt can wobble over millions of years. | A/B: stay inside / go look
 The Stairs That Weren't There Yesterday | HOOK: "You know every step in your house. So who built the one going DOWN?" | FACT (say it in the video): The Winchester House in California has a staircase that leads straight into the ceiling. | A/B: go down / brick it up
 What If You Fell Into a Black Hole? | HOOK: "You're falling. To you, it takes a second. To everyone watching, you NEVER land." | FACT (say it in the video): To someone outside, you would slow down, turn red and fade at the edge forever. | A/B: feet first / head first
@@ -24,4 +23,5 @@ The Game Your Shadow Wants to Play | HOOK: "Your shadow just waved. You didn't."
 What If the Oceans Disappeared Overnight? | HOOK: "You wake up and the sea is gone. Your beach is now a cliff 4 km high." | FACT (say it in the video): The average ocean is about 3.7 km deep; the deepest point is nearly 11 km. | A/B: climb down / stay on the cliff
 
 ## DONE
+2026-12-14 | The 3AM Call From Your Own Number | HOOK: "Your phone is ringing. Look at the name. It's YOU." | FACT (say it in the video): Caller ID can be faked in seconds - it's called spoofing. | A/B: answer it / let it ring | posted via Zernio 18:30
 2026-12-13 Don't Open the Door (mimic mom + emergency alert) -> YouTube _A-ATdHNLd4

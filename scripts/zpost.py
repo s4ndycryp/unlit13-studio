@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Schedule one finished short on TikTok + YouTube through Zernio (key comes from the zernio.com network secret).
+Usage: python3 scripts/zpost.py <mp4> <POSTING_x.txt> <YYYY-MM-DD> <HH:MM UK>   -> prints the two post ids."""
+import json, sys, subprocess, urllib.request, zoneinfo, datetime as dt
+API = "https://zernio.com/api/v1"; TT, YT = "6b1f224b3328a9865e342c6f", "6b1f2281d832c4ceeff53e1e"
+def call(path, body):
+    r = urllib.request.Request(API + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r))
+mp4, posting, day, hm = sys.argv[1:5]
+P = open(posting).read()
+sec = lambda h, nxt: P.split(h + "\n")[1].split("\n\n" + nxt)[0].strip()
+when = dt.datetime.fromisoformat(f"{day}T{hm}").replace(tzinfo=zoneinfo.ZoneInfo("Europe/London")).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+pre = call("/media/presign", {"filename": mp4.split("/")[-1], "contentType": "video/mp4"})
+subprocess.run(["curl", "-sf", "-X", "PUT", pre["uploadUrl"], "-H", "Content-Type: video/mp4", "--data-binary", "@" + mp4], check=True)
+media = [{"type": "video", "url": pre["publicUrl"]}]
+tt = call("/posts", {"content": sec("TIKTOK CAPTION", "YOUTUBE TITLE"), "platforms": [{"platform": "tiktok", "accountId": TT}], "mediaItems": media,
+    "scheduledFor": when, "timezone": "Europe/London", "tiktokSettings": {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "allow_duet": True,
+    "allow_stitch": True, "commercial_content_type": "none", "content_preview_confirmed": True, "express_consent_given": True, "media_type": "video",
+    "auto_add_music": False, "video_made_with_ai": False}})
+yt = call("/posts", {"title": sec("YOUTUBE TITLE", "YOUTUBE DESCRIPTION")[:100], "content": sec("YOUTUBE DESCRIPTION", "PINNED COMMENT"),
+    "platforms": [{"platform": "youtube", "accountId": YT}], "mediaItems": media, "tags": ["horror", "scary stories", "animation", "creepy", "horror story"],
+    "visibility": "public", "scheduledFor": when, "timezone": "Europe/London"})
+for n, r in (("tiktok", tt), ("youtube", yt)): p = r.get("post", r); print(n, p.get("_id"), p.get("status"), p.get("scheduledFor"))
