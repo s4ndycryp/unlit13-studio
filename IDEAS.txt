@@ -3,7 +3,7 @@
 # Hooks speak to the viewer (YOU). Every video drops its one real fact mid-story.
 
 The 3AM Call From Your Own Number | HOOK: "Your phone is ringing. Look at the name. It's YOU." | FACT (say it in the video): Caller ID can be faked in seconds - it's called spoofing. | A/B: answer it / let it ring
-What If the Moon Disappeared Tonight? | HOOK: "Look up tonight. If the Moon is gone, you have 3 minutes to get away from the sea." | FACT (say it in the video): Without the Moon, tides shrink to about a third, and Earth's tilt can wobble over millions of years. | A/B: stay inside / go look
+What If the Moon Disappeared Tonight? | HOOK: "Look up tonight. If the Moon is gone, this is the darkest night of your life - and the sea starts to change." | FACT (say it in the video): Without the Moon, tides shrink to about a third, and Earth's tilt can wobble over millions of years. | A/B: stay inside / go look
 The Stairs That Weren't There Yesterday | HOOK: "You know every step in your house. So who built the one going DOWN?" | FACT (say it in the video): The Winchester House in California has a staircase that leads straight into the ceiling. | A/B: go down / brick it up
 What If You Fell Into a Black Hole? | HOOK: "You're falling. To you, it takes a second. To everyone watching, you NEVER land." | FACT (say it in the video): To someone outside, you would slow down, turn red and fade at the edge forever. | A/B: feet first / head first
 Never Look in the Mirror After Midnight | HOOK: "Stare at your face in a dark mirror for 10 minutes. It stops being your face." | FACT (say it in the video): The strange-face illusion is real: in dim light, faces in a mirror warp after a few minutes. | A/B: cover it / smash it
