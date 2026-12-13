@@ -44,7 +44,7 @@ if __name__ == "__main__":
             col = "&H003838FF&" if c[0]["line"] in (4, 10) else "&H004DD8FF&"
             txt = " ".join(("{\\c" + col + "\\fscx108\\fscy108}" + x["text"].upper() + "{\\c&H00FFFFFF&\\fscx100\\fscy100}") if j == i else x["text"].upper() for j, x in enumerate(c))
             pop = "\\fscx90\\fscy90\\t(0,80,\\fscx100\\fscy100)" if i == 0 else ""
-            y = 2380 if STARTS[8] <= a < STARTS[9] else 2090  # the text thread: keep the rail under the bubbles
+            y = 2380 if STARTS[8] <= a < STARTS[9] else 1760 if any(STARTS[i] <= a < STARTS[j] for i, j in ((1, 3), (4, 5), (10, 11))) else 2090  # phone screens: above the buttons  # the text thread: keep the rail under the bubbles
             body.append(f"Dialogue: 0,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\an5\\pos(720,{y}){pop}}}{txt}")
     pop = "\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)"
     T = VEND + 0.3
