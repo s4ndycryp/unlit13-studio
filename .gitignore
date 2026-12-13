@@ -11,3 +11,4 @@ hf3am/assets/*.wav
 hfover/node_modules/
 hfover/.hyperframes/
 out/*/ov_*.mov
+*/voice/gen.log
