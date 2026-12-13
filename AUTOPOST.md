@@ -8,3 +8,5 @@ Push the mp4 to unlit13-videos, upload to YouTube private with publish_at 18:30 
 (create_video_post, caption with hashtags), pin nothing automatically (no API), update IDEAS.txt DONE + POSTING_<name>.txt, commit + push unlit13-studio.
 Rules: over 60 s, no bells, no Part N banner, word-by-word captions, end card <= 5 s, villains scary, no copying other channels' characters.
 If anything fails (render crash, upload refused), don't post a broken video: tell the user what failed.
+Skip rule: if IDEAS.txt DONE already has a line dated today (a video made early and already scheduled for today), make nothing new; just check that day's posts went out.
+Reuse: engines live in src/videos/<name>/ (ring1 = detailed night bedroom + landing + phone call screens; mom1 = flat + peephole; hide3 = old house).
