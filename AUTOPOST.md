@@ -1,0 +1,10 @@
+# Daily auto-post routine (unlit13)
+Accounts (Windsor.ai): youtube account 158893, tiktok_organic account _000t6w7nsbBSCend53x_FpK9EHwmZn8ov0L.
+Public video host: github.com/s4ndycryp/unlit13-videos (commit the mp4, URL https://raw.githubusercontent.com/s4ndycryp/unlit13-videos/main/<file>.mp4).
+Steps: take the first idea in IDEAS.txt (if empty, invent an original horror idea in the proven format: scare + words on frame 0, A/B dilemma end).
+Make it like mom1 (copy the closest engine in src/videos/, free Qwen voices, 2K render in 3 chunks, audio, captions, hook, assemble with limiter),
+review the stills + final contact sheet + whisper check, fix real problems.
+Push the mp4 to unlit13-videos, upload to YouTube private with publish_at 18:30 Europe/London, schedule a one-off at 18:30 UK to post to TikTok
+(create_video_post, caption with hashtags), pin nothing automatically (no API), update IDEAS.txt DONE + POSTING_<name>.txt, commit + push unlit13-studio.
+Rules: over 60 s, no bells, no Part N banner, word-by-word captions, end card <= 5 s, villains scary, no copying other channels' characters.
+If anything fails (render crash, upload refused), don't post a broken video: tell the user what failed.

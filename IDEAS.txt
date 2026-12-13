@@ -1,0 +1,5 @@
+# unlit13 idea queue. One idea per line, top = next. The daily run takes the first line, makes it, and moves it to DONE.
+# (Send ideas to Claude in chat; it adds them here.)
+
+## DONE
+2026-12-13 Don't Open the Door (mimic mom + emergency alert) -> YouTube _A-ATdHNLd4
