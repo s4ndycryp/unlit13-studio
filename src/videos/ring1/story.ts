@@ -227,7 +227,7 @@ export const youPos = (t: number): V3 => { if (t < lc(1, 1.3)) return LIE; if (!
 export const youExpr = (t: number): Expr2 => t < lc(2) ? "nervous" : t < lc(4) ? "nervous" : t < lc(7) ? "shock" : "shock";
 export const youPhone = (t: number) => t >= lc(4) && !tentOn(t);
 /** the door: shut; silently ajar by line 7; creaks wide on line 12 */
-export const roomDoor = (t: number) => (t < lc(5) ? 0 : t < lc(12, 0.2) ? -0.9 : -0.9 - 0.75 * smooth((t - lc(12, 0.2)) / 1.6));
+export const roomDoor = (t: number) => (t < lc(5) ? 0 : t < lc(12, 0.2) ? -1.3 : -1.3 - 0.35 * smooth((t - lc(12, 0.2)) / 1.6));
 /** the other you: comes up the stairs one step per footstep, then stands in the doorway */
 export const STEPS: number[] = []; for (let i = 0; i < 6; i++) STEPS.push(lc(9, 0.15 + i * 0.62));
 export const otherPos = (t: number): V3 => {
@@ -368,17 +368,17 @@ const CAMS: Record<number, Key[]> = {
   // 6 your voice: close on your face
   6: [{ f: F(lc(6)), s: (f) => dolly(off(yE(T(f)), [-0.5, 0.12, 1.9]), off(yE(T(f)), [0, -0.22, 0]), pushK(f, F(lc(6)), 0.004), { fov: 40, roll: 0.04 }) }],
   // 7 you look at the door: over your shoulder, across the room
-  7: [{ f: F(lc(7)), s: (f) => dolly(RM(0.95, 1.5, -1.2), DOORW, pushK(f, F(lc(7)), 0.003), { fov: 46, roll: -0.03 }) }],
+  7: [{ f: F(lc(7)), s: (f) => dolly(RM(-0.3, 1.4, -1.3), DOORW, pushK(f, F(lc(7)), 0.003), { fov: 46, roll: -0.03 }) }],
   // 8 it's open: the gap, pushing in
-  8: [{ f: F(lc(7, 1.7)), s: (f) => dolly(RM(-0.5, 1.2, -0.9), RM(-1.55, 1.0, -3.3), pushK(f, F(lc(7, 1.7)), 0.003), { fov: 38, roll: 0.03 }) }],
+  8: [{ f: F(lc(7, 1.7)), s: (f) => dolly(RM(-1.15, 1.3, -1.2), RM(-1.3, 1.0, -3.4), pushK(f, F(lc(7, 1.7)), 0.004), { fov: 38, roll: 0.03 }) }],
   // 9 "something is wearing our face": through the gap to the dark landing
-  9: [{ f: F(lc(8)), s: (f) => dolly(RM(-1.05, 1.25, -2.0), RM(-1.25, 0.35, -4.6), pushK(f, F(lc(8)), 0.004), { fov: 44, roll: -0.03 }) }],
+  9: [{ f: F(lc(8)), s: (f) => dolly(RM(-1.25, 1.35, -2.1), RM(-1.25, 0.3, -4.6), pushK(f, F(lc(8)), 0.004), { fov: 46, roll: -0.03 }) }],
   // 10 footsteps, one stair at a time: low on the landing, a head rising over the top step
   10: [{ f: F(lc(9)), s: (f) => dolly(RM(-0.25, 0.4, -3.45), off(oE2(T(f)), [0, -0.1, 0]), pushK(f, F(lc(9)), 0.003), { fov: 44, roll: 0.04 }) }],
   // 11 under the covers: the phone lights your face
   11: [{ f: F(lc(10)), s: (f) => dolly(off(yE(T(f)), [0.15, 0.2, 1.85]), off(yE(T(f)), [0, -0.12, 0]), pushK(f, F(lc(10)), 0.003), { fov: 42, roll: 0.02 }) }],
   // 13 the footsteps stop, the door creaks: from inside the tent toward the door
-  13: [{ f: F(lc(12)), s: (f) => dolly(RM(-0.15, 0.95, -1.45), DOORW, pushK(f, F(lc(12)), 0.004), { fov: 48, roll: -0.04 }) }],
+  13: [{ f: F(lc(12)), s: (f) => dolly(RM(-0.85, 1.25, -1.35), RM(-1.25, 1.1, -3.3), pushK(f, F(lc(12)), 0.003), { fov: 50, roll: -0.04 }) }],
   // 14 from the doorway: you, standing there
   14: [{ f: F(lc(13)), s: (f) => dolly(off(oE2(T(f)), [0.55, -0.1, 1.9]), off(oE2(T(f)), [0, -0.25, 0]), pushK(f, F(lc(13)), 0.004), { fov: 44, roll: 0.03 }) }],
   // 15 "who are you talking to?": close, it grins with your face
