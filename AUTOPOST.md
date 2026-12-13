@@ -20,3 +20,13 @@ send the user the mp4 + TikTok caption to post by hand, and keep YouTube on Wind
 Each project needs <proj>/hf.json (words, hook, dur, vend, phone ranges, embeds, q/a/b); assemble runs
 `python3 scripts/hf_overlay.py <proj> body` and `... hook` and overlays out/<proj>/ov_*.mov. Do not draw A/B chips in Short.tsx.
 Keep captions at y 1180 (1080 scale) or higher: lower sits in TikTok/Shorts' button zone.
+
+2026-12-13 tools added (setup script on the Default environment reinstalls them in every new session):
+- Idea pick: if the network allows it, use last30days / social-media-skills (OpenShortForm) to check what horror shorts are trending
+  this month before choosing from IDEAS.txt; otherwise pick from IDEAS.txt as before. Never copy another channel's characters.
+- QA: watch-for-me can "watch" the finished mp4 (local speech-to-text + keyframes) as a second opinion on pacing and hook.
+- Cover: follow frontend-design (one deliberate visual direction, real text only) for brand/cover*.html; screenshot it with
+  agent-browser (AGENT_BROWSER_EXECUTABLE_PATH is set) and look before sending.
+- Overlay styles: reelstyles-free kits are available for HyperFrames looks; keep the red-sweep captions unless the user asks.
+- TikTok posting: rizamo / kreatix are installed but need the user's sign-in and may be paid; do not use until the user approves.
+- grill-me: only when the user asks to stress-test a plan.
