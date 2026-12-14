@@ -28,7 +28,7 @@ for w in RAW:
 W[0] = (W[0][0], PLACE)
 L = PLACE + len(v) / SR + 0.55
 idx = {w.strip(",.?").lower(): i for i, (w, _) in reversed(list(enumerate(W)))}
-CUT1 = int(round((W[idx["i"]][1] - 0.06) * 30)); CUT2 = int(round((W[idx["ten"]][1] - 0.05) * 30)); NT = int(round(L * 30)); L = NT / 30
+CUT1 = int(round((W[idx["i"]][1] - 0.06) * 30)); CUT2 = int(round((W[idx.get("ten", idx.get("10"))][1] - 0.05) * 30)); NT = int(round(L * 30)); L = NT / 30
 LS = json.load(open("mirror1/voice/starts.json"))["line_starts"]
 B = json.load(open('mirror1/audio/beats.json')); SEGS = [(43.4, CUT1), (LS[14] + 0.4, CUT2 - CUT1), (B["crack"] + 0.05, NT - CUT2)]  # its grin at the glass / me, frozen / the glass cracking
 N = int(round(L * SR)); t = np.arange(N) / SR
@@ -58,7 +58,7 @@ with wave.open("out/mirror1/hook_pre.wav", "wb") as w:
 # captions: karaoke chunks, big, plus the "you decide" tag (growth plan: ask for the comment at the START)
 from make_ass import HDR, EV, ts
 words = [{"text": w, "a": a} for w, a in W]; words[0]["a"] = 0.0
-cuts = [0, idx["and"], idx["into"], len(words)]
+cuts = [0, idx["i"], idx.get("ten", idx.get("10")), len(words)]
 chunks = [[cuts[k], cuts[k + 1]] for k in range(len(cuts) - 1) if cuts[k + 1] > cuts[k]]; lines = []
 for c0, c1 in chunks:
     for k in range(c0, c1):

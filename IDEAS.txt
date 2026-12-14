@@ -18,7 +18,7 @@ The Game Your Shadow Wants to Play | HOOK: "Your shadow just waved. You didn't."
 What If the Oceans Disappeared Overnight? | HOOK: "You wake up and the sea is gone. Your beach is now a cliff 4 km high." | FACT (say it in the video): The average ocean is about 3.7 km deep; the deepest point is nearly 11 km. | A/B: climb down / stay on the cliff
 
 ## DONE
-IN PROGRESS (14 Dec night) | Never Look in the Mirror After Midnight | HOOK: "Stare at your face in a dark mirror for 10 minutes. It stops being your face." | FACT (say it in the video): The strange-face illusion is real: in dim light, faces in a mirror warp after a few minutes. | A/B: cover it / smash it | target Zernio 2026-12-16 21:00 both, keyword 'storytelling video'
+DONE (scheduled 16 Dec 21:00 both; TT 6b207e0bf1fe5b18f59f9e80, YT 6b207e0fc2363bc28f3b2600) | Never Look in the Mirror After Midnight | HOOK: "Stare at your face in a dark mirror for 10 minutes. It stops being your face." | FACT (say it in the video): The strange-face illusion is real: in dim light, faces in a mirror warp after a few minutes. | A/B: cover it / smash it | target Zernio 2026-12-16 21:00 both, keyword 'storytelling video'
 2026-12-14 | What If the Moon Disappeared Tonight? | scheduled via Zernio 20:30 (TikTok + YouTube), coastal world, 63.0 s
 2026-12-16 | Every Room Is Your Bedroom | scheduled via Zernio 18:30 (TikTok + YouTube)
 2026-12-15 | The Stairs That Weren't There Yesterday | scheduled via Zernio 18:30 (TikTok + YouTube)
