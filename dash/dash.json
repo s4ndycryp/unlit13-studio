@@ -1,5 +1,5 @@
 {
-"as_of": "2026-12-14T18:11:38Z",
+"as_of": "2026-12-14T22:08:08Z",
 "posts": [
 {
 "date": "2026-12-16",
@@ -26,6 +26,17 @@
 {
 "date": "2026-12-15",
 "platform": "YouTube",
+"title": "What If You Fell Into a Black Hole? \ud83d\udd73\ufe0f",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2068aa9f2294da47d1a9f7-youtube"
+},
+{
+"date": "2026-12-15",
+"platform": "YouTube",
 "title": "A Staircase Appeared in My Flat Overnight \ud83e\ude9c",
 "status": "scheduled",
 "views": null,
@@ -33,6 +44,17 @@
 "completion_pct": null,
 "length_s": null,
 "post_id": "6b1f41bf60ef8cb10ff9397c-youtube"
+},
+{
+"date": "2026-12-15",
+"platform": "TikTok",
+"title": "11:42 PM. My tether just snapped and I'm falling into a black hole \ud83d\udd73\ufe0f\ud83d\udc68",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2068a79f2294da47d1a9e8-tiktok"
 },
 {
 "date": "2026-12-15",
@@ -46,44 +68,11 @@
 "post_id": "6b1f41bc776f79cf0b4b9382-tiktok"
 },
 {
-"date": "2026-12-14",
-"platform": "YouTube",
-"title": "What If the Moon Disappeared Tonight? \ud83c\udf11",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b1fef4d475250c5f215c7e9-youtube"
-},
-{
-"date": "2026-12-14",
-"platform": "YouTube",
-"title": "My Own Number Called Me at 3AM \ud83d\udcf1",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b1f272487862352fe47e820-youtube"
-},
-{
-"date": "2026-12-14",
-"platform": "TikTok",
-"title": "What if the Moon disappeared tonight? \ud83c\udf11\ud83c\udf0a Something is wearing it. Stay",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b1fef2950d0a7690a235148-tiktok"
-},
-{
 "date": "2026-12-13",
 "platform": "YouTube",
 "title": "If Your Mom Knocks Tonight, DON'T Open The Door \ud83d\ude28",
 "status": "posted",
-"views": 11,
+"views": 15,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 67,
@@ -116,7 +105,7 @@
 "platform": "TikTok",
 "title": "What if everyone in the room couldn't stop farting? \ud83e\udd22\ud83d\udca8 Hold your breat",
 "status": "posted",
-"views": 300,
+"views": 301,
 "likes": 19,
 "completion_pct": 2.1,
 "length_s": 76,
@@ -282,8 +271,10 @@
 "date": "2026-12-14",
 "week": 1,
 "slot_uk": "18:30",
-"title": "The 3AM Call From Your Own Number",
-"state": "scheduled"
+"title": "Never Look in the Mirror After Midnight",
+"state": "to make",
+"hook": "Stare at your face in a dark mirror for 10 minutes. It stops being your face.",
+"ab": "cover it / smash it"
 },
 {
 "date": "2026-12-15",
@@ -303,31 +294,13 @@
 "date": "2026-12-17",
 "week": 1,
 "slot_uk": "18:30",
-"title": "What If You Fell Into a Black Hole?",
-"state": "to make",
-"hook": "You're falling. To you, it takes a second. To everyone watching, you NEVER land.",
-"ab": "feet first / head first"
-},
-{
-"date": "2026-12-18",
-"week": 1,
-"slot_uk": "18:30",
-"title": "Never Look in the Mirror After Midnight",
-"state": "to make",
-"hook": "Stare at your face in a dark mirror for 10 minutes. It stops being your face.",
-"ab": "cover it / smash it"
-},
-{
-"date": "2026-12-19",
-"week": 1,
-"slot_uk": "18:30",
 "title": "What If the Sun Went Out?",
 "state": "to make",
 "hook": "The Sun just died. You won't find out for 8 minutes.",
 "ab": "hide underground / drive to the coast"
 },
 {
-"date": "2026-12-20",
+"date": "2026-12-18",
 "week": 1,
 "slot_uk": "18:30",
 "title": "The Neighbour Who Never Blinks",
@@ -336,17 +309,17 @@
 "ab": "call police / close the curtains"
 },
 {
-"date": "2026-12-21",
-"week": 2,
-"slot_uk": "12:30",
+"date": "2026-12-19",
+"week": 1,
+"slot_uk": "18:30",
 "title": "What If Everyone Vanished Except You?",
 "state": "to make",
 "hook": "You wake up. Every person on Earth is gone. Except the one who just texted you.",
 "ab": "search the city / answer the text"
 },
 {
-"date": "2026-12-21",
-"week": 2,
+"date": "2026-12-20",
+"week": 1,
 "slot_uk": "18:30",
 "title": "The Last Train Has One Extra Stop",
 "state": "to make",
@@ -354,7 +327,7 @@
 "ab": "get off / stay on"
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-21",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If Earth Stopped Spinning for One Second?",
@@ -363,7 +336,7 @@
 "ab": "hold on / jump"
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-21",
 "week": 2,
 "slot_uk": "18:30",
 "title": "The Voicemail From Tomorrow",
@@ -372,7 +345,7 @@
 "ab": "delete it / listen to the end"
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-22",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If You Could Hear Every Thought?",
@@ -381,7 +354,7 @@
 "ab": "tell them / keep the secret"
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-22",
 "week": 2,
 "slot_uk": "18:30",
 "title": "The Elevator Button You Must Never Press",
@@ -390,7 +363,7 @@
 "ab": "press it / take the stairs"
 },
 {
-"date": "2026-12-24",
+"date": "2026-12-23",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If Gravity Flipped for 10 Seconds?",
@@ -399,7 +372,7 @@
 "ab": "grab the ceiling / grab a tree"
 },
 {
-"date": "2026-12-24",
+"date": "2026-12-23",
 "week": 2,
 "slot_uk": "18:30",
 "title": "The Thing Wearing the Delivery Driver",
@@ -408,7 +381,7 @@
 "ab": "sign for it / hide"
 },
 {
-"date": "2026-12-25",
+"date": "2026-12-24",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If a Second Moon Appeared?",
@@ -417,7 +390,7 @@
 "ab": "run inland / take a photo"
 },
 {
-"date": "2026-12-25",
+"date": "2026-12-24",
 "week": 2,
 "slot_uk": "18:30",
 "title": "What If You Woke Up 1,000 Years Later?",
@@ -426,7 +399,7 @@
 "ab": "find out why / go back to sleep"
 },
 {
-"date": "2026-12-26",
+"date": "2026-12-25",
 "week": 2,
 "slot_uk": "12:30",
 "title": "The Game Your Shadow Wants to Play",
@@ -435,13 +408,27 @@
 "ab": "play the game / turn on every light"
 },
 {
-"date": "2026-12-26",
+"date": "2026-12-25",
 "week": 2,
 "slot_uk": "18:30",
 "title": "What If the Oceans Disappeared Overnight?",
 "state": "to make",
 "hook": "You wake up and the sea is gone. Your beach is now a cliff 4 km high.",
 "ab": "climb down / stay on the cliff"
+},
+{
+"date": "2026-12-26",
+"week": 2,
+"slot_uk": "12:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2026-12-26",
+"week": 2,
+"slot_uk": "18:30",
+"title": "",
+"state": "needs an idea"
 },
 {
 "date": "2026-12-27",
@@ -472,7 +459,7 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 3512,
+"current": 3513,
 "target": 100000,
 "window": "30 days",
 "pct": 3.51
@@ -490,7 +477,7 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 103,
+"current": 107,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -508,7 +495,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 103,
+"current": 107,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.0
@@ -545,13 +532,13 @@
 {
 "week_start": "2026-12-07",
 "platform": "YouTube",
-"views": 89,
+"views": 93,
 "posts": 3
 },
 {
 "week_start": "2026-12-07",
 "platform": "TikTok",
-"views": 1381,
+"views": 1382,
 "posts": 7
 }
 ],
@@ -560,13 +547,13 @@
 "date": "2026-12-14",
 "platform": "TikTok",
 "followers": 15,
-"views_total": 3512
+"views_total": 3513
 },
 {
 "date": "2026-12-14",
 "platform": "YouTube",
 "followers": 0,
-"views_total": 103
+"views_total": 107
 }
 ],
 "backlog": [
@@ -633,6 +620,10 @@
 "note": "61-63 s (TikTok only pays over 1 min). Finals 2K 1440x2560."
 },
 {
+"topic": "Viral format (14 Dec)",
+"note": "1) 0-2 s: 'I' in danger, panicked line + scare on screen (open loop). 2) 2-5 s: time + place, spoken AND typed on as a red stamp (e.g. 11:42 PM \u00b7 KEPLER STATION). 3) Present tense, short fragments; cut/kick every 1-1.5 s for the first 5 s, then every 3 s at most. 4) Fast panicked breathing under the opening. 5) One real fact, 3 escalations, twist at ~40 s. 6) A/B choice 5 s or less, loops to frame 0. Villain: black eyes, pinprick pupils, too-wide grin."
+},
+{
 "topic": "Video rules",
 "note": "Frame 0 = a scare plus words, no Part N banner. Word-by-word captions. Framing with breathing room. A/B end card 5 s or less. No bells or dings. Scary, original villains. Review frames before posting. Never post a broken video."
 },
@@ -642,7 +633,7 @@
 },
 {
 "topic": "Narrator voice",
-"note": "Edge 'Andrew' (en-US-AndrewMultilingualNeural) via edge-tts, at normal speed, no speed-up. Whisper and panic where the line calls for it (hole1/voice/gen_edge.py). Needs host speech.platform.bing.com."
+"note": "Edge 'Brian' (en-US-BrianMultilingualNeural) via edge-tts, normal speed. First person, panicked (p) on the hook and the first lines, whisper (w) on creepy lines (hole1/voice/gen_edge.py; gen_edge.py <keys> redoes only those lines). Needs host speech.platform.bing.com. Was Andrew until 14 Dec."
 },
 {
 "topic": "Sound",
