@@ -240,8 +240,16 @@ const FactCard: React.FC = () => {
   if (k <= 0 || t >= P.factEnd) return null;
   return <div style={{ position: "absolute", left: 70, right: 70, top: 120, transform: `translateY(${(1 - k) * -300}px) rotate(-2deg)`, padding: "26px 36px", borderRadius: 34, background: "#ffd23f", color: "#120b1c", fontFamily: "'Arial Black', Arial, sans-serif", boxShadow: "0 20px 50px rgba(0,0,0,0.6)" }}>
     <div style={{ fontSize: 44, fontWeight: 900, letterSpacing: 3 }}>REAL FACT</div>
-    <div style={{ fontSize: 54, fontWeight: 900, lineHeight: 1.08 }}>To someone watching, you would slow down, turn red and fade at the edge forever.</div>
+    <div style={{ fontSize: 54, fontWeight: 900, lineHeight: 1.08 }}>To anyone watching, I'd turn red and fade at the edge forever.</div>
   </div>;
+};
+/** time + place stamp, typed on during line 1 (viral 'where/when' card) */
+const Stamp: React.FC = () => {
+  const t = useCurrentFrame() / FPS, s = "11:42 PM  ·  KEPLER STATION", a = 0.4, e = 4.9;
+  if (t < a || t > e) return null;
+  const n = Math.min(s.length, Math.floor((t - a) * 22)), o = Math.min(1, (e - t) / 0.25);
+  return <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center", opacity: o, color: "#ff3b3b", fontFamily: "'Courier New', monospace", fontWeight: 700, fontSize: 52, letterSpacing: 4, textShadow: "0 0 18px rgba(255,40,40,0.7), 0 4px 10px #000" }}>
+    <span style={{ background: "rgba(0,0,0,0.55)", padding: "10px 22px" }}>{s.slice(0, n)}{n < s.length && Math.floor(t * 4) % 2 ? "▌" : ""}</span></div>;
 };
 export const HoleShort: React.FC = () => {
   const f = useCurrentFrame();
@@ -255,6 +263,7 @@ export const HoleShort: React.FC = () => {
       {darkAt(f / FPS) > 0 && <AbsoluteFill style={{ background: "#000", opacity: darkAt(f / FPS) }} />}
       {false && <Hook />}
       <FactCard />
+      <Stamp />
       {on.card && f >= CHOICE_A * FPS - 2 && f < TEASER * FPS && <Choice />}
     </AbsoluteFill>
   );

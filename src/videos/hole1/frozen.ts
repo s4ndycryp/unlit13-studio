@@ -38,8 +38,8 @@ export const frozenFront = (g: CanvasRenderingContext2D, o: FrozenOpts) => {
   g.save(); ell(g, hx, hy + 6, R - 22, R - 34); g.clip();
   g.fillStyle = rg(g, hx, hy, 10, R, [[0, "#3a0d08"], [1, "#0a0204"]]); g.fillRect(hx - R, hy - R, 2 * R, 2 * R);
   g.fillStyle = rg(g, hx, hy + 10, 10, 120, [[0, "#d9614a"], [0.6, "#9c2a1e"], [1, "rgba(60,10,8,0)"]]); ell(g, hx, hy + 12, 96, 58); g.fill(); // the stretched face
-  for (const s of [-1, 1]) { g.fillStyle = "#120304"; ell(g, hx + s * 40, hy - 4, 22, 8); g.fill(); g.fillStyle = "#ffe0c8"; ell(g, hx + s * 40, hy - 4, 3, 2.5); g.fill(); } // eyes pulled thin
-  const my = hy + 38; g.fillStyle = "#120304"; g.beginPath(); g.moveTo(hx - 84, my - 10); g.quadraticCurveTo(hx, my + (o.talk ? 46 : 30), hx + 84, my - 10); g.quadraticCurveTo(hx, my + (o.talk ? 18 : 6), hx - 84, my - 10); g.fill();
+  for (const s of [-1, 1]) { g.fillStyle = "#050001"; ell(g, hx + s * 40, hy - 4, 25, 13); g.fill(); g.fillStyle = "#fff4e8"; ell(g, hx + s * 40 + s * 4, hy - 2, 2.2, 2.2); g.fill(); } // eyes pulled thin
+  const my = hy + 38; g.fillStyle = "#120304"; g.beginPath(); g.moveTo(hx - 96, my - 14); g.quadraticCurveTo(hx, my + (o.talk ? 46 : 30), hx + 96, my - 14); g.quadraticCurveTo(hx, my + (o.talk ? 18 : 6), hx - 96, my - 14); g.fill();
   g.fillStyle = "#eadfcc"; for (let i = -6; i <= 6; i++) { const x = hx + i * 11; g.fillRect(x - 3, my + 2 - Math.abs(i) * 1.6, 6, 8); } // too many teeth
   g.fillStyle = "rgba(255,180,90,.18)"; g.beginPath(); g.moveTo(hx - 70, hy - 70); g.lineTo(hx - 20, hy - 70); g.lineTo(hx - 70, hy + 10); g.fill(); // glass sheen
   g.restore();

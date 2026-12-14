@@ -1,10 +1,11 @@
-# Black Hole narrator: Edge "Andrew" with per-line delivery. w = whisper (pitch removed by phase randomising, blended), p = panicked (faster, higher)
+# Black Hole narrator: Edge "Brian" with per-line delivery. w = whisper (pitch removed by phase randomising, blended), p = panicked (faster, higher)
 import certifi; certifi.where = lambda: "/root/.ccr/ca-bundle.crt"
 import asyncio, os, re, subprocess, numpy as np, soundfile as sf
 V = "/home/user/shorts/hole1/voice"; SR = 48000
-STYLE = {"hook": "w", "l02": "p", "l06": "w", "l08": "w", "l09": "w", "l10": "p", "l11": "p", "l12": "w", "l14": "p", "l15": "p"}
+STYLE = {"hook": "p", "l01": "p", "l02": "p", "l06": "w", "l08": "w", "l09": "w", "l10": "p", "l11": "p", "l12": "w", "l14": "p", "l15": "p"}
 PROS = {"": ("-6%", "+0Hz"), "w": ("-10%", "-2Hz"), "p": ("+12%", "+6Hz")}
 jobs = {}
+import sys; ONLY = sys.argv[1:]
 for l in open("/home/user/shorts/hole1/SCRIPT.txt").read().splitlines():
     m = re.match(r"\s*(\d+)\. (?:[PD]: )?(.*)", l)
     if m: jobs[f"l{int(m[1]):02d}"] = m[2]
@@ -17,9 +18,10 @@ def whisper(x):  # keep the spectral envelope, scramble phase -> breathy, no pit
 async def go():
     import edge_tts
     for k, t in jobs.items():
+        if ONLY and k not in ONLY: continue
         r, p = PROS[STYLE.get(k, "")]
         for tr in range(4):
-            try: await edge_tts.Communicate(t, "en-US-AndrewMultilingualNeural", rate=r, proxy=os.environ.get("HTTPS_PROXY")).save("/tmp/_e.mp3"); break
+            try: await edge_tts.Communicate(t, "en-US-BrianMultilingualNeural", rate=r, proxy=os.environ.get("HTTPS_PROXY")).save("/tmp/_e.mp3"); break
             except Exception: await asyncio.sleep(3)
         x = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "/tmp/_e.mp3", "-af", "asetrate=24000*1.04,aresample=24000" if STYLE.get(k) == "p" else "anull", "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True).stdout, np.float32).astype(np.float64)
         if STYLE.get(k) == "w": x = whisper(x)

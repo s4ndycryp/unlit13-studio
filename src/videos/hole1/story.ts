@@ -3,7 +3,7 @@
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1676; // hole1: VEND + 4.2 s
+export const TOTAL = 1667; // hole1: VEND + 4.2 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -158,9 +158,9 @@ export const p14 = (t: number) => (t < K14 ? 0 : t < K14 + 0.3 ? (Math.floor((t 
 // ======== DON'T OPEN THE DOOR. Segment starts (s): mom1/voice/starts.json ========
 // 1 alert  2 "emergency alert"  3 laughed  4 knocked  5 DOOR "sweetie"  6 her voice  7 peephole  8 too much smile  9 text
 // 10 stopped  11 DOOR "who are you texting"  12 bedroom door  13 mom stood  14 REAL "I heard it too"  15 voice outside  16 DOOR "not me"  17 two moms  18 which one
-export const LS = [0.25, 5.55, 8.698, 13.119, 19.696, 22.503, 26.11, 30.315, 34.106, 36.841, 38.954, 41.551, 44.696, 46.12, 48.534];
-export const VEND = 51.672;
-export const T_INSIDE = 50.51; // "...Or take its hand?"
+export const LS = [0.25, 5.039, 8.532, 12.651, 17.925, 21.006, 25.278, 28.872, 32.718, 35.809, 38.928, 41.772, 44.881, 46.439, 48.429];
+export const VEND = 51.381;
+export const T_INSIDE = 50.405; // "...Or take its hand?"
 const lc = (i: number, d = 0) => (i <= 1 ? 0 : LS[i - 2]) + d; // 1 = the hook (cold open only), 2.. = script lines 1..16
 export const FLAT: V3 = [800, 0, 0];
 const FL = (x: number, y: number, z: number): V3 => [FLAT[0] + x, FLAT[1] + y, FLAT[2] + z];
@@ -227,11 +227,11 @@ export const HOLE: V3 = RM(0, 0, 0), STATION: V3 = RM(0, 8, 165);
 export const SIT: V3 = RM(0, 4, 150), HIDE: V3 = SIT, LIE: V3 = SIT, STAND: V3 = SIT;
 export const tentOn = (_t: number) => false;
 /** you: drift from the station toward the hole, faster and faster, then (time stretching) almost stop beside it */
-export const youZ = (t: number) => { const a = lc(2, 1.2), b = lc(6), c = lc(13);
+export const youZ = (t: number) => { const a = lc(2, 3.8), b = lc(6), c = lc(13);
   if (t < b) { const u = clamp01((t - a) / (b - a)); return 152 - 90 * u * u; } const u = clamp01((t - b) / (c - b)); return 62 - 20 * (1 - (1 - u) * (1 - u)); };
 export const youPos = (t: number): V3 => RM(0.3 * Math.sin(t * 0.4), 4 + 0.15 * Math.sin(t * 0.9), youZ(t));
 export const youWalking = (_t: number) => false;
-export const youExpr = (t: number): string => t < lc(2, 1.2) ? "neutral" : t < lc(6) ? "nervous" : "shock";
+export const youExpr = (t: number): string => t < lc(2, 3.8) ? "nervous" : "shock";
 export const youPhone = (_t: number) => false;
 export const roomDoor = (_t: number) => 0;
 /** IT: the frozen one with your name tag, waiting just ahead of where you stop */
@@ -406,7 +406,7 @@ CAMS[1] = CAMS[2];
 void nE; void cpE; void rE; void BEDD; void FRONT; void peep;
 
 // impact kicks (seconds, gain): the knocks, the smile, the face at the lens, the door, "not me"
-const KICKS: [number, number][] = [[lc(2, 1.2), 0.6], [lc(6), 0.4], [lc(10, 0.3), 0.5], [lc(12), 0.6], [lc(14), 0.8], [lc(15, 0.4), 0.7], [T_INSIDE, 0.5]];
+const KICKS: [number, number][] = [[lc(2, 3.8), 0.9], [lc(3), 0.6], [lc(3, 0.6), 0.5], [lc(3, 2.45), 0.7], [lc(6), 0.4], [lc(10, 0.3), 0.5], [lc(12), 0.6], [lc(14), 0.8], [lc(15, 0.4), 0.7], [T_INSIDE, 0.5]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
