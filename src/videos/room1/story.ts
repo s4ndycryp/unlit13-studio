@@ -3,7 +3,7 @@
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 2096; // room1: VEND + 4.4 s
+export const TOTAL = 1955; // room1: VEND + 4.2 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -158,9 +158,9 @@ export const p14 = (t: number) => (t < K14 ? 0 : t < K14 + 0.3 ? (Math.floor((t 
 // ======== DON'T OPEN THE DOOR. Segment starts (s): mom1/voice/starts.json ========
 // 1 alert  2 "emergency alert"  3 laughed  4 knocked  5 DOOR "sweetie"  6 her voice  7 peephole  8 too much smile  9 text
 // 10 stopped  11 DOOR "who are you texting"  12 bedroom door  13 mom stood  14 REAL "I heard it too"  15 voice outside  16 DOOR "not me"  17 two moms  18 which one
-export const LS = [0.25, 3.13, 8.072, 14.011, 16.914, 19.298, 21.649, 25.331, 30.563, 33.911, 39.094, 44.72, 47.134, 49.933, 52.933, 56.856, 62.496];
-export const VEND = 65.456;
-export const T_INSIDE = 63.7; // "...or do you brick them up?"
+export const LS = [0.25, 3.536, 7.851, 12.084, 18.842, 21.697, 24.236, 27.437, 30.693, 33.694, 37.122, 39.957, 43.311, 45.755, 49.194, 53.956, 57.997];
+export const VEND = 60.98;
+export const T_INSIDE = 59.35; // "...or climb out the window?"
 const lc = (i: number, d = 0) => LS[i - 1] + d;
 export const FLAT: V3 = [800, 0, 0];
 const FL = (x: number, y: number, z: number): V3 => [FLAT[0] + x, FLAT[1] + y, FLAT[2] + z];
@@ -234,11 +234,11 @@ export const roomDoor = (t: number) => { let a = 0; for (const o of OPENS()) if 
 export const STEPS: number[] = [];
 export const otherPos = (t: number): V3 => {
   if (t >= FLASH1 && t < FLASH1 + 0.2) return RM(-1.15, 0, -2.55);
-  if (t < lc(10)) return RM(1.15, 0, -3.55);
+  if (t < lc(10)) return RM(1.6, 0, -2.55);
   if (t < lc(11)) return RM(0.2, 0, -0.35);
-  if (t < lc(12)) return RM(0.95, 0, -1.6);
-  if (t < lc(13, 0.6)) return RM(0.12, -1.75, -2.45);
-  return lerp3(RM(0.12, -1.75, -2.45), RM(0.12, -1.05, -2.3), smooth((t - lc(13, 0.6)) / 1.2));
+  if (t < lc(12)) return RM(1.4, 0, -1.7);
+  if (t < lc(13, 0.6)) return RM(0.12, -1.6, -2.45);
+  return lerp3(RM(0.12, -1.6, -2.45), RM(0.12, -1.05, -2.3), smooth((t - lc(13, 0.6)) / 1.2));
 };
 export const FLASH1 = lc(1, 2.3);
 export const otherShown = (t: number) => t >= lc(7, 0.4) || (t >= FLASH1 && t < FLASH1 + 0.2);
@@ -274,7 +274,7 @@ const BEATS: [number, Place, (1 | 2 | 3)?][] = [
 const LIGHT_OF: Record<Place, LightName> = { room: "house", stairs: "stair", hall: "hall", day: "day", cab: "cab", street: "street", lobby: "lobby", flat: "house", phone: "street", phonef: "house", peep: "house" };
 export const SHOTS: ShotDef[] = BEATS.map(([t, place, ph], i) => ({ id: i + 1, a: sF(t), b: i + 1 < BEATS.length ? sF(BEATS[i + 1][0]) : TOTAL, light: LIGHT_OF[place], place, ...(ph ? { phone: ph } : {}) }));
 export const PEEP = (id: number) => SHOTS[id - 1]?.place === "peep";
-export const PHONE_T = { answer: lc(4, 0.4), fact: lc(3, 0.05), factEnd: lc(4), talk: [[lc(5), lc(6) - 0.2], [lc(8), lc(9) - 0.2], [lc(11), lc(12) - 0.2]] as [number, number][], alert: 0, text: 0, textB: 0, buzz1: 0, buzz2: 0 };
+export const PHONE_T = { answer: lc(4, 0.4), fact: lc(4, 0.05), factEnd: lc(5), talk: [[lc(5), lc(6) - 0.2], [lc(8), lc(9) - 0.2], [lc(11), lc(12) - 0.2]] as [number, number][], alert: 0, text: 0, textB: 0, buzz1: 0, buzz2: 0 };
 export const XFADE: Record<number, number> = {};
 export const DIP_AT = 1e9, DIP_LEN = 1;
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -371,16 +371,17 @@ const DOORV = (f: number, f0: number, pos: V3, look: V3, fov = 54): Shot => doll
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: (f) => dolly(RM(0.95, 0.75, -1.95), CLK, pushK(f, 0, 0.006), { fov: 34, roll: -0.04 }) }],
   2: [{ f: F(lc(1, 1.25)), s: (f) => dolly(RM(0.55, 1.75, 1.5), RM(-0.35, 0.85, -2.4), pushK(f, F(lc(1, 1.25)), 0.003), { fov: 52, roll: 0.03 }) }],
-  3: [{ f: F(lc(2)), s: (f) => DOORV(f, F(lc(2)), RM(-1.0, 1.5, -2.85), RM(0.3, 0.7, -1.2)) }],
+  3: [{ f: F(lc(2)), s: (f) => dolly(RM(0.55, 1.75, 1.5), RM(-0.7, 0.95, -2.6), pushK(f, F(lc(2)), 0.004), { fov: 54, roll: 0.03 }) },
+      { f: F(lc(3)), cut: true, s: (f) => dolly(RM(1.5, 1.45, 0.4), RM(-0.1, 0.7, -2.3), pushK(f, F(lc(3)), 0.004), { fov: 52, roll: -0.03 }) }],
   4: [{ f: F(lc(4)), s: (f) => dolly(off(yE(T(f)), [0.5, 0.15, 1.7]), off(yE(T(f)), [0, -0.05, 0]), pushK(f, F(lc(4)), 0.003), { fov: 46, roll: -0.03 }) }],
   5: [{ f: F(lc(5)), s: (f) => dolly(off(yE(T(f)), [-0.5, 0.12, 1.6]), off(yE(T(f)), [0, 0.03, 0]), pushK(f, F(lc(5)), 0.004), { fov: 42, roll: 0.04 }) }],
-  6: [{ f: F(lc(6)), s: (f) => DOORV(f, F(lc(6)), RM(-0.85, 1.4, -2.8), RM(0.6, 0.75, -1.5), 50) }],
-  7: [{ f: F(lc(7)), s: (f) => dolly(RM(-0.2, 1.3, -0.9), RM(1.1, 1.5, -3.5), pushK(f, F(lc(7)), 0.003), { fov: 52, roll: -0.03 }) }],
+  6: [{ f: F(lc(6)), s: (f) => dolly(RM(-0.2, 1.6, 1.3), RM(-1.1, 1.0, -2.7), pushK(f, F(lc(6)), 0.005), { fov: 50, roll: -0.03 }) }],
+  7: [{ f: F(lc(7)), s: (f) => dolly(RM(-1.2, 1.4, 0.6), RM(1.5, 1.4, -2.55), pushK(f, F(lc(7)), 0.003), { fov: 54, roll: -0.03 }) }],
   8: [{ f: F(lc(7, 1.7)), s: (f) => dolly(RM(0.55, 0.5, -2.2), off(oE2(T(f)), [0, -0.3, 0]), pushK(f, F(lc(7, 1.7)), 0.004), { fov: 56, roll: 0.04 }) }],
   9: [{ f: F(lc(8)), s: (f) => dolly(off(oE2(T(f)), [-0.35, -0.25, 1.4]), off(oE2(T(f)), [0, -0.05, 0]), pushK(f, F(lc(8)), 0.005), { fov: 44, roll: -0.04 }) }],
   10: [{ f: F(lc(9)), s: (f) => dolly(off(yE(T(f)), [0.45, 0.1, 1.6]), off(yE(T(f)), [0, -0.03, 0]), pushK(f, F(lc(9)), 0.003), { fov: 46, roll: 0.03 }) }],
-  11: [{ f: F(lc(10)), s: (f) => DOORV(f, F(lc(10)), RM(-1.0, 1.5, -2.85), RM(0.25, 1.0, -0.8)) }],
-  12: [{ f: F(lc(11)), s: (f) => DOORV(f, F(lc(11)), RM(-1.0, 1.5, -2.85), RM(0.6, 1.0, -1.6), 50) }],
+  11: [{ f: F(lc(10)), s: (f) => dolly(RM(-0.8, 1.3, -2.7), off(oE2(T(f)), [0, -0.75, 0]), pushK(f, F(lc(10)), 0.003), { fov: 64, roll: 0.02 }) }],
+  12: [{ f: F(lc(11)), s: (f) => dolly(RM(-1.3, 1.3, 0.6), off(oE2(T(f)), [0, -0.75, 0]), pushK(f, F(lc(11)), 0.003), { fov: 62, roll: -0.02 }) }],
   13: [{ f: F(lc(12)), s: (f) => dolly(RM(0.9, 1.25, -0.9), off(oE2(T(f)), [0, -0.1, 0]), pushK(f, F(lc(12)), 0.004), { fov: 44, roll: -0.03 }) }],
   14: [{ f: F(lc(13)), s: (f) => dolly(off(oE2(T(f)), [0.6, 0.0, 1.9]), off(oE2(T(f)), [0, -0.1, 0]), pushK(f, F(lc(13)), 0.004), { fov: 46, roll: 0.03 }) }],
   15: [{ f: F(lc(14)), s: (f) => dolly(off(oE2(T(f)), [0.3, -0.04, 1.25]), off(oE2(T(f)), [0, -0.02, 0]), pushK(f, F(lc(14)), 0.006) * punchAt(f, F(lc(14)), 0.01, 14), { fov: 40, roll: -0.04 }) }],
