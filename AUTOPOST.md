@@ -1,3 +1,5 @@
+START HERE: read the dashboard card "Notes for Claude" (source: dash/notes.csv) instead of old chat history. Add new standing rules to dash/notes.csv, then refresh the dashboard.
+
 # Daily auto-post routine (unlit13) — rewritten 2026-12-13 (Windsor dropped; everything posts through Zernio)
 
 POSTING (Zernio, free plan): key is a network secret on zernio.com; never write it to files.
@@ -33,10 +35,10 @@ city, ocean floor...), new palette and lighting, new props/creature - never reus
 the pipeline plumbing; story.ts/world.ts sets are new each time.
 TikTok 'made with AI' label: user said keep it OFF (zpost.py video_made_with_ai False). Don't ask again.
 
-DASHBOARD (https://claude.ai/artifact/ThFicAbRRvxn85jRGQMnk2, type Data): every dataset (posts, plan, meters, weekly, backlog, asks, info)
+DASHBOARD (https://claude.ai/artifact/ThFicAbRRvxn85jRGQMnk2, type Data): every dataset (posts, plan, meters, weekly, backlog, asks, info, notes)
 reads ONE file, dash/dash.json, built by scripts/dashdata.py (Zernio analytics + followers, IDEAS.txt, SCALE.md, dash/asks.csv).
 Refresh = run the script, upload dash/dash.json with Artifact (url above, asset: true), then one ArtifactData batch that `update`s
-each of the 7 datasets/<id> with source.url = the new /_blob/<id> and updated.at = dash.json's as_of (read each doc's version first).
+each of the 8 datasets/<id> with source.url = the new /_blob/<id> and updated.at = dash.json's as_of (read each doc's version first).
 Open questions for the user live in dash/asks.csv: remove a row once answered, add one when unsure (never block on it; use your pick).
 
 TOKEN BUDGET (user asked: get more efficient week by week):

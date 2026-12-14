@@ -1,5 +1,5 @@
 {
-"as_of": "2026-12-14T13:30:06Z",
+"as_of": "2026-12-14T18:11:38Z",
 "posts": [
 {
 "date": "2026-12-16",
@@ -617,6 +617,60 @@
 "question": "Did you post The 3AM Call to TikTok yourself on 13 Dec?",
 "why": "It was already on TikTok at 20:59 on 13 Dec, so I cancelled tonight's TikTok post to avoid a duplicate (YouTube still goes out at 18:30).",
 "recommendation": "If you post anything by hand, tell me and I'll skip that slot. Schedule checks now skip a video that's already live."
+}
+],
+"notes": [
+{
+"topic": "Read this first",
+"note": "New session: read this card, AUTOPOST.md and memory. Don't re-read old chat history."
+},
+{
+"topic": "Channel",
+"note": "unlit13 horror shorts. TikTok @unlit13 and YouTube @unlit13-stories. Every video goes on BOTH."
+},
+{
+"topic": "Length",
+"note": "61-63 s (TikTok only pays over 1 min). Finals 2K 1440x2560."
+},
+{
+"topic": "Video rules",
+"note": "Frame 0 = a scare plus words, no Part N banner. Word-by-word captions. Framing with breathing room. A/B end card 5 s or less. No bells or dings. Scary, original villains. Review frames before posting. Never post a broken video."
+},
+{
+"topic": "What if series",
+"note": "Every 'What if' video gets its own new world built in code. Queue is in IDEAS.txt."
+},
+{
+"topic": "Narrator voice",
+"note": "Edge 'Andrew' (en-US-AndrewMultilingualNeural) via edge-tts, at normal speed, no speed-up. Whisper and panic where the line calls for it (hole1/voice/gen_edge.py). Needs host speech.platform.bing.com."
+},
+{
+"topic": "Sound",
+"note": "Realistic SFX (metal modes",
+"null": [
+" fabric rustle",
+" helmet/room reverb). Keep token use low."
+]
+},
+{
+"topic": "Posting",
+"note": "Zernio auto-posting is authorised: scripts/zpost.py. TikTok AI label OFF. No paid subscriptions."
+},
+{
+"topic": "Approvals",
+"note": "Auto-approve: pick my recommended option and report it. Don't ask."
+},
+{
+"topic": "Working style",
+"note": "Ponytail mode (smallest change that works). Token-efficient. Check the dashboard instead of scanning text."
+},
+{
+"topic": "Routine",
+"note": "Daily run at 12:47 UK. Stats check every Sunday. Refresh this dashboard after changes."
+},
+{
+"topic": "Never",
+"note": "Share the user's email. Write the Zernio key anywhere. Use Windsor. Copy other channels."
 }
 ]
 }

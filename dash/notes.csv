@@ -1,0 +1,13 @@
+topic,note
+Read this first,"New session: read this card, AUTOPOST.md and memory. Don't re-read old chat history."
+Channel,"unlit13 horror shorts. TikTok @unlit13 and YouTube @unlit13-stories. Every video goes on BOTH."
+Length,61-63 s (TikTok only pays over 1 min). Finals 2K 1440x2560.
+Video rules,"Frame 0 = a scare plus words, no Part N banner. Word-by-word captions. Framing with breathing room. A/B end card 5 s or less. No bells or dings. Scary, original villains. Review frames before posting. Never post a broken video."
+What if series,Every 'What if' video gets its own new world built in code. Queue is in IDEAS.txt.
+Narrator voice,"Edge 'Andrew' (en-US-AndrewMultilingualNeural) via edge-tts, at normal speed, no speed-up. Whisper and panic where the line calls for it (hole1/voice/gen_edge.py). Needs host speech.platform.bing.com."
+Sound,Realistic SFX (metal modes, fabric rustle, helmet/room reverb). Keep token use low.
+Posting,"Zernio auto-posting is authorised: scripts/zpost.py. TikTok AI label OFF. No paid subscriptions."
+Approvals,"Auto-approve: pick my recommended option and report it. Don't ask."
+Working style,"Ponytail mode (smallest change that works). Token-efficient. Check the dashboard instead of scanning text."
+Routine,Daily run at 12:47 UK. Stats check every Sunday. Refresh this dashboard after changes.
+Never,"Share the user's email. Write the Zernio key anywhere. Use Windsor. Copy other channels."

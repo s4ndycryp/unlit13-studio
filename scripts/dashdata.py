@@ -76,7 +76,8 @@ for l in open(R + "/SCALE.md").read().split("## Automation backlog")[1].split("#
         it = re.sub(r"^scripts/\S+( <\w+>)?: ", "", m[2]).split(". ")[0].split(" (")[0].rstrip(".")
         backlog.append({"week": wk, "item": it[0].upper() + it[1:], "done": "yes" if m[1] == "x" else "no"})
 asks = list(csv.DictReader(open(D + "/asks.csv")))
+notes = list(csv.DictReader(open(D + "/notes.csv")))
 out = {"as_of": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "posts": posts, "plan": plan, "meters": meters, "weekly": sorted(weekly.values(), key=lambda r: r["week_start"]),
-       "history": hist, "backlog": backlog, "asks": asks}
+       "history": hist, "backlog": backlog, "asks": asks, "notes": notes}
 json.dump(out, open(D + "/dash.json", "w"), indent=0)
 print("dash.json", out["as_of"], {k: len(v) for k, v in out.items() if isinstance(v, list)})
