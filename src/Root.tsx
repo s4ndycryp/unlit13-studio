@@ -18,6 +18,7 @@ import { MomShort, MOM_FRAMES } from "./videos/mom1/Short";
 import { RingShort, RING_FRAMES } from "./videos/ring1/Short";
 import { StairsShort, STAIRS_FRAMES } from "./videos/stairs1/Short";
 import { RoomShort, ROOM_FRAMES } from "./videos/room1/Short";
+import { MoonShort, MOON_FRAMES } from "./videos/moon1/Short";
 import { FartShort, FART_FRAMES } from "./videos/fart1/Short";
 import { StickTest, STICK_FRAMES } from "./videos/stick/StickTest";
 export const Root: React.FC = () => (<>
@@ -37,6 +38,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Ring1" component={RingShort} durationInFrames={RING_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Stairs1" component={StairsShort} durationInFrames={STAIRS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Room1" component={RoomShort} durationInFrames={ROOM_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Moon1" component={MoonShort} durationInFrames={MOON_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Hide3" component={Hide3Short} durationInFrames={HIDE3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Fart1" component={FartShort} durationInFrames={FART_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Floor13E" component={Floor13EShort} durationInFrames={FLOOR13E_FRAMES} fps={30} width={1080} height={1920} />
