@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Schedule one finished short on TikTok + YouTube through Zernio (key comes from the zernio.com network secret).
-Usage: python3 scripts/zpost.py <mp4> <POSTING_x.txt> <YYYY-MM-DD> <HH:MM UK>   -> prints the two post ids."""
-import json, sys, subprocess, urllib.request, zoneinfo, datetime as dt
+Usage: python3 scripts/zpost.py <mp4> <POSTING_x.txt> <YYYY-MM-DD> <HH:MM UK> [tiktok|youtube]   -> prints the post ids (optional 5th arg: that platform only)."""
+import json, sys, subprocess, difflib, urllib.request, zoneinfo, datetime as dt
 API = "https://zernio.com/api/v1"; TT, YT = "6b1f224b3328a9865e342c6f", "6b1f2281d832c4ceeff53e1e"
 def call(path, body):
     r = urllib.request.Request(API + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
@@ -10,11 +10,15 @@ mp4, posting, day, hm = sys.argv[1:5]
 P = open(posting).read()
 sec = lambda h, nxt: P.split(h + "\n")[1].split("\n\n" + nxt)[0].strip()
 when = dt.datetime.fromisoformat(f"{day}T{hm}").replace(tzinfo=zoneinfo.ZoneInfo("Europe/London")).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-# skip a platform where this video is already live (posted by hand or earlier): same length within 0.5 s, last 14 days
+# skip a platform where this video is already live (posted by hand or earlier): same length within 0.5 s AND similar text, last 14 days
+# (YouTube reports whole seconds, so length alone matches other videos)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout)
+ours = [sec("TIKTOK CAPTION", "YOUTUBE TITLE"), sec("YOUTUBE TITLE", "YOUTUBE DESCRIPTION"), sec("YOUTUBE DESCRIPTION", "PINNED COMMENT")]
+same = lambda c: any(difflib.SequenceMatcher(None, c[:40].lower(), o[:40].lower()).ratio() > 0.6 for o in ours)
 cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(14)).isoformat()
 live = {x["platform"] for q in json.load(urllib.request.urlopen(API + "/analytics?limit=100"))["posts"] if (q.get("publishedAt") or "") > cut
-        and abs(((q.get("analytics") or {}).get("videoDurationSeconds") or 0) - dur) < 0.5 for x in q["platforms"]}
+        and abs(((q.get("analytics") or {}).get("videoDurationSeconds") or 0) - dur) < 0.5 and same(q.get("content") or "") for x in q["platforms"]}
+if len(sys.argv) > 5: live |= {"tiktok", "youtube"} - {sys.argv[5]}
 for n in sorted(live): print(n, "SKIPPED: already live")
 pre = call("/media/presign", {"filename": mp4.split("/")[-1], "contentType": "video/mp4"})
 subprocess.run(["curl", "-sf", "-X", "PUT", pre["uploadUrl"], "-H", "Content-Type: video/mp4", "--data-binary", "@" + mp4], check=True)
