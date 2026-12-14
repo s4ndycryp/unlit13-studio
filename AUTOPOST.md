@@ -17,7 +17,8 @@ SLOTS AND RAMP (user goal: 3 videos a day, scaled week by week; see SCALE.md):
 DAILY RUN:
 1. Post: every BUFFER.txt line dated today -> schedule on both platforms at its slot (above), then remove it from BUFFER.txt.
 2. Make: while the buffer holds less than 2 days of slots, make the next IDEAS.txt idea (top line) and add it to BUFFER.txt.
-3. Report to the user in a few lines: what was scheduled (titles + times), what was made, any failure. Send mp4 + cover only for new videos.
+3. Dashboard: python3 scripts/dashdata.py, then refresh the dashboard (see DASHBOARD below).
+4. Report to the user in a few lines: what was scheduled (titles + times), what was made, any failure. Send mp4 + cover only for new videos.
 
 MAKING A VIDEO (cheapest path first):
 - Copy the closest engine (src/videos/<name>/; ring1/stairs1 = night bedroom + landing + stairs; mom1 = flat + peephole; hide3 = old house)
@@ -25,8 +26,18 @@ MAKING A VIDEO (cheapest path first):
 - Free Qwen voice (gen.py: fp32 needs ~7 GB, so never run it while a render is going), whisper check, 2K render in 3 chunks,
   audio, HyperFrames overlay (hf.json), hook, assemble with limiter.
 - QA once: one 20-frame contact sheet + loudness. Fix real problems only.
-Rules: over 60 s, no bells, no Part N banner, word-by-word captions, end card <= 5 s, scary original villains, no copying other channels.
+Rules: LENGTH 61-63 s (user: 74 s too long, aim ~60; TikTok Creator Rewards only pays for videos OVER 1 minute, so never 60 s or less; script ~150 words), no bells, no Part N banner, word-by-word captions, end card <= 5 s, scary original villains, no copying other channels.
 If anything fails, don't post a broken video: tell the user.
+WHAT IF videos (user 2026-12-14): keep the IDEAS.txt order. Every one gets its OWN world built in code: a new set (sky, sea, space,
+city, ocean floor...), new palette and lighting, new props/creature - never reuse the bedroom look for them. Copy an engine only for
+the pipeline plumbing; story.ts/world.ts sets are new each time.
+TikTok 'made with AI' label: user said keep it OFF (zpost.py video_made_with_ai False). Don't ask again.
+
+DASHBOARD (https://claude.ai/artifact/ThFicAbRRvxn85jRGQMnk2, type Data): every dataset (posts, plan, meters, weekly, backlog, asks, info)
+reads ONE file, dash/dash.json, built by scripts/dashdata.py (Zernio analytics + followers, IDEAS.txt, SCALE.md, dash/asks.csv).
+Refresh = run the script, upload dash/dash.json with Artifact (url above, asset: true), then one ArtifactData batch that `update`s
+each of the 7 datasets/<id> with source.url = the new /_blob/<id> and updated.at = dash.json's as_of (read each doc's version first).
+Open questions for the user live in dash/asks.csv: remove a row once answered, add one when unsure (never block on it; use your pick).
 
 TOKEN BUDGET (user asked: get more efficient week by week):
 - Don't re-read big files; grep the lines you need. Keep tool output short (tail/head). No long recaps.

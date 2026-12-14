@@ -10,14 +10,22 @@ mp4, posting, day, hm = sys.argv[1:5]
 P = open(posting).read()
 sec = lambda h, nxt: P.split(h + "\n")[1].split("\n\n" + nxt)[0].strip()
 when = dt.datetime.fromisoformat(f"{day}T{hm}").replace(tzinfo=zoneinfo.ZoneInfo("Europe/London")).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+# skip a platform where this video is already live (posted by hand or earlier): same length within 0.5 s, last 14 days
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout)
+cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(14)).isoformat()
+live = {x["platform"] for q in json.load(urllib.request.urlopen(API + "/analytics?limit=100"))["posts"] if (q.get("publishedAt") or "") > cut
+        and abs(((q.get("analytics") or {}).get("videoDurationSeconds") or 0) - dur) < 0.5 for x in q["platforms"]}
+for n in sorted(live): print(n, "SKIPPED: already live")
 pre = call("/media/presign", {"filename": mp4.split("/")[-1], "contentType": "video/mp4"})
 subprocess.run(["curl", "-sf", "-X", "PUT", pre["uploadUrl"], "-H", "Content-Type: video/mp4", "--data-binary", "@" + mp4], check=True)
 media = [{"type": "video", "url": pre["publicUrl"]}]
-tt = call("/posts", {"content": sec("TIKTOK CAPTION", "YOUTUBE TITLE"), "platforms": [{"platform": "tiktok", "accountId": TT}], "mediaItems": media,
+tt = {} if "tiktok" in live else call("/posts", {"content": sec("TIKTOK CAPTION", "YOUTUBE TITLE"), "platforms": [{"platform": "tiktok", "accountId": TT}], "mediaItems": media,
     "scheduledFor": when, "timezone": "Europe/London", "tiktokSettings": {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "allow_duet": True,
     "allow_stitch": True, "commercial_content_type": "none", "content_preview_confirmed": True, "express_consent_given": True, "media_type": "video",
     "auto_add_music": False, "video_made_with_ai": False}})
-yt = call("/posts", {"title": sec("YOUTUBE TITLE", "YOUTUBE DESCRIPTION")[:100], "content": sec("YOUTUBE DESCRIPTION", "PINNED COMMENT"),
+yt = {} if "youtube" in live else call("/posts", {"title": sec("YOUTUBE TITLE", "YOUTUBE DESCRIPTION")[:100], "content": sec("YOUTUBE DESCRIPTION", "PINNED COMMENT"),
     "platforms": [{"platform": "youtube", "accountId": YT}], "mediaItems": media, "tags": ["horror", "scary stories", "animation", "creepy", "horror story"],
     "visibility": "public", "scheduledFor": when, "timezone": "Europe/London"})
-for n, r in (("tiktok", tt), ("youtube", yt)): p = r.get("post", r); print(n, p.get("_id"), p.get("status"), p.get("scheduledFor"))
+for n, r in (("tiktok", tt), ("youtube", yt)):
+    if not r: continue
+    p = r.get("post", r); print(n, p.get("_id"), p.get("status"), p.get("scheduledFor"))

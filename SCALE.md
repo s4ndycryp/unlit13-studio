@@ -24,7 +24,7 @@ Week 2
 Week 3
 - [ ] Write a week of ideas + scripts in one sitting (one call), straight into IDEAS.txt.
 - [ ] Series: reuse one set and one villain across episodes (A/B winner decides the next part), so most of a video is already built.
-- [ ] Stats loop: pull last week's views from Zernio analytics and keep the formats that win.
+- [x] Stats loop: pull last week's views from Zernio analytics and keep the formats that win.
 
 ## Token rules
 - Short prompts and short logs; grep instead of reading whole files; one QA sheet per video.
