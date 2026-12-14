@@ -13,3 +13,5 @@ hfover/.hyperframes/
 out/*/ov_*.mov
 */voice/gen.log
 */subs/*.ass
+voicetest/ref/*.parquet
+voicetest/ab/*.log
