@@ -23,7 +23,7 @@ DAILY RUN:
 MAKING A VIDEO (cheapest path first):
 - Copy the closest engine (src/videos/<name>/; ring1/stairs1 = night bedroom + landing + stairs; mom1 = flat + peephole; hide3 = old house)
   and change only SCRIPT.txt, the timings, the camera keys that need it and the villain. Reuse sets; new sets only when the story needs one.
-- Free Chatterbox voice from 2026-12-14 (voice/gen_cb.py in the $S/cb venv, ~1.5 min a line on CPU, ref floor13i/voice/c2.wav; old Qwen gen.py is the fallback), whisper check, 2K render in 3 chunks,
+- Narrator = Edge "Andrew" via edge-tts (hole1/voice/gen_edge.py: whisper/panic per line, normal speed, needs host speech.platform.bing.com; Chatterbox gen_cb.py is the fallback), whisper check, 2K render in 3 chunks,
   audio, HyperFrames overlay (hf.json), hook, assemble with limiter.
 - QA once: one 20-frame contact sheet + loudness. Fix real problems only.
 Rules: LENGTH 61-63 s (user: 74 s too long, aim ~60; TikTok Creator Rewards only pays for videos OVER 1 minute, so never 60 s or less; script ~150 words), no bells, no Part N banner, word-by-word captions, end card <= 5 s, scary original villains, no copying other channels.

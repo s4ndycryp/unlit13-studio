@@ -112,6 +112,16 @@ def splinter(g=1.0):  # boards splitting
     n = int(0.5 * SR); x = np.zeros(n)
     for k in rng.integers(0, int(0.25 * SR), 14): m = 900; x[k:k + m] += lp_fast(noise(m), 2500) * env_ad(m, 0.0005, 0.01) * rng.random()
     f_ = fist(0.8); x[:len(f_)] += f_; return g * x
+def metal(g=1.0, f0=180, d=1.6):  # struck/snapping metal: inharmonic decaying modes + a sharp transient (no musical ring)
+    n = int(d * SR); tt = np.arange(n) / SR
+    y = sum(a * np.sin(2 * np.pi * f0 * r * tt + r) * np.exp(-tt / (d * a)) for r, a in ((1, .5), (2.76, .3), (5.4, .2), (8.93, .12), (13.3, .07)))
+    return g * (0.6 * y / 1.2 + hp_fast(noise(n), 2000) * env_ad(n, 0.0003, 0.02))
+def rustle(g=0.5, d=0.5):  # suit fabric dragging / gripping
+    n = int(d * SR); tt = np.arange(n) / SR
+    return g * hp_fast(lp_fast(noise(n), 3500), 700) * (0.5 + 0.5 * lp_fast(rng.random(n), 25) / 0.5) * np.sin(np.pi * tt / d)
+def helmet(x):  # inside a helmet: a tiny hard room, a little muffled
+    m = int(0.09 * SR); ir = noise(m) * np.exp(-np.arange(m) / SR / 0.018); ir = lp_fast(ir, 2500); ir[0] = 4; ir /= np.abs(ir).sum() / 6
+    L = len(x) + m; F = 1 << (L - 1).bit_length(); return np.fft.irfft(np.fft.rfft(x, F) * np.fft.rfft(ir, F), F)[:len(x)]
 def pop(g=1.0):  # bulb pop + fizz
     n = int(0.6 * SR); tt = np.arange(n) / SR
     return g * (hp_fast(noise(n), 1500) * env_ad(n, 0.0002, 0.01) * 1.3 + hp_fast(noise(n), 3000) * (rng.random(n) < 0.02) * np.exp(-tt / 0.2) * 0.8)
@@ -164,13 +174,14 @@ for t0, g in HITS: add(hits, t0, boom(g))
 # ---------------- SFX ----------------
 sfx += (0.05 * lp_fast(noise(N), 160) + 0.015 * lp_fast(noise(N), 900)) * np.maximum(sil, 0.2)  # room tone
 sfx += 0.03 * lp_fast(noise(N), 90) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t_all) ** 2)  # suit fans, a low hum (space is silent)
-add(hits, DOORL, pop(1.0)); add(sfx, DOORL + 0.05, creak(0.7, 140, 0.8))               # the tether snaps
+add(hits, DOORL, metal(1.1, 210, 1.2)); add(sfx, DOORL + 0.02, creak(0.5, 140, 0.6)); add(sfx, DOORL + 0.05, rustle(0.6, 0.8))  # the tether clamp snaps, the line whips away
 a4, b4 = ls(4, -0.1), ls(5, -0.2); n4 = int((b4 - a4) * SR); t4 = np.arange(n4) / SR       # radio static under the station's call, slowing down
 add(sfx, a4, 0.22 * hp_fast(lp_fast(noise(n4), 3200), 600) * (0.4 + 0.6 * (np.sin(2 * np.pi * (3 - 1.8 * t4 / t4[-1]) * t4) > 0)) * np.minimum(1, (n4 / SR - t4) / 0.2))
 for k, x in enumerate(np.arange(ls(2, 1.6), ls(6) - 0.2, 1.3)): add(sfx, x, breath(0.5, 0.14, k % 2 == 0))  # your breathing in the helmet
 for k, x in enumerate(np.arange(ls(6, 0.3), END - 0.6, 0.95)): add(sfx, x, breath(0.45, 0.17 + 0.06 * (x > ls(13)), k % 2 == 0))  # faster now
-add(sfx, CREAK, creak(1.6, 90, 0.9))                                                    # its frozen neck turning
-add(hits, OUTT, thump(1.0, 60, 0.5))                                                     # its glove locks on your boot
+add(sfx, CREAK, creak(1.6, 90, 0.7)); add(sfx, CREAK, 0.5 * metal(0.6, 95, 2.0)); add(sfx, CREAK + 0.2, rustle(0.4, 1.2))  # frozen suit joints grinding as it turns
+add(hits, OUTT, thump(1.0, 60, 0.5)); add(sfx, OUTT, rustle(0.9, 0.6)); add(sfx, OUTT + 0.05, 0.5 * metal(0.5, 320, 0.6))  # its glove clamps your boot
+sfx = helmet(sfx)
 # ---------------- mix ----------------
 voice = read_wav(f"{HERE}/../voice/voice.wav")
 if len(voice) < N: voice = np.pad(voice, (0, N - len(voice)))
