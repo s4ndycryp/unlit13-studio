@@ -1,5 +1,5 @@
 {
-"as_of": "2026-12-14T07:56:50Z",
+"as_of": "2026-12-14T11:44:40Z",
 "posts": [
 {
 "date": "2026-12-16",
@@ -61,7 +61,7 @@
 "platform": "YouTube",
 "title": "If Your Mom Knocks Tonight, DON'T Open The Door \ud83d\ude28",
 "status": "posted",
-"views": 6,
+"views": 7,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 67,
@@ -72,7 +72,7 @@
 "platform": "TikTok",
 "title": "3AM. My phone rang. The caller ID said\u2026 me. \ud83d\udcf1\ud83d\ude36 Which one would you tru",
 "status": "posted",
-"views": 94,
+"views": 95,
 "likes": 8,
 "completion_pct": 2.0,
 "length_s": 65,
@@ -83,7 +83,7 @@
 "platform": "TikTok",
 "title": "If your mom knocks tonight... don't open the door \ud83d\udeaa\ud83d\ude28 Which one is REAL",
 "status": "posted",
-"views": 99,
+"views": 102,
 "likes": 12,
 "completion_pct": 1.8,
 "length_s": 67,
@@ -94,9 +94,9 @@
 "platform": "TikTok",
 "title": "What if everyone in the room couldn't stop farting? \ud83e\udd22\ud83d\udca8 Hold your breat",
 "status": "posted",
-"views": 296,
+"views": 300,
 "likes": 19,
-"completion_pct": 2.2,
+"completion_pct": 2.1,
 "length_s": 76,
 "post_id": "6b1f224d3eabd95d45a21a79-tiktok"
 },
@@ -452,10 +452,10 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 3502,
+"current": 3510,
 "target": 100000,
 "window": "30 days",
-"pct": 3.5
+"pct": 3.51
 },
 {
 "id": "yt-s",
@@ -470,7 +470,7 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 98,
+"current": 99,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -488,7 +488,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 98,
+"current": 99,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.0
@@ -525,13 +525,13 @@
 {
 "week_start": "2026-12-07",
 "platform": "YouTube",
-"views": 84,
+"views": 85,
 "posts": 3
 },
 {
 "week_start": "2026-12-07",
 "platform": "TikTok",
-"views": 1371,
+"views": 1379,
 "posts": 7
 }
 ],
@@ -540,13 +540,13 @@
 "date": "2026-12-14",
 "platform": "TikTok",
 "followers": 15,
-"views_total": 3502
+"views_total": 3510
 },
 {
 "date": "2026-12-14",
 "platform": "YouTube",
 "followers": 0,
-"views_total": 98
+"views_total": 99
 }
 ],
 "backlog": [
@@ -588,16 +588,10 @@
 {
 "week": 3,
 "item": "Stats loop: pull last week's views from Zernio analytics and keep the formats that win",
-"done": "no"
+"done": "yes"
 }
 ],
 "asks": [
-{
-"order": "1",
-"question": "How long should videos be?",
-"why": "You asked for about 60 s. TikTok's Creator Rewards only pays for videos longer than 1 minute, so exactly 60 s would earn nothing there.",
-"recommendation": "Aim for 61-63 s on every new video."
-},
 {
 "order": "2",
 "question": "Did you post The 3AM Call to TikTok yourself on 13 Dec?",
