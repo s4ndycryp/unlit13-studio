@@ -9,7 +9,7 @@ H = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 NUM = {"20": "twenty", "6": "six", "5": "five", "13": "thirteen", "3": "three", "10": "ten", "11": "eleven", "12": "twelve", "2": "two", "1211": "twelveeleven", "7": "seven", "1212": "twelvetwelve", "14": "fourteen", "am": "am", "a.m.": "am", "id": "id", "i.d.": "id", "a": "a", "9": "nine", "400": "fourhundred", "am": "am"}
 def norm(t): t = re.sub(r"[^a-z0-9']", "", t.lower()); return NUM.get(t, t)
 LINES = [m[2].replace('"', "") for m in (re.match(r"\s*(\d+)\. (.*)", l) for l in open("../SCRIPT.txt").read().splitlines()) if m]
-S = [(li, t) for li, l in enumerate(LINES) for t in l.split()]
+S = [(li, t) for li, l in enumerate(LINES) for t in l.split() if not re.fullmatch(r"[A-Z]:", t)]
 sm = difflib.SequenceMatcher(a=[norm(t) for _, t in S], b=[norm(h[0]) for h in H], autojunk=False)
 T = [None] * len(S)
 for blk in sm.get_matching_blocks():
