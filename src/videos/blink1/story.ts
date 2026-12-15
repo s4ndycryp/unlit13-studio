@@ -4,7 +4,7 @@ import { mouthAt } from "./mouth";
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1716; // blink1: VEND + 4.2 s
+export const TOTAL = 1726; // blink1: VEND + 4.2 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
