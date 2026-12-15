@@ -4,7 +4,7 @@
 import { mouthAt } from "./mouth";
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1711; // sun1: VEND + 4.8 s
+export const TOTAL = 1714; // sun1: VEND + 4.8 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -159,9 +159,9 @@ export const p14 = (t: number) => (t < K14 ? 0 : t < K14 + 0.3 ? (Math.floor((t 
 // ======== DON'T OPEN THE DOOR. Segment starts (s): mom1/voice/starts.json ========
 // 1 alert  2 "emergency alert"  3 laughed  4 knocked  5 DOOR "sweetie"  6 her voice  7 peephole  8 too much smile  9 text
 // 10 stopped  11 DOOR "who are you texting"  12 bedroom door  13 mom stood  14 REAL "I heard it too"  15 voice outside  16 DOOR "not me"  17 two moms  18 which one
-export const LS = [0.25, 5.729, 9.4, 15.525, 18.271, 21.777, 24.848, 28.103, 31.039, 33.788, 37.674, 40.766, 44.081, 46.186, 49.304];
-export const VEND = 52.23;
-export const T_INSIDE = 51.004; // "...Or take its hand?"
+export const LS = [0.25, 6.45, 9.537, 14.759, 18.802, 22.429, 25.734, 29.171, 32.699, 35.273, 38.532, 41.807, 44.844, 46.897, 50.2];
+export const VEND = 52.342;
+export const T_INSIDE = 51.116; // "...Or take its hand?"
 const lc = (i: number, d = 0) => (i <= 1 ? 0 : LS[i - 2]) + d; // 1 = the hook (cold open only), 2.. = script lines 1..16
 export const FLAT: V3 = [800, 0, 0];
 const FL = (x: number, y: number, z: number): V3 => [FLAT[0] + x, FLAT[1] + y, FLAT[2] + z];
@@ -279,7 +279,7 @@ export const phoneState = (_t: number): [string, number] => ["off", 0];
 // ======== WHAT IF THE SUN WENT OUT (sun1). Line starts: sun1/voice/starts.json, words: sun1/voice/linewords.json ========
 // 1 hook  2 12:41 London, feed  3 still sunny  4 FACT  5 eight minutes  6 run outside, lunch  7 minute six birds  8 minute eight, OFF
 // 9 darkness, screaming  10 cold  11 moves between the cars  12 tall pale frost  13 always here  14 D finally  15 turns to phone  16 hide or drive
-export const W = { off: 26.41, scream: 29.58, cold: 31.64, moves: 35.39, tall: 37.57, pale: 38.29, covered: 38.95, phone: 47.75, people: 19.33, run: 18.37 };
+export const W = { off: 27.29, scream: 30.99, cold: 33.06, moves: 36.47, tall: 38.43, pale: 39.25, covered: 40.01, phone: 48.48, people: 19.94, run: 18.9 };
 export const darkOn = (t: number) => t >= W.off;
 /** the street lamps: off by day, dead for a beat after the sky goes, then buzz on (flickering) as the screaming starts */
 export const lampK = (t: number) => (t < W.off ? 0 : t < W.scream - 0.5 ? 0 : t < W.scream + 0.4 ? (Math.floor(t * 20) % 3 ? 1 : 0.1) : 1);

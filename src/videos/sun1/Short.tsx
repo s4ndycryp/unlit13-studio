@@ -244,7 +244,7 @@ const FactCard: React.FC = () => {
   </div>;
 };
 /** time + place stamps, typed on (viral 'where/when' card) */
-const STAMPS: [string, number, number][] = [["12:41 PM  ·  LONDON", 0.4, 5.5], ["12:47 PM", 21.7, 24.6], ["12:49 PM", 24.8, 28.0]];
+const STAMPS: [string, number, number][] = [["12:41 PM  ·  LONDON", 0.4, 6.0], ["12:47 PM", 22.35, 25.5], ["12:49 PM", 25.65, 28.9]];
 const Stamp: React.FC = () => {
   const t = useCurrentFrame() / FPS, st = STAMPS.find(([, a, e]) => t >= a && t <= e);
   if (!st) return null;
@@ -254,7 +254,7 @@ const Stamp: React.FC = () => {
 };
 /** the live solar feed on my phone (line 1 + the hook): the sun is gone */
 const SunFeed: React.FC = () => {
-  const f = useCurrentFrame(), t = f / FPS, a = 1.4, e = 5.45;
+  const f = useCurrentFrame(), t = f / FPS, a = 1.4, e = 5.95;
   if (t < a || t > e) return null;
   const k = popIn(f, a, FPS), o = Math.min(1, (e - t) / 0.2), blink = Math.floor(t * 2.5) % 2 === 0;
   return <div style={{ position: "absolute", left: 300, top: 1080, width: 480, height: 640, opacity: o, transform: `scale(${k}) rotate(-3deg)`, borderRadius: 54, background: "#0b0b0e", border: `10px solid ${INKC}`, boxShadow: "0 30px 70px rgba(0,0,0,0.7)", overflow: "hidden" }}>
@@ -267,7 +267,7 @@ const SunFeed: React.FC = () => {
 };
 /** the cold: frost creeps in from the frame edges once it gets cold */
 const Frost: React.FC = () => {
-  const t = useCurrentFrame() / FPS, k = Math.max(0, Math.min(1, (t - 31.64) / 2.5));
+  const t = useCurrentFrame() / FPS, k = Math.max(0, Math.min(1, (t - 33.06) / 2.5));
   if (k <= 0 || t >= VEND) return null;
   return <AbsoluteFill style={{ pointerEvents: "none", opacity: 0.85 * k, background: "radial-gradient(ellipse at 50% 46%, rgba(200,225,255,0) 52%, rgba(200,225,255,0.22) 74%, rgba(235,245,255,0.7) 100%)", boxShadow: "inset 0 0 120px 40px rgba(220,236,255,0.45)" }} />;
 };
