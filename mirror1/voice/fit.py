@@ -34,7 +34,7 @@ def af(x, chain):
 PHONE = "highpass=f=380,lowpass=f=3200,acompressor=threshold=-20dB:ratio=6,volume=1.6"
 DOOR = "asetrate=48000*0.9,aresample=48000,atempo=1.0"   # a little lower and slower: your voice, wrong
 ORDER = [f"l{i:02d}" for i in range(1, 16)]
-GAP = [0, 0.45, 0.45, 0.55, 0.45, 0.45, 0.45, 0.5, 0.45, 0.45, 0.45, 0.5, 0.45, 0.4, 0.8]
+GAP = [0, 0.65, 0.65, 0.75, 0.65, 0.65, 0.65, 0.7, 0.65, 0.65, 0.65, 0.7, 0.65, 0.6, 0.95]
 VOL = {"l13": 0.95}
 segs, starts, ends, t = [], [], [], 0.25
 for i, k in enumerate(ORDER):
