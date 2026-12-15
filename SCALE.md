@@ -1,3 +1,5 @@
+> 15 Dec: the user set the target to 2 videos a night (18:30 + 21:00 UK). The 3-a-day ramp below is replaced.
+
 # Scaling unlit13 to 3 videos a day (plan from 2026-12-13)
 
 ## Can the machine do it?

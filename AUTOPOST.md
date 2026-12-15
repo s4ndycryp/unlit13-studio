@@ -12,9 +12,9 @@ POSTING (Zernio, free plan): key is a network secret on zernio.com; never write 
 - Check: GET /api/v1/posts/<id> after the slot; if failed, POST /api/v1/posts/<id>/retry once, then tell the user.
 - No GitHub hosting needed any more (unlit13-videos is only a backup).
 
-SLOTS AND RAMP (user goal: 3 videos a day, scaled week by week; see SCALE.md):
-- Week 1 (to 2026-12-20): 1 a day at 18:30 UK.   Week 2 (to 12-27): 2 a day, 12:30 + 18:30.   Week 3 on: 3 a day, 08:30 + 13:30 + 19:00.
-- Only move up a week if last week shipped every slot with no broken video.
+SLOTS (user, 15 Dec: "2 videos posting a night"; replaces the old 3-a-day ramp):
+- 2 a night, every night: 18:30 and 21:00 UK, both on TikTok + YouTube.
+- Keep the buffer at 2 nights ahead (4 videos).
 
 DAILY RUN:
 1. Post: every BUFFER.txt line dated today -> schedule on both platforms at its slot (above), then remove it from BUFFER.txt.
