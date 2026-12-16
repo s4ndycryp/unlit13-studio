@@ -33,3 +33,11 @@ same base as our engine. We take the techniques, not their characters or stories
 
 What we keep that they don't: horror stories, frame-0 scare + words, the red time/place stamp, word-by-word captions,
 the A/B end card, and our own villains.
+
+## Applied to The Neighbour (blink1), 16 Dec
+- 24 cuts → 10 shots. Glides (30 f, smootherstep) only between framings that face the same way (wide → push in on him);
+  a reverse onto the boy is still a cut, because a glide between opposite angles swings the lens across an empty wall.
+- Lenses 46–60° and closer; moonbeam (crossed additive planes), the pane pattern on the floor, 46 drifting dust motes.
+- Judge pass (fresh agent on the contact sheet) found: a sill bar running through the boy's chest and the man's waist
+  (removed), a see-through "hologram" look (glass haze halved), BLINK across his chest (moved to the fog at his neck),
+  no headroom (look point raised). Run this judge pass on every video before rendering.
