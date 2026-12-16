@@ -1,3 +1,4 @@
+import { neighbourFront } from "./neighbour";
 // "Floor Thirteen" world: one three.js scene holding four sets far apart (night street, lobby, elevator cab +
 // floor-13 hallway), posed per frame from story.ts. Look pipeline is the bridge short's: two-tone world shading
 // (shade.ts), painted Canvas2D textures, ink pass on layer 0, flat lit character cards (cardshade.ts) on NOINK.
@@ -18,7 +19,7 @@ import {
   danPos, danPhase, danSpeed, segAt, doormanAt, doorGlow, setWinZ, OKAFOR_Z as OKZ,
   STAIR, stairY, stairLit, stairK, climbPos, climbing, danHall, hallStairDoor, okaReal, copyAt, copyMoving, door1211, OKA_H,
   FLAT, phoneState, PHONE_ST, PHONE_FL, setWin3, kidPos, kidWalking, kidHidden, thingTilt, thingExpr, thingScale, thingShown, winState, thingPos, mayaShown, kidExpr, mayaTilt, lanternK, doorShake, sinceTap, TAPS, torchK, houseK, LINE, Kid, LS as LSH, copyPos, copyExpr, copyTilt, realPos, realShown, realExpr, realWalking, bedOpen, PEEP, kidPhone, T_INSIDE,
-  ROOM, youPos, youExpr, youPhone, roomDoor, otherPos, otherShown, otherWalking, otherExpr, clockStr, youBlink, otherBlink, otherTilt, crackK, tentOn, STEPS,
+  manOn, nbTalk, nbRed, nbPress, ROOM, youPos, youExpr, youPhone, roomDoor, otherPos, otherShown, otherWalking, otherExpr, clockStr, youBlink, otherBlink, otherTilt, crackK, tentOn, STEPS,
   LS, SWAP, GONE, p14, danS, okaS, runningS, copyS, copyMovingS, dmS, dmWalkingS, doorGlowS, okaHall, hallRun, COPY_H, danDay, okaDay, dayOpen,
 } from "./story";
 
@@ -430,6 +431,18 @@ const discTex = () => ctex("f13moon", 256, 256, (g) => {
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.fillStyle = "rgba(200,190,170,.5)"; g.beginPath(); g.arc(105, 110, 12, 0, 7); g.arc(150, 145, 9, 0, 7); g.arc(140, 95, 6, 0, 7); g.fill();
 });
+/** (v3) moonlight through the window: a soft beam, the window's light pattern on the floor, dust in the beam */
+const beamTex = () => ctex("nbbeam", 128, 512, (g) => {
+  const v = g.createLinearGradient(0, 0, 0, 512); v.addColorStop(0, "rgba(190,210,255,.55)"); v.addColorStop(0.6, "rgba(160,190,255,.22)"); v.addColorStop(1, "rgba(150,180,255,0)");
+  g.fillStyle = v; g.fillRect(0, 0, 128, 512);
+  g.globalCompositeOperation = "destination-in"; const h = g.createLinearGradient(0, 0, 128, 0); h.addColorStop(0, "rgba(0,0,0,0)"); h.addColorStop(0.3, "rgba(0,0,0,1)"); h.addColorStop(0.7, "rgba(0,0,0,1)"); h.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = h; g.fillRect(0, 0, 128, 512);
+});
+const patchTex = () => ctex("nbpatch", 512, 512, (g) => {
+  g.filter = "blur(10px)"; g.fillStyle = "rgba(185,205,255,.55)";
+  for (const [x, y] of [[70, 60], [262, 60], [70, 262], [262, 262]]) g.fillRect(x, y, 180, 190);
+});
+const moteTex = () => ctex("nbmote", 64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.4, "rgba(220,230,255,.5)"); r.addColorStop(1, "rgba(220,230,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
 const poolTex = () => ctex("f13pool", 256, 256, (g) => {
   const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
   gr.addColorStop(0, "rgba(255,190,110,.55)"); gr.addColorStop(0.5, "rgba(255,170,90,.22)"); gr.addColorStop(1, "rgba(255,160,80,0)");
@@ -733,7 +746,7 @@ export class World {
   private glow10!: THREE.MeshBasicMaterial; private glowPool10!: THREE.MeshBasicMaterial; private d1211!: THREE.Mesh; private pool1211!: THREE.MeshBasicMaterial; private hallStair!: THREE.Mesh;
   private lobbyBack = new THREE.Group(); private hall = new THREE.Group(); private street = new THREE.Group(); private lobby = new THREE.Group();
   private v = new THREE.Vector3();
-  private dust: THREE.Sprite[] = []; private boards: THREE.Group[] = []; private shards: THREE.Sprite[] = []; private keyM!: THREE.MeshBasicMaterial; private underM!: THREE.MeshBasicMaterial; private slitM!: THREE.MeshBasicMaterial;
+  private dust: THREE.Sprite[] = []; private motes: { s: THREE.Sprite; b: V3; k: number }[] = []; private boards: THREE.Group[] = []; private shards: THREE.Sprite[] = []; private keyM!: THREE.MeshBasicMaterial; private underM!: THREE.MeshBasicMaterial; private slitM!: THREE.MeshBasicMaterial;
   private torches: THREE.Sprite[] = []; private moonWin!: THREE.MeshBasicMaterial;
   private flatG = new THREE.Group(); private phone = new THREE.Group(); private phoneScr!: THREE.MeshBasicMaterial; private frontD!: THREE.Group; private bedD!: THREE.Group;
   private gapM!: THREE.MeshBasicMaterial; private gapPool!: THREE.MeshBasicMaterial; private tvM!: THREE.MeshBasicMaterial; private winBlue!: THREE.MeshBasicMaterial; private flatLamp!: THREE.MeshBasicMaterial;
@@ -1209,10 +1222,21 @@ export class World {
     // the door (back wall, left of the bed; hinge at x = -0.82, opens out onto the landing) and the dark landing + stair top behind it
     const df = lam("rframe", { color: "#e8e4ee" }); boxMesh(G, P(-1.72, 0, -2.99), P(-1.67, 2.12, -2.94), df); boxMesh(G, P(-0.82, 0, -2.99), P(-0.77, 2.12, -2.94), df); boxMesh(G, P(-1.72, 2.07, -2.99), P(-0.77, 2.12, -2.94), df);
     this.roomD = new THREE.Group(); this.roomD.position.set(...P(-0.82, 0, -3.05)); G.add(this.roomD);
+    { // (v3) moonlight from a high window in the right wall: glowing panes, a slanted beam, the pane pattern on the floor, dust in the beam
+      const add = (m: THREE.Texture, o: number) => basic("#ffffff", { map: m, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide });
+      nk(plane(G, P(1.985, 1.75, -0.6), 0.9, 0.95, "x-", add(patchTex(), 0.9)));
+      const fr = lam("rwinf", { color: "#2a2438" }); boxMesh(G, P(1.95, 1.25, -1.08), P(1.99, 2.25, -1.02), fr); boxMesh(G, P(1.95, 1.25, -0.18), P(1.99, 2.25, -0.12), fr); boxMesh(G, P(1.95, 1.22, -1.08), P(1.99, 1.28, -0.12), fr); boxMesh(G, P(1.95, 2.22, -1.08), P(1.99, 2.28, -0.12), fr);
+      const bg = new THREE.Group(); bg.position.set(...P(1.35, 0.95, -0.6)); bg.rotation.z = 0.55; G.add(bg);
+      for (const ry of [0, Math.PI / 2]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 2.3), add(beamTex(), 0.18)); m.rotation.y = ry; m.layers.set(NOINK); bg.add(m); }
+      const pt = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.0), add(patchTex(), 0.45)); pt.rotation.x = -Math.PI / 2; pt.position.set(...P(0.85, 0.006, -0.6)); pt.layers.set(NOINK); G.add(pt);
+      const mm = new THREE.SpriteMaterial({ map: moteTex(), color: new THREE.Color("#dfe8ff"), transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+      for (let i = 0; i < 40; i++) { const u = (i * 0.618) % 1, sp = new THREE.Sprite(mm.clone()); sp.layers.set(NOINK); sp.scale.setScalar(0.012 + 0.012 * ((i * 0.37) % 1)); G.add(sp);
+        const bb: V3 = P(1.9 - u * 1.1, 2.1 - u * 1.95, -0.6 + ((i * 0.73) % 1 - 0.5) * 0.5); this.motes.push({ s: sp, b: bb, k: i }); }
+    }
     { // (mirror1) the door is now a full-length mirror: ornate frame, faint glass, a crack layer that grows
-      const gm = new THREE.MeshBasicMaterial({ color: new THREE.Color("#9fb6e6"), transparent: true, opacity: 0.13, depthWrite: false });
+      const gm = new THREE.MeshBasicMaterial({ color: new THREE.Color("#9fb6e6"), transparent: true, opacity: 0.06, depthWrite: false });
       nk(plane(G, P(-1.245, 1.04, -2.965), 0.86, 2.06, "z+", gm));
-      const sh = new THREE.MeshBasicMaterial({ map: mirrorSheen(), transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
+      const sh = new THREE.MeshBasicMaterial({ map: mirrorSheen(), transparent: true, opacity: 0.14, depthWrite: false, blending: THREE.AdditiveBlending });
       nk(plane(G, P(-1.245, 1.04, -2.963), 0.86, 2.06, "z+", sh));
       this.crackM = new THREE.MeshBasicMaterial({ map: crackTex(), transparent: true, opacity: 0, depthWrite: false });
       nk(plane(G, P(-1.245, 1.04, -2.961), 0.86, 2.06, "z+", this.crackM));
@@ -1358,7 +1382,8 @@ export class World {
   private stageRoom(t: number): Stand[] {
     const st: Stand[] = [];
     st.push({ who: "kidn", pos: youPos(t), fo: { mode: "stand", expr: youExpr(t) as Expr, look: 0, ...(youBlink(t) ? {} : { blink: false }) } });
-    if (otherShown(t)) { const ob = otherBlink(t); st.push({ who: "kidn", pos: otherPos(t), flip: true, fo: { mode: otherWalking(t) ? "stroll" : "stand", phase: strideLock(otherPos, 0, t, 0.4), expr: otherExpr(t) as Expr, look: 0, headTilt: otherTilt(t), ...(ob === undefined ? {} : { blink: ob }) } }); }
+    if (otherShown(t) && manOn(t)) st.push({ who: "thing", pos: otherPos(t), scale: 1.0, fo: { mode: "stand", expr: "neutral", blink: false, headTilt: otherTilt(t), look: 0, talk: nbTalk(t), red: nbRed(t), press: nbPress(t) } as unknown as FrontOpts });
+    else if (otherShown(t)) { const ob = otherBlink(t); st.push({ who: "kidn", pos: otherPos(t), flip: true, fo: { mode: otherWalking(t) ? "stroll" : "stand", phase: strideLock(otherPos, 0, t, 0.4), expr: otherExpr(t) as Expr, look: 0, headTilt: otherTilt(t), ...(ob === undefined ? {} : { blink: ob }) } }); }
     return st;
   }
   private stageCall(id: number, t: number): Stand[] {
@@ -1472,6 +1497,8 @@ export class World {
 
     // ---- THE 3AM CALL: door, clock, fairy lights, the tent, the phone glow ----
     if (this.roomG.visible) { const R = (x: number, y: number, z: number): [number, number, number] => [ROOM[0] + x, ROOM[1] + y, ROOM[2] + z];
+      for (const m of this.motes) { const k = m.k; m.s.position.set(m.b[0] + 0.05 * Math.sin(t * 0.31 + k), m.b[1] + 0.06 * Math.sin(t * 0.17 + k * 1.7) - ((t * 0.012 + k * 0.05) % 0.12), m.b[2] + 0.04 * Math.cos(t * 0.23 + k));
+        (m.s.material as THREE.SpriteMaterial).opacity = 0.35 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.3 + k * 2.1)); }
       this.roomD.rotation.y = roomDoor(t); this.roomD.visible = false; if (this.crackM) this.crackM.opacity = crackK(t); this.clockM.map = rClockTex(clockStr(t)); this.clockM.color.copy(hdr("#ffffff", 1.6));
       const dim = t >= LS[11] ? 0.25 : 1; this.fairy.forEach((sp, i) => { const fl2 = t >= LS[8] && t < LS[11] ? (Math.sin(t * 31 + i * 7) > 0.6 ? 0.3 : 1) : 1; (sp.material as THREE.SpriteMaterial).opacity = 0.95 * dim * fl2; });
       this.ledM.color.copy(hdr("#c04cff", 2.2 * (t >= LS[11] ? 0.45 : 1)));
@@ -1531,8 +1558,8 @@ export class World {
         const fo: FrontOpts = { ...p.fo, light, seed, blink: p.fo && p.fo.blink !== undefined ? p.fo.blink : blink };
         if (p.who === "mum") { const tl = Math.round(fo.headTilt ?? 0), tk = fo.expr === "talk"; key = `O|${tl}|${tk}`; draw = (pn) => tallFront(pn.g, { tilt: tl, talk: tk }); }
         else if (p.who === "thing") { // the villain is a realistic painted figure, not a cartoon card
-          const ce: CreepExpr = fo.expr === "voidgrin" ? "grin" : fo.expr === "void" ? "smile" : "stare", tl = Math.round((fo.headTilt ?? 0) * 0.6 * 50) / 50;
-          key = `C|${ce}|${tl}`; draw = (pn) => creepFront(pn.g, { expr: ce, tilt: tl, seed: 3 });
+          const xo = fo as unknown as { talk: number; red: number; press: number }, tl = Math.round(fo.headTilt ?? 0), tk = Math.round(xo.talk * 6) / 6, rd = Math.round(xo.red * 8) / 8, pr = Math.round(xo.press * 4) / 4;
+          key = `N|${tl}|${tk}|${rd}|${pr}`; draw = (pn) => neighbourFront(pn.g, { tilt: tl, talk: tk, red: rd, press: pr }); void creepFront; void (null as unknown as CreepExpr);
         } else { key = `F|${p.who}|${fkey(fo)}`; draw = (pn) => bodyFront(pn, o2, fo); }
       }
       const a = this.card(ci++);

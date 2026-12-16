@@ -1,3 +1,4 @@
+import { mouthAt } from "./mouth";
 // "Floor Thirteen" PART 6 (choice B: I ran) timeline: shots timed to the narration (floor13/voice/words.json, 30 fps), story state
 // (walker, bus, elevator doors, buttons, floor display, light flicker) and the camera grammar of the bridge short:
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
@@ -240,6 +241,11 @@ export const otherPos = (t: number): V3 => lerp3(REF0, REF1, smooth((t - lc(11, 
 export const FLASH1 = -10;
 export const otherShown = (_t: number) => true;
 export const otherWalking = (t: number) => t > lc(11, 0.3) && t < lc(11, 2.4);
+/** (v3) the reflection is not me: from "it smiles back" it is the creepy old man (a 0.45 s flash of him on "too dark") */
+export const manOn = (t: number) => (t >= 21.78 && t < 22.23) || t >= lc(7);
+export const nbRed = (t: number) => clamp01((t - 30.4) / 15) ** 0.8;
+export const nbPress = (t: number) => smooth((t - 42.6) / 0.6) * (1 - smooth((t - lc(15)) / 0.8));
+export const nbTalk = (t: number) => (t >= lc(13) && t < lc(14) ? ({ B: 0.34, C: 0.67, D: 1, E: 0.67, F: 0.34, G: 0.34, H: 0.67 } as Record<string, number>)[mouthAt(t)] ?? 0 : 0);
 export const otherExpr = (t: number): Expr2 => {
   if (t < lc(5)) return youExpr(t);
   if (t < lc(6)) return t >= 21.78 && t < 22.23 ? "void" : "nervous"; // eyes too dark: a flash of black
@@ -272,13 +278,12 @@ export const phoneState = (_t: number): [string, number] => ["off", 0];
 export type Place = "room" | "cab" | "hall" | "day" | "street" | "lobby" | "stairs" | "flat" | "phone" | "phonef" | "peep";
 export type ShotDef = { id: number; a: number; b: number; light: LightName; place: Place; phone?: 1 | 2 | 3 | 4 | 9 };
 const sF = (t: number) => Math.round(t * FPS);
+// (v3, long takes) fast cuts only in the first 5 s; then long takes that GLIDE between framings facing the mirror.
+// Reverses onto me are cuts; scares are cuts.
 const BEATS: [number, Place, (1 | 2 | 3)?][] = [
-  [0, "room"], [1.84, "room"], [lc(1, 3.3), "room"], [lc(2), "room"],                 // 1-4 the clock 12:04 / the room / me + the mirror / "everyone says"
-  [lc(2, 4.5), "room"], [lc(3), "room"], [lc(4), "room"], [lc(4, 3.8), "room"],       // 5-8 so I do / minute one: just me / FACT / your face starts to warp
-  [lc(5), "room"], [lc(6), "room"], [lc(7), "room"], [lc(8), "room"],                 // 9-12 eyes too dark / smile too wide / smiles back / I stop
-  [30.4, "room"], [lc(9), "room"], [lc(10), "room"], [36.52, "room"],                 // 13-16 it doesn't / eyes black / it blinks / I didn't
-  [lc(11), "room"], [42.6, "room"], [lc(13), "room"], [lc(14), "room"],               // 17-20 walks to the glass / tap tap tap / your turn / the crack
-  [lc(15), "room"], [T_INSIDE, "room"], [VEND, "room"],                               // 21-23 cover or smash / its face / end card
+  [0, "room"], [1.84, "room"], [lc(1, 3.3), "room"],     // 1-3 clock / room / take A: me + mirror, the warping
+  [30.4, "room"], [lc(10), "room"], [42.6, "room"],      // 4-6 it doesn't / it blinks / tap tap tap
+  [lc(14), "room"], [T_INSIDE, "room"], [VEND, "room"],  // 7-9 the crack / its face / end card
 ];
 const LIGHT_OF: Record<Place, LightName> = { room: "house", stairs: "stair", hall: "hall", day: "day", cab: "cab", street: "street", lobby: "lobby", flat: "house", phone: "street", phonef: "house", peep: "house" };
 export const SHOTS: ShotDef[] = BEATS.map(([t, place, ph], i) => ({ id: i + 1, a: sF(t), b: i + 1 < BEATS.length ? sF(BEATS[i + 1][0]) : TOTAL, light: LIGHT_OF[place], place, ...(ph ? { phone: ph } : {}) }));
@@ -377,38 +382,30 @@ const KEYH: V3 = PEEPH, GAP: V3 = FL(0.0, 0.08, 0.03); void GAP; void KEYH;
 const yE = (t: number): V3 => eyeOf(youPos(t), 1.0), oE2 = (t: number): V3 => eyeOf(otherPos(t), 1.0);
 const CLK: V3 = RM(1.22, 0.615, -2.66), DOORW: V3 = RM(-1.25, 1.0, -3.0), BED: V3 = RM(0.15, 0.9, -2.2);
 const DOORV = (f: number, f0: number, pos: V3, look: V3, fov = 54): Shot => dolly(pos, look, pushK(f, f0, 0.003), { fov, roll: 0.02 });
-const rE2 = (t: number): V3 => eyeOf(otherPos(t), 1.0);
+const rE2 = (t: number): V3 => eyeOf(otherPos(t), manOn(t) ? 1.62 : 1.0);
 const SIDE = (f: number, f0: number, look: V3, pos: V3, fov = 40, rate = 0.004, roll = 0.03) => dolly(pos, look, pushK(f, f0, rate), { fov, roll });
-const meCU = (f: number, f0: number, rate = 0.004, roll = -0.03) => SIDE(f, f0, off(yE(T(f)), [0, 0.07, 0]), off(yE(T(f)), [1.2, 0.1, -0.5]), 36, rate, roll);
-const itCU = (f: number, f0: number, rate = 0.005, roll = 0.03, k = 1) => SIDE(f, f0, off(rE2(T(f)), [0, 0.12, 0]), off(rE2(T(f)), [0.13 * k, 0.12, 1.25 * k]), 34, rate, roll);
+const meCU = (f: number, f0: number, rate = 0.004, roll = -0.03) => SIDE(f, f0, off(yE(T(f)), [0, 0.07, 0]), off(yE(T(f)), [0.9, 0.1, -0.38]), 48, rate, roll);
+const itCU = (f: number, f0: number, rate = 0.005, roll = 0.03, k = 1) => SIDE(f, f0, off(rE2(T(f)), [0, 0.12, 0]), off(rE2(T(f)), [0.1 * k, 0.12, 0.95 * k]), 46, rate, roll);
 /** close on the reflection once it is at the glass: lens between me and the mirror, no breathing-room pull-back (I'm behind the lens) */
-const atGlass = (f: number, f0: number, rate = 0.006, roll = 0.03) => zoom(RM(-1.06, 1.1, -2.42), off(rE2(T(f)), [-0.05, 0.08, 0]), 68, pushK(f, f0, rate), { roll });
-const both = (f: number, f0: number, rate = 0.003, roll = 0.02) => SIDE(f, f0, RM(-1.245, 0.95, -3.1), RM(0.35, 1.45, -0.55), 46, rate, roll);
+const atGlass = (f: number, f0: number, rate = 0.006, roll = 0.03) => zoom(RM(-1.06, 1.45, -2.3), off(rE2(T(f)), [0.12, 0.06, 0]), 62, pushK(f, f0, rate), { roll });
+const both = (f: number, f0: number, rate = 0.003, roll = 0.02) => SIDE(f, f0, RM(-1.8, 0.95, -3.1), RM(0.55, 1.45, -0.35), 64, rate, roll);
 const F0 = (t: number) => F(t);
+const G = 30;
+const g = (t: number, sh: (f: number, f0: number) => Shot): Key => ({ f: F0(t), dur: G, s: (f) => sh(f, F0(t)) });
+const c = (t: number, sh: (f: number, f0: number) => Shot): Key => ({ f: F0(t), cut: true, s: (f) => sh(f, F0(t)) });
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: (f) => dolly(RM(0.95, 0.75, -1.95), CLK, pushK(f, 0, 0.007), { fov: 34, roll: -0.05 }) }],
-  2: [{ f: F0(1.84), s: (f) => dolly(RM(1.1, 1.6, 1.0), RM(-1.0, 0.85, -2.5), pushK(f, F0(1.84), 0.004), { fov: 54, roll: 0.03 }) }],
-  3: [{ f: F0(lc(1, 3.3)), s: (f) => both(f, F0(lc(1, 3.3)), 0.004) }],
-  4: [{ f: F0(lc(2)), s: (f) => meCU(f, F0(lc(2))) }],
-  5: [{ f: F0(lc(2, 4.5)), s: (f) => dolly(RM(0.5, 1.3, -0.3), RM(-1.245, 1.0, -3.0), pushK(f, F0(lc(2, 4.5)), 0.004), { fov: 44, roll: -0.02 }) }],
-  6: [{ f: F0(lc(3)), s: (f) => itCU(f, F0(lc(3)), 0.004) }],
-  7: [{ f: F0(lc(4)), s: (f) => both(f, F0(lc(4)), 0.003, -0.02) }],
-  8: [{ f: F0(lc(4, 3.8)), s: (f) => itCU(f, F0(lc(4, 3.8)), 0.006, -0.04) }],
-  9: [{ f: F0(lc(5)), s: (f) => itCU(f, F0(lc(5)), 0.006, 0.04, 0.85) }],
-  10: [{ f: F0(lc(6)), s: (f) => itCU(f, F0(lc(6)), 0.006, -0.04, 0.8) }],
-  11: [{ f: F0(lc(7)), s: (f) => both(f, F0(lc(7)), 0.004) }],
-  12: [{ f: F0(lc(8)), s: (f) => meCU(f, F0(lc(8)), 0.005, 0.04) }],
-  13: [{ f: F0(30.4), s: (f) => itCU(f, F0(30.4), 0.004, -0.03, 0.8) }],
-  14: [{ f: F0(lc(9)), s: (f) => itCU(f, F0(lc(9)), 0.007, 0.05, 0.7) }],
-  15: [{ f: F0(lc(10)), s: (f) => itCU(f, F0(lc(10)), 0.005, -0.04, 0.62) }],
-  16: [{ f: F0(36.52), s: (f) => meCU(f, F0(36.52), 0.006, -0.04) }],
-  17: [{ f: F0(lc(11)), s: (f) => both(f, F0(lc(11)), 0.004, -0.03) }],
-  18: [{ f: F0(42.6), s: (f) => atGlass(f, F0(42.6), 0.006, 0.05) }],
-  19: [{ f: F0(lc(13)), s: (f) => atGlass(f, F0(lc(13)), 0.006, -0.05) }],
-  20: [{ f: F0(lc(14)), s: (f) => both(f, F0(lc(14)), 0.006, 0.04) }],
-  21: [{ f: F0(lc(15)), s: (f) => meCU(f, F0(lc(15)), 0.005, 0.03) }],
-  22: [{ f: F0(T_INSIDE), s: (f) => atGlass(f, F0(T_INSIDE), 0.008, -0.03) }],
-  23: [{ f: F0(VEND), s: (f) => both(f, F0(VEND), 0.002) }],
+  2: [{ f: F0(1.84), s: (f) => dolly(RM(1.1, 1.6, 1.0), RM(-1.0, 0.85, -2.5), pushK(f, F0(1.84), 0.004), { fov: 58, roll: 0.03 }) }],
+  3: [g(lc(1, 3.3), (f, f0) => both(f, f0, 0.003)), c(lc(2), (f, f0) => meCU(f, f0)),
+      c(lc(2, 2.4), (f, f0) => dolly(RM(0.6, 1.3, -0.1), RM(-1.65, 1.0, -3.0), pushK(f, f0, 0.003), { fov: 62, roll: -0.02 })), g(lc(3), (f, f0) => itCU(f, f0, 0.004)),
+      g(lc(4), (f, f0) => both(f, f0, 0.003, -0.02)), g(lc(4, 3.8), (f, f0) => itCU(f, f0, 0.005, -0.04)), g(lc(5), (f, f0) => itCU(f, f0, 0.005, 0.04, 0.85)),
+      g(lc(6), (f, f0) => itCU(f, f0, 0.005, -0.04, 0.8)), g(lc(7), (f, f0) => both(f, f0, 0.004)), c(lc(8), (f, f0) => meCU(f, f0, 0.005, 0.04))],
+  4: [g(30.4, (f, f0) => itCU(f, f0, 0.004, -0.03, 0.8)), g(lc(9), (f, f0) => itCU(f, f0, 0.006, 0.05, 0.7))],
+  5: [g(lc(10), (f, f0) => itCU(f, f0, 0.005, -0.04, 0.62)), c(36.52, (f, f0) => meCU(f, f0, 0.006, -0.04)), c(lc(11), (f, f0) => both(f, f0, 0.004, -0.03))],
+  6: [g(42.6, (f, f0) => atGlass(f, f0, 0.006, 0.05)), g(lc(13), (f, f0) => atGlass(f, f0, 0.006, -0.05))],
+  7: [g(lc(14), (f, f0) => both(f, f0, 0.006, 0.04)), c(lc(15), (f, f0) => meCU(f, f0, 0.005, 0.03))],
+  8: [{ f: F0(T_INSIDE), s: (f) => atGlass(f, F0(T_INSIDE), 0.008, -0.03) }],
+  9: [{ f: F0(VEND), s: (f) => both(f, F0(VEND), 0.002) }],
 };
 void nE; void cpE; void rE; void BEDD; void FRONT; void peep;
 
@@ -435,7 +432,7 @@ export const camAt = (id: number, f: number): Cam => {
 // ---------------- lens ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 13, focus: () => CLK }, { f: F(1.84), cInf: 0 }, { f: F(lc(2)), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(lc(2, 4.5)), cInf: 0 },
+  { f: 0, cInf: 13, focus: () => CLK }, { f: F(1.84), cInf: 0 }, { f: F(lc(2)), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(lc(2, 2.4)), cInf: 0 },
   { f: F(lc(3)), cInf: 12, focus: (f) => rE2(T(f)) }, { f: F(lc(4)), cInf: 0 }, { f: F(lc(4, 3.8)), cInf: 12, focus: (f) => rE2(T(f)) },
   { f: F(lc(7)), cInf: 0 }, { f: F(lc(8)), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(30.4), cInf: 12, focus: (f) => rE2(T(f)) },
   { f: F(36.52), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(lc(11)), cInf: 0 }, { f: F(42.6), cInf: 12, focus: (f) => rE2(T(f)) },
@@ -444,7 +441,7 @@ export const DOF: Dof[] = [
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
   const d = DOF[i], p = DOF[Math.max(0, i - 1)];
-  const k = d.dur ? Math.min(1, (f - d.f) / d.dur) : 1;
+  const k = Math.min(1, (f - d.f) / (d.dur ?? 30));
   return { cInf: p.cInf + (d.cInf - p.cInf) * k, focus: d.focus };
 };
 export const darkAt = (_t: number) => 0;
