@@ -18,7 +18,7 @@ same = lambda c: any(difflib.SequenceMatcher(None, c[:40].lower(), o[:40].lower(
 cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(14)).isoformat()
 live = {x["platform"] for q in json.load(urllib.request.urlopen(API + "/analytics?limit=100"))["posts"] if (q.get("publishedAt") or "") > cut
         and abs(((q.get("analytics") or {}).get("videoDurationSeconds") or 0) - dur) < 0.5 and same(q.get("content") or "") for x in q["platforms"]}
-if len(sys.argv) > 5: live |= {"tiktok", "youtube"} - {sys.argv[5]}
+if len(sys.argv) > 5: live = {"tiktok", "youtube"} - {sys.argv[5]}  # explicit platform = post there even if a similar video is live (remasters)
 for n in sorted(live): print(n, "SKIPPED: already live")
 pre = call("/media/presign", {"filename": mp4.split("/")[-1], "contentType": "video/mp4"})
 subprocess.run(["curl", "-sf", "-X", "PUT", pre["uploadUrl"], "-H", "Content-Type: video/mp4", "--data-binary", "@" + mp4], check=True)
