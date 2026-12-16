@@ -4,7 +4,13 @@
 import { mouthAt } from "./mouth";
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1714; // sun1: VEND + 4.8 s
+export const TOTAL = 1729; // sun1: new (unstretched) voice end 52.819 + 4.8 s
+/** the picture is keyed to the old (stretched) voice clock; warpF maps a new-voice frame to that clock via line start/end knots */
+const KN_OLD = [0, 0.25, 5.8, 6.45, 8.887, 9.537, 14.009, 14.759, 18.152, 18.802, 21.779, 22.429, 25.084, 25.734, 28.471, 29.171, 32.049, 32.699, 34.623, 35.273, 37.882, 38.532, 41.107, 41.807, 44.194, 44.844, 46.297, 46.897, 49.25, 50.2, 52.342];
+const KN_NEW = [0, 0.25, 5.422, 6.272, 8.543, 9.393, 13.559, 14.509, 17.691, 18.541, 21.315, 22.165, 24.646, 25.496, 28.104, 29.054, 31.737, 32.587, 34.386, 35.236, 37.67, 38.52, 41.191, 42.141, 44.366, 45.216, 46.568, 47.368, 49.567, 50.817, 52.819];
+export const warpF = (f: number) => { const t = f / 30; let i = 0; while (i < KN_NEW.length - 2 && t > KN_NEW[i + 1]) i++;
+  const a = KN_NEW[i], b = KN_NEW[i + 1], o = t >= KN_NEW[KN_NEW.length - 1] ? KN_OLD[KN_OLD.length - 1] + (t - KN_NEW[KN_NEW.length - 1]) : KN_OLD[i] + ((t - a) * (KN_OLD[i + 1] - KN_OLD[i])) / (b - a);
+  return o * 30; };
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -430,6 +436,11 @@ const CAMS: Record<number, Key[]> = {
   22: [{ f: F(VEND), s: (f) => dolly([8.0, 1.75, -1.6], off(fE(T(f)), [0, -0.6, 0]), pushK(f, F(VEND), 0.002), { fov: 50, roll: 0.03 }) }],
 };
 CAMS[1] = CAMS[2];
+// long takes: these boundaries keep the camera moving (same people on both sides), the new framing glides in from the old one over 1 s
+for (const [a, b] of [[3, 4], [6, 7], [7, 8], [13, 14], [14, 15], [17, 18]] as [number, number][]) {
+  const f0 = CAMS[b][0].f, from = CAMS[a][CAMS[a].length - 1].s;
+  CAMS[b] = [{ f: f0, s: from }, { f: f0, dur: 30, s: CAMS[b][0].s }, ...CAMS[b].slice(1)];
+}
 void nE; void cpE; void rE; void BEDD; void FRONT; void peep;
 
 // impact kicks (seconds, gain): the knocks, the smile, the face at the lens, the door, "not me"

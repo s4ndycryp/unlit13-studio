@@ -730,6 +730,7 @@ export class World {
   root = new THREE.Group();
   private key: THREE.DirectionalLight; private hemi: THREE.HemisphereLight;
   private fog = new THREE.Fog("#2c2d5c", 30, 240);
+  private flakes: { s: THREE.Sprite; k: number }[] | null = null;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial; private moon: THREE.Sprite;
   private pool = new Pool(); private cards: Card[] = []; private flats: Flat[] = [];
   private bus = new THREE.Group(); private busDoorM!: THREE.MeshBasicMaterial; private okaMats: THREE.MeshBasicMaterial[] = []; private okaPlane!: THREE.Mesh; private floorWins: { row: number; col: number; mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial }[] = []; private poster!: THREE.MeshBasicMaterial; private dwy!: THREE.MeshBasicMaterial; private realOka!: THREE.Mesh; private realOkaM: THREE.MeshBasicMaterial[] = [];
@@ -1451,6 +1452,15 @@ export class World {
     this.skyMat.uniforms.uStars.value = 0;
     this.sky.position.copy(cam.position); this.sky.visible = onStreet || inRoom;
     this.moon.visible = false; this.sunS.visible = onStreet && noon;
+    // frost in the air once the sun is gone: flakes in a box wrapped round the lens, catching the frost one's pale glow
+    if (!this.flakes) { this.flakes = []; const fc = document.createElement("canvas"); fc.width = fc.height = 64; const fg = fc.getContext("2d")!;
+      const r = fg.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.35, "rgba(210,225,255,.55)"); r.addColorStop(1, "rgba(210,225,255,0)"); fg.fillStyle = r; fg.fillRect(0, 0, 64, 64);
+      const fm = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(fc), color: new THREE.Color("#cfe0ff"), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+      for (let i = 0; i < 140; i++) { const sp = new THREE.Sprite(fm); sp.layers.set(NOINK); sp.scale.setScalar(0.035 + ((i * 0.37) % 1) * 0.05); this.root.add(sp); this.flakes.push({ s: sp, k: i }); } }
+    { const on = onStreet && !noon, B = 9; for (const fl of this.flakes) { fl.s.visible = on; if (!on) continue; const k = fl.k;
+      const w = (v: number, c: number) => c + ((((v - c) % B) + 1.5 * B) % B) - B / 2;
+      const bx = ((k * 0.618) % 1) * B, by = ((k * 0.377) % 1) * B, bz = ((k * 0.851) % 1) * B;
+      fl.s.position.set(w(bx + 0.25 * Math.sin(t * 0.7 + k), cam.position.x), w(by - 0.55 * t, cam.position.y), w(bz + 0.3 * t + 0.2 * Math.cos(t * 0.5 + k), cam.position.z)); if (fl.s.position.distanceTo(cam.position) < 1.3) fl.s.visible = false; } }
     this.sunS.position.copy(cam.position).add(V(-60 * 0.45, 300 * 0.45, -516 * 0.45)); this.sunS.scale.setScalar(40);
     this.moon.position.copy(cam.position).add(V(-260, 330, -620)); this.moon.scale.setScalar(70);
     untone(L.fog, this.fog.color); this.fog.near = inRoom ? 400 : L.fogNear; this.fog.far = inRoom ? 3000 : L.fogFar; scene.fog = this.fog;

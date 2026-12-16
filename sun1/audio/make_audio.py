@@ -145,8 +145,8 @@ def tick(g=0.25):
     m = int(0.025 * SR); tt = np.arange(m) / SR; return g * np.sin(2 * np.pi * 1100 * tt) * env_ad(m, 0.0005, 0.004)
 
 W = json.load(open(os.path.dirname(os.path.abspath(__file__)) + "/../voice/linewords.json"))
-OFF = 27.29; SCREAM = 30.99; COLD = 33.06; MOVES = 36.47; TALL = 38.43; PALE = 39.25; COVERED = 40.01; FIN = ls(14); TURN = ls(15, 0.1); PHONE = 48.48; STEPIN = ls(16, 0.2); FLASH = T_INSIDE
-RUN = 18.9; PEOPLE = 19.94; BIRDS = 23.82
+OFF = 27.02; SCREAM = 30.73; COLD = 32.93; MOVES = 36.36; TALL = 38.42; PALE = 39.34; COVERED = 40.2; FIN = ls(14); TURN = ls(15, 0.1); PHONE = 48.83; STEPIN = ls(16, 0.2); FLASH = T_INSIDE
+RUN = 18.64; PEOPLE = 19.62; BIRDS = 23.48
 END = DUR
 HITS = [(0.02, 1.0), (OFF, 1.9), (MOVES, 1.1), (TALL, 1.3), (FIN, 1.6), (PHONE, 1.1), (STEPIN, 1.2), (FLASH, 1.3)]
 json.dump({"off": OFF, "scream": SCREAM, "moves": MOVES, "tall": TALL, "fin": FIN, "phone": PHONE, "flash": FLASH}, open(HERE + "/beats.json", "w"))

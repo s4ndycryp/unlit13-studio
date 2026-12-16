@@ -12,7 +12,7 @@ import { World } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur } from "./lensblur";
 import { GradeEffect, GRADES, gradeFor } from "./grade";
-import { shotAt, darkAt, TOTAL, DIP_AT, DIP_LEN, SHOTS, layersAt, dofAt, FPS, CHOICE_A, CHOICE_B, COMMENT, PHONE_T, TEASER, VEND } from "./story";
+import { shotAt, darkAt, TOTAL, DIP_AT, DIP_LEN, SHOTS, layersAt, dofAt, FPS, CHOICE_A, CHOICE_B, COMMENT, PHONE_T, TEASER, VEND, warpF } from "./story";
 
 export const SUN_FRAMES = TOTAL;
 type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; card: boolean };
@@ -27,7 +27,7 @@ const makeBloom = () => {
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const Inner: React.FC<{ id: number }> = ({ id }) => {
-  const f = useCurrentFrame();
+  const f = warpF(useCurrentFrame());
   const { camera, scene, gl, size } = useThree();
   const world = useMemo(() => new World(), []);
   const on = useMemo(toggles, []);
@@ -82,7 +82,7 @@ const UI = "'Inter', 'Helvetica Neue', Arial, sans-serif";
 const INKC = "#030303";
 const popIn = (f: number, t0: number, fps: number) => (f < t0 * fps ? 0 : spring({ frame: f - Math.round(t0 * fps), fps, config: { damping: 13, stiffness: 210 } }));
 const Bubble: React.FC<{ text: string; t0: number; big?: boolean; red?: boolean }> = ({ text, t0, big, red }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const k = popIn(f, t0, fps);
+  const f = warpF(useCurrentFrame()); const { fps } = useVideoConfig(); const k = popIn(f, t0, fps);
   if (k <= 0) return null;
   return (
     <div style={{ alignSelf: "flex-start", maxWidth: 640, margin: "14px 0 0 34px", padding: big ? "24px 56px" : "24px 36px", borderRadius: 48,
@@ -91,7 +91,7 @@ const Bubble: React.FC<{ text: string; t0: number; big?: boolean; red?: boolean 
   );
 };
 const Typing: React.FC<{ t0: number; t1: number }> = ({ t0, t1 }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+  const f = warpF(useCurrentFrame()); const { fps } = useVideoConfig();
   if (f < t0 * fps || f >= t1 * fps) return null;
   return (
     <div style={{ alignSelf: "flex-start", margin: "14px 0 0 34px", padding: "32px 36px", borderRadius: 48, background: "#2c2c30", display: "flex", gap: 14 }}>
@@ -112,7 +112,7 @@ const Header: React.FC<{ name: string; sub?: string; glow?: number }> = ({ name,
   </div>
 );
 const Banner: React.FC<{ t0: number; from: string; text: string; glow?: number; top?: number }> = ({ t0, from, text, glow = 0, top = 100 }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const k = popIn(f, t0, fps);
+  const f = warpF(useCurrentFrame()); const { fps } = useVideoConfig(); const k = popIn(f, t0, fps);
   if (k <= 0) return null;
   return (
     <div style={{ position: "absolute", left: 30, right: 30, top, transform: `translateY(${(1 - k) * -260}px)`, padding: "26px 30px", borderRadius: 40,
@@ -141,7 +141,7 @@ const CallBtn: React.FC<{ col: string; label: string; icon: string; pulse?: numb
 );
 const mmss = (s: number) => { const x = Math.max(0, Math.floor(s)); return `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`; };
 const PhoneShot: React.FC<{ which: 1 | 2 | 3 | 4 | 9; a: number }> = ({ which, a }) => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps, P = PHONE_T;
+  const f = warpF(useCurrentFrame()); const { fps } = useVideoConfig(); const t = f / fps, P = PHONE_T;
   const ringing = which === 1, bz = ringing ? (Math.floor(t * 2.2) % 2 === 0 ? (f % 2 ? 1 : -1) * 7 : 0) : 0;
   const sway = Math.sin(t * 1.3) * 6, bob = Math.sin(t * 0.9) * 8, zoomK = 0.8 * (1 + 0.0004 * (f - a)), pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 2.2);
   const talking = P.talk.some(([x, y]) => t >= x && t < y), wave = (i: number) => talking ? 0.25 + 0.75 * Math.abs(Math.sin(t * 17 + i * 1.7) * Math.sin(t * 6.3 + i * 0.9)) : 0.06;
@@ -192,7 +192,7 @@ const smoothN = (x: number) => { const u = clampN(x); return u * u * (3 - 2 * u)
 
 /** the part-two choice: two chips that pop in on "A" and "B", pulse together on "Comment A or B" */
 const Choice: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = warpF(useCurrentFrame());
   const { fps } = useVideoConfig();
   const chip = (t0: number, letter: string, text: string, col: string, y: number) => {
     const s = spring({ frame: f - Math.round(t0 * fps), fps, config: { damping: 12, stiffness: 160 } });
@@ -217,7 +217,7 @@ const Choice: React.FC = () => {
 
 /** the hook title: series tag + the choice that won, slammed in over the first 2.5 s (series recognition + context) */
 const Hook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = warpF(useCurrentFrame());
   const { fps } = useVideoConfig();
   const s1 = spring({ frame: f - 2, fps, config: { damping: 11, stiffness: 190 } });
   const s2 = spring({ frame: f - 10, fps, config: { damping: 11, stiffness: 190 } });
@@ -236,7 +236,7 @@ const Hook: React.FC = () => {
 
 /** REAL FACT card for the stairs story (no phone screen to carry it) */
 const FactCard: React.FC = () => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps, P = PHONE_T, k = popIn(f, P.fact, fps);
+  const f = warpF(useCurrentFrame()); const { fps } = useVideoConfig(); const t = f / fps, P = PHONE_T, k = popIn(f, P.fact, fps);
   if (k <= 0 || t >= P.factEnd) return null;
   return <div style={{ position: "absolute", left: 70, right: 70, top: 120, transform: `translateY(${(1 - k) * -300}px) rotate(-2deg)`, padding: "26px 36px", borderRadius: 34, background: "#ffd23f", color: "#120b1c", fontFamily: "'Arial Black', Arial, sans-serif", boxShadow: "0 20px 50px rgba(0,0,0,0.6)" }}>
     <div style={{ fontSize: 44, fontWeight: 900, letterSpacing: 3 }}>REAL FACT</div>
@@ -272,7 +272,7 @@ const Frost: React.FC = () => {
   return <AbsoluteFill style={{ pointerEvents: "none", opacity: 0.85 * k, background: "radial-gradient(ellipse at 50% 46%, rgba(200,225,255,0) 52%, rgba(200,225,255,0.22) 74%, rgba(235,245,255,0.7) 100%)", boxShadow: "inset 0 0 120px 40px rgba(220,236,255,0.45)" }} />;
 };
 export const SunShort: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = warpF(useCurrentFrame());
   const on = toggles();
   const dip = f >= DIP_AT && f < DIP_AT + DIP_LEN ? interpolate(f, [DIP_AT, DIP_AT + 3, DIP_AT + DIP_LEN], [0, 1, 0]) : 0;
   return (
