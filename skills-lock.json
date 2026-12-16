@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "openobserve-api": {
+      "commit": "c60881dc15fd7cf1691577cb9083bfa86dfdc7c0",
+      "computedHash": "d39b1ce1a28efc83ab955b20107caaef98a0aba0e0f29ab4d77e3cb1e60b4f39",
+      "skillPath": "plugins/openobserve-skills/skills/openobserve-api/SKILL.md",
+      "source": "fcakyon/claude-codex-settings",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
