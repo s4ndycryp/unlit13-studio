@@ -134,7 +134,7 @@ def vibrate(d=0.5, g=0.6):  # phone buzzing on a hand/table
 def tick(g=0.25):
     m = int(0.025 * SR); tt = np.arange(m) / SR; return g * np.sin(2 * np.pi * 1100 * tt) * env_ad(m, 0.0005, 0.004)
 
-REVEAL = 33.56; BLACK = 35.16; BLINK = 37.84; TAPS3 = [43.33, 44.10, 44.88]; WHO = 46.04; CRACK = 49.04; FLASH = T_INSIDE
+REVEAL = 30.4; BLACK = 32.94; BLINK = 35.86; TAPS3 = [42.9, 43.44, 43.92]; WHO = 45.58; CRACK = 48.95; FLASH = T_INSIDE
 DOORL = ls(2); CREAK = CRACK; STEPS = []
 END = DUR
 HITS = [(0.02, 1.0), (REVEAL, 1.1), (BLACK, 0.9), (BLINK, 1.0), (WHO, 1.8), (CRACK, 1.5), (FLASH, 1.3)]

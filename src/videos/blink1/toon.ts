@@ -263,15 +263,15 @@ const lidOf = (b: boolean | number | undefined) => (b === true ? 1 : Number(b) |
 const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number, look: number, skin: string) => {
   const lx = x + look * 3 * u, lw = 3.8 * u;
   switch (kind) {
-    case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); break;
-    case "small": p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0); break;
+    case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); p.ell(lx - 1.2 * u, ey - 2.2 * u, 1.3 * u, 1.3 * u, WHITE, 0); break;
+    case "small": p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0); p.ell(lx - 1 * u, ey - 1.8 * u, 1.1 * u, 1.1 * u, WHITE, 0); break;
     case "lid": p.ell(lx, ey - u, 7 * u, 6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey - u], [x + 9 * u, ey - u]], lw); break;
     case "slit": p.ell(lx, ey, 7 * u, 2.6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey], [x + 9 * u, ey]], lw); break;
     case "happy": p.arc(x, ey + 3 * u, 8 * u, 6 * u, 200, 340, lw); break;
     case "dash": p.stroke([[x - 8.5 * u, ey], [x + 8.5 * u, ey]], lw); break;
     case "squeeze": p.stroke([[x + 6 * u * side, ey - 5 * u], [x - 6 * u * side, ey], [x + 6 * u * side, ey + 5 * u]], lw); break;
     case "shock": case "shockHalf":
-      p.ell(x, ey, 10 * u, 10 * u, WHITE, 2.6 * u); p.dot(lx, ey + 1 * u, 4 * u); void side;
+      p.ell(x, ey, 10 * u, 10 * u, WHITE, 2.6 * u); p.ell(lx, ey + 1 * u, 5.4 * u, 5.4 * u, "#6b4a2e", 0); p.dot(lx, ey + 1 * u, 3 * u); p.ell(lx - 1.8 * u, ey - 1 * u, 1.5 * u, 1.5 * u, WHITE, 0); void side;
       if (kind === "shockHalf") { p.ell(x, ey, 10 * u, 10 * u, skin, 0, 180, 360); p.stroke([[x - 10 * u, ey], [x + 10 * u, ey]], 2.6 * u); }
       break;
     case "pit": { // deep black eye pits, a red pinprick deep inside, black drips running down the cheeks
@@ -343,6 +343,10 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
+  // (v2 detail) a small nose; under-eye bags + extra sweat when scared
+  p.stroke([[fx + 1 * u + 3 * u * facing, cy + 5 * u], [fx + 3.5 * u + 3 * u * facing, cy + 10.5 * u], [fx - 0.5 * u + 3 * u * facing, cy + 11.5 * u]], 2 * u);
+  if (F.eye.some((k) => k === "shock" || k === "shockHalf")) for (const s2 of [-1, 1]) p.arc(fx + s2 * ex, ey + 4 * u, 8 * u, 7 * u, 40, 140, 1.4 * u);
+  if (expr === "shock") { p.ell(cx - 38 * u, cy - 18 * u, 2.4 * u, 4 * u, "#9fd4ff", 1.6 * u); p.ell(cx + 41 * u, cy - 6 * u, 2 * u, 3.4 * u, "#9fd4ff", 1.6 * u); }
   mouth(p, F.mouth, mx, my, u);
   if (expr === "cracked" || expr === "void" || expr === "voidgrin") { // the crack: crown to chin, right down the middle
     const c: P2[] = []; const cxo = expr === "cracked" ? 0 : 24 * u; for (let i = 0; i <= 11; i++) c.push([fx + cxo + (i % 2 ? 3.5 : -3) * u + (i === 0 || i === 11 ? 0 : 0), cy - 40 * u + i * 7 * u]);
@@ -428,6 +432,9 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;
       p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);
+      // (v2 detail) sheen strands + a few loose hairs
+      for (let i = 0; i < 4; i++) p.stroke([[cx - 26 * u + i * 9 * u, cut - 44 * u + (i % 2) * 4 * u], [cx - 20 * u + i * 9 * u, cut - 24 * u]], 1.6 * u, "rgba(255,255,255,.28)");
+      for (let i = 0; i < 3; i++) p.stroke([[cx - 8 * u + i * 8 * u, crown + 2 * u], [cx - 12 * u + i * 9 * u, crown - 7 * u - i * 2 * u]], 1.4 * u);
     }
     if (o.hat === "cap") {
       const deg = (a * 180) / Math.PI;

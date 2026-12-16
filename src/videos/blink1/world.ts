@@ -431,6 +431,41 @@ const discTex = () => ctex("f13moon", 256, 256, (g) => {
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.fillStyle = "rgba(200,190,170,.5)"; g.beginPath(); g.arc(105, 110, 12, 0, 7); g.arc(150, 145, 9, 0, 7); g.arc(140, 95, 6, 0, 7); g.fill();
 });
+
+/** (blink1 v2) the night garden seen through the window: moon + clouds, his house with one lit window, fence, tree, streetlamp */
+const gardenTex = () => ctex("nbgarden", 1024, 1024, (g, r) => {
+  const sky = g.createLinearGradient(0, 0, 0, 620); sky.addColorStop(0, "#070b1c"); sky.addColorStop(1, "#1d2d55"); g.fillStyle = sky; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(220,230,255,${0.3 + 0.6 * r()})`; g.fillRect(r() * 1024, r() * 420, 2, 2); }
+  const mg = g.createRadialGradient(760, 170, 10, 760, 170, 220); mg.addColorStop(0, "rgba(220,230,255,.55)"); mg.addColorStop(1, "rgba(120,150,220,0)"); g.fillStyle = mg; g.fillRect(500, 0, 524, 420);
+  g.fillStyle = "#e8ecf6"; g.beginPath(); g.arc(760, 170, 58, 0, 7); g.fill(); g.fillStyle = "rgba(150,160,190,.35)"; for (const [x, y, q] of [[740, 150, 12], [780, 190, 9], [752, 196, 6]]) { g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); }
+  g.fillStyle = "rgba(40,50,85,.75)"; for (const [x, y, w] of [[620, 200, 300], [120, 120, 340], [820, 260, 260]]) { g.beginPath(); g.ellipse(x, y, w / 2, 22, 0, 0, 7); g.fill(); }
+  // his house: dark brick, slate roof, one window lit a sick yellow
+  g.fillStyle = "#151827"; g.beginPath(); g.moveTo(80, 600); g.lineTo(80, 380); g.lineTo(300, 250); g.lineTo(520, 380); g.lineTo(520, 600); g.closePath(); g.fill();
+  g.fillStyle = "#0e1020"; g.fillRect(380, 230, 40, 90);
+  g.strokeStyle = "rgba(60,70,100,.35)"; g.lineWidth = 2; for (let y = 400; y < 600; y += 16) { g.beginPath(); g.moveTo(80, y); g.lineTo(520, y); g.stroke(); }
+  for (const [x, y, lit] of [[140, 420, 0], [380, 420, 1], [140, 510, 0]]) { g.fillStyle = lit ? "#c9a64a" : "#0a0c16"; g.fillRect(x, y, 70, 60); if (lit) { const lg = g.createRadialGradient(x + 35, y + 30, 5, x + 35, y + 30, 120); lg.addColorStop(0, "rgba(255,210,110,.35)"); lg.addColorStop(1, "rgba(255,210,110,0)"); g.fillStyle = lg; g.fillRect(x - 90, y - 90, 250, 240); g.fillStyle = "#3a2a14"; g.fillRect(x + 24, y + 8, 22, 52); }
+    g.strokeStyle = "#05060c"; g.lineWidth = 5; g.strokeRect(x, y, 70, 60); g.beginPath(); g.moveTo(x + 35, y); g.lineTo(x + 35, y + 60); g.moveTo(x, y + 30); g.lineTo(x + 70, y + 30); g.stroke(); }
+  g.fillStyle = "#0b0d18"; g.fillRect(270, 500, 60, 100); // back door
+  // bare tree, right
+  g.strokeStyle = "#06070e"; g.lineCap = "round"; const br = (x: number, y: number, a: number, L: number, w: number, d: number) => { if (d > 7) return; const x2 = x + Math.cos(a) * L, y2 = y + Math.sin(a) * L; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.stroke(); br(x2, y2, a - 0.35 - r() * 0.3, L * 0.74, w * 0.68, d + 1); br(x2, y2, a + 0.3 + r() * 0.3, L * 0.7, w * 0.66, d + 1); };
+  br(900, 720, -Math.PI / 2 - 0.08, 170, 26, 0);
+  // fence
+  g.fillStyle = "#121522"; for (let x = 0; x < 1024; x += 46) { g.beginPath(); g.moveTo(x, 700); g.lineTo(x + 20, 640); g.lineTo(x + 40, 700); g.lineTo(x + 40, 760); g.lineTo(x, 760); g.closePath(); g.fill(); }
+  g.fillStyle = "#0c0f1a"; g.fillRect(0, 676, 1024, 12);
+  // streetlamp, left, with its pool
+  g.fillStyle = "#07080f"; g.fillRect(28, 380, 10, 380); g.fillRect(28, 380, 60, 8); const sl = g.createRadialGradient(80, 395, 4, 80, 395, 160); sl.addColorStop(0, "rgba(255,190,110,.75)"); sl.addColorStop(1, "rgba(255,190,110,0)"); g.fillStyle = sl; g.fillRect(0, 250, 260, 300);
+  // lawn: long grass, moonlit
+  const gr = g.createLinearGradient(0, 740, 0, 1024); gr.addColorStop(0, "#16243a"); gr.addColorStop(1, "#0b1424"); g.fillStyle = gr; g.fillRect(0, 740, 1024, 284);
+  g.strokeStyle = "rgba(120,150,200,.25)"; g.lineWidth = 2; for (let i = 0; i < 500; i++) { const x = r() * 1024, y = 760 + r() * 264; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 10, y - 8 - r() * 14); g.stroke(); }
+  const fog = g.createLinearGradient(0, 640, 0, 860); fog.addColorStop(0, "rgba(130,150,200,0)"); fog.addColorStop(0.5, "rgba(130,150,200,.18)"); fog.addColorStop(1, "rgba(130,150,200,0)"); g.fillStyle = fog; g.fillRect(0, 640, 1024, 220);
+});
+/** heavy velvet curtain with deep vertical folds */
+const curtainTex = () => ctex("nbcurtain", 256, 512, (g) => {
+  for (let x = 0; x < 256; x++) { const v = 0.5 + 0.5 * Math.sin(x / 256 * Math.PI * 7 + Math.sin(x / 40)); const c = Math.round(28 + 52 * v); g.fillStyle = `rgb(${c + 10},${Math.round(c * 0.45)},${Math.round(c * 0.55)})`; g.fillRect(x, 0, 1, 512); }
+  const sh = g.createLinearGradient(0, 0, 0, 512); sh.addColorStop(0, "rgba(0,0,0,.35)"); sh.addColorStop(0.3, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.45)"); g.fillStyle = sh; g.fillRect(0, 0, 256, 512);
+  g.fillStyle = "#1a0d10"; for (let x = 8; x < 256; x += 36) { g.beginPath(); g.arc(x, 10, 6, 0, 7); g.fill(); }
+});
+
 const poolTex = () => ctex("f13pool", 256, 256, (g) => {
   const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
   gr.addColorStop(0, "rgba(255,190,110,.55)"); gr.addColorStop(0.5, "rgba(255,170,90,.22)"); gr.addColorStop(1, "rgba(255,160,80,0)");
@@ -546,6 +581,11 @@ const phoneTex = (st: string, k: number) => ctex(`callph_${st}_${k}`, 512, 1024,
 // ---------------- 3AM CALL bedroom textures ----------------
 const roomWall = () => ctex("rwall", 512, 512, (g, r) => { // deep teal-blue paint, soft roller texture
   g.fillStyle = "#3f5a7a"; g.fillRect(0, 0, 512, 512);
+  // (v2) wallpaper: soft vertical stripes + a faded diamond motif, a damp patch, roller grain
+  for (let x = 0; x < 512; x += 64) { g.fillStyle = "rgba(255,255,255,.045)"; g.fillRect(x, 0, 22, 512); g.fillStyle = "rgba(0,0,30,.06)"; g.fillRect(x + 22, 0, 3, 512); }
+  g.strokeStyle = "rgba(200,215,240,.10)"; g.lineWidth = 2;
+  for (let y = 32; y < 512; y += 64) for (let x = 43; x < 512; x += 64) { g.beginPath(); g.moveTo(x, y - 12); g.lineTo(x + 8, y); g.lineTo(x, y + 12); g.lineTo(x - 8, y); g.closePath(); g.stroke(); }
+  const dmp = g.createRadialGradient(380, 120, 4, 380, 120, 110); dmp.addColorStop(0, "rgba(20,25,30,.16)"); dmp.addColorStop(1, "rgba(20,25,30,0)"); g.fillStyle = dmp; g.fillRect(260, 0, 252, 240);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "255,255,255" : "0,0,20"},${0.02 + 0.03 * r()})`; g.fillRect(r() * 512, r() * 512, 2 + r() * 6, 2 + r() * 6); }
 });
 const duvetTex = () => ctex("rduvet", 512, 512, (g) => { // navy duvet with mustard stars + stripes
@@ -1215,16 +1255,22 @@ export class World {
       const fr = lam("rmirf", { color: "#6b4a2e" }); boxMesh(G, P(-1.76, 0, -2.99), P(-1.67, 2.17, -2.9), fr); boxMesh(G, P(-0.82, 0, -2.99), P(-0.73, 2.17, -2.9), fr); boxMesh(G, P(-1.76, 2.08, -2.99), P(-0.73, 2.17, -2.9), fr);
       const glow = new THREE.MeshBasicMaterial({ map: poolTex(), color: new THREE.Color("#2c4a86"), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending });
       nk(plane(G, P(-1.1, 1.3, -5.15), 2.4, 2.2, "z+", glow)); // moonlit garden out there // a dim purple room in there, like ours
+      // (v2) the real garden behind the glass + heavy curtains drawn back either side of the window
+      nk(plane(G, P(-1.1, 1.6, -8.5), 9, 9, "z+", basic(hdr("#ffffff", 1.0), { map: gardenTex(), fog: false })));
+      const cm = basic(hdr("#ffffff", 0.75), { map: curtainTex() });
+      nk(plane(G, P(-1.9, 1.12, -2.86), 0.5, 2.36, "z+", cm)); nk(plane(G, P(-0.6, 1.12, -2.86), 0.5, 2.36, "z+", cm));
+      boxMesh(G, P(-2.08, 2.28, -2.9), P(-0.42, 2.32, -2.84), lam("nbrod", { color: "#2a1d14" }));
+      boxMesh(G, P(-1.76, 0.86, -2.95), P(-0.73, 0.9, -2.82), lam("nbsill", { color: "#d9d4dc" }));
     }
     boxMesh(this.roomD, [-0.85, 0.01, -0.02], [0, 2.06, 0.02], lam("rdoor", { map: callDoor(true) })); boxMesh(this.roomD, [-0.78, 0.98, 0.02], [-0.68, 1.02, 0.07], lam("rhandle", { color: "#b8a878" }));
-    const dk = lam("rland", { color: "#2a2633" }), lf = lam("rlandf", { color: "#3a3440" });
-    boxMesh(G, P(-2.6, -0.1, -4.0), P(0.4, 0, -3.1), lf); boxMesh(G, P(-2.6, -0.1, -5.2), P(-1.6, 0, -4.0), lf); boxMesh(G, P(-0.9, -0.1, -5.2), P(0.4, 0, -4.0), lf);
-    boxMesh(G, P(-2.6, -0.1, -5.2), P(0.4, 0, -4.0), lf); // (blink1) no stairs: the dark room behind the glass
-    boxMesh(G, P(-2.7, 0, -5.3), P(-2.6, H, -3.1), dk); boxMesh(G, P(0.4, 0, -5.3), P(0.5, H, -3.1), dk); boxMesh(G, P(-2.7, -1.8, -5.3), P(0.5, H, -5.2), dk); boxMesh(G, P(-2.7, H, -5.3), P(0.5, H + 0.1, -3.1), dk);
+    const dk = lam("rland", { color: "#2a2633" }), lf = lam("rlandf", { color: "#17243a" });
+    
+    
+    void dk; boxMesh(G, P(-6, -0.1, -8.4), P(4, 0, -3.1), lf); // (v2) open garden, no box
     if (false) for (const x of [-1.66, -0.86]) { for (let i = 0; i < 7; i++) boxMesh(G, P(x - 0.015, 0, -4.05 - i * 0.17), P(x + 0.015, 0.95, -4.02 - i * 0.17), wood); boxMesh(G, P(x - 0.035, 0.95, -5.15), P(x + 0.035, 1.0, -4.0), wood); }
     this.landM = new THREE.MeshBasicMaterial({ map: poolTex(), color: new THREE.Color("#ff9a4a"), transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending });
-    nk(plane(G, P(-0.2, 0.012, -4.4), 1.8, 1.8, "y+", this.landM)); nk(boxMesh(G, P(0.1, 0.25, -5.19), P(0.18, 0.33, -5.17), basic(hdr("#ffb070", 2.5)))); // the night-light plug
-    nk(plane(G, P(-0.2, 0.5, -5.18), 1.4, 1.0, "z+", new THREE.MeshBasicMaterial({ map: poolTex(), color: new THREE.Color("#ff8a3a"), transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending })));
+    void this.landM;  // the night-light plug
+    
     this.phoneGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: poolTex(), color: hdr("#bcd4ff", 1.2), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); nk(this.phoneGlow); G.add(this.phoneGlow);
   }
 

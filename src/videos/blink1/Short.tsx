@@ -245,9 +245,9 @@ const FactCard: React.FC = () => {
 };
 /** his text: buzzes in on line 9, the words land on line 10 */
 const TextMsg: React.FC = () => {
-  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps, a = 33.0, e = 39.0, k = popIn(f, a, fps);
+  const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps, a = 32.6, e = 38.7, k = popIn(f, a, fps);
   if (k <= 0 || t >= e) return null;
-  const msg = "I'm not allowed to blink. Not until you do.", n = t < 36.0 ? 0 : Math.min(msg.length, Math.floor((t - 36.0) * 18));
+  const msg = "I'm not allowed to blink. Not until you do.", n = t < 35.7 ? 0 : Math.min(msg.length, Math.floor((t - 35.7) * 22));
   return <div style={{ position: "absolute", left: 80, right: 80, top: 150, transform: `translateY(${(1 - k) * -260}px)`, padding: "26px 34px", borderRadius: 34, background: "rgba(28,28,34,0.94)", color: "#f2f2f5", fontFamily: "Arial, sans-serif", boxShadow: "0 20px 50px rgba(0,0,0,0.7)", border: "3px solid #3a3a44" }}>
     <div style={{ fontSize: 34, fontWeight: 700, color: "#ff5a4e", letterSpacing: 2 }}>NEXT DOOR · now</div>
     <div style={{ fontSize: 50, fontWeight: 700, lineHeight: 1.12, marginTop: 8, minHeight: 56 }}>{n ? msg.slice(0, n) : "●●●"}</div>
@@ -255,7 +255,7 @@ const TextMsg: React.FC = () => {
 };
 /** time + place stamp, typed on during line 1 (viral 'where/when' card) */
 const Stamp: React.FC = () => {
-  const t = useCurrentFrame() / FPS, s = "3:12 AM  ·  MY BEDROOM", a = 0.4, e = 5.6;
+  const t = useCurrentFrame() / FPS, s = "3:12 AM  ·  MY BEDROOM", a = 0.4, e = 5.4;
   if (t < a || t > e) return null;
   const n = Math.min(s.length, Math.floor((t - a) * 22)), o = Math.min(1, (e - t) / 0.25);
   return <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center", opacity: o, color: "#ff3b3b", fontFamily: "'Courier New', monospace", fontWeight: 700, fontSize: 52, letterSpacing: 4, textShadow: "0 0 18px rgba(255,40,40,0.7), 0 4px 10px #000" }}>

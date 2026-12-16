@@ -3,7 +3,7 @@
 // cuts on big jumps, smootherstep glides, every hold creeps in, impact kicks flip sign each frame and decay over 7 f.
 import type { LightName } from "./lights";
 export const FPS = 30;
-export const TOTAL = 1694; // mirror1: VEND + 4.2 s
+export const TOTAL = 1714; // mirror1: VEND + 4.2 s
 /** the 60 s cut: 361 new frames inserted at 1212 (40.4 s); everything after shifts by SH seconds */
 export const SH = 0; // (part 2 only)
 export type V3 = [number, number, number];
@@ -158,9 +158,9 @@ export const p14 = (t: number) => (t < K14 ? 0 : t < K14 + 0.3 ? (Math.floor((t 
 // ======== DON'T OPEN THE DOOR. Segment starts (s): mom1/voice/starts.json ========
 // 1 alert  2 "emergency alert"  3 laughed  4 knocked  5 DOOR "sweetie"  6 her voice  7 peephole  8 too much smile  9 text
 // 10 stopped  11 DOOR "who are you texting"  12 bedroom door  13 mom stood  14 REAL "I heard it too"  15 voice outside  16 DOOR "not me"  17 two moms  18 which one
-export const LS = [0.25, 5.774, 11.763, 14.831, 22.907, 25.924, 29.3, 32.118, 34.53, 37.502, 39.569, 43.617, 46.079, 48.134, 50.299];
-export const VEND = 52.277;
-export const T_INSIDE = 51.899; // "...Or smash it?"
+export const LS = [0.25, 6.231, 10.276, 13.13, 20.316, 23.278, 26.514, 29.143, 32.184, 35.599, 38.181, 42.998, 45.685, 48.108, 50.82];
+export const VEND = 52.535;
+export const T_INSIDE = 52.155; // "...Or smash it?"
 const lc = (i: number, d = 0) => LS[i - 1] + d;
 export const FLAT: V3 = [800, 0, 0];
 const FL = (x: number, y: number, z: number): V3 => [FLAT[0] + x, FLAT[1] + y, FLAT[2] + z];
@@ -242,14 +242,14 @@ export const otherShown = (_t: number) => true;
 export const otherWalking = (t: number) => t > lc(11, 0.3) && t < lc(11, 2.4);
 export const otherExpr = (t: number): Expr2 => {
   if (t < lc(5)) return youExpr(t);
-  if (t < lc(6)) return t >= 24.85 && t < 25.3 ? "void" : "nervous"; // eyes too dark: a flash of black
+  if (t < lc(6)) return t >= 21.78 && t < 22.23 ? "void" : "nervous"; // eyes too dark: a flash of black
   if (t < lc(7)) return "creep";            // smile too wide
   if (t < lc(8, 1.3)) return "smile";       // it smiles back
   if (t < lc(9)) return "creep";            // ...and doesn't stop
   if (t >= lc(13) && t < lc(14)) return Math.floor(t * 7) % 2 ? "voidgrin" : "void"; // "your turn to come in here"
   return "voidgrin";                        // black eyes, too many teeth
 };
-export const otherBlink = (t: number): boolean | undefined => (t >= 37.8 && t < 38.08 ? true : t >= lc(9) ? false : undefined);
+export const otherBlink = (t: number): boolean | undefined => (t >= 35.86 && t < 36.14 ? true : t >= lc(9) ? false : undefined);
 export const otherTilt = (t: number) => (t < lc(9) ? 0 : 8 + 14 * smooth((t - lc(11)) / 3));
 export const crackK = (t: number) => smooth((t - 48.95) / 1.5);
 export const clockStr = (t: number) => (t < lc(3) ? "12:04" : t < lc(5) ? "12:05" : t < lc(6) ? "12:08" : t < lc(9) ? "12:11" : "12:12");
@@ -276,8 +276,8 @@ const BEATS: [number, Place, (1 | 2 | 3)?][] = [
   [0, "room"], [1.84, "room"], [lc(1, 3.3), "room"], [lc(2), "room"],                 // 1-4 the clock 12:04 / the room / me + the mirror / "everyone says"
   [lc(2, 4.5), "room"], [lc(3), "room"], [lc(4), "room"], [lc(4, 3.8), "room"],       // 5-8 so I do / minute one: just me / FACT / your face starts to warp
   [lc(5), "room"], [lc(6), "room"], [lc(7), "room"], [lc(8), "room"],                 // 9-12 eyes too dark / smile too wide / smiles back / I stop
-  [33.5, "room"], [lc(9), "room"], [lc(10), "room"], [38.55, "room"],                 // 13-16 it doesn't / eyes black / it blinks / I didn't
-  [lc(11), "room"], [43.2, "room"], [lc(13), "room"], [lc(14), "room"],               // 17-20 walks to the glass / tap tap tap / your turn / the crack
+  [30.4, "room"], [lc(9), "room"], [lc(10), "room"], [36.52, "room"],                 // 13-16 it doesn't / eyes black / it blinks / I didn't
+  [lc(11), "room"], [42.6, "room"], [lc(13), "room"], [lc(14), "room"],               // 17-20 walks to the glass / tap tap tap / your turn / the crack
   [lc(15), "room"], [T_INSIDE, "room"], [VEND, "room"],                               // 21-23 cover or smash / its face / end card
 ];
 const LIGHT_OF: Record<Place, LightName> = { room: "house", stairs: "stair", hall: "hall", day: "day", cab: "cab", street: "street", lobby: "lobby", flat: "house", phone: "street", phonef: "house", peep: "house" };
@@ -379,10 +379,10 @@ const CLK: V3 = RM(1.22, 0.615, -2.66), DOORW: V3 = RM(-1.25, 1.0, -3.0), BED: V
 const DOORV = (f: number, f0: number, pos: V3, look: V3, fov = 54): Shot => dolly(pos, look, pushK(f, f0, 0.003), { fov, roll: 0.02 });
 const rE2 = (t: number): V3 => eyeOf(otherPos(t), 1.0);
 const SIDE = (f: number, f0: number, look: V3, pos: V3, fov = 40, rate = 0.004, roll = 0.03) => dolly(pos, look, pushK(f, f0, rate), { fov, roll });
-const meCU = (f: number, f0: number, rate = 0.004, roll = -0.03) => SIDE(f, f0, off(yE(T(f)), [0, -0.02, 0]), off(yE(T(f)), [1.05, 0.05, -0.45]), 36, rate, roll);
-const itCU = (f: number, f0: number, rate = 0.005, roll = 0.03, k = 1) => SIDE(f, f0, off(rE2(T(f)), [0, -0.03, 0]), off(rE2(T(f)), [0.13 * k, 0.05, 1.0 * k]), 34, rate, roll);
+const meCU = (f: number, f0: number, rate = 0.004, roll = -0.03) => SIDE(f, f0, off(yE(T(f)), [0, 0.07, 0]), off(yE(T(f)), [1.2, 0.1, -0.5]), 36, rate, roll);
+const itCU = (f: number, f0: number, rate = 0.005, roll = 0.03, k = 1) => SIDE(f, f0, off(rE2(T(f)), [0, 0.12, 0]), off(rE2(T(f)), [0.13 * k, 0.12, 1.25 * k]), 34, rate, roll);
 /** close on the reflection once it is at the glass: lens between me and the mirror, no breathing-room pull-back (I'm behind the lens) */
-const atGlass = (f: number, f0: number, rate = 0.006, roll = 0.03) => zoom(RM(-1.06, 1.1, -2.42), off(rE2(T(f)), [0, -0.06, 0]), 50, pushK(f, f0, rate), { roll });
+const atGlass = (f: number, f0: number, rate = 0.006, roll = 0.03) => zoom(RM(-1.06, 1.1, -2.42), off(rE2(T(f)), [-0.05, 0.08, 0]), 68, pushK(f, f0, rate), { roll });
 const both = (f: number, f0: number, rate = 0.003, roll = 0.02) => SIDE(f, f0, RM(-1.245, 0.95, -3.1), RM(0.35, 1.45, -0.55), 46, rate, roll);
 const F0 = (t: number) => F(t);
 const CAMS: Record<number, Key[]> = {
@@ -398,12 +398,12 @@ const CAMS: Record<number, Key[]> = {
   10: [{ f: F0(lc(6)), s: (f) => itCU(f, F0(lc(6)), 0.006, -0.04, 0.8) }],
   11: [{ f: F0(lc(7)), s: (f) => both(f, F0(lc(7)), 0.004) }],
   12: [{ f: F0(lc(8)), s: (f) => meCU(f, F0(lc(8)), 0.005, 0.04) }],
-  13: [{ f: F0(33.5), s: (f) => itCU(f, F0(33.5), 0.004, -0.03, 0.8) }],
+  13: [{ f: F0(30.4), s: (f) => itCU(f, F0(30.4), 0.004, -0.03, 0.8) }],
   14: [{ f: F0(lc(9)), s: (f) => itCU(f, F0(lc(9)), 0.007, 0.05, 0.7) }],
   15: [{ f: F0(lc(10)), s: (f) => itCU(f, F0(lc(10)), 0.005, -0.04, 0.62) }],
-  16: [{ f: F0(38.55), s: (f) => meCU(f, F0(38.55), 0.006, -0.04) }],
+  16: [{ f: F0(36.52), s: (f) => meCU(f, F0(36.52), 0.006, -0.04) }],
   17: [{ f: F0(lc(11)), s: (f) => both(f, F0(lc(11)), 0.004, -0.03) }],
-  18: [{ f: F0(43.2), s: (f) => atGlass(f, F0(43.2), 0.006, 0.05) }],
+  18: [{ f: F0(42.6), s: (f) => atGlass(f, F0(42.6), 0.006, 0.05) }],
   19: [{ f: F0(lc(13)), s: (f) => atGlass(f, F0(lc(13)), 0.006, -0.05) }],
   20: [{ f: F0(lc(14)), s: (f) => both(f, F0(lc(14)), 0.006, 0.04) }],
   21: [{ f: F0(lc(15)), s: (f) => meCU(f, F0(lc(15)), 0.005, 0.03) }],
@@ -413,7 +413,7 @@ const CAMS: Record<number, Key[]> = {
 void nE; void cpE; void rE; void BEDD; void FRONT; void peep;
 
 // impact kicks (seconds, gain): the knocks, the smile, the face at the lens, the door, "not me"
-const KICKS: [number, number][] = [[0.05, 0.6], [1.84, 0.4], [lc(1, 3.3), 0.4], [33.56, 0.7], [35.16, 0.5], [37.84, 0.6], [43.33, 0.6], [44.1, 0.6], [44.88, 0.7], [lc(13), 0.8], [49.04, 0.9], [49.5, 0.5], [T_INSIDE, 0.5]];
+const KICKS: [number, number][] = [[0.05, 0.6], [1.84, 0.4], [lc(1, 3.3), 0.4], [30.4, 0.7], [32.94, 0.5], [35.86, 0.6], [42.9, 0.6], [43.44, 0.6], [43.92, 0.7], [lc(13), 0.8], [48.95, 0.9], [49.5, 0.5], [T_INSIDE, 0.5]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -437,8 +437,8 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 13, focus: () => CLK }, { f: F(1.84), cInf: 0 }, { f: F(lc(2)), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(lc(2, 4.5)), cInf: 0 },
   { f: F(lc(3)), cInf: 12, focus: (f) => rE2(T(f)) }, { f: F(lc(4)), cInf: 0 }, { f: F(lc(4, 3.8)), cInf: 12, focus: (f) => rE2(T(f)) },
-  { f: F(lc(7)), cInf: 0 }, { f: F(lc(8)), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(33.5), cInf: 12, focus: (f) => rE2(T(f)) },
-  { f: F(38.55), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(lc(11)), cInf: 0 }, { f: F(43.2), cInf: 12, focus: (f) => rE2(T(f)) },
+  { f: F(lc(7)), cInf: 0 }, { f: F(lc(8)), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(30.4), cInf: 12, focus: (f) => rE2(T(f)) },
+  { f: F(36.52), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(lc(11)), cInf: 0 }, { f: F(42.6), cInf: 12, focus: (f) => rE2(T(f)) },
   { f: F(lc(14)), cInf: 0 }, { f: F(lc(15)), cInf: 11, focus: (f) => yE(T(f)) }, { f: F(T_INSIDE), cInf: 13, focus: (f) => rE2(T(f)) }, { f: F(VEND), cInf: 0 },
 ];
 export const dofAt = (f: number) => {

@@ -545,6 +545,11 @@ const phoneTex = (st: string, k: number) => ctex(`callph_${st}_${k}`, 512, 1024,
 // ---------------- 3AM CALL bedroom textures ----------------
 const roomWall = () => ctex("rwall", 512, 512, (g, r) => { // deep teal-blue paint, soft roller texture
   g.fillStyle = "#3f5a7a"; g.fillRect(0, 0, 512, 512);
+  // (v2) wallpaper: soft vertical stripes + a faded diamond motif, a damp patch, roller grain
+  for (let x = 0; x < 512; x += 64) { g.fillStyle = "rgba(255,255,255,.045)"; g.fillRect(x, 0, 22, 512); g.fillStyle = "rgba(0,0,30,.06)"; g.fillRect(x + 22, 0, 3, 512); }
+  g.strokeStyle = "rgba(200,215,240,.10)"; g.lineWidth = 2;
+  for (let y = 32; y < 512; y += 64) for (let x = 43; x < 512; x += 64) { g.beginPath(); g.moveTo(x, y - 12); g.lineTo(x + 8, y); g.lineTo(x, y + 12); g.lineTo(x - 8, y); g.closePath(); g.stroke(); }
+  const dmp = g.createRadialGradient(380, 120, 4, 380, 120, 110); dmp.addColorStop(0, "rgba(20,25,30,.16)"); dmp.addColorStop(1, "rgba(20,25,30,0)"); g.fillStyle = dmp; g.fillRect(260, 0, 252, 240);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "255,255,255" : "0,0,20"},${0.02 + 0.03 * r()})`; g.fillRect(r() * 512, r() * 512, 2 + r() * 6, 2 + r() * 6); }
 });
 const duvetTex = () => ctex("rduvet", 512, 512, (g) => { // navy duvet with mustard stars + stripes

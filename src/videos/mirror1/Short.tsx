@@ -245,7 +245,7 @@ const FactCard: React.FC = () => {
 };
 /** time + place stamp, typed on during line 1 (viral 'where/when' card) */
 const Stamp: React.FC = () => {
-  const t = useCurrentFrame() / FPS, s = "12:04 AM  ·  MY BEDROOM", a = 0.4, e = 5.6;
+  const t = useCurrentFrame() / FPS, s = "12:04 AM  ·  MY BEDROOM", a = 0.4, e = 5.4;
   if (t < a || t > e) return null;
   const n = Math.min(s.length, Math.floor((t - a) * 22)), o = Math.min(1, (e - t) / 0.25);
   return <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center", opacity: o, color: "#ff3b3b", fontFamily: "'Courier New', monospace", fontWeight: 700, fontSize: 52, letterSpacing: 4, textShadow: "0 0 18px rgba(255,40,40,0.7), 0 4px 10px #000" }}>
