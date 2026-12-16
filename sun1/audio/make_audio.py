@@ -152,6 +152,10 @@ HITS = [(0.02, 1.0), (OFF, 1.9), (MOVES, 1.1), (TALL, 1.3), (FIN, 1.6), (PHONE, 
 json.dump({"off": OFF, "scream": SCREAM, "moves": MOVES, "tall": TALL, "fin": FIN, "phone": PHONE, "flash": FLASH}, open(HERE + "/beats.json", "w"))
 day = (t_all < OFF).astype(float)
 # ---------------- score ----------------
+import sys as _sys; _sys.path.insert(0, HERE + "/../../scripts"); import realsfx as rs  # real CC0 recordings from sfxlib/
+_h0 = rs.onset('146765'); HB = rs.cut('146765', _h0 - 0.03, 0.62, fi=0.004, fo=0.12)  # one real lub-dub
+BOOMS = ['kit/cinematic-hits/cinematic-slam-big', 'kit/cinematic-hits/cinematic-metal-big', 'kit/cinematic-hits/cinematic-drum-big', 'kit/cinematic-hits/cinematic-slam-massive']
+ICE = [rs.cut(k, rs.onset(k, 0.5) - 0.02, 0.5) for k in ('403615', '518797', '380389')]  # real steps on ice / frozen ground
 drone = (np.sin(2 * np.pi * 41.2 * t_all) + 0.7 * np.sin(2 * np.pi * 41.45 * t_all) + 0.5 * np.sin(2 * np.pi * 61.7 * t_all + 1) + 0.3 * np.sin(2 * np.pi * 87.3 * t_all))
 drone *= 0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t_all) ** 2
 sil = np.ones(N)
@@ -165,14 +169,14 @@ add(music, COLD, 0.035 * sum(np.sin(2 * np.pi * f * tt) for f in (1108.7, 1174.7
 bt = ls(4)
 while bt < END - 0.3:  # heartbeat from "eight minutes", faster to the end
     k = np.clip((bt - ls(4)) / (END - ls(4)), 0, 1)
-    if not any(h - 0.9 < bt < h + 0.3 for h, _ in HITS) and not (OFF < bt < SCREAM - 0.3): add(music, bt, thump(0.6 + 0.5 * k)); add(music, bt + 0.22, thump(0.4 + 0.35 * k))
+    if not any(h - 0.9 < bt < h + 0.3 for h, _ in HITS) and not (OFF < bt < SCREAM - 0.3): add(music, bt - 0.03, rs.like(HB, thump(0.6 + 0.5 * k)))  # real heartbeat
     bt += 0.95 - 0.45 * k
-for t0, _ in HITS[1:]: add(music, t0 - 0.9, 0.3 * whoosh(0.9, 1, 200, 1500)[::-1])
+for t0, _ in HITS[1:]: rw = rs.cut('kit/reverse-whooshes/reverse-whoosh-long-soft', fo=0.01); add(music, t0 - len(rw) / SR, rs.like(rw, 0.3 * whoosh(0.9, 1, 200, 1500)))
 hd = np.ones(N)
 for t0, _ in HITS: hd = np.minimum(hd, np.interp(t_all, [t0 - 0.05, t0, t0 + 0.8, t0 + 1.4], [1, 0.5, 0.5, 1]))
 music *= hd
 hits = np.zeros(N)
-for t0, g in HITS: add(hits, t0, boom(g))
+for j, (t0, g) in enumerate(HITS): add(hits, t0, 0.6 * rs.like(rs.cut(BOOMS[j % len(BOOMS)]), boom(g))); add(hits, t0, 0.4 * boom(g))  # real slam/metal on a synth sub
 # ---------------- SFX ----------------
 def chirp(g=0.12):  # a small bird: quick FM sweep, two or three notes (soft, no bell)
     m = int(0.09 * SR); tt = np.arange(m) / SR; f = 3200 + 1600 * rng.random()
@@ -186,24 +190,23 @@ def crackle(d, g):  # ice forming: sparse sharp ticks
     for k in rng.integers(0, m - 400, int(28 * d)): x[k:k + 400] += hp_fast(noise(400), 2500) * env_ad(400, 0.0002, 0.003) * rng.random()
     return g * x
 city = 0.05 * lp_fast(noise(N), 140) + 0.02 * lp_fast(noise(N), 700)  # traffic hum
-sfx += city * day + (0.04 * lp_fast(noise(N), 90)) * (1 - day) * np.interp(t_all, [OFF, SCREAM, END], [0.2, 1, 1])
-for k in range(3): add(sfx, 3 + 9 * k, 0.05 * whoosh(2.4, 1, 150, 900))  # cars passing
-x = 0.3
-while x < BIRDS:  # birdsong by day
-    if rng.random() < 0.7: add(sfx, x, chirp()); add(sfx, x + 0.11, chirp(0.09))
-    x += 0.25 + 0.5 * rng.random()
+sfx += rs.like(rs.loop('262589', N), city, 'rms') * day + (0.04 * lp_fast(noise(N), 90)) * (1 - day) * np.interp(t_all, [OFF, SCREAM, END], [0.2, 1, 1])
+for k in range(3): add(sfx, 3 + 9 * k, 0.5 * rs.like(rs.loop('262589', int(2.4 * SR), 10 + 7 * k), 0.05 * whoosh(2.4, 1, 150, 900), 'rms'))  # passing traffic swells
+_bd = rs.loop('425168', int(BIRDS * SR)); _bd *= np.interp(np.arange(len(_bd)) / SR, [0, BIRDS - 0.6, BIRDS], [1, 1, 0]); add(sfx, 0, rs.like(_bd, 0.12 * np.ones(int(0.3 * SR)), 'rms') * 0.35)  # real birdsong by day
 pp = lp_fast(noise(N), 6) * hp_fast(lp_fast(noise(N), 1800), 250)  # lunch crowd murmur
-sfx += 0.25 * pp / (np.abs(pp).max() + 1e-9) * np.interp(t_all, [PEOPLE - 1.5, PEOPLE, OFF - 0.01, OFF], [0, 1, 1, 0])
+sfx += rs.like(rs.loop('455732', N), 0.25 * pp / (np.abs(pp).max() + 1e-9), 'rms') * np.interp(t_all, [PEOPLE - 1.5, PEOPLE, OFF - 0.01, OFF], [0, 1, 1, 0])
 for k, x in enumerate(np.arange(PEOPLE + 0.4, OFF - 0.6, 1.3)): add(sfx, x, scream(0.35, 0.05, 900 + 200 * (k % 3)))  # little laughs
-for k, x in enumerate(np.arange(RUN, RUN + 1.8, 0.31)): add(sfx, x, step(0.5, 2600))  # running out
-add(hits, OFF, thump(1.4, 45, 0.7)); add(sfx, OFF, pop(0.6))  # the sky switches off: a deep power-down
+_st = [rs.onset('565720', 0.4, a) for a in np.arange(0.5, 12, 0.55)]
+for k, x in enumerate(np.arange(RUN, RUN + 1.8, 0.31)): add(sfx, x, rs.like(rs.cut('565720', _st[k % len(_st)] - 0.01, 0.28), step(0.5, 2600)))  # real steps, running out
+add(hits, OFF, thump(1.4, 45, 0.7)); add(sfx, OFF, rs.like(rs.cut('630551', rs.onset('630551', 0.3) - 0.05, 2.5, fo=0.6), pop(0.6)))  # the sky switches off: a real power-down
 n = int(0.9 * SR); tt = np.arange(n) / SR; add(sfx, OFF, 0.5 * np.sin(2 * np.pi * np.cumsum(220 * np.exp(-tt * 3)) / SR) * np.exp(-tt / 0.4))
-add(sfx, SCREAM - 0.45, 0.5 * lp_fast(np.sign(np.sin(2 * np.pi * 100 * np.arange(int(3 * SR)) / SR)), 900) * 0.15 * np.exp(-np.arange(int(3 * SR)) / SR / 1.2))  # lamps buzzing on
+_lb = 0.5 * lp_fast(np.sign(np.sin(2 * np.pi * 100 * np.arange(int(3 * SR)) / SR)), 900) * 0.15 * np.exp(-np.arange(int(3 * SR)) / SR / 1.2); add(sfx, SCREAM - 0.45, rs.like(rs.cut('139969', 1, 3, fo=1.5) * np.exp(-np.arange(int(3 * SR)) / SR / 1.2), _lb, 'rms'))  # real lamps buzzing on
 for k in range(6): add(sfx, SCREAM + k * 0.45 + 0.2 * rng.random(), scream(1.2 + 0.6 * rng.random(), 0.16 - 0.015 * k, 520 + 160 * rng.random()))
-add(sfx, COLD, crackle(END - COLD, 0.12)); add(sfx, COLD, 0.08 * whoosh(4, 1, 300, 2500))  # frost forming, cold wind
-for x in (MOVES, MOVES + 0.7, MOVES + 1.4): add(sfx, x, creak(0.5, 110, 0.5)); add(sfx, x, crackle(0.3, 0.4))  # its icy steps
-for x in (STEPIN, STEPIN + 0.8, STEPIN + 1.6): add(sfx, x, creak(0.5, 110, 0.6)); add(sfx, x, crackle(0.3, 0.5))
-add(sfx, TURN, creak(1.2, 85, 0.6)); add(sfx, TURN, crackle(1.0, 0.5))  # its neck turning, ice splitting
+add(sfx, COLD, rs.like(rs.loop('452252', int((END - COLD) * SR)), crackle(END - COLD, 0.12), 'rms'))  # real ice cracking
+add(sfx, COLD, 0.08 * whoosh(4, 1, 300, 2500))  # frost forming, cold wind
+for j, x in enumerate((MOVES, MOVES + 0.7, MOVES + 1.4)): add(sfx, x, rs.like(ICE[j % 3], creak(0.5, 110, 0.5))); add(sfx, x, 0.4 * creak(0.5, 110, 0.5))  # real icy steps
+for j, x in enumerate((STEPIN, STEPIN + 0.8, STEPIN + 1.6)): add(sfx, x, rs.like(ICE[(j + 1) % 3], creak(0.5, 110, 0.6))); add(sfx, x, 0.4 * creak(0.5, 110, 0.6))
+add(sfx, TURN, creak(1.2, 85, 0.6)); add(sfx, TURN, rs.like(rs.cut('452252', rs.onset('452252', 0.5) - 0.02, 1.0), crackle(1.0, 0.5), 'rms'))  # its neck turning, real ice splitting
 for k, x in enumerate(np.arange(0.2, ls(3), 0.55)): add(sfx, x, breath(0.32, 0.2, k % 2 == 0))  # panicked from frame 0
 for k, x in enumerate(np.arange(SCREAM, END - 0.6, 0.85)): add(sfx, x, breath(0.45, 0.17 + 0.05 * (x > FIN), k % 2 == 0))
 # ---------------- mix ----------------
