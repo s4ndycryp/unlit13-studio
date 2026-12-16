@@ -17,3 +17,6 @@ Approvals,Auto-approve: pick my recommended option and report it. Don't ask.
 Working style,Ponytail mode (smallest change that works). Token-efficient. Check the dashboard instead of scanning text.
 Routine,Daily run at 12:47 UK. Stats check every Sunday. Refresh this dashboard after changes.
 Never,Share the user's email. Write the Zernio key anywhere. Use Windsor. Copy other channels.
+Upgrades 16 Dec,"Neighbour v3 (creepy old man, long takes, moonbeam, real SFX) posts 17 Dec 18:30. Sun remaster (glides, frost, natural voice, real SFX) posts 17 Dec 21:00. Mirror v3 rendering for 18 Dec."
+Sound,"Real CC0 SFX library in sfxlib/ (656 Freesound + 107 kit, rebuild with fetch_freesound.py). scripts/realsfx.py swaps synth effects for real ones. Zernio media swap = PUT /posts/{id}."
+Voice,"Kokoro (free) tested vs Chatterbox: voice_test/voice_compare.mp3. Waiting on user's pick."
