@@ -1,0 +1,13 @@
+# speed | pause after | breath before | text
+1.12 | 0.30 | gasp | There's a man at my window.
+1.05 | 0.25 | none | He hasn't blinked.
+0.95 | 0.70 | none | In six hours.
+1.00 | 0.35 | in   | Three twelve A M.
+1.00 | 0.55 | none | My bedroom.
+0.98 | 0.20 | none | The man from next door...
+0.92 | 0.60 | none | is standing outside my window.
+1.00 | 0.30 | in   | He's been there since nine.
+0.85 | 0.80 | none | Just... staring in.
+1.08 | 0.30 | pant | I count.
+1.00 | 0.45 | none | One minute.
+0.88 | 0.90 | none | He doesn't blink.
