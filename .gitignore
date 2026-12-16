@@ -15,3 +15,4 @@ out/*/ov_*.mov
 */subs/*.ass
 voicetest/ref/*.parquet
 voicetest/ab/*.log
+__pycache__/
