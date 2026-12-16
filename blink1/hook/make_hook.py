@@ -30,7 +30,7 @@ L = PLACE + len(v) / SR + 0.55
 idx = {w.strip(",.?").lower(): i for i, (w, _) in reversed(list(enumerate(W)))}
 CUT1 = int(round((W[idx["he"]][1] - 0.06) * 30)); CUT2 = int(round((W[idx.get("six", idx.get("6"))][1] - 0.05) * 30)); NT = int(round(L * 30)); L = NT / 30
 LS = json.load(open("blink1/voice/starts.json"))["line_starts"]
-B = json.load(open('blink1/audio/beats.json')); SEGS = [(30.6, CUT1), (LS[11] + 0.3, CUT2 - CUT1), (B["crack"] + 0.3, NT - CUT2)]  # its grin at the glass / me, frozen / the glass cracking
+B = json.load(open('blink1/audio/beats.json')); SEGS = [(30.0, NT)]  # (v2) one continuous close-up: his face on the glass
 N = int(round(L * SR)); t = np.arange(N) / SR
 voice = np.zeros(N); i = int(PLACE * SR); voice[i:i + len(v)] = v[: N - i]
 def stem(p): return np.concatenate([rdf(p, s, n / 30)[: int(n / 30 * SR)] for s, n in SEGS])[:N]
@@ -41,7 +41,7 @@ ten = np.zeros(N)
 sys.path.insert(0, "blink1/audio")
 for b in np.arange(0.5, L - 0.2, 0.6):
     m = int(0.22 * SR); w_ = np.arange(m) / SR; x = np.sin(2 * np.pi * (55 - 25 * w_ / 0.22) * w_) * env(m, 0.004, 0.06); j = int(b * SR); ten[j:j + m] += 0.6 * x[: N - j]
-for c in (CUT1, CUT2):  # thud on each cut
+for c in ():  # (v2) one continuous shot: no cut thuds
     m = int(0.25 * SR); j = int(c / 30 * SR); ten[j:j + m] += 0.5 * np.sin(2 * np.pi * 50 * np.arange(m) / SR) * env(m, 0.003, 0.08)
 ten *= 1 - 0.9 * np.clip(ve * 3.5, 0, 1)
 # whining tension riser: a high, slightly wavering whine that climbs in pitch and volume, cut dead at the blur cut

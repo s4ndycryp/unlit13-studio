@@ -134,11 +134,11 @@ def vibrate(d=0.5, g=0.6):  # phone buzzing on a hand/table
 def tick(g=0.25):
     m = int(0.025 * SR); tt = np.arange(m) / SR; return g * np.sin(2 * np.pi * 1100 * tt) * env_ad(m, 0.0005, 0.004)
 
-REVEAL = 11.0; BLACK = 24.14; BLINK = 27.31; TAPS3 = [30.32]; WHO = 43.909; CRACK = 47.8; FLASH = T_INSIDE; BUZZ = 33.11  # blink1: doesn't blink / light off / on: closer / face on glass / "blink" / writing / end
+REVEAL = 10.55; BLACK = 23.9; BLINK = 26.68; TAPS3 = [29.85]; WHO = 43.84; CRACK = 47.84; FLASH = T_INSIDE; BUZZ = 32.45  # blink1: doesn't blink / light off / on: closer / face on glass / "blink" / writing / end
 DOORL = ls(2); CREAK = CRACK; STEPS = []
 END = DUR
-HITS = [(0.02, 1.0), (REVEAL, 1.0), (BLINK, 1.4), (40.75, 1.0), (WHO, 1.8), (CRACK, 1.3), (FLASH, 1.3)]
-json.dump({"stop": 40.75, "smile": REVEAL, "who": WHO, "crack": CRACK, "flash": FLASH}, open(HERE + "/beats.json", "w"))
+HITS = [(0.02, 1.0), (REVEAL, 1.0), (BLINK, 1.4), (40.39, 1.0), (WHO, 1.8), (CRACK, 1.3), (FLASH, 1.3)]
+json.dump({"stop": 40.39, "smile": REVEAL, "who": WHO, "crack": CRACK, "flash": FLASH}, open(HERE + "/beats.json", "w"))
 # ---------------- score ----------------
 drone = (np.sin(2 * np.pi * 41.2 * t_all) + 0.7 * np.sin(2 * np.pi * 41.45 * t_all) + 0.5 * np.sin(2 * np.pi * 61.7 * t_all + 1) + 0.3 * np.sin(2 * np.pi * 87.3 * t_all))
 drone *= 0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t_all) ** 2

@@ -34,11 +34,11 @@ def af(x, chain):
 PHONE = "highpass=f=380,lowpass=f=3200,acompressor=threshold=-20dB:ratio=6,volume=1.6"
 DOOR = "asetrate=48000*0.9,aresample=48000,atempo=1.0"   # a little lower and slower: your voice, wrong
 ORDER = [f"l{i:02d}" for i in range(1, 16)]
-GAP = [0, 0.65, 0.65, 0.75, 0.65, 0.65, 0.65, 0.7, 0.65, 0.65, 0.65, 0.7, 0.65, 0.6, 0.95]
+GAP = [0, 0.95, 0.95, 1.05, 0.95, 0.95, 1.0, 1.1, 0.95, 0.95, 1.0, 1.0, 1.0, 0.95, 1.25]
 VOL = {"l13": 0.95}
 segs, starts, ends, t = [], [], [], 0.25
 for i, k in enumerate(ORDER):
-    x = load(f"qw/{k}_{PICK.get(k, '6')}.wav"); x = squeeze(x, 0.45 if k == "l15" else 0.32); x = tempo(x, K)
+    x = load(f"qw/{k}_{PICK.get(k, '6')}.wav"); x = squeeze(x, 0.8); x = tempo(x, K)
     pass  # stairs: no phone lines
     if k == "l13": x = af(x, DOOR)
     x = x / (np.abs(x).max() + 1e-9)
@@ -47,6 +47,6 @@ for i, k in enumerate(ORDER):
 out = np.zeros(int((t + 0.3) * SR))
 for t0, x in segs: a = int(t0 * SR); out[a:a + len(x)] += x
 out *= 0.9 / np.abs(out).max(); sf.write("voice.wav", out.astype(np.float32), SR, subtype="PCM_16")
-h = tempo(squeeze(load(f"qw/hook_{PICK.get('hook', '6')}.wav"), 0.3), K); sf.write("hook.wav", (0.9 * h / np.abs(h).max()).astype(np.float32), SR, subtype="PCM_16")
+h = tempo(squeeze(load(f"qw/hook_{PICK.get('hook', '6')}.wav"), 0.6), K); sf.write("hook.wav", (0.9 * h / np.abs(h).max()).astype(np.float32), SR, subtype="PCM_16")
 json.dump({"line_starts": starts, "line_ends": ends, "dur": round(t, 3), "total_frames": int(round((t + 4.2) * 30))}, open("starts.json", "w"))
 print(starts, round(t, 2), round(t + 4.2, 2))
