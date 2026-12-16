@@ -140,6 +140,9 @@ END = DUR
 HITS = [(0.02, 1.0), (REVEAL, 1.1), (BLACK, 0.9), (BLINK, 1.0), (WHO, 1.8), (CRACK, 1.5), (FLASH, 1.3)]
 json.dump({"stop": 32.38, "smile": REVEAL, "who": WHO, "crack": CRACK, "flash": FLASH}, open(HERE + "/beats.json", "w"))
 # ---------------- score ----------------
+import sys as _sys; _sys.path.insert(0, HERE + "/../../scripts"); import realsfx as rs  # real CC0 recordings from sfxlib/
+_h0 = rs.onset('146765'); HB = rs.cut('146765', _h0 - 0.03, 0.62, fi=0.004, fo=0.12)  # one real lub-dub
+BOOMS = ['kit/cinematic-hits/cinematic-slam-big', 'kit/cinematic-hits/cinematic-metal-big', 'kit/cinematic-hits/cinematic-drum-big', 'kit/cinematic-hits/cinematic-slam-massive']
 drone = (np.sin(2 * np.pi * 41.2 * t_all) + 0.7 * np.sin(2 * np.pi * 41.45 * t_all) + 0.5 * np.sin(2 * np.pi * 61.7 * t_all + 1) + 0.3 * np.sin(2 * np.pi * 87.3 * t_all))
 drone *= 0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t_all) ** 2
 sil = np.ones(N)
@@ -152,22 +155,24 @@ add(music, ls(8), 0.035 * sum(np.sin(2 * np.pi * f * tt) for f in (1108.7, 1174.
 bt = ls(10)
 while bt < END - 0.3:  # heartbeat under the covers, faster to the end
     k = np.clip((bt - ls(10)) / (END - ls(10)), 0, 1)
-    if not any(h - 0.9 < bt < h + 0.3 for h, _ in HITS): add(music, bt, thump(0.8 + 0.3 * k)); add(music, bt + 0.22, thump(0.5 + 0.25 * k))
+    if not any(h - 0.9 < bt < h + 0.3 for h, _ in HITS): add(music, bt - 0.03, rs.like(HB, thump(0.8 + 0.3 * k)))  # real heartbeat (lub-dub)
     bt += 0.9 - 0.42 * k
-for t0, _ in HITS[1:]: add(music, t0 - 0.9, 0.3 * whoosh(0.9, 1, 200, 1500)[::-1])
+for t0, _ in HITS[1:]: rw = rs.cut('kit/reverse-whooshes/reverse-whoosh-long-soft', fo=0.01); add(music, t0 - len(rw) / SR, rs.like(rw, 0.3 * whoosh(0.9, 1, 200, 1500)))
 hd = np.ones(N)
 for t0, _ in HITS: hd = np.minimum(hd, np.interp(t_all, [t0 - 0.05, t0, t0 + 0.8, t0 + 1.4], [1, 0.5, 0.5, 1]))
 music *= hd
 hits = np.zeros(N)
-for t0, g in HITS: add(hits, t0, boom(g))
+for j, (t0, g) in enumerate(HITS): add(hits, t0, 0.6 * rs.like(rs.cut(BOOMS[j % len(BOOMS)]), boom(g))); add(hits, t0, 0.4 * boom(g))  # real slam/metal on a synth sub
 # ---------------- SFX ----------------
-sfx += (0.05 * lp_fast(noise(N), 160) + 0.015 * lp_fast(noise(N), 900)) * np.maximum(sil, 0.2)  # room tone
-sfx += 0.04 * lp_fast(hp_fast(noise(N), 200), 700) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.13 * t_all) ** 2)  # wind
+sfx += rs.like(rs.loop('511769', N), 0.05 * lp_fast(noise(N), 160) + 0.015 * lp_fast(noise(N), 900), 'rms') * np.maximum(sil, 0.2)  # real room tone
+sfx += rs.like(rs.loop('481964', N), 0.04 * lp_fast(hp_fast(noise(N), 200), 700), 'rms') * (0.6 + 0.4 * np.sin(2 * np.pi * 0.13 * t_all) ** 2)  # real night wind outside
 for k, x in enumerate(np.arange(0.2, ls(2), 0.55)): add(sfx, x, breath(0.32, 0.2, k % 2 == 0))  # panicked, gasping from frame 0
-for x in np.arange(0.5, ls(8), 1.0): add(sfx, x, tick(0.18))  # the bedside clock, every second, until it stops smiling
-for x in TAPS3: add(hits, x, latch(0.9)); add(sfx, x + 0.01, squeal(0.08, 0.12))  # knuckles on glass, from the inside
-for k, x in enumerate([CRACK - 0.05, CRACK + 0.28, CRACK + 0.52, CRACK + 0.9]): add(hits, x, crick(0.9 - 0.12 * k))  # the glass cracking
-add(hits, CRACK, shatter(0.45, 1.0))
+TK = rs.onset('154906'); add(sfx, 0.5, rs.like(rs.loop('154906', int((ls(8) - 0.5) * SR), TK), np.concatenate([tick(0.18)] * 3), 'rms'))  # real clock ticking until it stops smiling
+_tp = [rs.onset('464236', 0.4, a) for a in (0.0, 0.8, 1.6, 2.4)]
+for j, x in enumerate(TAPS3): add(hits, x - 0.01, rs.like(rs.cut('464236', _tp[j % 4] - 0.01, 0.4), latch(0.9)))  # real knuckles on glass, from the inside
+_ck = rs.onset('377813', 0.5)
+for k, x in enumerate([CRACK - 0.05, CRACK + 0.28, CRACK + 0.52, CRACK + 0.9]): add(hits, x, rs.like(rs.cut('377813' if k % 2 == 0 else '452252', (_ck if k % 2 == 0 else rs.onset('452252', 0.5)) - 0.01 + 0.15 * (k // 2), 0.5), crick(0.9 - 0.12 * k)))  # real glass cracking
+add(hits, CRACK, rs.like(rs.cut('613879', rs.onset('613879', 0.5) - 0.02, 1.0, fo=0.4), shatter(0.45, 1.0)))  # real glass giving way
 for k, x in enumerate(np.arange(ls(14), END - 0.4, 0.45)): add(sfx, x, breath(0.28, 0.2, k % 2 == 0))  # panic again at the end
 # ---------------- mix ----------------
 voice = read_wav(f"{HERE}/../voice/voice.wav")
