@@ -272,13 +272,12 @@ export const phoneState = (_t: number): [string, number] => ["off", 0];
 export type Place = "room" | "cab" | "hall" | "day" | "street" | "lobby" | "stairs" | "flat" | "phone" | "phonef" | "peep";
 export type ShotDef = { id: number; a: number; b: number; light: LightName; place: Place; phone?: 1 | 2 | 3 | 4 | 9 };
 const sF = (t: number) => Math.round(t * FPS);
+// (v3, Rick's-Clips pacing) fast cuts only in the first 5 s; after that a few long takes in which the camera GLIDES
+// between framings instead of cutting. Cuts are kept only on the big scares.
 const BEATS: [number, Place, (1 | 2 | 3)?][] = [
-  [0, "room"], [1.84, "room"], [lc(1, 3.3), "room"], [lc(2), "room"],                 // 1-4 clock / the room + window / me + him / since nine
-  [lc(3), "room"], [10.55, "room"], [lc(4), "room"], [lc(4, 3.8), "room"],             // 5-8 I count / he doesn't blink / FACT / burn
-  [lc(5), "room"], [lc(6), "room"], [W.off + 0.4, "room"], [W.on, "room"],            // 9-12 red eyes / light off / empty garden / back on: closer
-  [lc(8), "room"], [lc(9), "room"], [lc(10), "room"], [lc(11), "room"],               // 13-16 pressed / phone / the text / I realise
-  [W.either, "room"], [lc(12), "room"], [lc(13), "room"], [lc(14), "room"],           // 17-20 his grin / burning / BLINK / fog
-  [W.writes, "room"], [lc(15), "room"], [T_INSIDE, "room"], [VEND, "room"],           // 21-24 it writes / police or curtains / his face / end card
+  [0, "room"], [1.84, "room"], [lc(1, 3.3), "room"],      // 1-3 clock / the room / take A: me + him -> me counting
+  [10.55, "room"], [W.off + 0.4, "room"], [W.on, "room"],  // 4-6 take B: he doesn't blink ... light off / empty garden / take C: CLOSER
+  [W.either, "room"], [lc(13), "room"], [T_INSIDE, "room"], [VEND, "room"], // 7-10 take D: his grin / take E: BLINK ... / his face / end card
 ];
 const LIGHT_OF: Record<Place, LightName> = { room: "house", stairs: "stair", hall: "hall", day: "day", cab: "cab", street: "street", lobby: "lobby", flat: "house", phone: "street", phonef: "house", peep: "house" };
 export const SHOTS: ShotDef[] = BEATS.map(([t, place, ph], i) => ({ id: i + 1, a: sF(t), b: i + 1 < BEATS.length ? sF(BEATS[i + 1][0]) : TOTAL, light: LIGHT_OF[place], place, ...(ph ? { phone: ph } : {}) }));
@@ -379,38 +378,31 @@ const CLK: V3 = RM(1.22, 0.615, -2.66), DOORW: V3 = RM(-1.25, 1.0, -3.0), BED: V
 const DOORV = (f: number, f0: number, pos: V3, look: V3, fov = 54): Shot => dolly(pos, look, pushK(f, f0, 0.003), { fov, roll: 0.02 });
 const rE2 = (t: number): V3 => eyeOf(otherPos(t), 1.62);
 const SIDE = (f: number, f0: number, look: V3, pos: V3, fov = 40, rate = 0.004, roll = 0.03) => dolly(pos, look, pushK(f, f0, rate), { fov, roll });
-const meCU = (f: number, f0: number, rate = 0.004, roll = -0.03) => SIDE(f, f0, off(yE(T(f)), [0, -0.02, 0]), off(yE(T(f)), [1.05, 0.05, -0.45]), 36, rate, roll);
+const meCU = (f: number, f0: number, rate = 0.004, roll = -0.03) => SIDE(f, f0, off(yE(T(f)), [0, -0.02, 0]), off(yE(T(f)), [0.8, 0.05, -0.34]), 48, rate, roll);
 const itCU = (f: number, f0: number, rate = 0.005, roll = 0.03, k = 1) => SIDE(f, f0, off(rE2(T(f)), [0, -0.03, 0]), off(rE2(T(f)), [0.13 * k, 0.05, 1.0 * k]), 34, rate, roll);
 /** close on the reflection once it is at the glass: lens between me and the mirror, no breathing-room pull-back (I'm behind the lens) */
-const atGlass = (f: number, f0: number, rate = 0.006, roll = 0.03) => zoom(RM(-0.55, 1.35, -1.85), off(rE2(T(f)), [0, -0.06, 0]), 50, pushK(f, f0, rate), { roll });
-const itHi = (f: number, f0: number, rate: number, roll: number, k: number) => SIDE(f, f0, off(rE2(T(f)), [0, 0.16, 0]), off(rE2(T(f)), [0.13 * k, 0.12, 1.25 * k]), 34, rate, roll);
-const both = (f: number, f0: number, rate = 0.003, roll = 0.02) => SIDE(f, f0, RM(-1.245, 0.95, -3.1), RM(0.35, 1.45, -0.55), 46, rate, roll);
+const atGlass = (f: number, f0: number, rate = 0.006, roll = 0.03) => zoom(RM(-0.55, 1.35, -1.85), off(rE2(T(f)), [0, 0.08, 0]), 60, pushK(f, f0, rate), { roll });
+const itHi = (f: number, f0: number, rate: number, roll: number, k: number) => SIDE(f, f0, off(rE2(T(f)), [0, 0.16, 0]), off(rE2(T(f)), [0.1 * k, 0.12, 0.95 * k]), 46, rate, roll);
+const both = (f: number, f0: number, rate = 0.003, roll = 0.02) => SIDE(f, f0, RM(-1.245, 0.95, -3.1), RM(0.35, 1.45, -0.55), 58, rate, roll);
 const F0 = (t: number) => F(t);
+const G = 30; // glide length (frames) between framings inside a take
+const g = (t: number, sh: (f: number, f0: number) => Shot): Key => ({ f: F0(t), dur: G, s: (f) => sh(f, F0(t)) });
+/** a reverse onto me (or back from me) is a cut: a glide between the two would swing the lens across an empty wall */
+const c = (t: number, sh: (f: number, f0: number) => Shot): Key => ({ f: F0(t), cut: true, s: (f) => sh(f, F0(t)) });
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: (f) => dolly(RM(0.95, 0.75, -1.95), CLK, pushK(f, 0, 0.007), { fov: 34, roll: -0.05 }) }],
-  2: [{ f: F0(1.84), s: (f) => dolly(RM(1.1, 1.6, 1.0), RM(-1.0, 0.95, -3.4), pushK(f, F0(1.84), 0.004), { fov: 54, roll: 0.03 }) }],
-  3: [{ f: F0(lc(1, 3.3)), s: (f) => SIDE(f, F0(lc(1, 3.3)), RM(-1.3, 1.45, -3.1), RM(0.35, 1.45, -0.55), 46, 0.004, 0.02) }],
-  4: [{ f: F0(lc(2)), s: (f) => atGlass(f, F0(lc(2)), 0.004, 0.03) }],
-  5: [{ f: F0(lc(3)), s: (f) => meCU(f, F0(lc(3))) }],
-  6: [{ f: F0(10.55), s: (f) => atGlass(f, F0(10.55), 0.008, -0.04) }],
-  7: [{ f: F0(lc(4)), s: (f) => both(f, F0(lc(4)), 0.003, -0.02) }],
-  8: [{ f: F0(lc(4, 3.8)), s: (f) => meCU(f, F0(lc(4, 3.8)), 0.005, 0.03) }],
-  9: [{ f: F0(lc(5)), s: (f) => atGlass(f, F0(lc(5)), 0.007, 0.04) }],
-  10: [{ f: F0(lc(6)), s: (f) => both(f, F0(lc(6)), 0.004, 0.02) }],
-  11: [{ f: F0(W.off + 0.4), s: (f) => atGlass(f, F0(W.off + 0.4), 0.004, -0.03) }],
-  12: [{ f: F0(W.on), s: (f) => both(f, F0(W.on), 0.006, -0.03) }],
-  13: [{ f: F0(lc(8)), s: (f) => atGlass(f, F0(lc(8)), 0.006, 0.05) }],
-  14: [{ f: F0(lc(9)), s: (f) => meCU(f, F0(lc(9)), 0.005, -0.04) }],
-  15: [{ f: F0(lc(10)), s: (f) => itHi(f, F0(lc(10)), 0.006, -0.04, 1.0) }],
-  16: [{ f: F0(lc(11)), s: (f) => meCU(f, F0(lc(11)), 0.007, 0.04) }],
-  17: [{ f: F0(W.either), s: (f) => atGlass(f, F0(W.either), 0.008, 0.04) }],
-  18: [{ f: F0(lc(12)), s: (f) => meCU(f, F0(lc(12)), 0.008, -0.05) }],
-  19: [{ f: F0(lc(13)), s: (f) => itHi(f, F0(lc(13)), 0.009, -0.05, 0.75) }],
-  20: [{ f: F0(lc(14)), s: (f) => both(f, F0(lc(14)), 0.005, 0.04) }],
-  21: [{ f: F0(W.writes), s: (f) => atGlass(f, F0(W.writes), 0.005, 0.03) }],
-  22: [{ f: F0(lc(15)), s: (f) => meCU(f, F0(lc(15)), 0.005, 0.03) }],
-  23: [{ f: F0(T_INSIDE), s: (f) => atGlass(f, F0(T_INSIDE), 0.008, -0.03) }],
-  24: [{ f: F0(VEND), s: (f) => both(f, F0(VEND), 0.002) }],
+  2: [{ f: F0(1.84), s: (f) => dolly(RM(1.1, 1.6, 1.0), RM(-1.0, 0.95, -3.4), pushK(f, F0(1.84), 0.004), { fov: 58, roll: 0.03 }) }],
+  3: [g(lc(1, 3.3), (f, f0) => SIDE(f, f0, RM(-1.3, 1.45, -3.1), RM(0.35, 1.45, -0.55), 58, 0.003, 0.02)), c(lc(3), (f, f0) => meCU(f, f0, 0.003))],
+  4: [g(10.55, (f, f0) => atGlass(f, f0, 0.005, -0.04)), g(lc(4), (f, f0) => both(f, f0, 0.003, -0.02)), c(lc(4, 3.8), (f, f0) => meCU(f, f0, 0.004, 0.03)),
+      c(lc(5), (f, f0) => atGlass(f, f0, 0.005, 0.04)), g(lc(6), (f, f0) => both(f, f0, 0.003, 0.02))],
+  5: [{ f: F0(W.off + 0.4), s: (f) => atGlass(f, F0(W.off + 0.4), 0.004, -0.03) }],
+  6: [g(W.on, (f, f0) => both(f, f0, 0.005, -0.03)), g(lc(8), (f, f0) => atGlass(f, f0, 0.005, 0.05)), c(lc(9), (f, f0) => meCU(f, f0, 0.004, -0.04)),
+      c(lc(10), (f, f0) => itHi(f, f0, 0.005, -0.04, 1.0)), c(lc(11), (f, f0) => meCU(f, f0, 0.005, 0.04))],
+  7: [g(W.either, (f, f0) => atGlass(f, f0, 0.006, 0.04)), c(lc(12), (f, f0) => meCU(f, f0, 0.006, -0.05))],
+  8: [g(lc(13), (f, f0) => itHi(f, f0, 0.007, -0.05, 0.75)), g(lc(14), (f, f0) => both(f, f0, 0.004, 0.04)), g(W.writes, (f, f0) => atGlass(f, f0, 0.005, 0.03)),
+      c(lc(15), (f, f0) => meCU(f, f0, 0.005, 0.03))],
+  9: [{ f: F0(T_INSIDE), s: (f) => atGlass(f, F0(T_INSIDE), 0.008, -0.03) }],
+  10: [{ f: F0(VEND), s: (f) => both(f, F0(VEND), 0.002) }],
 };
 void nE; void cpE; void rE; void BEDD; void FRONT; void peep;
 
@@ -446,7 +438,7 @@ export const DOF: Dof[] = [
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
   const d = DOF[i], p = DOF[Math.max(0, i - 1)];
-  const k = d.dur ? Math.min(1, (f - d.f) / d.dur) : 1;
+  const k = Math.min(1, (f - d.f) / (d.dur ?? 30));
   return { cInf: p.cInf + (d.cInf - p.cInf) * k, focus: d.focus };
 };
 export const darkAt = (t: number) => (t >= W.off && t < W.on ? 0.35 : 0);
