@@ -1,0 +1,14 @@
+# speed | pause | breath | semitones | gain dB | text
+1.08 | 0.40 | in   | 0   | 0  | Seven-oh-four AM. Manchester. No traffic, no voices... the whole city is silent.
+1.10 | 0.30 | none | 0.5 | 0  | Cars sit in the road, engines running, doors wide open.
+1.02 | 0.40 | none | -0.5| -1 | A pram rolls slowly down the hill... empty.
+1.15 | 0.45 | gasp | 1.5 | 3  | I scream for help. Nobody answers.
+1.08 | 0.40 | none | 0   | 0  | Real fact: without people running the power stations, most lights on Earth go dark within a day or two.
+1.08 | 0.40 | none | 0   | 0  | By nine tonight, the street lamps start dying, one by one.
+1.08 | 0.30 | none | 0.5 | 0  | Then my phone buzzes. A message... from Mum.
+1.00 | 0.45 | none | -1  | -2 | Come outside, love. We're all out here.
+1.10 | 0.30 | in   | 0.5 | 0  | At the end of my street, something tall stands under the last lamp.
+1.12 | 0.30 | pant | 1   | 1  | Its body is covered in phones. Hundreds of them, all lit up.
+1.15 | 0.45 | none | 1.5 | 2  | And every one of them is calling me.
+1.02 | 0.50 | none | -0.5| 0  | It didn't take everyone. It's wearing them.
+1.10 | 0.20 | none | 1   | 1  | Do I search the city... or answer the text?
