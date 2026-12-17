@@ -25,7 +25,7 @@ DAILY RUN:
 MAKING A VIDEO (cheapest path first):
 - Copy the closest engine (src/videos/<name>/; ring1/stairs1 = night bedroom + landing + stairs; mom1 = flat + peephole; hide3 = old house)
   and change only SCRIPT.txt, the timings, the camera keys that need it and the villain. Reuse sets; new sets only when the story needs one.
-- Narrator = Chatterbox deep voice via gen_cb.py (from 15 Dec; no whisper/pitch effects; see the Narrator voice note), first person with a panicked opening (see dashboard "Viral format" note) (hole1/voice/gen_edge.py: whisper/panic per line, normal speed, needs host speech.platform.bing.com; Chatterbox gen_cb.py is the fallback), whisper check, 2K render in 3 chunks,
+- Narrator = Kokoro George v2 via scripts/kokoro_direct.py (from 17 Dec, user picked Voice 4; whole connected sentences per line, see the dashboard Voice note; example vanish1/voice/body.txt; whisper-check with faster-whisper on a raw f32 array), first person with a panicked opening (see dashboard "Viral format" note) (hole1/voice/gen_edge.py: whisper/panic per line, normal speed, needs host speech.platform.bing.com; Chatterbox gen_cb.py is the fallback), whisper check, 2K render in 3 chunks,
   audio, HyperFrames overlay (hf.json), hook, assemble with limiter.
 - QA once: one 20-frame contact sheet + loudness. Fix real problems only.
 Rules: LENGTH 61-63 s (user: 74 s too long, aim ~60; TikTok Creator Rewards only pays for videos OVER 1 minute, so never 60 s or less; script ~150 words), no bells, no Part N banner, word-by-word captions, end card <= 5 s, scary original villains, no copying other channels.
