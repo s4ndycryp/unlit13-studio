@@ -1,0 +1,20 @@
+{
+ "words": "vanish1/voice/words_fixed.json",
+ "hook": "out/vanish1/hook.json",
+ "dur": 57.1667,
+ "vend": 52.95,
+ "phone": [],
+ "embeds": [
+  [
+   13.7,
+   "EMPTY"
+  ],
+  [
+   48.82,
+   "WEARING\nTHEM"
+  ]
+ ],
+ "q": "WHAT DO YOU DO?",
+ "a": "SEARCH THE CITY",
+ "b": "ANSWER THE TEXT"
+}
