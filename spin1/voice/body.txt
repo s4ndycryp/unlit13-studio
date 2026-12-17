@@ -1,0 +1,13 @@
+# speed | pause | breath | semitones | gain dB | text
+1.10 | 0.30 | in   | 0 | 0  | Three thirty-three AM. Bank Station, London. Down on the tracks, alone.
+1.10 | 0.25 | none | 0 | 0  | My cup of tea slides off the rail. Sideways. Then the whole tunnel jolts.
+1.14 | 0.35 | gasp | 0 | 3  | In the dark, something grabs my ankle. Cold... holding me down.
+1.12 | 0.30 | none | 0 | -1 | Real fact: London spins east at a thousand kilometres an hour. If the planet stops... you don't.
+1.08 | 0.30 | none | 0 | 0  | The lights come back. Nobody's there. But my ankle has a bruise... five fingers.
+1.14 | 0.25 | none | 0 | 2  | Outside, every car is crushed against the east side of the street.
+1.06 | 0.30 | none | 0 | -1 | And there are shoes. Thousands... standing neatly where people were.
+1.14 | 0.30 | gasp | 0 | 3  | Then the stars go out. Grey fingers curl over the rooftops... the same shape as my bruise.
+1.08 | 0.35 | none | 0 | 0  | It shook everyone off. Like crumbs off a plate.
+0.85 | 0.40 | none | 0 | 1  | D: Not you. I'm keeping you.
+1.14 | 0.30 | none | 0 | 3  | The ground starts to turn again... towards its mouth.
+1.12 | 0.10 | none | 0 | 1  | Do I run back down the tunnel... or hold on?

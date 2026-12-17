@@ -25,6 +25,7 @@ import { MoonShort, MOON_FRAMES } from "./videos/moon1/Short";
 import { HoleShort, HOLE_FRAMES } from "./videos/hole1/Short";
 import { SunShort, SUN_FRAMES } from "./videos/sun1/Short";
 import { VanishShort, VANISH_FRAMES } from "./videos/vanish1/Short";
+import { SpinShort, SPIN_FRAMES } from "./videos/spin1/Short";
 import { FartShort, FART_FRAMES } from "./videos/fart1/Short";
 import { StickTest, STICK_FRAMES } from "./videos/stick/StickTest";
 export const Root: React.FC = () => (<>
@@ -51,6 +52,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Hole1" component={HoleShort} durationInFrames={HOLE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Sun1" component={SunShort} durationInFrames={SUN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Vanish1" component={VanishShort} durationInFrames={VANISH_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Spin1" component={SpinShort} durationInFrames={SPIN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Hide3" component={Hide3Short} durationInFrames={HIDE3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Fart1" component={FartShort} durationInFrames={FART_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Floor13E" component={Floor13EShort} durationInFrames={FLOOR13E_FRAMES} fps={30} width={1080} height={1920} />

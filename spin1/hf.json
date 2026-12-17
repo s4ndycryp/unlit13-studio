@@ -1,0 +1,20 @@
+{
+ "words": "spin1/voice/words_fixed.json",
+ "hook": "out/spin1/hook.json",
+ "dur": 57.93,
+ "vend": 53.73,
+ "phone": [],
+ "embeds": [
+  [
+   31.13,
+   "SHOES"
+  ],
+  [
+   45.58,
+   "KEEPING\nYOU"
+  ]
+ ],
+ "q": "WHAT DO YOU DO?",
+ "a": "RUN TO THE TUNNEL",
+ "b": "HOLD ON"
+}
