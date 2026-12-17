@@ -1,19 +1,63 @@
 {
-"as_of": "2026-12-15T13:55:54Z",
+"as_of": "2026-12-17T14:02:12Z",
 "posts": [
 {
-"date": "2026-12-16",
+"date": "2026-12-18",
 "platform": "YouTube",
-"title": "I Stared at My Mirror in the Dark \ud83d\ude36 | Horror Storytelling Video",
+"title": "What If Everyone Vanished Except You? \ud83d\udcf1 | Horror Storytelling",
 "status": "scheduled",
 "views": null,
 "likes": null,
 "completion_pct": null,
 "length_s": null,
-"post_id": "6b207e0fc2363bc28f3b2600-youtube"
+"post_id": "6b23eb5b01422a9a9e1b8add-youtube"
 },
 {
-"date": "2026-12-16",
+"date": "2026-12-18",
+"platform": "YouTube",
+"title": "The Old Man in My Mirror at 12:04 AM (Remastered) \ud83e\ude9e | Horror Storytell",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b231cbc3d8563c9c80b0aeb-youtube"
+},
+{
+"date": "2026-12-18",
+"platform": "TikTok",
+"title": "Storytelling video: 7:04 AM, I wake up and every person on Earth is go",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b23eb545080aaf6597b569e-tiktok"
+},
+{
+"date": "2026-12-18",
+"platform": "TikTok",
+"title": "Storytelling video (remastered): 12:04 AM, I stared into my mirror in ",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b231ce695a3aadda050672d-tiktok"
+},
+{
+"date": "2026-12-17",
+"platform": "YouTube",
+"title": "The Sun Went Out at 12:41 PM (Remastered) \ud83c\udf11 | Horror Storytelling",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2310f871de428f4cf62706-youtube"
+},
+{
+"date": "2026-12-17",
 "platform": "YouTube",
 "title": "My Neighbour Hasn't Blinked in 6 Hours \ud83d\udc41\ufe0f | Horror Storytelling Video",
 "status": "scheduled",
@@ -21,32 +65,21 @@
 "likes": null,
 "completion_pct": null,
 "length_s": null,
-"post_id": "6b2146d26f42333fca5a1080-youtube"
+"post_id": "6b21718b0c8b0e7f8b1ffc6e-youtube"
 },
 {
-"date": "2026-12-16",
-"platform": "YouTube",
-"title": "Every Door Leads Back to My Bedroom \ud83d\udeaa",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b1f513ec804b9a5fe502567-youtube"
-},
-{
-"date": "2026-12-16",
+"date": "2026-12-17",
 "platform": "TikTok",
-"title": "Storytelling video: I stared at my mirror in the dark for 10 minutes. ",
+"title": "Remastered storytelling video: the sun went out at 12:41 PM, and only ",
 "status": "scheduled",
 "views": null,
 "likes": null,
 "completion_pct": null,
 "length_s": null,
-"post_id": "6b207e0bf1fe5b18f59f9e80-tiktok"
+"post_id": "6b2310eabfcca84d135abc6d-tiktok"
 },
 {
-"date": "2026-12-16",
+"date": "2026-12-17",
 "platform": "TikTok",
 "title": "Storytelling video: the man next door has been staring through my wind",
 "status": "scheduled",
@@ -54,84 +87,95 @@
 "likes": null,
 "completion_pct": null,
 "length_s": null,
-"post_id": "6b2146cdc60d55ab5a01044d-tiktok"
+"post_id": "6b217185be8f93d04f783240-tiktok"
+},
+{
+"date": "2026-12-16",
+"platform": "YouTube",
+"title": "12:04 AM. My bedroom. Everyone says: stare at your reflection in the d",
+"status": "posted",
+"views": 2,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 62,
+"post_id": "6b231108ecb9d7b37ab0adbf-youtube"
+},
+{
+"date": "2026-12-16",
+"platform": "YouTube",
+"title": "3:00 AM. You open your bedroom door... and step into your bedroom. Sam",
+"status": "posted",
+"views": 17,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 69,
+"post_id": "6b22fa0f636b63b08e3cfb6d-youtube"
+},
+{
+"date": "2026-12-16",
+"platform": "TikTok",
+"title": "Storytelling video: I stared at my mirror in the dark for 10 minutes. ",
+"status": "posted",
+"views": 82,
+"likes": 9,
+"completion_pct": 0,
+"length_s": 61,
+"post_id": "6b231275a88934eaa0a77d34-tiktok"
 },
 {
 "date": "2026-12-16",
 "platform": "TikTok",
 "title": "Every door in my house leads back to my bedroom. And something gets cl",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b1f513a1c7c7317f982fb31-tiktok"
+"status": "posted",
+"views": 86,
+"likes": 5,
+"completion_pct": 1.1,
+"length_s": 69,
+"post_id": "6b22f934271f6816cb8df11e-tiktok"
 },
 {
 "date": "2026-12-15",
 "platform": "YouTube",
-"title": "What If You Fell Into a Black Hole? \ud83d\udd73\ufe0f",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2068aa9f2294da47d1a9f7-youtube"
+"title": "11:42 PM, Kepler Station. My tether snaps and I drift towards the blac",
+"status": "posted",
+"views": 2,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 62,
+"post_id": "6b21b544a48d3bebcaea0e2a-youtube"
 },
 {
 "date": "2026-12-15",
 "platform": "YouTube",
-"title": "What If the Sun Went Out? \ud83c\udf11 | Horror Storytelling Video",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b208bb462c8d4dac32e7de5-youtube"
-},
-{
-"date": "2026-12-15",
-"platform": "YouTube",
-"title": "A Staircase Appeared in My Flat Overnight \ud83e\ude9c",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b1f41bf60ef8cb10ff9397c-youtube"
+"title": "3:00 AM. Your bedroom door is open. Behind it, a staircase going down.",
+"status": "posted",
+"views": 16,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 75,
+"post_id": "6b21b544a48d3bebcaea0e2b-youtube"
 },
 {
 "date": "2026-12-15",
 "platform": "TikTok",
 "title": "11:42 PM. My tether just snapped and I'm falling into a black hole \ud83d\udd73\ufe0f\ud83d\udc68",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2068a79f2294da47d1a9e8-tiktok"
-},
-{
-"date": "2026-12-15",
-"platform": "TikTok",
-"title": "Storytelling video: what if the sun went out? Everyone else still has ",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b208bb1fabab0d367d5000b-tiktok"
+"status": "posted",
+"views": 48,
+"likes": 3,
+"completion_pct": 7.4,
+"length_s": 61,
+"post_id": "6b21b5483d79b38ab6b7cc7a-tiktok"
 },
 {
 "date": "2026-12-15",
 "platform": "TikTok",
 "title": "There were no stairs in my flat yesterday. Tonight there are 13. \ud83d\ude36\ud83e\ude9c Go",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b1f41bc776f79cf0b4b9382-tiktok"
+"status": "posted",
+"views": 122,
+"likes": 10,
+"completion_pct": 3.0,
+"length_s": 74,
+"post_id": "6b21b5483d79b38ab6b7cc79-tiktok"
 },
 {
 "date": "2026-12-14",
@@ -149,8 +193,8 @@
 "platform": "YouTube",
 "title": "3:00 AM. Your phone lights up. The caller ID says\u2026 you. You answer, an",
 "status": "posted",
-"views": 28,
-"likes": 0,
+"views": 72,
+"likes": 1,
 "completion_pct": 0,
 "length_s": 66,
 "post_id": "6b2068dc8b3a9a23e6229806-youtube"
@@ -160,9 +204,9 @@
 "platform": "TikTok",
 "title": "What if the Moon disappeared tonight? \ud83c\udf11\ud83c\udf0a Something is wearing it. Stay",
 "status": "posted",
-"views": 69,
+"views": 72,
 "likes": 9,
-"completion_pct": 1.3,
+"completion_pct": 1.2,
 "length_s": 63,
 "post_id": "6b206c2ab196150ae74f50c6-tiktok"
 },
@@ -171,7 +215,7 @@
 "platform": "YouTube",
 "title": "If Your Mom Knocks Tonight, DON'T Open The Door \ud83d\ude28",
 "status": "posted",
-"views": 39,
+"views": 51,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 67,
@@ -182,7 +226,7 @@
 "platform": "TikTok",
 "title": "3AM. My phone rang. The caller ID said\u2026 me. \ud83d\udcf1\ud83d\ude36 Which one would you tru",
 "status": "posted",
-"views": 98,
+"views": 99,
 "likes": 9,
 "completion_pct": 1.8,
 "length_s": 65,
@@ -204,9 +248,9 @@
 "platform": "TikTok",
 "title": "What if everyone in the room couldn't stop farting? \ud83e\udd22\ud83d\udca8 Hold your breat",
 "status": "posted",
-"views": 306,
+"views": 321,
 "likes": 20,
-"completion_pct": 2.1,
+"completion_pct": 2.3,
 "length_s": 76,
 "post_id": "6b1f224d3eabd95d45a21a79-tiktok"
 },
@@ -237,7 +281,7 @@
 "platform": "YouTube",
 "title": "There were six of us, Run or hide?",
 "status": "posted",
-"views": 14,
+"views": 16,
 "likes": 2,
 "completion_pct": 0,
 "length_s": 63,
@@ -259,8 +303,8 @@
 "platform": "TikTok",
 "title": "We counted again. There were six of us. \ud83d\ude36 Run or hide? Comment A or B ",
 "status": "posted",
-"views": 240,
-"likes": 32,
+"views": 243,
+"likes": 33,
 "completion_pct": 4.6,
 "length_s": 62,
 "post_id": "6b1f224d3eabd95d45a21a76-tiktok"
@@ -283,7 +327,7 @@
 "status": "posted",
 "views": 188,
 "likes": 20,
-"completion_pct": 2.5,
+"completion_pct": 2.9,
 "length_s": 69,
 "post_id": "6b1f224d3eabd95d45a21a74-tiktok"
 },
@@ -303,7 +347,7 @@
 "platform": "TikTok",
 "title": "I called my own number\u2026 and the doorman picked up \ud83d\udcf1 A or B? Part 6 dep",
 "status": "posted",
-"views": 205,
+"views": 206,
 "likes": 19,
 "completion_pct": 3.4,
 "length_s": 65,
@@ -314,9 +358,9 @@
 "platform": "TikTok",
 "title": "My own number told me not to get on the bus \ud83d\ude8c A or B? Part 5 depends o",
 "status": "posted",
-"views": 294,
+"views": 295,
 "likes": 43,
-"completion_pct": 3.6,
+"completion_pct": 3.9,
 "length_s": 62,
 "post_id": "6b1f224d3eabd95d45a21a71-tiktok"
 },
@@ -327,7 +371,7 @@
 "status": "posted",
 "views": 506,
 "likes": 62,
-"completion_pct": 3.1,
+"completion_pct": 3.3,
 "length_s": 58,
 "post_id": "6b1f224d3eabd95d45a21a70-tiktok"
 },
@@ -336,7 +380,7 @@
 "platform": "TikTok",
 "title": "Part 2 of the floor 13 story. You chose B \ud83d\uded7 A or B for Part 3? \ud83d\udc47",
 "status": "posted",
-"views": 544,
+"views": 545,
 "likes": 53,
 "completion_pct": 4.4,
 "length_s": 64,
@@ -367,21 +411,21 @@
 ],
 "plan": [
 {
-"date": "2026-12-15",
-"week": 1,
-"slot_uk": "18:30",
-"title": "The Stairs That Weren't There Yesterday",
-"state": "scheduled"
-},
-{
-"date": "2026-12-16",
-"week": 1,
-"slot_uk": "18:30",
-"title": "Every Room Is Your Bedroom",
-"state": "scheduled"
-},
-{
 "date": "2026-12-17",
+"week": 1,
+"slot_uk": "18:30",
+"title": "",
+"state": "scheduled"
+},
+{
+"date": "2026-12-18",
+"week": 1,
+"slot_uk": "18:30",
+"title": "",
+"state": "scheduled"
+},
+{
+"date": "2026-12-19",
 "week": 1,
 "slot_uk": "18:30",
 "title": "DONE (scheduled 15 Dec 20:00 both; TT 6b208bb1fabab0d367d5000b, YT 6b208bb462c8d4dac32e7de5)",
@@ -390,26 +434,26 @@
 "ab": "hide underground / drive to the coast"
 },
 {
-"date": "2026-12-18",
+"date": "2026-12-20",
 "week": 1,
 "slot_uk": "18:30",
-"title": "2026-12-16",
+"title": "2026-12-17",
 "state": "to make",
 "hook": "You blink 15 times a minute. The man at your window hasn't blinked in 6 hours.",
 "ab": "call police / close the curtains"
 },
 {
-"date": "2026-12-19",
-"week": 1,
-"slot_uk": "18:30",
-"title": "What If Everyone Vanished Except You?",
+"date": "2026-12-21",
+"week": 2,
+"slot_uk": "12:30",
+"title": "2026-12-18",
 "state": "to make",
 "hook": "You wake up. Every person on Earth is gone. Except the one who just texted you.",
 "ab": "search the city / answer the text"
 },
 {
-"date": "2026-12-20",
-"week": 1,
+"date": "2026-12-21",
+"week": 2,
 "slot_uk": "18:30",
 "title": "The Last Train Has One Extra Stop",
 "state": "to make",
@@ -417,7 +461,7 @@
 "ab": "get off / stay on"
 },
 {
-"date": "2026-12-21",
+"date": "2026-12-22",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If Earth Stopped Spinning for One Second?",
@@ -426,7 +470,7 @@
 "ab": "hold on / jump"
 },
 {
-"date": "2026-12-21",
+"date": "2026-12-22",
 "week": 2,
 "slot_uk": "18:30",
 "title": "The Voicemail From Tomorrow",
@@ -435,7 +479,7 @@
 "ab": "delete it / listen to the end"
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-23",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If You Could Hear Every Thought?",
@@ -444,7 +488,7 @@
 "ab": "tell them / keep the secret"
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-23",
 "week": 2,
 "slot_uk": "18:30",
 "title": "The Elevator Button You Must Never Press",
@@ -453,7 +497,7 @@
 "ab": "press it / take the stairs"
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-24",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If Gravity Flipped for 10 Seconds?",
@@ -462,7 +506,7 @@
 "ab": "grab the ceiling / grab a tree"
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-24",
 "week": 2,
 "slot_uk": "18:30",
 "title": "The Thing Wearing the Delivery Driver",
@@ -471,7 +515,7 @@
 "ab": "sign for it / hide"
 },
 {
-"date": "2026-12-24",
+"date": "2026-12-25",
 "week": 2,
 "slot_uk": "12:30",
 "title": "What If a Second Moon Appeared?",
@@ -480,7 +524,7 @@
 "ab": "run inland / take a photo"
 },
 {
-"date": "2026-12-24",
+"date": "2026-12-25",
 "week": 2,
 "slot_uk": "18:30",
 "title": "What If You Woke Up 1,000 Years Later?",
@@ -489,7 +533,7 @@
 "ab": "find out why / go back to sleep"
 },
 {
-"date": "2026-12-25",
+"date": "2026-12-26",
 "week": 2,
 "slot_uk": "12:30",
 "title": "The Game Your Shadow Wants to Play",
@@ -498,27 +542,13 @@
 "ab": "play the game / turn on every light"
 },
 {
-"date": "2026-12-25",
+"date": "2026-12-26",
 "week": 2,
 "slot_uk": "18:30",
 "title": "What If the Oceans Disappeared Overnight?",
 "state": "to make",
 "hook": "You wake up and the sea is gone. Your beach is now a cliff 4 km high.",
 "ab": "climb down / stay on the cliff"
-},
-{
-"date": "2026-12-26",
-"week": 2,
-"slot_uk": "12:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2026-12-26",
-"week": 2,
-"slot_uk": "18:30",
-"title": "",
-"state": "needs an idea"
 },
 {
 "date": "2026-12-27",
@@ -554,6 +584,48 @@
 "slot_uk": "19:00",
 "title": "",
 "state": "needs an idea"
+},
+{
+"date": "2026-12-29",
+"week": 3,
+"slot_uk": "08:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2026-12-29",
+"week": 3,
+"slot_uk": "13:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2026-12-29",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2026-12-30",
+"week": 3,
+"slot_uk": "08:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2026-12-30",
+"week": 3,
+"slot_uk": "13:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2026-12-30",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
 }
 ],
 "meters": [
@@ -561,34 +633,34 @@
 "id": "tt-f",
 "program": "TikTok Creator Rewards",
 "metric": "Followers",
-"current": 15,
+"current": 16,
 "target": 10000,
 "window": "now",
-"pct": 0.15
+"pct": 0.16
 },
 {
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 3590,
+"current": 3953,
 "target": 100000,
 "window": "30 days",
-"pct": 3.59
+"pct": 3.95
 },
 {
 "id": "yt-s",
 "program": "YouTube Partner Program",
 "metric": "Subscribers",
-"current": 0,
+"current": 1,
 "target": 1000,
 "window": "now",
-"pct": 0.0
+"pct": 0.1
 },
 {
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 164,
+"current": 259,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -597,16 +669,16 @@
 "id": "yte-s",
 "program": "YouTube early tier (fan funding)",
 "metric": "Subscribers",
-"current": 0,
+"current": 1,
 "target": 500,
 "window": "now",
-"pct": 0.0
+"pct": 0.2
 },
 {
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 164,
+"current": 259,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.01
@@ -615,7 +687,7 @@
 "id": "yte-u",
 "program": "YouTube early tier (fan funding)",
 "metric": "Uploads, last 90 days",
-"current": 6,
+"current": 10,
 "target": 3,
 "window": "90 days",
 "pct": 100
@@ -637,32 +709,32 @@
 {
 "week_start": "2026-11-30",
 "platform": "TikTok",
-"views": 1928,
+"views": 1931,
 "posts": 6
 },
 {
 "week_start": "2026-12-07",
 "platform": "YouTube",
-"views": 117,
+"views": 131,
 "posts": 3
 },
 {
 "week_start": "2026-12-07",
 "platform": "TikTok",
-"views": 1389,
+"views": 1408,
 "posts": 7
 },
 {
 "week_start": "2026-12-14",
 "platform": "YouTube",
-"views": 33,
-"posts": 2
+"views": 114,
+"posts": 6
 },
 {
 "week_start": "2026-12-14",
 "platform": "TikTok",
-"views": 69,
-"posts": 1
+"views": 410,
+"posts": 5
 }
 ],
 "history": [
@@ -681,14 +753,26 @@
 {
 "date": "2026-12-15",
 "platform": "TikTok",
-"followers": 15,
-"views_total": 3590
+"followers": "15",
+"views_total": "3590"
 },
 {
 "date": "2026-12-15",
 "platform": "YouTube",
-"followers": 0,
-"views_total": 164
+"followers": "0",
+"views_total": "164"
+},
+{
+"date": "2026-12-17",
+"platform": "TikTok",
+"followers": 16,
+"views_total": 3953
+},
+{
+"date": "2026-12-17",
+"platform": "YouTube",
+"followers": 1,
+"views_total": 259
 }
 ],
 "backlog": [
@@ -743,6 +827,10 @@
 ],
 "notes": [
 {
+"topic": "Posting slots (15 Dec)",
+"note": "User: 2 videos posting a night. Slots 18:30 and 21:00 UK, every night, both TikTok + YouTube. Buffer 2 nights ahead. (Old 3-a-day plan dropped.)"
+},
+{
 "topic": "Daily run 15 Dec",
 "note": "Made The Neighbour Who Never Blinks (bedroom world, mirror swapped for a window, new villain: gaunt neighbour with red wide-open eyes, lip-sync on his line). 61.3 s, -14.7 LUFS, checked. Scheduled 16 Dec 20:00 both. Buffer: 15 Dec full (stairs 18:30, sun 20:00, black hole 21:00); 16 Dec full (room 18:30, neighbour 20:00, mirror 21:00); 17 Dec empty. Each video takes ~1.5 h, so only one new video per daily run."
 },
@@ -784,7 +872,7 @@
 },
 {
 "topic": "Narrator voice",
-"note": "Edge 'Brian' (en-US-BrianMultilingualNeural) via edge-tts, normal speed. First person, panicked (p) on the hook and the first lines, whisper (w) on creepy lines (hole1/voice/gen_edge.py; gen_edge.py <keys> redoes only those lines). Needs host speech.platform.bing.com. Was Andrew until 14 Dec."
+"note": "SUPERSEDED 17 Dec by the Voice row (Kokoro George v2). Old: Chatterbox deep voice via gen_cb.py + ref_deep.wav."
 },
 {
 "topic": "Sound",
@@ -813,6 +901,18 @@
 {
 "topic": "Never",
 "note": "Share the user's email. Write the Zernio key anywhere. Use Windsor. Copy other channels."
+},
+{
+"topic": "Upgrades 16 Dec",
+"note": "Neighbour v3 (creepy old man, long takes, moonbeam, real SFX) posts 17 Dec 18:30. Sun remaster (glides, frost, natural voice, real SFX) posts 17 Dec 21:00. Mirror v3 rendering for 18 Dec."
+},
+{
+"topic": "Sound",
+"note": "Real CC0 SFX library in sfxlib/ (656 Freesound + 107 kit, rebuild with fetch_freesound.py). scripts/realsfx.py swaps synth effects for real ones. Zernio media swap = PUT /posts/{id}."
+},
+{
+"topic": "Voice",
+"note": "17 Dec: user picked Kokoro George (Voice 4). Use scripts/kokoro_direct.py with WHOLE connected sentences per line (commas, '...', '?'), never one-word lines (they all fall in pitch = robotic). Per-line pitch/energy for panic. Example: vanish1/voice/body.txt. Waiting on the user's verdict on George v2; until then use it (Chatterbox no longer the default)."
 }
 ]
 }
