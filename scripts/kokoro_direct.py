@@ -23,7 +23,12 @@ for line in open(src):
     sp, pa, b, text = f[0], f[1], f[2], f[-1]; st, gdb = (float(f[3]), float(f[4])) if len(f) >= 6 else (0.0, 0.0)
     if b != "none":  # the breath goes before the phrase it belongs to
         x = br(b); parts.append(x); t += len(x) / SR
-    a, _ = k.create(text, voice=voice, speed=float(sp), lang="en-gb" if voice[0] == "b" else "en-us"); a = trim(a)
+    vil = text.startswith("D:"); text = text[2:].strip() if vil else text; vv = os.environ.get("VILLAIN", "am_onyx") if vil else voice
+    a, _ = k.create(text, voice=vv, speed=float(sp), lang="en-gb" if vv[0] == "b" else "en-us"); a = trim(a)
+    if vil:  # the villain: a different, slower voice in a big cold space (echoes, no pitch shift)
+        e = np.zeros(len(a) + int(0.9 * SR)); e[:len(a)] += a
+        for d, g in [(0.11, 0.45), (0.23, 0.3), (0.41, 0.18), (0.67, 0.1)]: e[int(d * SR):int(d * SR) + len(a)] += g * a
+        a = e
     # no pitch shifting: it made the voice sound robotic / villain-like (user, 17 Dec). Panic = pace, pauses, breaths, volume.
     a = 0.12 * 10 ** (gdb / 20) * a / (np.sqrt(np.mean(a ** 2)) + 1e-9)  # even loudness (RMS), then per-line energy
     times.append({"text": text, "start": round(t, 3), "end": round(t + len(a) / SR, 3)})
