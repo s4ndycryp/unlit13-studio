@@ -1,0 +1,7 @@
+# speed | pause | breath | semitones | gain dB | text  (whole thoughts, natural speech)
+1.15 | 0.40 | gasp | 1.5 | 2  | There's a man at my window, and he hasn't blinked... in six hours.
+1.02 | 0.30 | in   | 0   | 0  | It's three twelve in the morning. I'm in bed, with the covers pulled right up to my chin,
+0.97 | 0.55 | none | -0.5| -1 | and the man from next door is just standing there, on the other side of the glass.
+1.05 | 0.45 | none | 0.5 | 0  | He's been there since nine o'clock. Hands flat on the window, staring straight in at me.
+1.08 | 0.35 | pant | 1   | 1  | So I start counting. One minute... two minutes...
+1.12 | 0.80 | none | 2   | 3  | Why isn't he blinking? Why won't he blink?

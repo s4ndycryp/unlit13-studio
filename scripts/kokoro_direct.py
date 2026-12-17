@@ -1,6 +1,7 @@
 """Kokoro narration, directed: each phrase is spoken on its own (so the voice can't run sentences together),
 with its own speed, then a real pause, and optionally a real breath/gasp from sfxlib under the gap.
-Script format, one phrase per line:   speed | pause_after_s | breath(none/in/gasp) | text
+Script format, one phrase per line:   speed | pause_after_s | breath(none/in/gasp) | [semitones | gain_dB |] text
+Write whole connected sentences per line (commas, "...", "?") - one-word lines all get the same falling "full stop" pitch and sound robotic.
 Usage: python kokoro_direct.py SCRIPT.txt OUT.wav [voice]   -> OUT.wav (24 kHz mono) + OUT.json (phrase start/end times)"""
 import sys, json, os, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
@@ -18,11 +19,15 @@ parts, times, t = [], [], 0.25
 parts.append(np.zeros(int(0.25 * SR)))
 for line in open(src):
     if not line.strip() or line.startswith("#"): continue
-    sp, pa, b, text = [x.strip() for x in line.split("|", 3)]
+    f = [x.strip() for x in line.split("|")]
+    sp, pa, b, text = f[0], f[1], f[2], f[-1]; st, gdb = (float(f[3]), float(f[4])) if len(f) >= 6 else (0.0, 0.0)
     if b != "none":  # the breath goes before the phrase it belongs to
         x = br(b); parts.append(x); t += len(x) / SR
     a, _ = k.create(text, voice=voice, speed=float(sp), lang="en-gb" if voice[0] == "b" else "en-us"); a = trim(a)
-    a = 0.9 * a / (np.abs(a).max() + 1e-9)
+    if st:  # lift pitch for panic / drop it for dread
+        import librosa; a = librosa.effects.pitch_shift(a.astype(np.float32), sr=SR, n_steps=st)
+    a = 0.12 * 10 ** (gdb / 20) * a / (np.sqrt(np.mean(a ** 2)) + 1e-9)  # even loudness (RMS), then per-line energy
+    a = np.clip(a, -0.98, 0.98)
     times.append({"text": text, "start": round(t, 3), "end": round(t + len(a) / SR, 3)})
     parts.append(a); t += len(a) / SR
     parts.append(np.zeros(int(float(pa) * SR))); t += float(pa)
