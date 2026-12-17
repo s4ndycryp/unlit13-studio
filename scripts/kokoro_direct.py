@@ -1,6 +1,6 @@
 """Kokoro narration, directed: each phrase is spoken on its own (so the voice can't run sentences together),
 with its own speed, then a real pause, and optionally a real breath/gasp from sfxlib under the gap.
-Script format, one phrase per line:   speed | pause_after_s | breath(none/in/gasp) | [semitones | gain_dB |] text
+Script format, one phrase per line:   speed | pause_after_s | breath(none/in/gasp) | [semitones(ignored) | gain_dB |] text
 Write whole connected sentences per line (commas, "...", "?") - one-word lines all get the same falling "full stop" pitch and sound robotic.
 Usage: python kokoro_direct.py SCRIPT.txt OUT.wav [voice]   -> OUT.wav (24 kHz mono) + OUT.json (phrase start/end times)"""
 import sys, json, os, numpy as np, soundfile as sf
@@ -24,12 +24,11 @@ for line in open(src):
     if b != "none":  # the breath goes before the phrase it belongs to
         x = br(b); parts.append(x); t += len(x) / SR
     a, _ = k.create(text, voice=voice, speed=float(sp), lang="en-gb" if voice[0] == "b" else "en-us"); a = trim(a)
-    if st:  # lift pitch for panic / drop it for dread
-        import librosa; a = librosa.effects.pitch_shift(a.astype(np.float32), sr=SR, n_steps=st)
+    # no pitch shifting: it made the voice sound robotic / villain-like (user, 17 Dec). Panic = pace, pauses, breaths, volume.
     a = 0.12 * 10 ** (gdb / 20) * a / (np.sqrt(np.mean(a ** 2)) + 1e-9)  # even loudness (RMS), then per-line energy
-    a = np.clip(a, -0.98, 0.98)
     times.append({"text": text, "start": round(t, 3), "end": round(t + len(a) / SR, 3)})
     parts.append(a); t += len(a) / SR
     parts.append(np.zeros(int(float(pa) * SR))); t += float(pa)
-y = np.concatenate(parts); sf.write(out, y.astype(np.float32), SR)
+y = np.concatenate(parts); y *= 0.95 / max(0.95, np.abs(y).max())  # one gain for the whole read, never clipped
+sf.write(out, y.astype(np.float32), SR)
 json.dump(times, open(out[:-4] + ".json", "w"), indent=0); print(out, round(len(y) / SR, 2), "s,", len(times), "phrases")
