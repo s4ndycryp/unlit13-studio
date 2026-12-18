@@ -1,0 +1,12 @@
+1.17 | 0.20 | in   | 0 | 0  | Twelve thirty-one AM. The last Piccadilly line train. Just me... and six strangers, asleep on their feet.
+1.17 | 0.25 | none | 0 | 0  | They sway with the train. All six together.
+1.19 | 0.20 | none | 0 | 1  | Then we slow down where there's no station. Not for ninety years.
+1.19 | 0.20 | none | 0 | -1 | Real fact: London has about forty abandoned ghost stations. Trains rush past them in the dark.
+1.17 | 0.20 | none | 0 | 0  | But the sign outside says Brompton Road. The posters are from nineteen thirty-four.
+1.21 | 0.25 | gasp | 0 | 3  | The doors hiss open... and all six step off together. Eyes still shut.
+1.19 | 0.20 | none | 0 | 0  | It's a drill, I tell myself. Then I see the driver... asleep.
+1.21 | 0.20 | gasp | 0 | 3  | A guard in an old uniform walks down the platform, smiling far too wide.
+1.19 | 0.20 | none | 0 | 1  | He holds a ticket to my window. It has my name on it.
+1.19 | 0.25 | gasp | 0 | 3  | Then I see my reflection. My eyes are closed. I've been asleep this whole time.
+0.85 | 0.40 | none | 0 | 1  | D: Everyone gets off here eventually.
+1.19 | 0.10 | none | 0 | 1  | Do I step off... or stay on, and see where it goes?
