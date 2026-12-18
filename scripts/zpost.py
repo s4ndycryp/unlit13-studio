@@ -14,7 +14,7 @@ when = dt.datetime.fromisoformat(f"{day}T{hm}").replace(tzinfo=zoneinfo.ZoneInfo
 # (YouTube reports whole seconds, so length alone matches other videos)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True).stdout)
 ours = [sec("TIKTOK CAPTION", "YOUTUBE TITLE"), sec("YOUTUBE TITLE", "YOUTUBE DESCRIPTION"), sec("YOUTUBE DESCRIPTION", "PINNED COMMENT")]
-same = lambda c: any(difflib.SequenceMatcher(None, c[:40].lower(), o[:40].lower()).ratio() > 0.6 for o in ours)
+same = lambda c: any(difflib.SequenceMatcher(None, c[:140].lower(), o[:140].lower()).ratio() > 0.75 for o in ours)
 cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(14)).isoformat()
 live = {x["platform"] for q in json.load(urllib.request.urlopen(API + "/analytics?limit=100"))["posts"] if (q.get("publishedAt") or "") > cut
         and abs(((q.get("analytics") or {}).get("videoDurationSeconds") or 0) - dur) < 0.5 and same(q.get("content") or "") for x in q["platforms"]}

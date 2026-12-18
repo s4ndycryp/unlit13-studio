@@ -1,6 +1,17 @@
 {
-"as_of": "2026-12-18T00:14:00Z",
+"as_of": "2026-12-18T13:50:31Z",
 "posts": [
+{
+"date": "2026-12-19",
+"platform": "YouTube",
+"title": "The Last Train Has One Extra Stop \ud83d\ude87 | Horror Storytelling",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b253a02a7a8852bd0199869-youtube"
+},
 {
 "date": "2026-12-19",
 "platform": "YouTube",
@@ -11,6 +22,17 @@
 "completion_pct": null,
 "length_s": null,
 "post_id": "6b247aab0bbc2e1d9d593260-youtube"
+},
+{
+"date": "2026-12-19",
+"platform": "TikTok",
+"title": "Storytelling video: 12:31 AM, last train home. It stops at Brompton Ro",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b253a15341193aaaf7dcf17-tiktok"
 },
 {
 "date": "2026-12-19",
@@ -83,7 +105,7 @@
 "platform": "YouTube",
 "title": "3:12 AM. My bedroom. The man from next door is standing outside my win",
 "status": "posted",
-"views": 1,
+"views": 5,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -94,9 +116,9 @@
 "platform": "TikTok",
 "title": "Remastered storytelling video: the sun went out at 12:41 PM, and only ",
 "status": "posted",
-"views": 78,
-"likes": 6,
-"completion_pct": 5.8,
+"views": 96,
+"likes": 7,
+"completion_pct": 6.8,
 "length_s": 63,
 "post_id": "6b2456ed7b5c38d954771fc6-tiktok"
 },
@@ -105,9 +127,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: the man next door has been staring through my wind",
 "status": "posted",
-"views": 82,
+"views": 85,
 "likes": 8,
-"completion_pct": 1.2,
+"completion_pct": 1.1,
 "length_s": 62,
 "post_id": "6b2456ed7b5c38d954771fc5-tiktok"
 },
@@ -116,7 +138,7 @@
 "platform": "YouTube",
 "title": "12:04 AM. My bedroom. Everyone says: stare at your reflection in the d",
 "status": "posted",
-"views": 8,
+"views": 11,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 62,
@@ -127,7 +149,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. You open your bedroom door... and step into your bedroom. Sam",
 "status": "posted",
-"views": 25,
+"views": 32,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 69,
@@ -138,7 +160,7 @@
 "platform": "TikTok",
 "title": "Storytelling video: I stared at my mirror in the dark for 10 minutes. ",
 "status": "posted",
-"views": 84,
+"views": 85,
 "likes": 9,
 "completion_pct": 0,
 "length_s": 61,
@@ -149,9 +171,9 @@
 "platform": "TikTok",
 "title": "Every door in my house leads back to my bedroom. And something gets cl",
 "status": "posted",
-"views": 88,
+"views": 89,
 "likes": 5,
-"completion_pct": 1.1,
+"completion_pct": 1.0,
 "length_s": 69,
 "post_id": "6b22f934271f6816cb8df11e-tiktok"
 },
@@ -171,7 +193,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. Your bedroom door is open. Behind it, a staircase going down.",
 "status": "posted",
-"views": 16,
+"views": 19,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 75,
@@ -182,9 +204,9 @@
 "platform": "TikTok",
 "title": "11:42 PM. My tether just snapped and I'm falling into a black hole \ud83d\udd73\ufe0f\ud83d\udc68",
 "status": "posted",
-"views": 48,
+"views": 49,
 "likes": 3,
-"completion_pct": 7.4,
+"completion_pct": 7.3,
 "length_s": 61,
 "post_id": "6b21b5483d79b38ab6b7cc7a-tiktok"
 },
@@ -193,9 +215,9 @@
 "platform": "TikTok",
 "title": "There were no stairs in my flat yesterday. Tonight there are 13. \ud83d\ude36\ud83e\ude9c Go",
 "status": "posted",
-"views": 122,
-"likes": 10,
-"completion_pct": 3.0,
+"views": 124,
+"likes": 11,
+"completion_pct": 2.9,
 "length_s": 74,
 "post_id": "6b21b5483d79b38ab6b7cc79-tiktok"
 },
@@ -215,7 +237,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. Your phone lights up. The caller ID says\u2026 you. You answer, an",
 "status": "posted",
-"views": 74,
+"views": 75,
 "likes": 1,
 "completion_pct": 0,
 "length_s": 66,
@@ -226,7 +248,7 @@
 "platform": "TikTok",
 "title": "What if the Moon disappeared tonight? \ud83c\udf11\ud83c\udf0a Something is wearing it. Stay",
 "status": "posted",
-"views": 72,
+"views": 73,
 "likes": 9,
 "completion_pct": 1.2,
 "length_s": 63,
@@ -237,7 +259,7 @@
 "platform": "YouTube",
 "title": "If Your Mom Knocks Tonight, DON'T Open The Door \ud83d\ude28",
 "status": "posted",
-"views": 52,
+"views": 53,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 67,
@@ -248,7 +270,7 @@
 "platform": "TikTok",
 "title": "3AM. My phone rang. The caller ID said\u2026 me. \ud83d\udcf1\ud83d\ude36 Which one would you tru",
 "status": "posted",
-"views": 99,
+"views": 100,
 "likes": 9,
 "completion_pct": 1.8,
 "length_s": 65,
@@ -270,7 +292,7 @@
 "platform": "TikTok",
 "title": "What if everyone in the room couldn't stop farting? \ud83e\udd22\ud83d\udca8 Hold your breat",
 "status": "posted",
-"views": 321,
+"views": 322,
 "likes": 20,
 "completion_pct": 2.3,
 "length_s": 76,
@@ -336,7 +358,7 @@
 "platform": "TikTok",
 "title": "It only needed one word from me. My name. \ud83d\ude36 The FINALE of Floor 13\u2026 or",
 "status": "posted",
-"views": 227,
+"views": 228,
 "likes": 18,
 "completion_pct": 2.5,
 "length_s": 68,
@@ -347,7 +369,7 @@
 "platform": "TikTok",
 "title": "I took the stairs. Above 12 there should be the roof\u2026 there was a door",
 "status": "posted",
-"views": 188,
+"views": 189,
 "likes": 20,
 "completion_pct": 2.9,
 "length_s": 69,
@@ -402,7 +424,7 @@
 "platform": "TikTok",
 "title": "Part 2 of the floor 13 story. You chose B \ud83d\uded7 A or B for Part 3? \ud83d\udc47",
 "status": "posted",
-"views": 545,
+"views": 547,
 "likes": 53,
 "completion_pct": 4.4,
 "length_s": 64,
@@ -477,7 +499,7 @@
 "date": "2026-12-22",
 "week": 2,
 "slot_uk": "12:30",
-"title": "The Last Train Has One Extra Stop",
+"title": "DONE: scheduled 19 Dec 21:00 both platforms (TT 6b253a15341193aaaf7dcf17, YT 6b253a02a7a8852bd0199869), 62.6 s",
 "state": "to make",
 "hook": "You've taken this train 1,000 times. Tonight it stops at a station that closed in 1934.",
 "ab": "get off / stay on"
@@ -678,10 +700,10 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 4118,
+"current": 4151,
 "target": 100000,
 "window": "30 days",
-"pct": 4.12
+"pct": 4.15
 },
 {
 "id": "yt-s",
@@ -696,7 +718,7 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 285,
+"current": 304,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -714,7 +736,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 285,
+"current": 304,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.01
@@ -745,31 +767,31 @@
 {
 "week_start": "2026-11-30",
 "platform": "TikTok",
-"views": 1931,
+"views": 1934,
 "posts": 6
 },
 {
 "week_start": "2026-12-07",
 "platform": "YouTube",
-"views": 140,
+"views": 141,
 "posts": 3
 },
 {
 "week_start": "2026-12-07",
 "platform": "TikTok",
-"views": 1409,
+"views": 1412,
 "posts": 7
 },
 {
 "week_start": "2026-12-14",
 "platform": "YouTube",
-"views": 131,
+"views": 149,
 "posts": 8
 },
 {
 "week_start": "2026-12-14",
 "platform": "TikTok",
-"views": 574,
+"views": 601,
 "posts": 7
 }
 ],
@@ -814,13 +836,13 @@
 "date": "2026-12-18",
 "platform": "TikTok",
 "followers": 16,
-"views_total": 4118
+"views_total": 4151
 },
 {
 "date": "2026-12-18",
 "platform": "YouTube",
 "followers": 1,
-"views_total": 285
+"views_total": 304
 }
 ],
 "backlog": [
@@ -874,6 +896,10 @@
 }
 ],
 "notes": [
+{
+"topic": "Daily run 18 Dec",
+"note": "Made 'The Last Train Has One Extra Stop' (new Piccadilly carriage + Brompton Road ghost station world, six sleepwalkers, black-eyed guard; George voice; 62.6 s, -13.8 LUFS, checked). Scheduled 19 Dec 21:00 both. Also 'What If Earth Stopped Spinning' scheduled 19 Dec 18:30 both. Buffer: 18 Dec full (Mirror 18:30, Vanished 21:00); 19 Dec full (Spin 18:30, Train 21:00). Fixed zpost.py duplicate check (it skipped TikTok because every caption starts 'Storytelling video:')."
+},
 {
 "topic": "Posting slots (15 Dec)",
 "note": "User: 2 videos posting a night. Slots 18:30 and 21:00 UK, every night, both TikTok + YouTube. Buffer 2 nights ahead. (Old 3-a-day plan dropped.)"
