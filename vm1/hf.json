@@ -1,0 +1,20 @@
+{
+ "words": "vm1/voice/words_fixed.json",
+ "hook": "out/vm1/hook.json",
+ "dur": 56.63,
+ "vend": 53.43,
+ "phone": [],
+ "embeds": [
+  [
+   24.0,
+   "INSIDE\nMY HEAD"
+  ],
+  [
+   40.96,
+   "MY\nSLIPPERS"
+  ]
+ ],
+ "q": "WHAT DO YOU DO?",
+ "a": "OPEN IT",
+ "b": "DELETE IT"
+}

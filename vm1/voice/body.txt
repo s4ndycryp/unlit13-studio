@@ -1,0 +1,12 @@
+1.12 | 0.20 | in   | 0 | 0  | Eleven fifty-eight PM, my flat in Leeds. One new voicemail... from my own number.
+1.12 | 0.25 | none | 0 | 1  | It says it was sent tomorrow, at three-oh-four AM.
+1.10 | 0.25 | none | 0 | -1 | It's my voice, whispering. Don't open the door, whatever it sounds like.
+1.14 | 0.20 | none | 0 | -1 | Real fact: your recorded voice sounds strange, because you normally hear it through your skull.
+1.12 | 0.25 | none | 0 | 1  | But this one doesn't sound strange. It sounds exactly like the voice inside my head.
+1.14 | 0.20 | none | 0 | 0  | A prank, I tell myself. Someone faked my number.
+1.16 | 0.25 | gasp | 0 | 3  | Then the clock hits three-oh-four... and something knocks on my bedroom door.
+1.16 | 0.20 | none | 0 | 2  | My phone rings. The caller is me. And it's ringing on the other side of the door.
+1.14 | 0.25 | gasp | 0 | 3  | Under the door, two feet stand very still. They're wearing my slippers.
+1.12 | 0.25 | none | 0 | 1  | Nobody recorded that voicemail. Not me, not anyone. It was practising.
+0.85 | 0.40 | none | 0 | 1  | D: Did I get your voice right?
+1.14 | 0.10 | none | 0 | 1  | Do I open the door... or delete the voicemail, and hope it forgets me?

@@ -28,7 +28,7 @@ tt = {} if "tiktok" in live else call("/posts", {"content": sec("TIKTOK CAPTION"
     "allow_stitch": True, "commercial_content_type": "none", "content_preview_confirmed": True, "express_consent_given": True, "media_type": "video",
     "auto_add_music": False, "video_made_with_ai": False}})
 yt = {} if "youtube" in live else call("/posts", {"title": sec("YOUTUBE TITLE", "YOUTUBE DESCRIPTION")[:100], "content": sec("YOUTUBE DESCRIPTION", "PINNED COMMENT"),
-    "platforms": [{"platform": "youtube", "accountId": YT}], "mediaItems": media, "tags": ["horror", "scary stories", "animation", "creepy", "horror story"],
+    "platforms": [{"platform": "youtube", "accountId": YT, "platformSpecificData": {"title": sec("YOUTUBE TITLE", "YOUTUBE DESCRIPTION")[:100], "visibility": "public"}}], "mediaItems": media, "tags": ["horror", "scary stories", "animation", "creepy", "horror story"],
     "visibility": "public", "scheduledFor": when, "timezone": "Europe/London"})
 for n, r in (("tiktok", tt), ("youtube", yt)):
     if not r: continue
