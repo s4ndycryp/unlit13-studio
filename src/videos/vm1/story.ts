@@ -500,7 +500,7 @@ const gE = (t: number): V3 => eyeOf(guardPos(t), 1.55);
 const DZ0 = DOORS_Z[0];
 const nEy = (): V3 => eyeOf(youPos(0), 1.5), dEy = (): V3 => eyeOf(DBL, 1.5);
 const DOORC: V3 = RM(-1.245, 1.05, -3.0), CLOCKV: V3 = RM(1.22, 0.615, -2.66), SLIP: V3 = RM(1.03, 0.03, -0.72);
-const phoneCam = (f: number, f0: number, r = 0.02): Shot => zoom(off(PHONE_IN, [0.03, 0.03, 0.6]), PHONE_IN, 27, pushK(f, f0, 0.003), { roll: r });
+const phoneCam = (f: number, f0: number, r = 0.02): Shot => zoom(off(PHONE_IN, [0.03, -0.02, 0.6]), off(PHONE_IN, [0, -0.035, 0]), 27, pushK(f, f0, 0.003), { roll: r });
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: (f) => zoom(RM(1.75, 1.75, 1.45), RM(-0.5, 0.75, -2.0), 64, pushK(f, 0, 0.0025), { roll: 0.02 }) }],
   2: [{ f: F(VW.voicemail), s: (f) => phoneCam(f, F(VW.voicemail)) }],
