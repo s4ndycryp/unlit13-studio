@@ -1,0 +1,14 @@
+{
+ "words": "think1/voice/words_fixed.json",
+ "hook": "out/think1/hook.json",
+ "dur": 59.93,
+ "vend": 56.92,
+ "phone": [],
+ "embeds": [
+  [31.17, "SILENCE"],
+  [41.02, "NO\nMOUTH"]
+ ],
+ "q": "WHAT DO YOU DO?",
+ "a": "TELL JAY",
+ "b": "KEEP THE SECRET"
+}

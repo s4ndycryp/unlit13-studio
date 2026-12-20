@@ -28,6 +28,7 @@ import { VanishShort, VANISH_FRAMES } from "./videos/vanish1/Short";
 import { SpinShort, SPIN_FRAMES } from "./videos/spin1/Short";
 import { TrainShort, TRAIN_FRAMES } from "./videos/train1/Short";
 import { VoicemailShort, VM_FRAMES } from "./videos/vm1/Short";
+import { ThinkShort, THINK_FRAMES } from "./videos/think1/Short";
 import { FartShort, FART_FRAMES } from "./videos/fart1/Short";
 import { StickTest, STICK_FRAMES } from "./videos/stick/StickTest";
 export const Root: React.FC = () => (<>
@@ -57,6 +58,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Spin1" component={SpinShort} durationInFrames={SPIN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Train1" component={TrainShort} durationInFrames={TRAIN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Vm1" component={VoicemailShort} durationInFrames={VM_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Think1" component={ThinkShort} durationInFrames={THINK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Hide3" component={Hide3Short} durationInFrames={HIDE3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Fart1" component={FartShort} durationInFrames={FART_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Floor13E" component={Floor13EShort} durationInFrames={FLOOR13E_FRAMES} fps={30} width={1080} height={1920} />
