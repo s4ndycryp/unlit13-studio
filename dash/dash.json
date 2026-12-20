@@ -1,6 +1,17 @@
 {
-"as_of": "2026-12-20T10:23:51Z",
+"as_of": "2026-12-20T14:37:05Z",
 "posts": [
+{
+"date": "2026-12-20",
+"platform": "YouTube",
+"title": "What If You Could Hear Every Thought? \ud83e\udde0 | Horror Storytelling",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b27e7ff506759a643929db3-youtube"
+},
 {
 "date": "2026-12-20",
 "platform": "YouTube",
@@ -11,6 +22,17 @@
 "completion_pct": null,
 "length_s": null,
 "post_id": "6b2697ce4ac3dbd439d68959-youtube"
+},
+{
+"date": "2026-12-20",
+"platform": "TikTok",
+"title": "Storytelling video: 11:47 PM, a house party in Manchester. The music s",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b27e7fb1840acaac2b7a7bd-tiktok"
 },
 {
 "date": "2026-12-20",
@@ -28,7 +50,7 @@
 "platform": "YouTube",
 "title": "The Last Train Has One Extra Stop \ud83d\ude87 | Horror Storytelling",
 "status": "posted",
-"views": 6,
+"views": 14,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -50,7 +72,7 @@
 "platform": "TikTok",
 "title": "Storytelling video: 12:31 AM, last train home. It stops at Brompton Ro",
 "status": "posted",
-"views": 75,
+"views": 76,
 "likes": 5,
 "completion_pct": 3.9,
 "length_s": 63,
@@ -61,7 +83,7 @@
 "platform": "TikTok",
 "title": "Storytelling video: 3:33 AM, the Earth stops spinning for one second. ",
 "status": "posted",
-"views": 77,
+"views": 78,
 "likes": 9,
 "completion_pct": 3.5,
 "length_s": 63,
@@ -193,7 +215,7 @@
 "platform": "TikTok",
 "title": "Every door in my house leads back to my bedroom. And something gets cl",
 "status": "posted",
-"views": 92,
+"views": 95,
 "likes": 5,
 "completion_pct": 1.0,
 "length_s": 69,
@@ -541,7 +563,7 @@
 "date": "2026-12-24",
 "week": 2,
 "slot_uk": "12:30",
-"title": "What If You Could Hear Every Thought?",
+"title": "DONE 20 Dec 21:00 (TT 6b27e7fb1840acaac2b7a7bd, YT 6b27e7ff506759a643929db3)",
 "state": "to make",
 "hook": "Imagine hearing what your best friend thinks about you. Every. Single. Word.",
 "ab": "tell them / keep the secret"
@@ -750,7 +772,7 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 4569,
+"current": 4574,
 "target": 100000,
 "window": "30 days",
 "pct": 4.57
@@ -768,7 +790,7 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 331,
+"current": 339,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -786,7 +808,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 331,
+"current": 339,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.01
@@ -835,13 +857,13 @@
 {
 "week_start": "2026-12-14",
 "platform": "YouTube",
-"views": 174,
+"views": 182,
 "posts": 12
 },
 {
 "week_start": "2026-12-14",
 "platform": "TikTok",
-"views": 1011,
+"views": 1016,
 "posts": 11
 }
 ],
@@ -910,13 +932,13 @@
 "date": "2026-12-20",
 "platform": "TikTok",
 "followers": 16,
-"views_total": 4569
+"views_total": 4574
 },
 {
 "date": "2026-12-20",
 "platform": "YouTube",
 "followers": 1,
-"views_total": 331
+"views_total": 339
 }
 ],
 "backlog": [
@@ -967,9 +989,19 @@
 "question": "Did you post The 3AM Call to TikTok yourself on 13 Dec?",
 "why": "It was already on TikTok at 20:59 on 13 Dec, so I cancelled tonight's TikTok post to avoid a duplicate (YouTube still goes out at 18:30).",
 "recommendation": "If you post anything by hand, tell me and I'll skip that slot. Schedule checks now skip a video that's already live."
+},
+{
+"order": "3",
+"question": "OK to post 1 new video a night when I can't keep 2 ready?",
+"why": "Each new video takes most of a day (new world, render ~1 h), so one daily run makes 1 video. The 2-a-night buffer is empty from 21 Dec.",
+"recommendation": "I'll keep filling 18:30 first and 21:00 when there's time; or fill the second slot with a remaster of an older video. Tell me which you prefer."
 }
 ],
 "notes": [
+{
+"topic": "Daily run 20 Dec",
+"note": "Made 'What If You Could Hear Every Thought?' (Manchester house party, thought bubbles over guests, original no-mouth villain with a stitched seam who eats thoughts, count 5,997 ticking up; George voice; 62.9 s, -13.9 LUFS, checked). Scheduled 20 Dec 21:00 both; Voicemail 18:30 both. Buffer for 21 Dec is EMPTY: see asks.csv row 3 (1 a night or 2?)."
+},
 {
 "topic": "Daily run 19 Dec",
 "note": "Made 'The Voicemail From Tomorrow' (Leeds bedroom, rain on the window, a double in my slippers behind the door; George voice; 61.0 s, -13.5 LUFS, checked). Scheduled 20 Dec 18:30 both. YouTube titles fixed: Zernio reads the title from platformSpecificData.title (zpost.py now sends it); Mirror and Vanished titles corrected live. 20 Dec 21:00 still open: next run makes Hear Every Thought."
