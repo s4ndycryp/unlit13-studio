@@ -1,6 +1,50 @@
 {
-"as_of": "2026-12-20T14:37:05Z",
+"as_of": "2026-12-20T17:48:00Z",
 "posts": [
+{
+"date": "2026-12-21",
+"platform": "YouTube",
+"title": "What If Gravity Flipped for 10 Seconds? \ud83c\udf0d | Horror Storytelling",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2814c5c1d5be6e2c01102b-youtube"
+},
+{
+"date": "2026-12-21",
+"platform": "YouTube",
+"title": "The Elevator Button You Must Never Press \ud83d\uded7 | Horror Storytelling",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2809a1b89b65b9567015a7-youtube"
+},
+{
+"date": "2026-12-21",
+"platform": "TikTok",
+"title": "Storytelling video: 12:04 PM, a park in Leeds. My coffee pours upwards",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2814c1bdd1f909676d920c-tiktok"
+},
+{
+"date": "2026-12-21",
+"platform": "TikTok",
+"title": "Storytelling video: 2:13 AM, a tower block in Birmingham. Below the G ",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b28099a9155dc41f198746a-tiktok"
+},
 {
 "date": "2026-12-20",
 "platform": "YouTube",
@@ -50,7 +94,7 @@
 "platform": "YouTube",
 "title": "The Last Train Has One Extra Stop \ud83d\ude87 | Horror Storytelling",
 "status": "posted",
-"views": 14,
+"views": 18,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -518,6 +562,13 @@
 "date": "2026-12-21",
 "week": 2,
 "slot_uk": "18:30",
+"title": "",
+"state": "scheduled"
+},
+{
+"date": "2026-12-22",
+"week": 2,
+"slot_uk": "12:30",
 "title": "2026-12-17",
 "state": "to make",
 "hook": "You blink 15 times a minute. The man at your window hasn't blinked in 6 hours.",
@@ -526,16 +577,16 @@
 {
 "date": "2026-12-22",
 "week": 2,
-"slot_uk": "12:30",
+"slot_uk": "18:30",
 "title": "2026-12-18",
 "state": "to make",
 "hook": "You wake up. Every person on Earth is gone. Except the one who just texted you.",
 "ab": "search the city / answer the text"
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-23",
 "week": 2,
-"slot_uk": "18:30",
+"slot_uk": "12:30",
 "title": "DONE: scheduled 19 Dec 21:00 both platforms (TT 6b253a15341193aaaf7dcf17, YT 6b253a02a7a8852bd0199869), 62.6 s",
 "state": "to make",
 "hook": "You've taken this train 1,000 times. Tonight it stops at a station that closed in 1934.",
@@ -544,16 +595,16 @@
 {
 "date": "2026-12-23",
 "week": 2,
-"slot_uk": "12:30",
+"slot_uk": "18:30",
 "title": "DONE: scheduled 19 Dec 18:30 both platforms (TT 6b247ac0aebfefcfcc44752d, YT 6b247aab0bbc2e1d9d593260)",
 "state": "to make",
 "hook": "Right now you are moving at 1,000 mph. If Earth stopped, you wouldn't.",
 "ab": "hold on / jump"
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-24",
 "week": 2,
-"slot_uk": "18:30",
+"slot_uk": "12:30",
 "title": "DONE: scheduled 20 Dec 18:30 both platforms (TT 6b2697cbab296fcc6b3c652d, YT 6b2697ce4ac3dbd439d68959), 61.0 s",
 "state": "to make",
 "hook": "You have one new voicemail. Sent: tomorrow. It's your voice, screaming.",
@@ -562,34 +613,34 @@
 {
 "date": "2026-12-24",
 "week": 2,
-"slot_uk": "12:30",
+"slot_uk": "18:30",
 "title": "DONE 20 Dec 21:00 (TT 6b27e7fb1840acaac2b7a7bd, YT 6b27e7ff506759a643929db3)",
 "state": "to make",
 "hook": "Imagine hearing what your best friend thinks about you. Every. Single. Word.",
 "ab": "tell them / keep the secret"
 },
 {
-"date": "2026-12-24",
-"week": 2,
-"slot_uk": "18:30",
-"title": "The Elevator Button You Must Never Press",
-"state": "to make",
-"hook": "Your building has no floor 0. So why is there a button for it?",
-"ab": "press it / take the stairs"
-},
-{
 "date": "2026-12-25",
 "week": 2,
 "slot_uk": "12:30",
-"title": "What If Gravity Flipped for 10 Seconds?",
+"title": "The Elevator Button You Must Never Press",
 "state": "to make",
-"hook": "If gravity flips, in 10 seconds you're higher than the Eiffel Tower.",
-"ab": "grab the ceiling / grab a tree"
+"hook": "Your building has no floor 0. So why is there a button for it?",
+"ab": "press it / take the stairs | DONE: 21 Dec 18:30 TT 6b28099a9155dc41f198746a YT 6b2809a1b89b65b9567015a7"
 },
 {
 "date": "2026-12-25",
 "week": 2,
 "slot_uk": "18:30",
+"title": "What If Gravity Flipped for 10 Seconds?",
+"state": "to make",
+"hook": "If gravity flips, in 10 seconds you're higher than the Eiffel Tower.",
+"ab": "grab the ceiling / grab a tree | DONE: 21 Dec 21:00 TT 6b2814c1bdd1f909676d920c YT 6b2814c5c1d5be6e2c01102b"
+},
+{
+"date": "2026-12-26",
+"week": 2,
+"slot_uk": "12:30",
 "title": "The Thing Wearing the Delivery Driver",
 "state": "to make",
 "hook": "You didn't order anything. It knows your name anyway.",
@@ -598,16 +649,16 @@
 {
 "date": "2026-12-26",
 "week": 2,
-"slot_uk": "12:30",
+"slot_uk": "18:30",
 "title": "What If a Second Moon Appeared?",
 "state": "to make",
 "hook": "Look up. Count the moons. If it's two, it's already too late.",
 "ab": "run inland / take a photo"
 },
 {
-"date": "2026-12-26",
+"date": "2026-12-27",
 "week": 2,
-"slot_uk": "18:30",
+"slot_uk": "12:30",
 "title": "What If You Woke Up 1,000 Years Later?",
 "state": "to make",
 "hook": "You open your eyes in the year 3026. And there's a statue of YOU.",
@@ -616,27 +667,20 @@
 {
 "date": "2026-12-27",
 "week": 2,
-"slot_uk": "12:30",
+"slot_uk": "18:30",
 "title": "The Game Your Shadow Wants to Play",
 "state": "to make",
 "hook": "Your shadow just waved. You didn't.",
 "ab": "play the game / turn on every light"
 },
 {
-"date": "2026-12-27",
-"week": 2,
-"slot_uk": "18:30",
+"date": "2026-12-28",
+"week": 3,
+"slot_uk": "08:30",
 "title": "What If the Oceans Disappeared Overnight?",
 "state": "to make",
 "hook": "You wake up and the sea is gone. Your beach is now a cliff 4 km high.",
 "ab": "climb down / stay on the cliff"
-},
-{
-"date": "2026-12-28",
-"week": 3,
-"slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
 },
 {
 "date": "2026-12-28",
@@ -790,7 +834,7 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 339,
+"current": 343,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -808,7 +852,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 339,
+"current": 343,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.01
@@ -857,7 +901,7 @@
 {
 "week_start": "2026-12-14",
 "platform": "YouTube",
-"views": 182,
+"views": 186,
 "posts": 12
 },
 {
@@ -938,7 +982,7 @@
 "date": "2026-12-20",
 "platform": "YouTube",
 "followers": 1,
-"views_total": 339
+"views_total": 343
 }
 ],
 "backlog": [
@@ -989,15 +1033,13 @@
 "question": "Did you post The 3AM Call to TikTok yourself on 13 Dec?",
 "why": "It was already on TikTok at 20:59 on 13 Dec, so I cancelled tonight's TikTok post to avoid a duplicate (YouTube still goes out at 18:30).",
 "recommendation": "If you post anything by hand, tell me and I'll skip that slot. Schedule checks now skip a video that's already live."
-},
-{
-"order": "3",
-"question": "OK to post 1 new video a night when I can't keep 2 ready?",
-"why": "Each new video takes most of a day (new world, render ~1 h), so one daily run makes 1 video. The 2-a-night buffer is empty from 21 Dec.",
-"recommendation": "I'll keep filling 18:30 first and 21:00 when there's time; or fill the second slot with a remaster of an older video. Tell me which you prefer."
 }
 ],
 "notes": [
+{
+"topic": "Posting rate",
+"note": "20 Dec: user said KEEP TWO A NIGHT (18:30 + 21:00, both platforms) even when the buffer is empty. Make 2 videos per day; never drop to 1."
+},
 {
 "topic": "Daily run 20 Dec",
 "note": "Made 'What If You Could Hear Every Thought?' (Manchester house party, thought bubbles over guests, original no-mouth villain with a stitched seam who eats thoughts, count 5,997 ticking up; George voice; 62.9 s, -13.9 LUFS, checked). Scheduled 20 Dec 21:00 both; Voicemail 18:30 both. Buffer for 21 Dec is EMPTY: see asks.csv row 3 (1 a night or 2?)."
@@ -1097,6 +1139,13 @@
 {
 "topic": "Voice",
 "note": "17 Dec: user picked Kokoro George (Voice 4). Use scripts/kokoro_direct.py with WHOLE connected sentences per line (commas, '...', '?'), never one-word lines (they all fall in pitch = robotic). Per-line pitch/energy for panic. Example: vanish1/voice/body.txt. APPROVED 17 Dec: user said George v2 'sounds normal now'. This is the narrator. 17 Dec later: NO pitch shifting on the voice (user: it made him sound strained, like he's on the toilet / robotic). Panic = pace, pauses, volume, breaths (the panic breaths are fine, keep them)."
+},
+{
+"topic": "2026-12-20",
+"note": "Daily run 20 Dec pt2",
+"null": [
+"Lift (21 Dec 18:30) and Gravity (21 Dec 21:00) scheduled on TT+YT"
+]
 }
 ]
 }
