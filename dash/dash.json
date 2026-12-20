@@ -1,5 +1,5 @@
 {
-"as_of": "2026-12-19T14:42:31Z",
+"as_of": "2026-12-20T10:23:51Z",
 "posts": [
 {
 "date": "2026-12-20",
@@ -27,52 +27,52 @@
 "date": "2026-12-19",
 "platform": "YouTube",
 "title": "The Last Train Has One Extra Stop \ud83d\ude87 | Horror Storytelling",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b253a02a7a8852bd0199869-youtube"
+"status": "posted",
+"views": 6,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2705bb19adcc2b27aad288-youtube"
 },
 {
 "date": "2026-12-19",
 "platform": "YouTube",
 "title": "What If Earth Stopped Spinning for One Second? \ud83c\udf0d | Horror Storytelling",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b247aab0bbc2e1d9d593260-youtube"
+"status": "posted",
+"views": 0,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b26cf21371108c4f3516b65-youtube"
 },
 {
 "date": "2026-12-19",
 "platform": "TikTok",
 "title": "Storytelling video: 12:31 AM, last train home. It stops at Brompton Ro",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b253a15341193aaaf7dcf17-tiktok"
+"status": "posted",
+"views": 75,
+"likes": 5,
+"completion_pct": 3.9,
+"length_s": 63,
+"post_id": "6b2705c0b7c7067e942bcafa-tiktok"
 },
 {
 "date": "2026-12-19",
 "platform": "TikTok",
 "title": "Storytelling video: 3:33 AM, the Earth stops spinning for one second. ",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b247ac0aebfefcfcc44752d-tiktok"
+"status": "posted",
+"views": 77,
+"likes": 9,
+"completion_pct": 3.5,
+"length_s": 63,
+"post_id": "6b26cf2470b4cc943aede3bd-tiktok"
 },
 {
 "date": "2026-12-18",
 "platform": "YouTube",
 "title": "What If Everyone Vanished Except You? \ud83d\udcf1 | Horror Storytelling",
 "status": "posted",
-"views": 1,
+"views": 4,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -83,7 +83,7 @@
 "platform": "YouTube",
 "title": "The Old Man in My Mirror at 12:04 AM (Remastered) \ud83e\ude9e | Horror Storytell",
 "status": "posted",
-"views": 2,
+"views": 1,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -94,9 +94,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: 7:04 AM, I wake up and every person on Earth is go",
 "status": "posted",
-"views": 90,
+"views": 98,
 "likes": 6,
-"completion_pct": 3.2,
+"completion_pct": 2.9,
 "length_s": 63,
 "post_id": "6b25a5c31be7ecc479b627f8-tiktok"
 },
@@ -116,7 +116,7 @@
 "platform": "YouTube",
 "title": "Remastered with new animation and real sound. 12:41 PM. London. The li",
 "status": "posted",
-"views": 4,
+"views": 6,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -149,9 +149,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: the man next door has been staring through my wind",
 "status": "posted",
-"views": 85,
+"views": 90,
 "likes": 8,
-"completion_pct": 1.1,
+"completion_pct": 1.0,
 "length_s": 62,
 "post_id": "6b2456ed7b5c38d954771fc5-tiktok"
 },
@@ -182,7 +182,7 @@
 "platform": "TikTok",
 "title": "Storytelling video: I stared at my mirror in the dark for 10 minutes. ",
 "status": "posted",
-"views": 85,
+"views": 86,
 "likes": 9,
 "completion_pct": 0,
 "length_s": 61,
@@ -215,7 +215,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. Your bedroom door is open. Behind it, a staircase going down.",
 "status": "posted",
-"views": 19,
+"views": 22,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 75,
@@ -303,7 +303,7 @@
 "platform": "TikTok",
 "title": "If your mom knocks tonight... don't open the door \ud83d\udeaa\ud83d\ude28 Which one is REAL",
 "status": "posted",
-"views": 102,
+"views": 103,
 "likes": 12,
 "completion_pct": 1.8,
 "length_s": 67,
@@ -314,7 +314,7 @@
 "platform": "TikTok",
 "title": "What if everyone in the room couldn't stop farting? \ud83e\udd22\ud83d\udca8 Hold your breat",
 "status": "posted",
-"views": 322,
+"views": 327,
 "likes": 20,
 "completion_pct": 2.3,
 "length_s": 76,
@@ -336,7 +336,7 @@
 "platform": "YouTube",
 "title": "Someone Was Nailing the Door Shut\u2026 From Outside | Hide and Seek (Part ",
 "status": "posted",
-"views": 72,
+"views": 73,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 62,
@@ -448,7 +448,7 @@
 "status": "posted",
 "views": 548,
 "likes": 53,
-"completion_pct": 4.4,
+"completion_pct": 4.3,
 "length_s": 64,
 "post_id": "6b1f224d3eabd95d45a21a6f-tiktok"
 },
@@ -476,13 +476,6 @@
 }
 ],
 "plan": [
-{
-"date": "2026-12-19",
-"week": 1,
-"slot_uk": "18:30",
-"title": "",
-"state": "scheduled"
-},
 {
 "date": "2026-12-20",
 "week": 1,
@@ -720,6 +713,27 @@
 "slot_uk": "19:00",
 "title": "",
 "state": "needs an idea"
+},
+{
+"date": "2027-01-02",
+"week": 3,
+"slot_uk": "08:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-02",
+"week": 3,
+"slot_uk": "13:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-02",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
 }
 ],
 "meters": [
@@ -736,10 +750,10 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 4397,
+"current": 4569,
 "target": 100000,
 "window": "30 days",
-"pct": 4.4
+"pct": 4.57
 },
 {
 "id": "yt-s",
@@ -754,7 +768,7 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 317,
+"current": 331,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -772,7 +786,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 317,
+"current": 331,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.01
@@ -781,7 +795,7 @@
 "id": "yte-u",
 "program": "YouTube early tier (fan funding)",
 "metric": "Uploads, last 90 days",
-"current": 14,
+"current": 16,
 "target": 3,
 "window": "90 days",
 "pct": 100
@@ -809,26 +823,26 @@
 {
 "week_start": "2026-12-07",
 "platform": "YouTube",
-"views": 142,
+"views": 143,
 "posts": 3
 },
 {
 "week_start": "2026-12-07",
 "platform": "TikTok",
-"views": 1412,
+"views": 1418,
 "posts": 7
 },
 {
 "week_start": "2026-12-14",
 "platform": "YouTube",
-"views": 161,
-"posts": 10
+"views": 174,
+"posts": 12
 },
 {
 "week_start": "2026-12-14",
 "platform": "TikTok",
-"views": 845,
-"posts": 9
+"views": 1011,
+"posts": 11
 }
 ],
 "history": [
@@ -883,14 +897,26 @@
 {
 "date": "2026-12-19",
 "platform": "TikTok",
-"followers": 16,
-"views_total": 4397
+"followers": "16",
+"views_total": "4397"
 },
 {
 "date": "2026-12-19",
 "platform": "YouTube",
+"followers": "1",
+"views_total": "317"
+},
+{
+"date": "2026-12-20",
+"platform": "TikTok",
+"followers": 16,
+"views_total": 4569
+},
+{
+"date": "2026-12-20",
+"platform": "YouTube",
 "followers": 1,
-"views_total": 317
+"views_total": 331
 }
 ],
 "backlog": [

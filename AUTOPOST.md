@@ -61,3 +61,7 @@ Keep captions at y 1180 (1080 scale) or higher: lower sits in TikTok/Shorts' but
 - grill-me: only when the user asks to stress-test a plan.
 
 BUFFER: BUFFER.txt lines are "date | slot HH:MM | mp4 | POSTING file". Finished, unposted videos wait there.
+
+WEEKLY CHANGES (adopted 2026-12-20, from the week 14-20 Dec stats):
+- Hook line names ONE impossible thing plainly ("the sun went out", "there were no stairs yesterday"); these won on TikTok. Avoid vague mystery hooks.
+- Watched-to-end is low (best 7.5%): keep the hook cold open at 3 s or less, with the first kick before 2 s of the body.
