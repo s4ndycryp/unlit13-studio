@@ -1,0 +1,1 @@
+1.14 | 0.0 | none | 0 | 1 | My lift has a floor that doesn't exist.

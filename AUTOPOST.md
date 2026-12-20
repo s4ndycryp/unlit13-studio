@@ -14,6 +14,7 @@ POSTING (Zernio, free plan): key is a network secret on zernio.com; never write 
 
 SLOTS (user, 15 Dec: "2 videos posting a night"; replaces the old 3-a-day ramp):
 - 2 a night, every night: 18:30 and 21:00 UK, both on TikTok + YouTube.
+- 20 Dec, user: "Keep two a night" even when the buffer is empty. The daily run makes BOTH slots for the next empty night; never fall back to 1.
 - Keep the buffer at 2 nights ahead (4 videos).
 
 DAILY RUN:

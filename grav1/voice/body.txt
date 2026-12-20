@@ -1,0 +1,11 @@
+1.12 | 0.20 | in   | 0 | 0  | Twelve oh four PM, a park in Leeds. My coffee spills, but it pours upwards.
+1.14 | 0.25 | gasp | 0 | 2  | Then my feet leave the grass. Dogs, benches, a whole football match, falling into the sky.
+1.14 | 0.20 | none | 0 | -1 | Real fact: in ten seconds of falling, you drop about four hundred and ninety metres. The Eiffel Tower is three hundred and thirty.
+1.12 | 0.25 | none | 0 | 0  | It'll only last ten seconds, I tell myself. Then it flips back.
+1.14 | 0.25 | none | 0 | 1  | But at four hundred metres, I land on the clouds. They're solid, like wet carpet.
+1.12 | 0.25 | none | 0 | 1  | And I'm not the first. There are footprints everywhere, all going the same way.
+1.14 | 0.25 | gasp | 0 | 3  | Into the white, where something is standing upside down, waiting.
+1.12 | 0.25 | none | 0 | 1  | It's pale, with arms like a crane, and no face. Just a long wet slit from chin to crown.
+1.14 | 0.25 | none | 0 | 1  | Gravity flips back. Everyone else falls home. I don't, because it's holding my ankle.
+0.85 | 0.40 | none | 0 | 1  | D: Stay up here, with us.
+1.14 | 0.10 | none | 0 | 1  | Do I kick free, and fall four hundred metres... or stay, and hope it lets me go?

@@ -1,0 +1,12 @@
+1.12 | 0.20 | in   | 0 | 0  | Two thirteen AM, a tower block in Birmingham. My floor's gone quiet. Nobody answers their door.
+1.12 | 0.25 | none | 0 | 1  | I step into the lift to go up to twelve, and below the G, there's a button I've never seen. Zero. It's lit.
+1.14 | 0.20 | none | 0 | -1 | Real fact: lots of buildings skip floor thirteen, and in parts of Asia, floor four. Nobody adds one.
+1.14 | 0.25 | none | 0 | 1  | I press twelve. The lift goes down.
+1.16 | 0.20 | gasp | 0 | 2  | The display counts. One. Zero. Minus one.
+1.14 | 0.20 | none | 0 | -1 | Old wiring, I tell myself. It'll stop.
+1.12 | 0.25 | none | 0 | 1  | It stops. The doors open on a concrete corridor, lit by one orange bulb.
+1.16 | 0.25 | gasp | 0 | 3  | Standing there is a lift attendant in a red uniform, bent double under the ceiling.
+1.12 | 0.25 | none | 0 | 1  | His eyes glow like call buttons, and his grin goes all the way round to his ears.
+1.12 | 0.25 | none | 0 | 1  | Behind him, in a line, stand my neighbours. The ones who stopped answering their doors.
+0.85 | 0.40 | none | 0 | 1  | D: Going down?
+1.14 | 0.10 | none | 0 | 1  | Do I press twelve again... or step out, and try to bring my neighbours home?
