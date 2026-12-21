@@ -1,0 +1,12 @@
+1.12 | 0.20 | in   | 0 | 0  | Nine forty-seven PM, Bristol. The doorbell rings, and I haven't ordered anything.
+1.12 | 0.25 | none | 0 | 1  | Through the peephole, a delivery driver holds a parcel with my name on it.
+1.14 | 0.20 | none | 0 | 2  | But his arms bend in one place too many.
+1.14 | 0.20 | none | 0 | -1 | Real fact: the mimic octopus copies lionfish, sea snakes and flatfish. Whatever keeps it alive.
+1.12 | 0.25 | none | 0 | 1  | Behind him, his van's engine is running, and there's an empty uniform on the seat.
+1.14 | 0.20 | none | 0 | -1 | Just a new driver, I tell myself. Then he leans closer.
+1.16 | 0.25 | gasp | 0 | 3  | His face is still loading. The nose slides into place, and it's my nose.
+1.12 | 0.25 | none | 0 | 2  | He blinks sideways, and speaks through the letterbox, in my voice.
+1.12 | 0.25 | none | 0 | 1  | Across the road, my neighbour signed for one. Now there are two of him in the window.
+1.12 | 0.25 | none | 0 | 3  | A pen slides through the letterbox. My signature's already half written.
+0.85 | 0.40 | none | 0 | 1  | D: Just sign, and you can rest.
+1.14 | 0.10 | none | 0 | 1  | Do I sign for it, and find out what it's copying... or hide, and let it keep trying my door?
