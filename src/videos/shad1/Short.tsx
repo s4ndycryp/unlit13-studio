@@ -2,13 +2,14 @@
 // Post chain (bridge look): ink -> lens blur pre + main -> bloom + NEUTRAL tone map + night grade; MSAA 4.
 // Hand-built postprocessing composer (the @react-three/postprocessing wrapper renders black under software WebGL).
 // The hook ends on a dip to black; the last beat shows the two part-two choices as an end card.
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Img, getInputProps, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, delayRender, continueRender, getInputProps, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { BlendFunction, BloomEffect, EffectComposer, EffectPass, Pass, RenderPass, ToneMappingEffect, ToneMappingMode, Effect } from "postprocessing";
 import { World } from "./world";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur } from "./lensblur";
 import { GradeEffect, GRADES, gradeFor } from "./grade";
@@ -30,6 +31,13 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   const f = warpF(useCurrentFrame());
   const { camera, scene, gl, size } = useThree();
   const world = useMemo(() => new World(), []);
+  // Blender-baked sets (blender/*.py -> public/bake/<name>.glb + .png): lighting baked in Cycles, shown unlit here
+  const [h] = useState(() => delayRender("bake"));
+  useEffect(() => {
+    const names = ["bath"];
+    Promise.all(names.map((n) => Promise.all([new GLTFLoader().loadAsync(staticFile(`bake/${n}.glb`)), new THREE.TextureLoader().loadAsync(staticFile(`bake/${n}.png`))])
+      .then(([g, t]) => world.useBake(n, g.scene, t)))).then(() => continueRender(h), (e) => { console.error("bake", e); continueRender(h); });
+  }, [world, h]);
   const on = useMemo(toggles, []);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),

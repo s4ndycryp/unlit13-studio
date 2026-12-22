@@ -1714,6 +1714,15 @@ export class World {
   }
   // ---------------- shad1: my bathroom in Leeds (BATH): x -1.6..1.6, z -1.5..1.5, H 2.5; sink + mirror on the back wall, the shadow wall x = -1.6, door in the front wall at x 0.6..1.4 ----------------
   private bathG = new THREE.Group();
+  /** swap a procedural set for its Blender bake: same layout, light baked into one texture, unlit material */
+  useBake(name: string, obj: THREE.Object3D, tex: THREE.Texture) {
+    if (name !== "bath") return;
+    tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const m = new THREE.MeshBasicMaterial({ map: tex });
+    obj.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).material = m; });
+    this.bathG.children.filter((c) => ((c as THREE.Mesh).material as THREE.MeshLambertMaterial | undefined)?.isMeshLambertMaterial).forEach((c) => this.bathG.remove(c));
+    obj.position.set(BATH[0], BATH[1], BATH[2]); this.bathG.add(obj);
+  }
   private buildBath() {
     const G = this.bathG, P = (x: number, y: number, z: number): V3 => [BATH[0] + x, BATH[1] + y, BATH[2] + z]; this.root.add(G); const H = 2.5;
     const nk = (m: THREE.Object3D) => { m.layers.set(NOINK); return m; };
