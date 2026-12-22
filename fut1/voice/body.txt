@@ -1,0 +1,11 @@
+1.12 | 0.20 | in   | 0 | 0  | Seven-oh-four AM, York. I wake up in a glass pod, and the screen says the year is three thousand and twenty-six.
+1.12 | 0.25 | none | 0 | 1  | The lid hisses open, and dust slides off me like snow.
+1.12 | 0.25 | none | 0 | 0  | Outside, the Minster is wrapped in black glass, and the streets are silent.
+1.12 | 0.25 | in   | 0 | 1  | In the square there's a statue of me, ten metres tall, in the hoodie I fell asleep in.
+1.14 | 0.20 | none | 0 | -1 | Real fact: astronauts come home from space a few milliseconds younger, because of time dilation.
+1.12 | 0.25 | none | 0 | 0  | So maybe somebody sent me here, on purpose.
+1.12 | 0.25 | none | 0 | 1  | The plaque says, the last one. Do not wake him.
+1.10 | 0.25 | in   | 0 | 1  | Then footsteps, hundreds of them, slow and in step, from every street at once.
+1.10 | 0.25 | none | 0 | 1  | Grey, thin people with no mouths, and every single one of them kneels to me.
+1.08 | 0.30 | in   | 0 | 1  | Above me, stone grinds on stone. The statue's eyes move, and look straight down at me.
+1.12 | 0.30 | none | 0 | 0  | Do I find out why they woke me... or climb back in the pod, and go back to sleep?

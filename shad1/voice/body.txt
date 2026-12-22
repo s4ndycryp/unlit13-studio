@@ -1,0 +1,11 @@
+1.12 | 0.20 | in   | 0 | 0  | Eleven fifty PM, my flat in Leeds. I'm brushing my teeth when my shadow on the wall lifts its hand, and waves.
+1.12 | 0.25 | none | 0 | 1  | My hand is still holding the toothbrush. I didn't move at all.
+1.12 | 0.25 | none | 0 | 0  | I switch the big light on. The shadow should get sharper. Instead, it gets darker, and taller.
+1.12 | 0.25 | in   | 0 | 1  | Real fact: about one in thirteen people get sleep paralysis, and many of them see a dark shadow person.
+1.14 | 0.20 | none | 0 | -1 | But I'm awake. I'm standing up, and toothpaste is dripping on the floor.
+1.12 | 0.25 | none | 0 | 0  | The shadow points at the hallway, then holds up one finger, like it wants to play a game.
+1.12 | 0.25 | none | 0 | 1  | I don't follow it, so it leaves without me. It slides off the wall and under the door.
+1.10 | 0.25 | in   | 0 | 1  | Now I don't have a shadow. The bulb is right above me, and there's nothing on the floor.
+1.10 | 0.25 | none | 0 | 1  | From the hallway, something knocks twice. Then it says my name, in my voice.
+1.08 | 0.30 | in   | 0 | 1  | And under the door, two shadows come back. Mine... and something with much longer arms.
+1.12 | 0.30 | none | 0 | 0  | Do I play its game... or turn on every light in the flat, and hope it can't follow?
