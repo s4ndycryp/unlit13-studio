@@ -58,7 +58,7 @@ with wave.open("out/ww1/hook_pre.wav", "wb") as w:
 # captions: karaoke chunks, big, plus the "you decide" tag (growth plan: ask for the comment at the START)
 from make_ass import HDR, EV, ts
 words = [{"text": w, "a": a} for w, a in W]; words[0]["a"] = 0.0
-cuts = [0, idx["waved"], idx.get("i", len(W) - 3), len(words)]
+cuts = [0, idx["wrong"], idx["first"], len(words)]
 chunks = [[cuts[k], cuts[k + 1]] for k in range(len(cuts) - 1) if cuts[k + 1] > cuts[k]]; lines = []
 for c0, c1 in chunks:
     for k in range(c0, c1):
