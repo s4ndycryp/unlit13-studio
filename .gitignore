@@ -18,3 +18,4 @@ voicetest/ab/*.log
 __pycache__/
 blender/shad/*.png
 blender/shad/*.txt
+blender/shad/*.log
