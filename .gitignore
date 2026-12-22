@@ -16,3 +16,5 @@ out/*/ov_*.mov
 voicetest/ref/*.parquet
 voicetest/ab/*.log
 __pycache__/
+blender/shad/*.png
+blender/shad/*.txt
