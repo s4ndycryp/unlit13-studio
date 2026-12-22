@@ -21,7 +21,7 @@ live = {x["platform"] for q in json.load(urllib.request.urlopen(API + "/analytic
 if len(sys.argv) > 5: live = {"tiktok", "youtube"} - {sys.argv[5]}  # explicit platform = post there even if a similar video is live (remasters)
 for n in sorted(live): print(n, "SKIPPED: already live")
 pre = call("/media/presign", {"filename": mp4.split("/")[-1], "contentType": "video/mp4"})
-subprocess.run(["curl", "-sf", "-X", "PUT", pre["uploadUrl"], "-H", "Content-Type: video/mp4", "--data-binary", "@" + mp4], check=True)
+subprocess.run(["curl", "-sf", "-X", "PUT", pre["uploadUrl"], "-H", "Content-Type: video/mp4", "-T", mp4], check=True)
 media = [{"type": "video", "url": pre["publicUrl"]}]
 tt = {} if "tiktok" in live else call("/posts", {"content": sec("TIKTOK CAPTION", "YOUTUBE TITLE"), "platforms": [{"platform": "tiktok", "accountId": TT}], "mediaItems": media,
     "scheduledFor": when, "timezone": "Europe/London", "tiktokSettings": {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "allow_duet": True,
