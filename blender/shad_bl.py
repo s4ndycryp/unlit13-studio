@@ -40,15 +40,15 @@ def hand(w, d, spread=0.35, long=1.0):  # palm + four long fingers + thumb, fann
     limb(w, (w[0], w[1] + 0.02, w[2] - 0.08), 0.013)
 if P == "door2":  # two figures in the hall behind the door: their legs cut the strip of light under it; one has arms to the floor
     for o in bpy.data.objects:
-        if o.type == "LIGHT" and o.data.type == "AREA": o.location = B(1.0, 0.25, 2.6); o.data.energy = 120; o.data.size = 1.2
-    for cx, arm in ((0.8, 0), (1.2, 1)):
-        limb((cx - 0.07, 0.0, 1.95), (cx - 0.07, 0.9, 1.95), 0.05); limb((cx + 0.07, 0.0, 1.95), (cx + 0.07, 0.9, 1.95), 0.05)
-        if arm: limb((cx + 0.2, 1.3, 1.95), (cx + 0.24, 0.0, 1.92), 0.025); limb((cx - 0.2, 1.3, 1.95), (cx - 0.26, 0.0, 1.92), 0.025)
+        if o.type == "LIGHT" and o.data.type == "AREA": o.location = B(1.0, 0.2, 3.1); o.data.energy = 160; o.data.size = 0.15
+    for cx, arm in ((0.78, 0), (1.18, 1)):
+        limb((cx - 0.07, 0.0, 1.72), (cx - 0.07, 0.9, 1.72), 0.055); limb((cx + 0.07, 0.0, 1.72), (cx + 0.07, 0.9, 1.72), 0.055)
+        if arm: limb((cx + 0.13, 1.3, 1.75), (cx + 0.15, 0.0, 1.68), 0.022); limb((cx - 0.13, 1.3, 1.75), (cx - 0.15, 0.0, 1.68), 0.022)
 elif P != "none":
     tall = 1.3 if P in ("tall", "point", "finger") else 1.0
     def Y(y): return y * tall
     hd = part("s", (fx, Y(1.6), fz), 0.105); hd.scale = (1.0, 0.9, 1.18)
-    limb((fx, Y(1.47), fz), (fx, Y(1.38), fz), 0.05)  # neck
+    limb((fx, Y(1.6) - 0.06, fz), (fx, Y(1.38), fz), 0.055)  # neck
     sh_ = part("s", (fx, Y(1.33), fz), 0.1); sh_.scale = (0.9, 2.0, 0.75)  # shoulders (wide along z)
     limb((fx, Y(1.3), fz), (fx, Y(0.92), fz), 0.15); limb((fx, Y(0.95), fz), (fx, Y(0.8), fz), 0.14)
     limb((fx, Y(0.85), fz - 0.09), (fx, 0.0, fz - 0.11), 0.06); limb((fx, Y(0.85), fz + 0.09), (fx, 0.0, fz + 0.11), 0.06)
