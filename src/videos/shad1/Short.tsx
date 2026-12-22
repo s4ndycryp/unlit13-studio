@@ -29,15 +29,15 @@ const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const Inner: React.FC<{ id: number }> = ({ id }) => {
   const f = warpF(useCurrentFrame());
-  const { camera, scene, gl, size } = useThree();
+  const { camera, scene, gl, size, advance } = useThree();
   const world = useMemo(() => new World(), []);
   // Blender-baked sets (blender/*.py -> public/bake/<name>.glb + .png): lighting baked in Cycles, shown unlit here
-  const [h] = useState(() => delayRender("bake"));
+  const [h] = useState(() => delayRender("bake")); const [, setBaked] = useState(0);
   useEffect(() => {
     const names = ["bath"];
     Promise.all(names.map((n) => Promise.all([new GLTFLoader().loadAsync(staticFile(`bake/${n}.glb`)), new THREE.TextureLoader().loadAsync(staticFile(`bake/${n}.png`))])
-      .then(([g, t]) => world.useBake(n, g.scene, t)))).then(() => continueRender(h), (e) => { console.error("bake", e); continueRender(h); });
-  }, [world, h]);
+      .then(([g, t]) => world.useBake(n, g.scene, t)))).then(() => { setBaked(1); requestAnimationFrame(() => { advance(performance.now()); continueRender(h); }); }, (e) => { console.error("bake", e); continueRender(h); });
+  }, [world, h, advance]);
   const on = useMemo(toggles, []);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
