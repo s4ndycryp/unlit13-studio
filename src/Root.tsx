@@ -35,6 +35,7 @@ import { DoorShort, DOOR_FRAMES } from "./videos/door1/Short";
 import { Moon2Short, MOON2_FRAMES } from "./videos/moon2/Short";
 import { Fut1Short, FUT1_FRAMES } from "./videos/fut1/Short";
 import { Shad1Short, SHAD1_FRAMES } from "./videos/shad1/Short";
+import { Ww1Short, WW1_FRAMES } from "./videos/ww1/Short";
 import { FartShort, FART_FRAMES } from "./videos/fart1/Short";
 import { StickTest, STICK_FRAMES } from "./videos/stick/StickTest";
 export const Root: React.FC = () => (<>
@@ -71,6 +72,7 @@ export const Root: React.FC = () => (<>
       <Composition id="Moon2" component={Moon2Short} durationInFrames={MOON2_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Fut1" component={Fut1Short} durationInFrames={FUT1_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Shad1" component={Shad1Short} durationInFrames={SHAD1_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Ww1" component={Ww1Short} durationInFrames={WW1_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Hide3" component={Hide3Short} durationInFrames={HIDE3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Fart1" component={FartShort} durationInFrames={FART_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Floor13E" component={Floor13EShort} durationInFrames={FLOOR13E_FRAMES} fps={30} width={1080} height={1920} />
