@@ -19,3 +19,4 @@ __pycache__/
 blender/shad/*.png
 blender/shad/*.txt
 blender/shad/*.log
+voice_test/higgs_cache/

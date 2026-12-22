@@ -18,7 +18,7 @@ import argparse, json, os, re, shutil, subprocess, sys, glob
 
 ROOT = "/home/user/shorts"
 VENVS = os.environ.get("UNLIT_VENVS", "/tmp/claude-0/-home-user/13c9564c-8f32-523f-b9d0-418e718be64f/scratchpad")
-KK, TTS = f"{VENVS}/kk/bin/python", f"{VENVS}/tts/bin/python"
+KK, TTS, HF = f"{VENVS}/kk/bin/python", f"{VENVS}/tts/bin/python", f"{VENVS}/hf/bin/python"
 BROWSER = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
 os.chdir(ROOT)
 
@@ -53,7 +53,7 @@ def new(a):
 def voice(a):
     x = a.x
     for n in ("body", "hook"):
-        sh([KK, "scripts/kokoro_direct.py", f"{x}/voice/{n}.txt", f"{x}/voice/{n}.raw.wav", "bm_george"])
+        sh([HF, "scripts/higgs_direct.py", f"{x}/voice/{n}.txt", f"{x}/voice/{n}.raw.wav"])
         if os.path.exists(f"{x}/voice/{n}.raw.json"):
             os.replace(f"{x}/voice/{n}.raw.json", f"{x}/voice/{n}.json")
         sh(["ffmpeg", "-v", "error", "-y", "-i", f"{x}/voice/{n}.raw.wav", "-ar", "48000", "-ac", "1", "-sample_fmt", "s16", f"{x}/voice/{n}.wav"])
