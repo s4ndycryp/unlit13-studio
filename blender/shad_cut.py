@@ -5,15 +5,16 @@ P = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13
 L = []
 for i, n in enumerate(P):
     a = round(T[i] * 30); b = round(T[i + 1] * 30) if i + 1 < len(T) else END; N = b - a
-    z = f"zoompan=z='1.0+0.0009*on':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s=1440x2560:fps=30"
+    z = f"zoompan=z='1.02+0.0009*on':d=1:x='iw/2-iw/zoom/2+5*sin(on/23)+2*sin(on/7.3)':y='ih/2-ih/zoom/2+4*sin(on/31)+2*cos(on/11)':s=1440x2560:fps=30"
     if n == "03":  # the wave: two poses swapped every 5 frames
-        inp = ["-loop", "1", "-i", f"{D}/p_03a.png", "-loop", "1", "-i", f"{D}/p_03b.png"]
-        fc = f"[0:v][1:v]blend=all_expr='if(lt(mod(floor(N/5),2),1),A,B)',scale=1440:2560:flags=lanczos,{z}"
+        inp = ["-loop", "1", "-i", f"{D}/p_03a.png", "-loop", "1", "-i", f"{D}/p_03b.png", "-loop", "1", "-i", f"{D}/p_03c.png"]  # a-c-b-c wave
+        fc = f"[0:v][1:v]blend=all_expr='if(eq(mod(floor(N/4),4),2),B,A)'[x];[x][2:v]blend=all_expr='if(mod(floor(N/4),2),B,A)',scale=1440:2560:flags=lanczos,{z}"
     else:
         inp = ["-loop", "1", "-i", f"{D}/p_{n}.png"]; fc = f"[0:v]scale=1440:2560:flags=lanczos,{z}"
     if n == "05": fc += ",eq=eval=frame:brightness='0.25*exp(-n/4)'"
-    fc += ",unsharp=5:5:0.5,noise=alls=5:allf=t,format=yuv420p"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", fc, "-frames:v", str(N), "-c:v", "libx264", "-crf", "16", "-preset", "fast", f"{O}/s{n}.mp4"], check=True)
+    else: fc += ",eq=eval=frame:brightness='0.012*sin(n*1.7)*sin(n*0.31)-0.09*between(mod(n\\,97)\\,0\\,1)'"  # the old bulb flickers
+    fc += ",unsharp=5:5:0.5,noise=alls=3:allf=t,format=yuv420p"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", fc, "-frames:v", str(N), "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", f"{O}/s{n}.mp4"], check=True)
     L.append(f"file 's{n}.mp4'")
 open(f"{O}/s.txt", "w").write("\n".join(L) + "\n")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{O}/s.txt", "-c", "copy", f"{O}/render2k.mp4"], check=True)
