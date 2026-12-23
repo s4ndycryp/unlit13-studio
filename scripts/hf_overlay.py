@@ -39,7 +39,7 @@ emb = []
 for j, (t, txt) in enumerate(EMB):
     h = html.escape(txt).replace("\n", "<br/>"); d = 2.4 if "\n" in txt else 1.5
     emb.append(f'<div class="clip emb" id="e{j}" data-layout-allow-overlap data-start="{t:.3f}" data-duration="{d}" data-track-index="4"><div>{h}<div class="r">{h}</div><div class="c">{h}</div></div></div>')
-    tw.append(f'tl.fromTo("#e{j} > div",{{scale:1.6,opacity:0}},{{scale:1,opacity:1,duration:0.18,ease:"power4.out"}},{t:.3f});'
+    tw.append(f'tl.fromTo("#e{j} > div",{{scale:{1.25 if t == 0 else 1.6},opacity:{1 if t == 0 else 0}}},{{scale:1,opacity:1,duration:0.18,ease:"power4.out"}},{t:.3f});'
               f'tl.fromTo("#e{j} .r",{{x:-26}},{{x:0,duration:0.5,ease:"steps(6)"}},{t:.3f});tl.fromTo("#e{j} .c",{{x:26}},{{x:0,duration:0.5,ease:"steps(6)"}},{t:.3f});'
               f'tl.to("#e{j} .r",{{x:12,duration:0.06,yoyo:true,repeat:3}},{t + d * 0.5:.3f});tl.to("#e{j} .c",{{x:-12,duration:0.06,yoyo:true,repeat:3}},{t + d * 0.5:.3f});'
               f'tl.to("#e{j} > div",{{opacity:0,scale:0.92,duration:0.18}},{t + d - 0.2:.3f});')
@@ -55,6 +55,7 @@ if END is not None:
               f'tl.fromTo("#bar, #cta",{{opacity:0}},{{opacity:1,duration:0.2}},{E + 0.55:.3f});tl.fromTo("#bar i",{{scaleX:1}},{{scaleX:0,duration:{max(0.5, L - 0.7):.2f},ease:"none"}},{E + 0.6:.3f});'
               f'tl.to("#oa",{{scale:1.05,duration:0.25,yoyo:true,repeat:3,ease:"sine.inOut"}},{E + 1.0:.3f});tl.to("#ob",{{scale:1.05,duration:0.25,yoyo:true,repeat:3,ease:"sine.inOut"}},{E + 1.25:.3f});')
 big = mode == "hook"
+TOP = C.get("top", TOP); END_AT, END_PAD = ("flex-start", "250px 0 0") if C.get("end_top") else ("flex-end", "0 0 410px")
 page = f'''<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1440, height=2560" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
@@ -72,7 +73,7 @@ html,body {{ width:1440px; height:2560px; overflow:hidden; background:transparen
 .emb {{ position:absolute; top:150px; left:0; width:100%; text-align:center; z-index:12; }}
 .emb > div {{ position:relative; font-weight:900; font-size:100px; line-height:.95; color:#fff; -webkit-text-stroke:4px #000; paint-order:stroke fill; }}
 .emb .r, .emb .c {{ position:absolute; inset:0; mix-blend-mode:screen; -webkit-text-stroke:0; }} .emb .r {{ color:#ff1f3d; }} .emb .c {{ color:#20e6ff; }}
-#end {{ position:absolute; inset:0; z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:410px; gap:20px; }}
+#end {{ position:absolute; inset:0; z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:{END_AT}; padding:{END_PAD}; gap:20px; }}
 #end .q {{ font-weight:900; font-size:64px; color:#fff; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-align:center; line-height:1; }}
 .opt {{ display:flex; align-items:center; gap:26px; width:760px; padding:22px 30px; border-radius:30px; background:rgba(10,6,18,.88); border:6px solid; font-weight:900; font-size:58px; color:#fff; }}
 .opt span {{ display:flex; align-items:center; justify-content:center; width:96px; height:96px; border-radius:50%; font-size:60px; color:#0b0712; flex:none; }}

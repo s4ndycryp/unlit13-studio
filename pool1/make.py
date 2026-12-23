@@ -31,7 +31,7 @@ voice = np.pad(rd(f"{V}/body.wav"), (0, N))[:N]; voice *= .9 / np.abs(voice).max
 env = np.convolve(np.abs(voice), np.ones(4800) / 4800, "same"); duck = 1 - .5 * np.clip(env / (env.max() + 1e-9) * 3, 0, 1)
 mix = voice + sfx * duck; mix /= max(1, np.abs(mix).max() / .97)
 with wave.open(f"{O}/mix.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
-json.dump({"words": f"{V}/words_fixed.json", "hook": "", "dur": BT, "vend": round(BT - 5.0, 3), "phone": [],
+json.dump({"words": f"{V}/words_fixed.json", "hook": "", "dur": BT, "vend": round(BT - 5.0, 3), "phone": [], "top": 1440, "end_top": True,
            "embeds": [[0.0, "HOLLOW LANE BATHS\n2:12 AM"], [T[14] + 1.8, "NOT A\nSOUND"]], "q": "WHAT DO YOU DO?", "a": "PULL JAY OUT", "b": "HIT THE ALARM"}, open(f"{P}/hf.json", "w"))
 sp.run(["python3", "scripts/hf_overlay.py", P, "body"], check=True, stdout=sp.DEVNULL)
 run("-i", f"{O}/render.mp4", "-i", f"{O}/ov_body.mov", "-i", f"{O}/mix.wav", "-filter_complex",
