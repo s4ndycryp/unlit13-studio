@@ -1,3 +1,4 @@
+import { PoolShort, POOL_FRAMES } from "./videos/pool1/Pool";
 import { HouseShort, HOUSE_FRAMES } from "./videos/house2/House";
 import React from "react";
 import { Composition } from "remotion";
@@ -79,4 +80,5 @@ export const Root: React.FC = () => (<>
   <Composition id="Floor13E" component={Floor13EShort} durationInFrames={FLOOR13E_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Floor13D" component={Floor13DShort} durationInFrames={FLOOR13D_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="House2" component={HouseShort} durationInFrames={HOUSE_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Pool1" component={PoolShort} durationInFrames={POOL_FRAMES} fps={30} width={1080} height={1920} />
 </>);
