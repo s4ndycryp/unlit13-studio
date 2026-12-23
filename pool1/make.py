@@ -39,7 +39,7 @@ mix = voice + sfx * duck; mix /= max(1, np.abs(mix).max() / .97)
 with wave.open(f"{O}/mix.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 W = json.load(open(f"{V}/words_fixed.json")); W["words"][0]["a"] = 0.0; json.dump(W, open(f"{V}/words_fixed.json", "w"))
 json.dump({"words": f"{V}/words_fixed.json", "hook": "", "dur": BT, "vend": round(BT - 5.0, 3), "phone": [], "top": 1440, "end_top": True,
-           "embeds": [[T[1], "HOLLOW LANE BATHS\n2:12 AM"], [T[12] + 2.6, "PRESS\n55"]], "q": "WHAT DO YOU DO?", "a": "THROW THE PHONE", "b": "DON'T BREATHE"}, open(f"{P}/hf.json", "w"))
+           "embeds": [[T[1], "HOLLOW LANE BATHS\n2:12 AM"]], "q": "WHAT DO YOU DO?", "a": "THROW THE PHONE", "b": "DON'T BREATHE"}, open(f"{P}/hf.json", "w"))
 sp.run(["python3", "scripts/hf_overlay.py", P, "body"], check=True, stdout=sp.DEVNULL)
 run("-i", f"{O}/render.mp4", "-i", f"{O}/ov_body.mov", "-i", f"{O}/mix.wav", "-filter_complex",
     "[0:v]scale=1440:2560:flags=lanczos,unsharp=5:5:0.4[u];[u][1:v]overlay=0:0:eof_action=pass,format=yuv420p[v];[2:a]loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false,aresample=48000[a]",
