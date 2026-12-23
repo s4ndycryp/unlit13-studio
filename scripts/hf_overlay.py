@@ -71,7 +71,7 @@ html,body {{ width:1440px; height:2560px; overflow:hidden; background:transparen
 .w i {{ position:absolute; inset:0; background:linear-gradient(135deg,#ff1f3d,#c4102b); border-radius:12px; transform:scaleX(0); transform-origin:left center; box-shadow:0 0 30px #ff1f3d88; }}
 .w b {{ position:relative; font-weight:900; font-size:{92 if big else 78}px; color:#fff; line-height:1; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-shadow:0 5px 0 #000, 0 0 18px #000; }}
 .emb {{ position:absolute; top:150px; left:0; width:100%; text-align:center; z-index:12; }}
-.emb > div {{ position:relative; font-weight:900; font-size:100px; line-height:.95; color:#fff; -webkit-text-stroke:4px #000; paint-order:stroke fill; }}
+.emb > div {{ position:relative; display:inline-block; background:#000a; box-shadow:0 0 0 22px #000a; border-radius:6px; font-weight:900; font-size:100px; line-height:.95; color:#fff; -webkit-text-stroke:4px #000; paint-order:stroke fill; }}
 .emb .r, .emb .c {{ position:absolute; inset:0; mix-blend-mode:screen; -webkit-text-stroke:0; }} .emb .r {{ color:#ff1f3d; }} .emb .c {{ color:#20e6ff; }}
 #end {{ position:absolute; inset:0; z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:{END_AT}; padding:{END_PAD}; gap:20px; }}
 #end .q {{ font-weight:900; font-size:64px; color:#fff; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-align:center; line-height:1; }}
