@@ -1,100 +1,210 @@
 {
-"as_of": "2026-12-20T17:48:00Z",
+"as_of": "2026-12-23T13:36:47Z",
 "posts": [
 {
-"date": "2026-12-21",
+"date": "2026-12-23",
 "platform": "YouTube",
-"title": "What If Gravity Flipped for 10 Seconds? \ud83c\udf0d | Horror Storytelling",
+"title": "What If The Ocean Vanished Overnight? \ud83c\udf0a | Horror Storytelling",
 "status": "scheduled",
 "views": null,
 "likes": null,
 "completion_pct": null,
 "length_s": null,
-"post_id": "6b2814c5c1d5be6e2c01102b-youtube"
+"post_id": "6b2bce6535bd55027dc98044-youtube"
+},
+{
+"date": "2026-12-23",
+"platform": "YouTube",
+"title": "I Woke Up 1,000 Years Later\u2026 There's a Statue of Me \ud83d\uddff | Horror Storyte",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2a8d026774daeec687a55a-youtube"
+},
+{
+"date": "2026-12-23",
+"platform": "TikTok",
+"title": "Storytelling video: what if the oceans disappeared overnight? 6:04 AM,",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2bce621bf94ca6d0352781-tiktok"
+},
+{
+"date": "2026-12-23",
+"platform": "TikTok",
+"title": "Storytelling video: what if you woke up 1,000 years later? 7:04 AM, Yo",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2a8cfb529c17d2516b7b8d-tiktok"
+},
+{
+"date": "2026-12-22",
+"platform": "YouTube",
+"title": "There Are Two Moons Tonight \ud83c\udf15 | Horror Storytelling",
+"status": "posted",
+"views": 1,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 64,
+"post_id": "6b2b2fe3216be62c4f4df919-youtube"
+},
+{
+"date": "2026-12-22",
+"platform": "YouTube",
+"title": "The Thing Wearing the Delivery Driver \ud83d\udce6 | Horror Storytelling",
+"status": "posted",
+"views": 3,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2af737070035b045124801-youtube"
+},
+{
+"date": "2026-12-22",
+"platform": "YouTube",
+"title": "My Shadow Waved at Me. I Didn't Move. \ud83d\udda4 | Horror Storytelling",
+"status": "posted",
+"views": 4,
+"likes": 1,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2af737070035b045124802-youtube"
+},
+{
+"date": "2026-12-22",
+"platform": "TikTok",
+"title": "Storytelling video: 11:12 PM, Whitby. I look up to check the moon, and",
+"status": "posted",
+"views": 69,
+"likes": 7,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2b26df2a739a4fcd3d9def-tiktok"
+},
+{
+"date": "2026-12-22",
+"platform": "TikTok",
+"title": "Storytelling video: 9:47 PM, Bristol. The doorbell rings. I didn't ord",
+"status": "posted",
+"views": 68,
+"likes": 2,
+"completion_pct": 1.2,
+"length_s": 62,
+"post_id": "6b2b26df2a739a4fcd3d9dee-tiktok"
+},
+{
+"date": "2026-12-22",
+"platform": "TikTok",
+"title": "Storytelling video: 11:50 PM, Leeds. I'm brushing my teeth when my sha",
+"status": "posted",
+"views": 71,
+"likes": 7,
+"completion_pct": 0,
+"length_s": 62,
+"post_id": "6b2aee58b3247ba7d7c9d289-tiktok"
+},
+{
+"date": "2026-12-21",
+"platform": "YouTube",
+"title": "What If Gravity Flipped for 10 Seconds? \ud83c\udf0d | Horror Storytelling",
+"status": "posted",
+"views": 1,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 64,
+"post_id": "6b29a11b7f50ae3e7b1b1b6a-youtube"
 },
 {
 "date": "2026-12-21",
 "platform": "YouTube",
 "title": "The Elevator Button You Must Never Press \ud83d\uded7 | Horror Storytelling",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2809a1b89b65b9567015a7-youtube"
+"status": "posted",
+"views": 3,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b29a11b7f50ae3e7b1b1b69-youtube"
 },
 {
 "date": "2026-12-21",
 "platform": "TikTok",
 "title": "Storytelling video: 12:04 PM, a park in Leeds. My coffee pours upwards",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2814c1bdd1f909676d920c-tiktok"
+"status": "posted",
+"views": 67,
+"likes": 7,
+"completion_pct": 1.2,
+"length_s": 63,
+"post_id": "6b29a40c57c74faa00460373-tiktok"
 },
 {
 "date": "2026-12-21",
 "platform": "TikTok",
 "title": "Storytelling video: 2:13 AM, a tower block in Birmingham. Below the G ",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b28099a9155dc41f198746a-tiktok"
+"status": "posted",
+"views": 90,
+"likes": 12,
+"completion_pct": 2.7,
+"length_s": 63,
+"post_id": "6b29a40c57c74faa00460372-tiktok"
 },
 {
 "date": "2026-12-20",
 "platform": "YouTube",
 "title": "What If You Could Hear Every Thought? \ud83e\udde0 | Horror Storytelling",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b27e7ff506759a643929db3-youtube"
+"status": "posted",
+"views": 1,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2876abf11c7df61fc9744b-youtube"
 },
 {
 "date": "2026-12-20",
 "platform": "YouTube",
 "title": "The Voicemail From Tomorrow \ud83d\udcf1 | Horror Storytelling",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2697ce4ac3dbd439d68959-youtube"
+"status": "posted",
+"views": 7,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 61,
+"post_id": "6b283fad6a726b1e6c726bc4-youtube"
 },
 {
 "date": "2026-12-20",
 "platform": "TikTok",
 "title": "Storytelling video: 11:47 PM, a house party in Manchester. The music s",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b27e7fb1840acaac2b7a7bd-tiktok"
+"status": "posted",
+"views": 94,
+"likes": 10,
+"completion_pct": 1.0,
+"length_s": 63,
+"post_id": "6b2876aff11c7df61fc97468-tiktok"
 },
 {
 "date": "2026-12-20",
 "platform": "TikTok",
 "title": "Storytelling video: 11:58 PM, my flat in Leeds. One new voicemail from",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2697cbab296fcc6b3c652d-tiktok"
+"status": "posted",
+"views": 77,
+"likes": 7,
+"completion_pct": 5.1,
+"length_s": 61,
+"post_id": "6b283faea0ed96d5bc27eb2d-tiktok"
 },
 {
 "date": "2026-12-19",
 "platform": "YouTube",
 "title": "The Last Train Has One Extra Stop \ud83d\ude87 | Horror Storytelling",
 "status": "posted",
-"views": 18,
+"views": 25,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -116,9 +226,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: 12:31 AM, last train home. It stops at Brompton Ro",
 "status": "posted",
-"views": 76,
+"views": 85,
 "likes": 5,
-"completion_pct": 3.9,
+"completion_pct": 3.4,
 "length_s": 63,
 "post_id": "6b2705c0b7c7067e942bcafa-tiktok"
 },
@@ -127,9 +237,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: 3:33 AM, the Earth stops spinning for one second. ",
 "status": "posted",
-"views": 78,
+"views": 81,
 "likes": 9,
-"completion_pct": 3.5,
+"completion_pct": 3.3,
 "length_s": 63,
 "post_id": "6b26cf2470b4cc943aede3bd-tiktok"
 },
@@ -138,7 +248,7 @@
 "platform": "YouTube",
 "title": "What If Everyone Vanished Except You? \ud83d\udcf1 | Horror Storytelling",
 "status": "posted",
-"views": 4,
+"views": 5,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -160,9 +270,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: 7:04 AM, I wake up and every person on Earth is go",
 "status": "posted",
-"views": 98,
+"views": 102,
 "likes": 6,
-"completion_pct": 2.9,
+"completion_pct": 3.8,
 "length_s": 63,
 "post_id": "6b25a5c31be7ecc479b627f8-tiktok"
 },
@@ -171,7 +281,7 @@
 "platform": "TikTok",
 "title": "Storytelling video (remastered): 12:04 AM, I stared into my mirror in ",
 "status": "posted",
-"views": 110,
+"views": 113,
 "likes": 4,
 "completion_pct": 1.7,
 "length_s": 63,
@@ -204,9 +314,9 @@
 "platform": "TikTok",
 "title": "Remastered storytelling video: the sun went out at 12:41 PM, and only ",
 "status": "posted",
-"views": 137,
+"views": 140,
 "likes": 8,
-"completion_pct": 7.5,
+"completion_pct": 7.3,
 "length_s": 63,
 "post_id": "6b2456ed7b5c38d954771fc6-tiktok"
 },
@@ -215,7 +325,7 @@
 "platform": "TikTok",
 "title": "Storytelling video: the man next door has been staring through my wind",
 "status": "posted",
-"views": 90,
+"views": 95,
 "likes": 8,
 "completion_pct": 1.0,
 "length_s": 62,
@@ -237,7 +347,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. You open your bedroom door... and step into your bedroom. Sam",
 "status": "posted",
-"views": 34,
+"views": 37,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 69,
@@ -281,7 +391,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. Your bedroom door is open. Behind it, a staircase going down.",
 "status": "posted",
-"views": 22,
+"views": 32,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 75,
@@ -336,7 +446,7 @@
 "platform": "TikTok",
 "title": "What if the Moon disappeared tonight? \ud83c\udf11\ud83c\udf0a Something is wearing it. Stay",
 "status": "posted",
-"views": 73,
+"views": 74,
 "likes": 9,
 "completion_pct": 1.2,
 "length_s": 63,
@@ -347,7 +457,7 @@
 "platform": "YouTube",
 "title": "If Your Mom Knocks Tonight, DON'T Open The Door \ud83d\ude28",
 "status": "posted",
-"views": 53,
+"views": 59,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 67,
@@ -380,9 +490,9 @@
 "platform": "TikTok",
 "title": "What if everyone in the room couldn't stop farting? \ud83e\udd22\ud83d\udca8 Hold your breat",
 "status": "posted",
-"views": 327,
+"views": 329,
 "likes": 20,
-"completion_pct": 2.3,
+"completion_pct": 2.2,
 "length_s": 76,
 "post_id": "6b1f224d3eabd95d45a21a79-tiktok"
 },
@@ -402,7 +512,7 @@
 "platform": "YouTube",
 "title": "Someone Was Nailing the Door Shut\u2026 From Outside | Hide and Seek (Part ",
 "status": "posted",
-"views": 73,
+"views": 74,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 62,
@@ -446,7 +556,7 @@
 "platform": "TikTok",
 "title": "It only needed one word from me. My name. \ud83d\ude36 The FINALE of Floor 13\u2026 or",
 "status": "posted",
-"views": 228,
+"views": 229,
 "likes": 18,
 "completion_pct": 2.5,
 "length_s": 68,
@@ -512,7 +622,7 @@
 "platform": "TikTok",
 "title": "Part 2 of the floor 13 story. You chose B \ud83d\uded7 A or B for Part 3? \ud83d\udc47",
 "status": "posted",
-"views": 548,
+"views": 549,
 "likes": 53,
 "completion_pct": 4.3,
 "length_s": 64,
@@ -543,14 +653,7 @@
 ],
 "plan": [
 {
-"date": "2026-12-20",
-"week": 1,
-"slot_uk": "18:30",
-"title": "",
-"state": "scheduled"
-},
-{
-"date": "2026-12-21",
+"date": "2026-12-23",
 "week": 2,
 "slot_uk": "12:30",
 "title": "DONE (scheduled 15 Dec 20:00 both; TT 6b208bb1fabab0d367d5000b, YT 6b208bb462c8d4dac32e7de5)",
@@ -559,14 +662,14 @@
 "ab": "hide underground / drive to the coast"
 },
 {
-"date": "2026-12-21",
+"date": "2026-12-23",
 "week": 2,
 "slot_uk": "18:30",
 "title": "",
 "state": "scheduled"
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-24",
 "week": 2,
 "slot_uk": "12:30",
 "title": "2026-12-17",
@@ -575,7 +678,7 @@
 "ab": "call police / close the curtains"
 },
 {
-"date": "2026-12-22",
+"date": "2026-12-24",
 "week": 2,
 "slot_uk": "18:30",
 "title": "2026-12-18",
@@ -584,7 +687,7 @@
 "ab": "search the city / answer the text"
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-25",
 "week": 2,
 "slot_uk": "12:30",
 "title": "DONE: scheduled 19 Dec 21:00 both platforms (TT 6b253a15341193aaaf7dcf17, YT 6b253a02a7a8852bd0199869), 62.6 s",
@@ -593,7 +696,7 @@
 "ab": "get off / stay on"
 },
 {
-"date": "2026-12-23",
+"date": "2026-12-25",
 "week": 2,
 "slot_uk": "18:30",
 "title": "DONE: scheduled 19 Dec 18:30 both platforms (TT 6b247ac0aebfefcfcc44752d, YT 6b247aab0bbc2e1d9d593260)",
@@ -602,7 +705,7 @@
 "ab": "hold on / jump"
 },
 {
-"date": "2026-12-24",
+"date": "2026-12-26",
 "week": 2,
 "slot_uk": "12:30",
 "title": "DONE: scheduled 20 Dec 18:30 both platforms (TT 6b2697cbab296fcc6b3c652d, YT 6b2697ce4ac3dbd439d68959), 61.0 s",
@@ -611,7 +714,7 @@
 "ab": "delete it / listen to the end"
 },
 {
-"date": "2026-12-24",
+"date": "2026-12-26",
 "week": 2,
 "slot_uk": "18:30",
 "title": "DONE 20 Dec 21:00 (TT 6b27e7fb1840acaac2b7a7bd, YT 6b27e7ff506759a643929db3)",
@@ -620,7 +723,7 @@
 "ab": "tell them / keep the secret"
 },
 {
-"date": "2026-12-25",
+"date": "2026-12-27",
 "week": 2,
 "slot_uk": "12:30",
 "title": "The Elevator Button You Must Never Press",
@@ -629,7 +732,7 @@
 "ab": "press it / take the stairs | DONE: 21 Dec 18:30 TT 6b28099a9155dc41f198746a YT 6b2809a1b89b65b9567015a7"
 },
 {
-"date": "2026-12-25",
+"date": "2026-12-27",
 "week": 2,
 "slot_uk": "18:30",
 "title": "What If Gravity Flipped for 10 Seconds?",
@@ -638,91 +741,67 @@
 "ab": "grab the ceiling / grab a tree | DONE: 21 Dec 21:00 TT 6b2814c1bdd1f909676d920c YT 6b2814c5c1d5be6e2c01102b"
 },
 {
-"date": "2026-12-26",
-"week": 2,
-"slot_uk": "12:30",
+"date": "2026-12-28",
+"week": 3,
+"slot_uk": "08:30",
 "title": "The Thing Wearing the Delivery Driver",
 "state": "to make",
 "hook": "You didn't order anything. It knows your name anyway.",
-"ab": "sign for it / hide"
+"ab": "sign for it / hide | DONE 22 Dec 18:30 TT 6b293180556fb3b6017a3342 YT 6b293187a2a673cd5ec88b97"
 },
 {
-"date": "2026-12-26",
-"week": 2,
-"slot_uk": "18:30",
+"date": "2026-12-28",
+"week": 3,
+"slot_uk": "13:30",
 "title": "What If a Second Moon Appeared?",
 "state": "to make",
 "hook": "Look up. Count the moons. If it's two, it's already too late.",
-"ab": "run inland / take a photo"
+"ab": "run inland / take a photo | DONE 22 Dec 21:00 TT 6b293c14b355fc06aae9933a YT 6b293c18244070833737b9ea"
 },
 {
-"date": "2026-12-27",
-"week": 2,
-"slot_uk": "12:30",
+"date": "2026-12-28",
+"week": 3,
+"slot_uk": "19:00",
 "title": "What If You Woke Up 1,000 Years Later?",
 "state": "to make",
 "hook": "You open your eyes in the year 3026. And there's a statue of YOU.",
-"ab": "find out why / go back to sleep"
+"ab": "find out why / go back to sleep | DONE 2026-12-23 18:30 TT 6b2a8cfb529c17d2516b7b8d YT 6b2a8d026774daeec687a55a"
 },
 {
-"date": "2026-12-27",
-"week": 2,
-"slot_uk": "18:30",
+"date": "2026-12-29",
+"week": 3,
+"slot_uk": "08:30",
 "title": "The Game Your Shadow Wants to Play",
 "state": "to make",
 "hook": "Your shadow just waved. You didn't.",
-"ab": "play the game / turn on every light"
+"ab": "play the game / turn on every light | DONE 2026-12-23 21:00 TT 6b2a8d0d6758469bf6569f62 YT 6b2a8d101e6f7a4492dc946a"
 },
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "13:30",
 "title": "What If the Oceans Disappeared Overnight?",
 "state": "to make",
 "hook": "You wake up and the sea is gone. Your beach is now a cliff 4 km high.",
-"ab": "climb down / stay on the cliff"
-},
-{
-"date": "2026-12-28",
-"week": 3,
-"slot_uk": "13:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2026-12-28",
-"week": 3,
-"slot_uk": "19:00",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2026-12-29",
-"week": 3,
-"slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2026-12-29",
-"week": 3,
-"slot_uk": "13:30",
-"title": "",
-"state": "needs an idea"
+"ab": "climb down / stay on the cliff | DONE 23 Dec 21:00 TT 6b2bce621bf94ca6d0352781 YT 6b2bce6535bd55027dc98044"
 },
 {
 "date": "2026-12-29",
 "week": 3,
 "slot_uk": "19:00",
-"title": "",
-"state": "needs an idea"
+"title": "What If Every Mirror Showed 3 Seconds Ahead?",
+"state": "to make",
+"hook": "Your reflection just screamed. You haven't yet.",
+"ab": "look away / keep watching"
 },
 {
 "date": "2026-12-30",
 "week": 3,
 "slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
+"title": "The Night Bus That Knows Your Stop",
+"state": "to make",
+"hook": "You never pressed the bell. The bus stopped outside your old house.",
+"ab": "get off / ride to the end"
 },
 {
 "date": "2026-12-30",
@@ -796,6 +875,69 @@
 },
 {
 "date": "2027-01-02",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-03",
+"week": 3,
+"slot_uk": "08:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-03",
+"week": 3,
+"slot_uk": "13:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-03",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-04",
+"week": 3,
+"slot_uk": "08:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-04",
+"week": 3,
+"slot_uk": "13:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-04",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-05",
+"week": 3,
+"slot_uk": "08:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-05",
+"week": 3,
+"slot_uk": "13:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-05",
 "week": 3,
 "slot_uk": "19:00",
 "title": "",
@@ -816,25 +958,25 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 4574,
+"current": 5142,
 "target": 100000,
 "window": "30 days",
-"pct": 4.57
+"pct": 5.14
 },
 {
 "id": "yt-s",
 "program": "YouTube Partner Program",
 "metric": "Subscribers",
-"current": 1,
+"current": 2,
 "target": 1000,
 "window": "now",
-"pct": 0.1
+"pct": 0.2
 },
 {
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 343,
+"current": 391,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.0
@@ -843,16 +985,16 @@
 "id": "yte-s",
 "program": "YouTube early tier (fan funding)",
 "metric": "Subscribers",
-"current": 1,
+"current": 2,
 "target": 500,
 "window": "now",
-"pct": 0.2
+"pct": 0.4
 },
 {
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 343,
+"current": 391,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.01
@@ -861,7 +1003,7 @@
 "id": "yte-u",
 "program": "YouTube early tier (fan funding)",
 "metric": "Uploads, last 90 days",
-"current": 16,
+"current": 23,
 "target": 3,
 "window": "90 days",
 "pct": 100
@@ -883,32 +1025,44 @@
 {
 "week_start": "2026-11-30",
 "platform": "TikTok",
-"views": 1936,
+"views": 1937,
 "posts": 6
 },
 {
 "week_start": "2026-12-07",
 "platform": "YouTube",
-"views": 143,
+"views": 150,
 "posts": 3
 },
 {
 "week_start": "2026-12-07",
 "platform": "TikTok",
-"views": 1418,
+"views": 1421,
 "posts": 7
 },
 {
 "week_start": "2026-12-14",
 "platform": "YouTube",
-"views": 186,
-"posts": 12
+"views": 215,
+"posts": 14
 },
 {
 "week_start": "2026-12-14",
 "platform": "TikTok",
-"views": 1016,
-"posts": 11
+"views": 1215,
+"posts": 13
+},
+{
+"week_start": "2026-12-21",
+"platform": "YouTube",
+"views": 12,
+"posts": 5
+},
+{
+"week_start": "2026-12-21",
+"platform": "TikTok",
+"views": 365,
+"posts": 5
 }
 ],
 "history": [
@@ -975,14 +1129,26 @@
 {
 "date": "2026-12-20",
 "platform": "TikTok",
-"followers": 16,
-"views_total": 4574
+"followers": "16",
+"views_total": "4574"
 },
 {
 "date": "2026-12-20",
 "platform": "YouTube",
-"followers": 1,
-"views_total": 343
+"followers": "1",
+"views_total": "343"
+},
+{
+"date": "2026-12-23",
+"platform": "TikTok",
+"followers": 16,
+"views_total": 5142
+},
+{
+"date": "2026-12-23",
+"platform": "YouTube",
+"followers": 2,
+"views_total": 391
 }
 ],
 "backlog": [
@@ -1146,6 +1312,10 @@
 "null": [
 "Lift (21 Dec 18:30) and Gravity (21 Dec 21:00) scheduled on TT+YT"
 ]
+},
+{
+"topic": "2026-12-23",
+"note": "year_3026+shadow_game scheduled 18:30/21:00 TT+YT"
 }
 ]
 }
