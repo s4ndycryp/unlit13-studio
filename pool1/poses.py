@@ -39,17 +39,22 @@ def face(cx,cy,o,skin="#d99a72",shade="#b87a5a",iris="#2b5d5a"):
     s+=e(cx+2,cy+122,22,28,"#3a0f18",6) if shock else p(f"M {cx-26} {cy+122} q 30 -12 58 2 q -28 {22 if o!='blink' else 12} -58 -2 z","#7c2c35",5)
     return s
 
-def dee(mode):  # 700x1200, feet at bottom
-    o={"calm":"calm","look":"look","shock":"shock","blink":"blink"}[mode]
+def dee(mode,hold="pole"):  # 700x1200, feet at bottom
+    o=mode
     d=p("M 280 760 L 258 1150 L 330 1155 L 350 850 L 380 1155 L 452 1150 L 422 760 Z","#1c2440")+p("M 246 1145 h 90 v 45 h -120 z M 374 1145 h 90 l 30 45 h -120 z","#e9e9ee")
     arm="L 145 700 L 210 715 L 238 530" if mode!="shock" else "L 130 430 L 215 300 L 268 320 L 238 530"
     d+=p(f"M 290 318 C 200 340 180 390 175 480 {arm} L 245 780 Q 350 810 458 780 L 462 530 L 540 650 L 650 580 L 620 530 L 546 565 L 515 430 C 500 360 460 335 412 318 Q 350 360 290 318 Z","#e23a3f")
     d+=p("M 370 350 C 440 350 462 360 462 530 L 458 780 Q 410 794 380 796 Z","#a8222f",0)+p("M 350 352 V 795","none",5)+p("M 388 450 h 46 v 14 h -46 z m 16 -16 h 14 v 46 h -14 z","#fff",0)
     if mode!="shock": d+=e(178,728,30,36,"#c98a66",6)
     else: d+=e(242,292,32,32,"#c98a66",6)
-    d+=limb("M 600 640 L 640 180",12,"#dfe6ea")+e(642,135,44,48,"none",0,'style="stroke:#dfe6ea;stroke-width:12"')+e(642,560,30,30,"#c98a66",6)
+    if hold=="pole": d+=limb("M 600 640 L 640 180",12,"#dfe6ea")+e(642,135,44,48,"none",0,'style="stroke:#dfe6ea;stroke-width:12"')+e(642,560,30,30,"#c98a66",6)
+    if hold=="torch": d+=limb("M 615 610 L 690 650",34,"#3b4252")+e(690,650,20,26,"#fff3b0",6)+e(632,600,30,30,"#c98a66",6)
+    if hold=="none": d+=e(632,600,28,32,"#c98a66",6)
+    ph=hold=="phone"
+    if ph: d+=e(632,600,28,32,"#c98a66",6)
     d+=p("M 314 260 h 72 v 70 q -36 30 -72 0 z","#b87a5a")+face(350,120+0,o)
     d+=p("M 246 152 C 210 0 300 -50 370 -40 C 460 -32 485 50 454 160 C 450 100 432 78 410 60 C 370 84 300 94 270 74 C 258 96 250 120 246 152 Z","#2a1c26")
+    if ph: d+=limb("M 210 430 Q 120 420 240 190",54,"#e23a3f")+p("M 232 70 h 44 v 150 h -44 z","#141822")+e(246,190,34,34,"#c98a66",6)
     return f'<g transform="translate(0 0)">{d}</g>'
 
 def jay(mode):  # 700x700, waterline at bottom; head tipped back, mouth at the waterline
@@ -81,7 +86,47 @@ def ankles(mode):  # 800x1200 underwater: Jay's legs, long white fingers from be
         for i,y in enumerate((640,705,770,835)):
             d+=limb(f"M {x+dr*(62-g)} {700+i*30} Q {x} {y-18} {x-dr*(30+g)} {y+8} q {-dr*14} 12 {-dr*6} 38",15,"#e8efe6")
     return d
-SPEC={**{f"man_{m}":(700,800,man(m)) for m in ("yell1","yell2","smile","talk")},**{f"dee_{m}":(700,1200,dee(m)) for m in ("calm","look","shock","blink")},
+CR,CRS,HAIR="#9aab9f","#62776d","#0b0f12"
+def creep(mode):  # 700x900, waterline at bottom: the thing that listens
+    d=p("M 90 900 C 120 700 230 640 300 640 L 400 640 C 470 640 580 700 610 900 Z",CR)+''.join(p(f"M {350-s*40} {y} q {s*110} -30 {s*180} 25","none",8,CRS) for s in (-1,1) for y in (740,800,860))
+    d+=p("M 310 520 h 80 v 150 q -40 30 -80 0 z",CRS)
+    d+=p("M 200 330 C 190 90 510 90 500 330 C 505 450 460 520 420 590 Q 350 660 280 590 C 240 520 195 450 200 330 Z",CR)+p("M 420 190 C 505 240 505 340 500 330 C 505 450 460 520 420 590 Q 390 620 350 630 C 430 520 460 380 420 190 Z",CRS,0)
+    for x in (283,417): d+=p(f"M {x-55} 335 C {x-50} 270 {x+50} 270 {x+55} 335 C {x+40} 400 {x-40} 400 {x-55} 335 Z","#020304",6)+e(x,342,5,5,"#e9fff6")+p(f"M {x-42} 405 q 40 22 84 -4","none",5,CRS)
+    d+=p("M 340 400 q -6 30 -16 42 M 360 400 q 6 30 16 42","none",6,CRS)
+    o={"shut":0,"open":1,"grin":2}[mode]
+    top,bot,w=(490,515,110) if o==0 else (470,580,95) if o==1 else (460,570,145)
+    d+=p(f"M {350-w} {top} Q 350 {top+35} {350+w} {top-4} Q 350 {bot+45} {350-w} {top} Z","#14020a",6)
+    for k in range(13):
+        x=350-w*.82+k*w*.137; u=1-((x-350)/w)**2; h=(14+30*u*(o>0))*(1.3 if k%3==0 else 1)
+        d+=p(f"M {x-6} {top+17*u} l 6 {h} l 7 {-h}","#d9dcc4",2)
+        if o: d+=p(f"M {x-6} {top+(bot+45-top)*u*.5+top*0} l 6 {-h*.8} l 7 {h*.8}","#d9dcc4",2)
+    for x0,dx,l in ((225,-60,560),(250,-20,420),(300,-70,300),(400,70,330),(450,20,470),(478,70,600)):
+        d+=p(f"M 350 135 C {x0} 140 {x0+dx*.3} {l*.6} {x0+dx} {l+140} C {x0+dx*.2+24} {l*.7} {x0+34} 250 {x0+60} 190 Z",HAIR,3)
+    d+=p("M 200 300 C 180 70 520 70 500 300 C 470 170 420 160 350 175 C 280 160 225 180 200 300 Z",HAIR,3)
+    return d
+def creepbody(_):  # 700x1500, feet at bottom: tall, arms past the knees
+    d=''.join(limb(f"M {350+s*55} 850 L {350+s*90} 1150 L {350+s*70} 1470",34,CR) for s in (-1,1))
+    d+=p("M 270 460 Q 350 430 430 460 L 400 700 Q 420 800 410 880 L 290 880 Q 280 800 300 700 Z",CR)+''.join(p(f"M 305 {y} q 45 18 90 0","none",7,CRS) for y in (540,590,640))
+    for s_ in (-1,1): d+=limb(f"M {350+s_*75} 480 Q {350+s_*210} 700 {350+s_*190} 1080",30,CR)+fingers(350+s_*190-18,1085,1,CR,110)
+    return d+f'<g transform="translate(140 -10) scale(.6)">{creep("open")}</g>'
+def hand(mode):  # 600x700: long wet fingers hanging down from the top edge
+    c="#aebdb0"; g=26 if mode=="b" else 0
+    d=limb("M 300 -40 Q 310 90 300 180",110,CR)+e(300,215,105,75,c,8)
+    for i,(x,l) in enumerate(((215,270),(272,360),(330,390),(388,300))):
+        y=240; l=l-(g if i%2 else -g*.3)
+        d+=limb(f"M {x} {y} q {(i-1.5)*34} {l*.5} {(i-1.5)*18} {l}",34,c)+p(f"M {x+(i-1.5)*18-12} {y+l-4} l 12 52 l 12 -52 z","#20262a",4)
+    return d
+def phone(mode):  # 600x1100 call screen
+    d=p("M 40 40 h 520 v 1020 h -520 z","#0b0d12",14,"#2b3140")
+    t=lambda x,y,s,z,c="#fff": f'<text x="{x}" y="{y}" font-family="Arial" font-weight="bold" font-size="{z}" text-anchor="middle" fill="{c}">{s}</text>'
+    d+=t(300,210,"999",150)+t(300,290,"CONNECTED",48,"#38e07b")+t(300,385,"Can\'t speak?",52,"#c8ccd6")+t(300,450,"Press 55",70,"#ffd23f")
+    for i,k in enumerate("123456789*0#"):
+        x,y=150+(i%3)*150,570+(i//3)*130; hot=k=="5"
+        d+=e(x,y,56,56,"#ffd23f" if hot else "#1c2130",0)+t(x,y+22,k,64,"#0b0d12" if hot else "#fff")
+    return d
+SPEC={**{f"creep_{m}":(700,900,creep(m)) for m in ("shut","open","grin")},"creepbody":(700,1500,creepbody(0)),
+      **{f"hand_{m}":(600,700,hand(m)) for m in "ab"},"phone_999":(600,1100,phone(0)),
+      **{f"dee_{m}_{h}":(700,1200,dee(m,h)) for m,h in (("calm","none"),("blink","none"),("calm","torch"),("shock","torch"),("shock","phone"),("look","phone"),("shock","none"))},**{f"man_{m}":(700,800,man(m)) for m in ("yell1","yell2","smile","talk")},**{f"dee_{m}":(700,1200,dee(m)) for m in ("calm","look","shock","blink")},
       **{f"jay_{m}":(700,700,jay(m)) for m in ("still","blink")},**{f"mop_{m}":(700,1200,mop(m)) for m in "ab"},**{f"ankles_{m}":(800,1200,ankles(m)) for m in "ab"}}
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path="/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); g=b.new_page()

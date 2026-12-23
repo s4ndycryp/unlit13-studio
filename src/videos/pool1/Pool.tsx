@@ -21,42 +21,50 @@ const mix = (a: V, b: V, k: number) => a.map((v, i) => v + (b[i] - v) * k) as V;
 // ---- shots: [start, camera from, camera to, look from, look to, vertical fov, focus point, blur]
 type Shot = { t: number; a: V; b: V; l: V; m: V; v: number; f: V; c: number };
 const S = (t: number, a: V, b: V, l: V, m: V, v: number, f: V, c = 6): Shot => ({ t, a, b, l, m, v, f, c });
-const MAN: V = [-0.5, 0.55, 3.6], DEE: V = [0.9, 1.6, 0.1], JAY: V = [0.1, 0.35, -4.2];
+const DEEP: V = [-0.5, 0.7, 3.6], DEE: V = [0.9, 1.6, 0.1], OFF: V = [-40, 1.55, 0], CUBE: V = [0.3, 0.7, 2.4];
 const SHOTS: Shot[] = [
-  S(0, [-0.5, 0.95, 0.9], [-0.5, 0.8, 1.45], [-0.5, 0.75, 3.6], [-0.5, 0.65, 3.6], 46, MAN, 8),
-  S(T[1], [0.2, 2.6, -3.0], [0.5, 2.1, -2.3], [0.2, 1.3, 4], [0.5, 1.2, 4], 58, DEE, 2),
-  S(T[2], [0.4, 1.9, 2.6], [-0.3, 1.6, 1.8], [-0.9, 1.0, -0.9], [-0.9, 1.1, -0.9], 52, [-0.9, 1.1, -0.9], 4),
-  S(T[3], [1.4, 1.9, -0.5], [0.6, 1.5, 0.5], [-0.5, 0.6, 3.6], [-0.5, 0.6, 3.6], 46, MAN, 5),
-  S(T[4], [0.1, 0.45, 1.9], [0.45, 0.5, 1.6], [0.95, 0.55, 0.1], [0.95, 0.6, 0.1], 46, DEE, 6),
-  S(T[5], [0.75, 1.8, 2.0], [0.8, 1.8, 1.7], [0.9, 1.65, 0.1], [0.9, 1.65, 0.1], 40, DEE, 12),
-  S(T[6], [-0.5, 1.5, 0.2], [-0.5, 1.2, 1.0], [-0.5, 0.6, 3.6], [-0.5, 0.6, 3.6], 40, MAN, 9),
-  S(T[7], [0.85, 1.75, 1.6], [0.9, 1.75, 1.35], [0.9, 1.65, 0.1], [0.9, 1.68, 0.1], 38, DEE, 12),
-  S(T[8], [-0.5, 0.9, 1.3], [-0.5, 0.85, 1.6], [-0.5, 0.65, 3.6], [-0.5, 0.65, 3.6], 42, MAN, 9),
-  S(T[9], [2.4, 2.4, -1.4], [1.2, 1.7, 0.2], [-0.5, 0.5, 4], [-0.5, 0.55, 4], 50, MAN, 3),
-  S(T[10], [-0.5, 0.95, 1.2], [-0.5, 0.82, 1.7], [-0.5, 0.62, 3.6], [-0.5, 0.62, 3.6], 40, MAN, 12),
-  S(T[11], [0.9, 1.75, 1.9], [0.9, 1.75, 1.6], [0.9, 1.65, 0.1], [0.9, 1.65, 0.1], 40, DEE, 10),
-  S(T[12], [0.5, 2.2, 0.9], [0.3, 1.7, -0.4], [0.1, 0.3, -4.2], [0.1, 0.35, -4.2], 46, JAY, 3),
-  S(T[13], [0.1, 0.85, -2.0], [0.1, 0.7, -2.6], [0.1, 0.4, -4.2], [0.1, 0.4, -4.2], 40, JAY, 9),
-  S(T[14], [0.1, 0.72, -1.9], [0.1, 0.6, -2.4], [0.1, 0.42, -4.2], [0.1, 0.42, -4.2], 38, JAY, 12),
-  S(T[15], [40, -0.9, -3.4], [40, -1.15, -2.7], [40, -1.1, 0], [40, -1.35, 0], 46, [40, -1.2, 0], 3),
-  S(T[15] + 2.6, [-0.5, 2.3, -0.4], [-0.5, 2.0, 0.4], [-0.5, 0.0, 4.5], [-0.5, 0.0, 4.5], 52, MAN, 2),
-  S(T[16], [0.1, 1.1, -1.9], [0.1, 0.85, -2.5], [0.1, 0.4, -4.2], [0.1, 0.4, -4.2], 46, JAY, 7),
-  S(T[17], [-0.2, 0.95, -0.8], [-0.26, 0.8, -1.4], [-0.24, 0.42, -4.2], [-0.27, 0.42, -4.2], 44, JAY, 9),
+  S(0, [-0.5, 0.75, 1.5], [-0.5, 0.68, 1.9], [-0.5, 0.62, 3.6], [-0.5, 0.62, 3.6], 44, DEEP, 4),
+  S(T[1], [1.8, 2.9, -3.4], [1.0, 2.3, -2.6], [0.2, 1.1, 4], [0.2, 1.1, 4], 56, DEE, 2),
+  S(T[2], [2.4, 1.9, -2.2], [1.7, 1.75, -1.6], [0.5, 1.15, 1.5], [0.6, 1.2, 1.5], 50, DEE, 3),
+  S(T[3], [2.6, 2.1, -1.6], [2.0, 1.8, -1.1], [-0.3, 0.3, 2], [-0.3, 0.3, 1.2], 46, [0, 0.3, 0.7], 5),
+  S(T[4], [0.55, 1.25, -1.0], [0.4, 1.05, -0.8], [-0.1, 0.3, 0.5], [-0.1, 0.3, 0.5], 42, [-0.1, 0.33, 0.4], 9),
+  S(T[5], [0.6, 1.75, 2.1], [0.75, 1.75, 1.8], [0.9, 1.6, 0.1], [0.9, 1.65, 0.1], 40, DEE, 9),
+  S(T[6], [0.4, 1.7, -0.6], [0.1, 1.4, 0.2], [-0.5, 0.2, 5], [-0.5, 0.15, 5], 48, DEEP, 3),
+  S(T[7], [0.2, 4.1, 0.9], [0.0, 3.4, 1.6], [-0.4, 0, 3.7], [-0.4, 0, 3.9], 46, [-0.4, 0, 3.7], 3),
+  S(T[8], [-0.5, 0.55, 0.9], [-0.5, 0.65, 1.4], [-0.5, 0.55, 3.6], [-0.5, 0.65, 3.6], 46, DEEP, 7),
+  S(T[9], [-0.5, 0.85, 1.7], [-0.5, 0.8, 2.15], [-0.5, 0.68, 3.6], [-0.5, 0.68, 3.6], 40, DEEP, 10),
+  S(T[10], [-39.1, 1.8, -3.2], [-39.4, 1.7, -2.6], [-40.1, 1.2, 0], [-40.1, 1.25, 0], 46, OFF, 3),
+  S(T[11], [-40, 1.65, -2.0], [-40, 1.65, -1.7], [-40, 1.55, 0], [-40, 1.58, 0], 40, OFF, 9),
+  S(T[12], [-40, 1.5, -2.6], [-40, 1.5, -2.25], [-40, 1.45, -0.6], [-40, 1.45, -0.6], 40, [-40, 1.5, -0.6], 14),
+  S(T[13], [1.5, 0.85, 0.15], [1.1, 0.95, 0.05], [-1, 1.15, -0.15], [-1, 1.2, -0.15], 50, [0, 1.2, -0.2], 5),
+  S(T[14], [-39.6, 1.6, -3.3], [-39.4, 1.6, -2.7], [-39.45, 1.45, 1], [-39.35, 1.5, 1], 46, [-39.2, 1.5, 0.9], 4),
+  S(T[15], [-40.1, 1.7, -1.8], [-40.05, 1.68, -1.55], [-40, 1.55, 0], [-40, 1.58, 0], 42, OFF, 9),
+  S(T[16], [-40.2, 1.75, -2.4], [-40.1, 1.7, -2.0], [-40, 1.55, 0], [-40, 1.6, 0], 44, OFF, 5),
+  S(T[17], [-40, 1.8, -3.2], [-40, 1.75, -2.7], [-40, 2.25, 0], [-40, 2.2, 0], 50, OFF, 4),
+  S(T[18], [-40.0, 1.85, -1.7], [-39.98, 1.9, -0.75], [-39.98, 1.95, 0.45], [-39.98, 1.92, 0.45], 42, [-40, 1.9, 0.4], 6),
 ];
 
-type Card = { show: boolean; tex: string; pos: V; h: number; roll?: number };
+type Card = { show: boolean; tex: string; pos: V; h: number; roll?: number; flat?: boolean };
 const cards = (t: number): Record<string, Card> => {
-  const fr = Math.floor(t * 30), bob = 0.02 * Math.sin(t * 3.1), blink = fr % 83 < 4;
-  const thrash = t < T[8] + 0.7;
-  const man = thrash ? (Math.floor(fr / 4) % 2 ? "yell1" : "yell2") : t >= T[10] && t < T[11] && Math.floor(fr / 4) % 2 && (fr / 30 - T[10]) % 1.6 < 1.1 ? "talk" : "smile";
-  const scared = t >= T[10] || (t >= T[3] && t < T[5]);
+  const fr = Math.floor(t * 30), on = (a: number, b = 99) => t >= T[a] && t < (b > 18 ? 1e9 : T[b]);
+  const blink = fr % 83 < 4, breathe = 0.006 * Math.sin(t * 4);
+  const office = on(10, 13) || on(14);
+  const torch = on(5, 10);
+  const tex = office ? (on(11, 13) ? "dee_look_phone" : "dee_shock_phone") : torch ? (on(7, 10) ? "dee_shock_torch" : "dee_calm_torch") : blink ? "dee_blink_none" : "dee_calm_none";
+  const walk = ease((t - T[13]) / (T[14] - T[13]));
+  const two = Math.floor(t * 12) / 12;
   return {
-    man: { show: t < T[15] + 2.6, tex: `man_${man}`, pos: [MAN[0], -0.02 + (thrash ? 0.09 * Math.sin(t * 11) : 0), MAN[2]], h: 1.6, roll: thrash ? 0.06 * Math.sin(t * 7) : 0 },
-    dee: { show: t < T[15] && !(t >= T[2] && t < T[4]), tex: blink ? "dee_blink" : t >= T[4] && t < T[6] ? "dee_look" : scared ? "dee_shock" : "dee_calm", pos: [DEE[0], 0.27 + 0.006 * Math.sin(t * 4), DEE[2]], h: 1.75 },
-    mop: { show: t >= T[2] && t < T[3], tex: Math.floor(fr / 12) % 2 ? "mop_a" : "mop_b", pos: [-0.9, 0.27, -0.9], h: 1.75 },
-    jay: { show: t >= T[11], tex: fr % 97 < 4 && t < T[14] ? "jay_blink" : "jay_still", pos: [JAY[0], -0.05 + bob * 0.5 - 0.06 * ease((t - T[17]) / 2.4), JAY[2]], h: 1.0 },
-    man2: { show: t >= T[17], tex: "man_smile", pos: [-0.62, -1.0 + 0.98 * ease((t - T[17] - 0.3) / 1.5), -4.35], h: 1.05 },
-    ankles: { show: t >= T[15] && t < T[15] + 2.6, tex: Math.floor(fr / 9) % 2 ? "ankles_a" : "ankles_b", pos: [40, -2.7 - 0.25 * ease((t - T[15] - 1) / 1.6), 0], h: 3.0 },
+    dee: { show: (on(1, 4) && !on(3, 4)) || on(5, 6) || (office && !on(18)), tex, pos: office ? [-40, 0.02 + breathe, 0] : [DEE[0], 0.27 + breathe, DEE[2]], h: 1.75 },
+    // frame 0: something's hand coming up out of black water
+    rise: { show: t < T[1], tex: Math.floor(fr / 10) % 2 ? "hand_a" : "hand_b", pos: [-0.5, 1.0 + 0.28 * ease(t / 2.2), 3.6], h: 1.25, roll: Math.PI },
+    tap: { show: on(3, 6) && t < T[5] + 1.3, tex: Math.floor(t * 3.2) % 2 ? "hand_a" : "hand_b", pos: [-0.1, 0.37, 0.05], h: 1.05, flat: true },
+    head: { show: on(8, 10), tex: on(9) && (t - T[9]) > 1.8 ? "creep_open" : "creep_shut", pos: [-0.5, -1.2 + 1.18 * ease((t - T[8]) / 2.6), 3.6], h: 1.35, roll: on(9) ? 0.3 * ease((t - T[9]) / 0.8) : 0 },
+    walker: { show: on(13, 14), tex: "creepbody", pos: [-4.6 + 4.4 * walk, 0.27 + 0.05 * Math.abs(Math.sin(two * 9)), 0.2], h: 2.3, roll: 0.05 * Math.sin(two * 9) },
+    shade: { show: on(14, 15) && t > T[14] + 1.2, tex: "creep_shut", pos: [-39.2, 0.95, 1.05], h: 1.5 },
+    reach: { show: on(16, 18), tex: "hand_a", pos: [-39.74, 0.74 + 0.45 * (1 - ease((t - T[16]) / 1.6)), -0.12], h: 0.62, roll: -0.55 },
+    behind: { show: on(16, 18), tex: t > T[17] ? "creep_grin" : "creep_open", pos: [-39.6, 0.35 + 0.55 * ease((t - T[16]) / 2.2), 0.5], h: 1.75 },
+    face: { show: on(18), tex: "creep_grin", pos: [-40, 0.85, 0.45], h: 1.7 },
+    phone: { show: on(12, 13), tex: "phone_999", pos: [-40, 0.95, -0.6], h: 1.05 },
   };
 };
 
@@ -104,32 +112,45 @@ const build = (maps: Record<string, THREE.Texture>) => {
   for (const x of [2.5, 2.9]) { cyl([x, 0.55, 0.75], 0.03, 1.0, brass); }
   for (let y = 0; y < 3; y++) box([2.7, -0.05 + y * 0.18, 0.75], [0.4, 0.04, 0.1], brass);
   for (const x of [-2.6, 1.9]) for (let z = 1.2; z < 12; z += 0.34) { const f = add(new THREE.SphereGeometry(0.07, 10, 8), [red, white, iron][Math.floor(z / 1.7) % 3], [x, 0.02, z]); f.scale.set(1, 0.8, 1.5); }
-  box([-3.4, 0.55, -0.1], [1.6, 0.08, 0.4], toon("#8a5230")); for (const x of [-4.1, -2.7]) box([x, 0.38, -0.1], [0.08, 0.3, 0.35], iron); box([-3.2, 0.62, -0.1], [0.5, 0.08, 0.42], toon("#f2b632"));
+  box([-3.4, 0.55, -0.82], [1.6, 0.08, 0.4], toon("#8a5230")); for (const x of [-4.1, -2.7]) box([x, 0.38, -0.82], [0.08, 0.3, 0.35], iron); box([-3.2, 0.62, -0.82], [0.5, 0.08, 0.42], toon("#f2b632"));
   // water: two animated sheets
-  const water = toon("#17a39c", tex(512, 512, (g) => { g.fillStyle = "#c8ffff"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#ffffff"; g.lineWidth = 7; g.fillStyle = "#5fb6c4"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 60; i++) { const x = rnd(0, 440), y = rnd(10, 500); g.globalAlpha = rnd(0.25, 0.8); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 25, y - 16, x + 55, y); g.stroke(); } }, 3, 4));
+  const water = toon("#0b5c62", tex(512, 512, (g) => { g.fillStyle = "#c8ffff"; g.fillRect(0, 0, 512, 512); g.strokeStyle = "#ffffff"; g.lineWidth = 7; g.fillStyle = "#5fb6c4"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 60; i++) { const x = rnd(0, 440), y = rnd(10, 500); g.globalAlpha = rnd(0.25, 0.8); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 25, y - 16, x + 55, y); g.stroke(); } }, 3, 4));
   water.emissive = new THREE.Color("#04303a");
   const sheets = [[6.6, 11.9], [-5.6, 9.1]].map(([z, len]) => { const g = new THREE.PlaneGeometry(10, len, 40, 46); g.rotateX(-Math.PI / 2); const o = add(g, water, [0, 0, z], false); o.layers.set(NOINK); return o; });
   const rings = Array.from({ length: 6 }, () => { const r = add(new THREE.TorusGeometry(0.5, 0.012, 6, 40), glow("#bffcf0", 1, 0.55), [0, 0.015, 0], false); r.rotation.x = Math.PI / 2; r.layers.set(NOINK); return r; });
-  const drops = Array.from({ length: 70 }, (_, i) => { const d = add(new THREE.SphereGeometry(0.014, 8, 6), glow("#dffcff", 1.1), [0, 0, 0], false); d.layers.set(NOINK); d.userData = { a: rnd(0, 6.28), r: rnd(0.3, 0.9), p: rnd(0, 1), h: rnd(0.3, 1.0), s: rnd(1.4, 2.4) }; return d; });
-  // underwater set
-  const bg = add(new THREE.PlaneGeometry(16, 12), new THREE.MeshBasicMaterial({ map: tex(64, 256, (g) => { const l = g.createLinearGradient(0, 0, 0, 256); l.addColorStop(0, "#1d9aa0"); l.addColorStop(0.6, "#06323f"); l.addColorStop(1, "#010b12"); g.fillStyle = l; g.fillRect(0, 0, 64, 256); }) }), [40, -1.2, 3], false); bg.rotation.y = Math.PI;
-  for (let i = 0; i < 7; i++) { const sh = add(new THREE.PlaneGeometry(rnd(0.15, 0.45), 6), glow("#9ff6ea", 1, 0.07), [40 + rnd(-2, 2), 0.2, rnd(0.6, 2.6)], false); sh.rotation.z = 0.25; sh.layers.set(NOINK); }
-  const bubbles = Array.from({ length: 40 }, () => { const b = add(new THREE.SphereGeometry(rnd(0.012, 0.04), 8, 6), glow("#dffcff", 1, 0.6), [0, 0, 0], false); b.layers.set(NOINK); b.userData = { x: rnd(-1.2, 1.2), z: rnd(-0.6, 0.8), p: rnd(0, 1) }; return b; });
+  // floats stacked by the deck, lamps that can be switched off are tagged by colour
+  for (let k = 0; k < 5; k++) box([2.1, 0.32 + k * 0.09, -0.1], [0.7, 0.08, 0.42], [red, brass, white][k % 3]);
+  // office
+  const paint = toon("#4b6a66"), wood = toon("#7a4a2c"), dark = toon("#2a2320");
+  box([-40, -0.06, 0], [8, 0.1, 6], toon("#57493c"), false);
+  box([-41.75, 2, 1], [3.5, 4, 0.12], paint, false); box([-37.3, 2, 1], [2.3, 4, 0.12], paint, false); box([-39.2, 3.4, 1], [1.7, 1.4, 0.12], paint, false);
+  box([-39.2, 0.7, 1.04], [1.6, 1.4, 0.08], wood); box([-39.2, 2.55, 1.04], [1.6, 0.34, 0.08], wood); box([-39.82, 1.85, 1.04], [0.36, 1.2, 0.08], wood); box([-38.58, 1.85, 1.04], [0.36, 1.2, 0.08], wood);
+  add(new THREE.PlaneGeometry(0.95, 1.1), glow("#5f8f8a", 0.8), [-39.2, 1.85, 1.06], false).rotation.y = Math.PI;
+  add(new THREE.SphereGeometry(0.05, 10, 8), brass, [-38.55, 1.15, 0.96], false);
+  box([-41.4, 0.75, 0.55], [1.3, 0.08, 0.6], wood); box([-41.4, 0.36, 0.7], [1.2, 0.72, 0.1], dark); box([-41.3, 2.2, 0.92], [0.9, 0.6, 0.04], cream, false);
+  add(new THREE.SphereGeometry(0.1, 14, 10), glow("#ffc46a", 2.2), [-41.6, 1.05, 0.5], false);
   // cards
   const card: Record<string, THREE.Mesh> = {};
-  for (const n of ["man", "dee", "mop", "jay", "man2", "ankles"]) {
+  for (const n of ["dee", "rise", "tap", "head", "walker", "shade", "reach", "behind", "face", "phone"]) {
     const geo = new THREE.PlaneGeometry(1, 1); geo.translate(0, 0.5, 0);
-    const o = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, emissive: new THREE.Color(0.32, 0.32, 0.32) }));
-    o.layers.set(NOINK); o.castShadow = n === "dee" || n === "mop"; root.add(o); card[n] = o;
+    const o = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, emissive: new THREE.Color(0.17, 0.19, 0.2) }));
+    o.layers.set(NOINK); o.castShadow = n === "dee" || n === "walker";
+    if (/creep|hand|head|walker|behind|face|reach|rise|tap/.test(n)) (o.material as THREE.MeshLambertMaterial).emissive = new THREE.Color(0.05, 0.07, 0.07);
+    if (n === "shade") { const m = o.material as THREE.MeshLambertMaterial; m.color = new THREE.Color("#000000"); m.emissive = new THREE.Color("#000000"); } root.add(o); card[n] = o;
   }
+  const under = add(new THREE.PlaneGeometry(1.2, 2.6), new THREE.MeshBasicMaterial({ map: maps.creepbody, color: new THREE.Color("#8fb8ae"), transparent: true, opacity: 0.55, depthWrite: false }), [-0.4, 0.04, 3.7], false); under.rotation.set(-Math.PI / 2, 0, 0.5); under.layers.set(NOINK);
   const light = <L extends THREE.Light>(l: L, p: V) => { l.position.set(...p); root.add(l); return l; };
-  light(new THREE.HemisphereLight("#9fc4ff", "#155a60", 1.5), [0, 5, 0]);
-  const moon = light(new THREE.DirectionalLight("#bcd4ff", 1.7), [-3, 7, 4]); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 });
-  light(new THREE.PointLight("#ffac55", 9, 9, 1.5), [2.8, 2.4, -0.2]); light(new THREE.PointLight("#ffac55", 7, 8, 1.5), [-3, 2.4, 11]); light(new THREE.PointLight("#39e6d0", 5, 7, 1.4), [-0.5, 0.7, 2.6]); light(new THREE.PointLight("#ffac55", 6, 7, 1.5), [2, 2.2, -5]); light(new THREE.PointLight("#8ffff0", 4, 6, 1.4), [40, 0.4, -1.2]);
-  return { root, card, sheets, rings, drops, bubbles, maps };
+  light(new THREE.HemisphereLight("#8fb0e0", "#0d3a40", 0.75), [0, 5, 0]);
+  const moon = light(new THREE.DirectionalLight("#9fbcff", 0.85), [-3, 7, 4]); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9 });
+  const lamps = [light(new THREE.PointLight("#ffac55", 9, 9, 1.5), [2.8, 2.4, -0.2]), light(new THREE.PointLight("#ffac55", 7, 8, 1.5), [-3, 2.4, 11]), light(new THREE.PointLight("#ffac55", 6, 7, 1.5), [2, 2.2, -5])];
+  light(new THREE.PointLight("#39e6d0", 3, 7, 1.4), [-0.5, 0.7, 2.2]);
+  light(new THREE.PointLight("#ffb865", 5, 7, 1.4), [-41.5, 1.5, -0.2]); light(new THREE.PointLight("#8fb6ff", 4, 6, 1.4), [-39, 2.4, -1.6]);
+  const torch = light(new THREE.SpotLight("#fff2c4", 0, 14, 0.3, 0.45, 1.0), [0.55, 1.5, 0.3]); torch.target.position.set(-0.4, 0, 3.7); root.add(torch.target);
+  const glows: THREE.Mesh[] = []; root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial | undefined; if (m?.isMeshBasicMaterial && m.color.r > 1.5 && m.color.b < 1 && o.position.x > -20) glows.push(o as THREE.Mesh); });
+  return { root, card, sheets, rings, lamps, glows, torch, under, maps };
 };
 
-const NAMES = ["man_yell1", "man_yell2", "man_smile", "man_talk", "dee_calm", "dee_look", "dee_shock", "dee_blink", "jay_still", "jay_blink", "mop_a", "mop_b", "ankles_a", "ankles_b"];
+const NAMES = ["creep_shut", "creep_open", "creep_grin", "creepbody", "hand_a", "hand_b", "phone_999", "dee_calm_none", "dee_blink_none", "dee_calm_torch", "dee_shock_torch", "dee_shock_phone", "dee_look_phone"];
 const useMaps = () => {
   const [maps, set] = useState<Record<string, THREE.Texture> | null>(null);
   const [h] = useState(() => delayRender("pool cards"));
@@ -154,22 +175,24 @@ const Inner: React.FC<{ maps: Record<string, THREE.Texture> }> = ({ maps }) => {
   const s = SHOTS[i], end = i + 1 < SHOTS.length ? SHOTS[i + 1].t : POOL_FRAMES / 30, k = clamp((t - s.t) / (end - s.t));
   const u = 1 - (1 - k) ** 1.6; // keeps creeping, never stops dead
   const cam = camera as THREE.PerspectiveCamera, pos = mix(s.a, s.b, u), look = mix(s.l, s.m, u);
-  // whip on "I turn around", kick when the old man stops
-  const whip = t >= T[11] && t < T[11] + 0.3 ? 1.6 * (1 - ease((t - T[11]) / 0.3)) : 0;
-  const kickAge = f - Math.round((T[8] + 0.7) * 30), kick = kickAge >= 0 && kickAge < 8 ? 0.025 * (kickAge % 2 ? 1 : -1) * (1 - kickAge / 8) : 0;
+  // jolt when the last thing lunges, and a slow kick when the door goes
+  const kickAge = f - Math.round(T[18] * 30), kick = kickAge >= 0 && kickAge < 14 ? 0.04 * (kickAge % 2 ? 1 : -1) * (1 - kickAge / 14) : 0;
+  const whip = 0;
   cam.position.set(pos[0] + kick, pos[1] + kick, pos[2]); cam.lookAt(look[0] + whip, look[1], look[2]); cam.fov = s.v; cam.updateProjectionMatrix(); cam.layers.enable(NOINK);
   const C = cards(t);
   for (const [n, c] of Object.entries(C)) {
     const o = w.card[n], m = o.material as THREE.MeshLambertMaterial, map = w.maps[c.tex], img = map.image as HTMLImageElement;
     o.visible = c.show; if (m.map !== map) { m.map = map; m.emissiveMap = map; m.needsUpdate = true; }
     o.position.set(...c.pos); o.scale.set((c.h * img.width) / img.height, c.h, 1);
-    o.rotation.set(0, Math.atan2(cam.position.x - c.pos[0], cam.position.z - c.pos[2]), c.roll ?? 0);
+    if (n === "shade") o.rotation.set(0, Math.PI, 0); else if (c.flat) o.rotation.set(Math.PI / 2, 0, 0); else o.rotation.set(0, Math.atan2(cam.position.x - c.pos[0], cam.position.z - c.pos[2]), c.roll ?? 0);
   }
+  const lit = t < T[2] + 1.7; // she switches the lamps off
+  w.lamps.forEach((l, n) => { l.intensity = lit ? [9, 7, 6][n] : n === 0 ? 1.2 : 0.4; });
+  w.glows.forEach((g) => { g.visible = lit; });
+  w.torch.intensity = t >= T[5] && t < T[8] ? 30 : t >= T[8] && t < T[10] ? 3 : 0;
+  w.under.visible = t >= T[7] && t < T[8];
   for (const sh of w.sheets) { const p = sh.geometry.attributes.position as THREE.BufferAttribute; for (let v = 0; v < p.count; v++) { const x = p.getX(v), z = p.getZ(v) + sh.position.z; p.setY(v, 0.018 * Math.sin(x * 2.6 + t * 2.1) + 0.014 * Math.sin(z * 3.3 - t * 1.7)); } p.needsUpdate = true; sh.geometry.computeVertexNormals(); }
-  const thrash = t < T[8] + 0.7;
-  w.rings.forEach((r, n) => { const who = n < 3 ? C.man : C.jay, speed = n < 3 && thrash ? 1.6 : 0.35, q = (t * speed + n / 3) % 1; r.visible = who.show && (n < 3 || t >= T[12]); r.position.set(who.pos[0], 0.02, who.pos[2]); r.scale.setScalar(0.6 + q * 1.4); (r.material as THREE.MeshBasicMaterial).opacity = 0.6 * (1 - q) * (n >= 3 && t >= T[14] ? 0.3 : 1); });
-  w.drops.forEach((d) => { const { a, r, p, h, s: sp } = d.userData, q = (t * sp + p) % 1; d.visible = thrash; d.position.set(MAN[0] + Math.cos(a) * r * (0.4 + q), h * 4 * q * (1 - q), MAN[2] + Math.sin(a) * r * (0.4 + q) - 0.1); });
-  w.bubbles.forEach((b) => { const { x, z, p } = b.userData, q = (t * 0.3 + p) % 1; b.position.set(40 + x + 0.04 * Math.sin(t * 4 + p * 9), -2.6 + q * 3, z); });
+  w.rings.forEach((r, n) => { const q = (t * (n < 3 ? 0.45 : 0.25) + n / 3) % 1; r.visible = t < T[10] && !(n >= 3 && t < T[3]); r.position.set(-0.5 + (n < 3 ? 0 : 0.9), 0.02, n < 3 ? 3.6 : 6.5); r.scale.setScalar(0.5 + q * 1.8); (r.material as THREE.MeshBasicMaterial).opacity = 0.3 * (1 - q); });
   noInkFallback(w.root);
   const d = new THREE.Vector3(); cam.getWorldDirection(d);
   fx.lens.focus = Math.max(0.3, new THREE.Vector3(...s.f).sub(cam.position).dot(d)); fx.lens.cInf = s.c;
