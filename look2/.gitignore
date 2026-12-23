@@ -1,0 +1,5 @@
+*.png
+*.jpg
+c/
+frames.json
+__pycache__/
