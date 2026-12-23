@@ -1,7 +1,7 @@
 // UNLIT13 look test: 2D cards in a 3D toon bedroom. Ink pass, thin-lens DOF, bloom, grade from the cartoon-3d-short templates.
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, getInputProps, useCurrentFrame } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, getInputProps, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
@@ -35,8 +35,8 @@ const thingPos = (f: number): V => (f < 196 ? [1.04, 0, 2.55] : [0.38, 0, 1.5]);
 // camera: two framings are cuts (the scream), everything else is one gliding move that never fully stops
 const camAt = (f: number): { pos: V; look: V; fov: number; focus: V; cInf: number } => {
   const creep = (f % 270) * 0.0004, g = girlPos(f);
-  if (f >= 196) { const k = ramp(f, 196, 270); return { pos: mix([-0.18, 1.14, -0.95], [-0.24, 1.14, -0.62], k), look: [-0.2, 1.1, 0.8], fov: 40, focus: [g[0], 1.1, g[2]], cInf: 13 }; }
-  const A = { p: [0.0, 1.14, -0.66] as V, l: [0.05, 1.1, 0.75] as V, v: 40 }, B = { p: [-0.45, 1.6, -2.7] as V, l: [0.2, 1.05, 1.9] as V, v: 50 }, C = { p: [-0.55, 1.05, -0.95] as V, l: [0.35, 0.95, 2.0] as V, v: 46 }, D = { p: [0.45, 1.3, -0.1] as V, l: [0.75, 1.25, 2.4] as V, v: 38 };
+  if (f >= 196) { const k = ramp(f, 196, 270); return { pos: mix([-0.18, 1.14, -1.55], [-0.24, 1.14, -1.2], k), look: [-0.2, 1.1, 0.8], fov: 40, focus: [g[0], 1.1, g[2]], cInf: 13 }; }
+  const A = { p: [0.0, 1.14, -1.05] as V, l: [0.05, 1.1, 0.75] as V, v: 40 }, B = { p: [-0.45, 1.6, -2.7] as V, l: [0.2, 1.05, 1.9] as V, v: 50 }, C = { p: [-0.55, 1.05, -0.95] as V, l: [0.35, 0.95, 2.0] as V, v: 46 }, D = { p: [0.45, 1.3, -0.1] as V, l: [0.75, 1.25, 2.4] as V, v: 38 };
   const k1 = ramp(f, 40, 72), k2 = ramp(f, 96, 150), k3 = ramp(f, 158, 188);
   const pos = mix(mix(mix(A.p, B.p, k1), C.p, k2), D.p, k3), look = mix(mix(mix(A.l, B.l, k1), C.l, k2), D.l, k3);
   return { pos: [pos[0], pos[1], pos[2] + creep], look, fov: A.v + (B.v - A.v) * k1 + (C.v - B.v) * k2 + (D.v - C.v) * k3, focus: f < 60 ? [g[0], 1.1, g[2]] : f < 160 ? [g[0], 0.9, g[2]] : [0.9, 1.3, 2.4], cInf: f < 50 ? 13 : 3 + 6 * k3 };
@@ -119,19 +119,22 @@ const buildWorld = () => {
 
   // ---- light: warm lamp key, cold blue fill and moon, violet from inside the wardrobe
   const light = <T extends THREE.Light>(l: T, p: V) => { l.position.set(...p); root.add(l); return l; };
-  light(new THREE.HemisphereLight("#8fa6ff", "#4a2350", 1.5), [0, 3, 0]);
+  light(new THREE.HemisphereLight("#8fa6ff", "#4a2350", 0.8), [0, 3, 0]);
   const lamp = light(new THREE.PointLight("#ff9a3c", 5, 7, 1.6), [-0.62, 1.15, 2.4]);
   const moon = light(new THREE.DirectionalLight("#86a8ff", 1.6), [-2.2, 3.6, 5]); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048);
-  const key = light(new THREE.SpotLight("#ffd9ae", 7, 9, 0.75, 0.7, 1.2), [-1.4, 2.6, -1.2]); key.target.position.set(0.1, 0.6, 1.4); root.add(key.target); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006;
+  const key = light(new THREE.SpotLight("#ffd9ae", 4.5, 9, 0.75, 0.7, 1.2), [-1.4, 2.6, -1.2]); key.target.position.set(0.1, 0.6, 1.4); root.add(key.target); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0006;
   light(new THREE.PointLight("#ff4f9a", 1.4, 4, 1.5), [2.0, 1.8, 0.7]);
   const inside = light(new THREE.PointLight("#9a2bff", 0, 3, 1.4), [X, 1.8, Z - 0.05]);
   const torch = light(new THREE.SpotLight("#fff0c0", 0, 5, 0.27, 0.5, 1), [0, 0, 0]); root.add(torch.target);
-  return { root, doors, her, it, lamp, shade, inside, torch };
+  return { root, doors, her, it, key, lamp, shade, inside, torch };
 };
 
 const Inner: React.FC = () => {
   const f = useCurrentFrame();
-  const { camera, scene } = useThree();
+  const { camera, scene, advance } = useThree();
+  // the composer is built in an effect, after Remotion's first draw: draw again once it exists, then let the frame be captured
+  const [wait] = useState(() => delayRender("composer"));
+  useEffect(() => { const t = setTimeout(() => { advance(performance.now()); continueRender(wait); }, 300); return () => clearTimeout(t); }, [f, advance, wait]);
   const w = useMemo(buildWorld, []);
   const fx = useMemo(() => {
     const bloom = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.7, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -156,6 +159,7 @@ const Inner: React.FC = () => {
   const dead = f >= 210, flick = [62, 63, 68, 196, 197, 202, 203, 207].includes(f) ? 0.2 : 1;
   w.lamp.intensity = dead ? 0 : 5 * flick; w.shade.color.set("#ffb04a").multiplyScalar(dead ? 0.08 : 1.5 * flick);
   w.inside.intensity = 3.5 * open;
+  w.key.intensity = dead ? 1.2 : 4.5;
   w.torch.intensity = f >= 50 && f < 196 ? 14 : 0; w.torch.position.set(gp[0] + 0.34, 0.8, gp[2] - 0.07); w.torch.target.position.set(1.0, 1.15, 2.3);
   w.her.o.scale.x = pose.view === "side" ? -1 : 1; w.it.o.scale.x = -1; // cards face the camera, the wardrobe is screen-left
   noInkFallback(w.root);
