@@ -21,6 +21,7 @@ def _size(d):
     xs,ys=n[0::2],n[1::2]; return min(max(xs)-min(xs),max(ys)-min(ys))
 def _fl(s): return ' filter="url(#vb)"' if s>150 else ' filter="url(#vm)"' if s>55 else ' filter="url(#vs)"' if s>24 else ""
 def p(d,f,w=6,s=K,x=""):
+    w=w*.78
     b=f'stroke="{s}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round" {x}'
     if f=="none" or w==0 or "style" in x: return f'<path d="{d}" fill="{f}" {b}/>'
     return f'<path d="{d}" fill="{f}"{_fl(_size(d))}/><path d="{d}" fill="none" {b}/>'
@@ -28,19 +29,42 @@ def e(cx,cy,rx,ry,f,w=0,x=""):
     b=f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"'
     if f=="none" or w==0: return f'{b} fill="{f}" stroke="{K}" stroke-width="{w}" {x}/>'
     return f'{b} fill="{f}"{_fl(2*min(rx,ry))}/>{b} fill="none" stroke="{K}" stroke-width="{w}" {x}/>'
-def limb(d,w,c): return p(d,"none",w+12)+f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"{_fl(w)}/>'
+def limb(d,w,c): return p(d,"none",(w+9)/.78)+f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"{_fl(w)}/>'
 def fingers(x,y,d,c,L=60,n=4):
     return ''.join(limb(f"M {x+i*13*d} {y} q {d*(6+i*5)} {L*.55} {d*(i*9-8)} {L+(10 if i in (1,2) else 0)}",11,c) for i in range(n))
 def soft(d,c,o,b=9): return f'<path d="{d}" fill="{c}" opacity="{o}" filter="url(#bl{b})"/>'
 def clip(i,d,g): return f'<clipPath id="{i}"><path d="{d}"/></clipPath><g clip-path="url(#{i})">{g}</g>'
 def line(d,w=4,c=K,o=1): return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" opacity="{o}"/>'
-def hand(x,y,rot,c,flip=1,spread=0):  # wrist at x,y; fingers point along rot (0 = down)
-    g=''
-    for i,(a,L) in enumerate(((-17,52),(-5,62),(6,60),(17,48))):
-        a=a*(1+spread*1.3); g+=f'<g transform="rotate({a} 0 14)">'+limb(f"M {-15+i*10} 40 q {2 if i>1 else -2} {L*.4} {(2-i)*2} {L*.75}",12,c)+line(f"M {-19+i*10} {44+L*.35} h 7",2,"#0d0f18",.35)+'</g>'
-    g+=limb(f"M 16 22 q 22 8 {24+spread*8} {36-spread*10}",13,c)
-    g+=p("M -22 6 C -30 26 -26 48 -18 52 L 20 52 C 28 44 26 20 18 4 Z",c,5)+f'<path d="M -20 40 h 38 v 13 h -38 z" fill="{c}"/>'
-    return f'<g transform="translate({x} {y}) rotate({rot}) scale({flip*1.28} 1.28)">{g}</g>'
+def _curve(P,n=9):  # smooth centreline through the points (Catmull-Rom)
+    Q=[(2*P[0][0]-P[1][0],2*P[0][1]-P[1][1])]+list(P)+[(2*P[-1][0]-P[-2][0],2*P[-1][1]-P[-2][1])]; o=[]
+    for i in range(1,len(Q)-2):
+        for j in range(n+(i==len(Q)-3)):
+            t=j/n; o.append(tuple(.5*(2*Q[i][k]+(Q[i+1][k]-Q[i-1][k])*t+(2*Q[i-1][k]-5*Q[i][k]+4*Q[i+1][k]-Q[i+2][k])*t*t+(3*Q[i][k]-Q[i-1][k]-3*Q[i+1][k]+Q[i+2][k])*t**3) for k in (0,1)))
+    return o
+def finger(P,w0,w1,c,nail=None,claw=0,lw=4,joints=(.38,.7),crease=.5):
+    """one finger along the points P: knuckle bulges, creases, rounded tip, nail (claw = how far the nail sticks out)"""
+    C=_curve(P); n=len(C)-1; L=[];R=[];N=[]
+    for i,(x,y) in enumerate(C):
+        u=i/n; x0,y0=C[max(0,i-1)]; x1,y1=C[min(n,i+1)]; d=math.hypot(x1-x0,y1-y0) or 1; tx,ty=(x1-x0)/d,(y1-y0)/d
+        w=(w0+(w1-w0)*u)/2*(1+sum(.11*math.exp(-((u-j)/.07)**2) for j in joints)-(.05 if .45<u<.6 else 0)); N.append((x,y,tx,ty,w)); L.append((x-ty*w,y+tx*w)); R.append((x+ty*w,y-tx*w))
+    x,y,tx,ty,w=N[-1]; a0=math.atan2(tx,-ty); tip=[(x+w*(math.cos(q)*-ty+math.sin(q)*tx*1.15),y+w*(math.cos(q)*tx+math.sin(q)*ty*1.15)) for q in [k*math.pi/6 for k in range(1,6)]]
+    s=p("M "+" L ".join(f"{X:.1f} {Y:.1f}" for X,Y in L+tip+R[::-1]),c,lw)
+    for j in joints:
+        X,Y,tx,ty,w=N[int(j*n)]
+        for o in (-w*.16,w*.2): s+=line(f"M {X-ty*w*.6+tx*o:.1f} {Y+tx*w*.6+ty*o:.1f} Q {X+tx*(o+w*.22):.1f} {Y+ty*(o+w*.22):.1f} {X+ty*w*.6+tx*o:.1f} {Y-tx*w*.6+ty*o:.1f}",max(1.5,w0*.07),K,crease)
+    if nail:
+        q=lambda a,b:f"{x+tx*a*w-ty*b*w:.1f} {y+ty*a*w+tx*b*w:.1f}"
+        s+=f'<path d="M {q(-1.1,-.62)} C {q(-1.5,-.3)} {q(-1.5,.3)} {q(-1.1,.62)} L {q(.75,.6)} Q {q(1.15+claw*1.6,.22)} {q(1.2+claw*2.1,0)} Q {q(1.15+claw*1.6,-.22)} {q(.75,-.6)} Z" fill="{nail}" stroke="{K}" stroke-width="{max(1.6,lw*.6)}" stroke-linejoin="round"/>'+line(f"M {q(-.9,-.25)} L {q(.7,-.22)}",max(1.2,w*.12),"#fff",.35)
+    return s
+def hand(x,y,rot,c,flip=1,spread=0,back=False):  # wrist at x,y; fingers point along rot (0 = down); thumb on the +x side
+    g=''; sp=spread
+    for i,(bx,by,a,L) in enumerate(((-21,47,-16,37),(-7.5,53,-5,49),(6.5,54,5,54),(20,50,15,46))):
+        a=math.radians(a*(.35+sp*1.15)); L*=(.86+.14*min(1,sp*1.4)); dx,dy=math.sin(a),math.cos(a); cv=(1-min(1,sp*1.3))*7
+        g+=finger([(bx,by-10),(bx+dx*L*.4,by+dy*L*.4),(bx+dx*L*.75+cv*.4,by+dy*L*.75),(bx+dx*L+cv,by+dy*L)],15,11.5,c,None,0,3.5,(.42,.72),.38)
+    g+=finger([(17,16),(33+sp*5,28),(40+sp*12,46-sp*6),(40+sp*19,64-sp*16)],18,12.5,c,None,0,3.5,(.55,),.38)
+    P="M -19 -8 C -24 10 -31 26 -29 50 Q -14 60 0 60 Q 16 60 28 52 C 30 38 28 26 24 14 L 18 -8 Z"
+    g+=p(P,c,3.5)+(line("M -20 38 q 2 10 0 16 M -7 42 q 2 9 0 14 M 7 42 q 0 8 0 14 M 19 40 q 0 8 0 13",2,K,.3) if back else "")+("" if back else soft("M -24 46 Q 0 56 26 48 L 26 58 L -26 58 Z",c,1,4)+line("M 18 20 C 6 28 4 44 9 54 M -24 36 Q -6 28 14 34 M -22 47 Q -4 40 20 44",2.2,K,.28))
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({flip*1.12} 1.12)">{g}</g>'
 
 def eye(x,y,mode,iris,lash,look=0,m=1):  # m=1 left on screen, -1 right (outer corner outward)
     H={"shock":27,"calm":17,"look":17,"up":17,"half":12}.get(mode,17); W=31
@@ -58,7 +82,7 @@ def eye(x,y,mode,iris,lash,look=0,m=1):  # m=1 left on screen, -1 right (outer c
     return s
 
 def head(mode,c):
-    sk,sd=c["skin"],c["shade"]; cx,cy=350,150; S=mode in("shock","scream"); drop=18 if S else 0
+    sk,sd=c["skin"],c["shade"]; cx,cy=350,150; S=mode in("shock","scream","shockL"); drop=18 if S else 0
     # neck, ears, face with a painted shadow side
     s=p("M 312 250 L 306 338 Q 350 372 396 338 L 390 250 Z",sd)+soft(f"M 312 280 Q 350 330 392 280 L 392 318 Q 350 350 310 318 Z","#1a0c22",.55)
     for d in (-1,1): s+=p(f"M {cx+d*92} 128 C {cx+d*124} 108 {cx+d*126} 172 {cx+d*96} 196 Z",sk,5)+line(f"M {cx+d*100} 140 q {d*14} 6 {d*2} 34",3,sd)
@@ -68,7 +92,7 @@ def head(mode,c):
     s+=soft(f"M {cx-84} 188 q 30 -18 52 6 q -20 28 -52 -6 Z M {cx+38} 194 q 24 -24 50 -6 q -20 30 -50 6 Z","#c4483c",.35)
     for x in (308,392): s+=soft(f"M {x-34} 138 Q {x} 104 {x+34} 138 Q {x} 186 {x-34} 138 Z",sd,.8,4)
     s+='</g>'
-    lk={"look":-9,"side":9}.get(mode,0); em="shock" if S else mode
+    lk={"look":-9,"side":9,"shockL":-13}.get(mode,0); em="shock" if S else mode
     s+=eye(308,143,em,c["iris"],K,lk,1)+eye(392,143,em,c["iris"],K,lk,-1)
     up=-20 if S else 0
     for x,m in ((308,1),(392,-1)):
@@ -80,7 +104,7 @@ def head(mode,c):
     if S:
         M=f"M {cx-30} 240 C {cx-26} 222 {cx+30} 222 {cx+34} 240 C {cx+40} 268 {cx+22} 288 {cx+2} 288 C {cx-20} 288 {cx-36} 268 {cx-30} 240 Z"
         s+=f'<clipPath id="mc"><path d="{M}"/></clipPath><path d="{M}" fill="#25060d"/><g clip-path="url(#mc)">'+e(cx+4,288,24,18,"#a8404a")+f'<path d="M {cx-30} 224 h 64 v 15 q -32 9 -64 0 z" fill="#efe8da"/>'+line(f"M {cx-12} 226 v 14 M {cx+2} 226 v 15 M {cx+16} 226 v 14",1.5,K,.4)+'</g>'+line(M,5)
-        s+=line(f"M {cx-50} 222 q -10 26 0 50 M {cx+54} 222 q 10 26 0 50",3,K,.4)
+        s+=line(f"M {cx-50} 226 q -8 20 0 38 M {cx+54} 226 q 8 20 0 38",2.5,K,.2)
         s+=''.join(f'<path d="M {x} {y} q -8 14 0 19 q 9 -4 0 -19 z" fill="#d5f0ff" stroke="{K}" stroke-width="2.5"/>' for x,y in ((268,96),(436,120),(428,206)))
     else:
         s+=f'<path d="M {cx-27} 242 Q {cx-8} 231 {cx+1} 236 Q {cx+12} 231 {cx+30} 241 Q {cx+4} 262 {cx-27} 242 Z" fill="{c["lip"]}"/>'+line(f"M {cx-32} 243 Q {cx-10} 240 {cx+1} 244 Q {cx+14} 240 {cx+34} 241",4)+line(f"M {cx-14} 264 q 16 6 32 0",3,K,.35)
@@ -99,10 +123,12 @@ def hair(c,style):
     front+=''.join(line(f"M {356+i*5} -44 Q {300+i*24-(20 if i<4 else -14)} {0+abs(i-4)*3} {256+i*25} {104-abs(i-4)*4}",3,K if i%2 else hl,.45) for i in range(9))+'</g>'
     return back,front
 
-def hero(mode,c,style="bob",pose=None,extra=""):
+def _hs(g): return f'<g transform="translate(350 356) scale(.84) translate(-350 -356)">{g}</g>'  # head at about 1/5 of the height
+def hero(mode,c,style="bob",pose=None,extra="",under_svg=""):
     """mode: calm blink look up shock scream; pose: down (default) / hands (raised by the chest) / bang (palms out) / face (hands on cheeks) / point"""
     pose=pose or ("hands" if mode in("shock",) else "face" if mode=="scream" else "down"); J,JS,JL=c["coat"],c["coatS"],c["coatL"]; sk=c["hand"]
-    bk,fr=hair(c,style); d=bk
+    bk,fr=hair(c,style); d=_hs(bk)
+    d+=under_svg
     # jeans and trainers
     d+=p("M 268 742 C 256 900 250 1020 248 1130 L 334 1136 C 338 1020 344 930 352 850 C 360 930 366 1020 370 1136 L 456 1130 C 454 1020 446 900 434 742 Z",c["legs"])
     d+=line("M 278 930 q 26 12 52 2 M 274 950 q 20 10 40 4 M 376 934 q 24 10 50 -4 M 384 954 q 20 8 36 0 M 258 1094 q 34 14 74 4 M 374 1100 q 40 10 76 -6 M 352 850 V 790",4,K,.5)+line("M 290 800 Q 282 960 276 1080 M 424 800 Q 428 960 432 1080",3,"#fff",.12)
@@ -111,8 +137,12 @@ def hero(mode,c,style="bob",pose=None,extra=""):
     hands=""; arms=""
     if pose=="down":
         arms=sleeve("M 214 420 C 176 520 176 600 190 690")+sleeve("M 488 420 C 528 520 528 600 514 690")
-        hands=hand(192,712,4,sk,1,.3)+hand(512,712,-4,sk,-1,.3); cuffs=[("M 156 686 L 226 676 L 228 712 L 162 722 Z"),("M 478 676 L 548 686 L 542 722 L 476 712 Z")]
+        hands=hand(192,712,4,sk,1,.12,True)+hand(512,712,-4,sk,-1,.12,True); cuffs=[("M 156 686 L 226 676 L 228 712 L 162 722 Z"),("M 478 676 L 548 686 L 542 722 L 476 712 Z")]
         fold="M 170 560 q 24 14 46 2 M 172 584 q 20 10 38 2 M 488 562 q 24 12 46 -2 M 494 586 q 20 8 36 -2"
+    elif pose=="grabbed":  # screen-left arm pinned down, the other hand up by the chest
+        arms=sleeve("M 488 420 C 552 540 552 600 514 610 C 488 600 476 540 462 470")
+        d+=sleeve("M 214 420 C 176 520 176 600 190 690")+hand(192,712,4,sk,1,.45,True)+p("M 156 686 L 226 676 L 228 712 L 162 722 Z",JS,5)
+        hands=hand(458,452,174,sk,-1,.7); cuffs=["M 428 484 L 496 470 L 502 498 L 432 512 Z"]; fold="M 498 594 q 30 -20 52 -2"
     elif pose=="hands":
         arms=sleeve("M 214 420 C 150 540 150 600 188 610 C 214 600 226 540 240 470")+sleeve("M 488 420 C 552 540 552 600 514 610 C 488 600 476 540 462 470")
         hands=hand(244,452,186,sk,1,.7)+hand(458,452,174,sk,-1,.7); cuffs=["M 206 470 L 274 484 L 270 512 L 200 498 Z","M 428 484 L 496 470 L 502 498 L 432 512 Z"]
@@ -126,10 +156,10 @@ def hero(mode,c,style="bob",pose=None,extra=""):
         arms=(sleeve("M 214 420 C 110 480 96 400 128 260") if l else sleeve("M 214 420 C 176 520 176 600 190 690"))+(sleeve("M 488 420 C 592 480 606 400 574 260"))
         hands=(hand(130,244,184,sk,1,.8) if l else hand(192,712,4,sk,1,.3))+hand(572,244,176,sk,-1,.8)
         cuffs=(["M 92 262 L 164 266 L 160 296 L 90 290 Z"] if l else ["M 156 686 L 226 676 L 228 712 L 162 722 Z"])+["M 538 266 L 610 262 L 612 290 L 542 296 Z"]; fold=("M 104 400 q 22 -18 44 2 " if l else "")+"M 556 402 q 22 -20 44 -2"
-    under=pose=="down"
+    under=pose=="down"; behind=pose not in("down","hands","face","grabbed")
     A=arms+line(fold,4,K,.55)
     body="M 296 322 C 232 336 194 360 186 430 C 192 520 220 560 222 640 L 216 786 Q 350 826 486 786 L 480 640 C 482 560 510 520 516 430 C 508 360 470 336 404 322 Q 350 362 296 322 Z"
-    if under: d+=A
+    if under or behind: d+=A
     d+=p(body,J)+f'<clipPath id="bc"><path d="{body}"/></clipPath><g clip-path="url(#bc)">'
     d+=soft("M 372 330 C 470 350 440 620 420 830 L 560 830 L 560 330 Z",JS,.9)+soft("M 210 380 q 30 -30 70 -36 l -10 60 q -40 40 -60 80 Z",JL,.6)+soft("M 280 318 Q 350 420 420 318 L 420 372 Q 350 450 280 372 Z","#140b22",.5)
     d+=line("M 236 470 Q 280 500 334 494 M 232 556 Q 270 590 330 580 M 238 690 q 40 26 92 14 M 466 470 Q 430 500 372 494 M 470 556 Q 430 590 374 582 M 462 690 q -40 26 -86 14",5,K,.34)+line("M 218 744 Q 350 784 484 744",4,K,.6)+line("M 218 752 Q 350 792 484 752",2.5,JL,.5)+'</g>'
@@ -138,10 +168,10 @@ def hero(mode,c,style="bob",pose=None,extra=""):
     # hood / collar
     d+=p("M 296 318 C 250 316 236 344 246 372 C 280 366 320 392 346 424 C 344 380 326 344 296 318 Z",JL if c.get("fur") else J)+p("M 404 318 C 450 316 464 344 454 372 C 420 366 380 392 356 424 C 358 380 374 344 404 318 Z",JS)
     d+=extra
-    if not under and pose!="face": d+=A
+    if not under and not behind and pose!="face": d+=A
     if pose=="face": d+=A
     for q in cuffs: pass
-    H=head(mode,c)+fr
+    H=_hs(head(mode,c)+fr)
     C=''.join(p(q,JS,5) for q in cuffs)
     return d+(hands+C+H if under else H+hands+C)
 

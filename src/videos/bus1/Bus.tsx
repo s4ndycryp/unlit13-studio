@@ -20,12 +20,12 @@ const shots = [
   S(T[6], [-0.7, 1.6, 0.5], [-0.3, 1.55, 1.1], [1.9, 1.3, 2.4], [2.4, 1.3, 2.5], 52, [3, 1.3, 2.6], 2),
   S(T[7], [0.3, 2.3, -0.2], [0.25, 1.9, -0.5], [0, 0, 1.6], [0, 0, 0.9], 52, [0, 0, 1], 3),
   S(T[8], [0.6, 1.0, -0.9], [0.5, 1.05, -0.5], [-0.8, 1.5, 1.4], [-0.8, 1.45, 1.4], 52, STAIR, 4),
-  S(T[9], [0.0, 1.45, -0.5], [-0.15, 1.55, 0.0], [-0.55, 1.6, 1.3], [-0.55, 1.65, 1.3], 40, [-0.55, 1.65, 1.3], 8),
+  S(T[9], [0.0, 1.45, -0.5], [-0.15, 1.55, 0.0], [-0.4, 1.55, 1.3], [-0.33, 1.58, 1.3], 46, [-0.4, 1.65, 1.35], 8),
   S(T[10], [-0.3, 1.7, 0.6], [-0.2, 1.68, 1.1], [0.2, 1.45, 3.4], [0.2, 1.45, 3.4], 50, [0.2, 1.5, 3.2], 3),
   S(T[11], [0.0, 1.9, 0.2], [0.0, 2.1, 0.7], [0, 2.15, 3.7], [0, 2.2, 3.7], 46, [0, 2.3, 3.66], 3),
   S(T[12], [0.2, 1.8, 2.1], [0.1, 1.75, 1.6], [-0.15, 1.55, -0.8], [-0.15, 1.6, -0.8], 46, DEE, 3),
-  S(T[13], [0.15, 1.8, 1.25], [0.05, 1.8, 0.85], [-0.2, 1.7, -0.8], [-0.22, 1.75, -0.8], 42, DEE, 5),
-  S(T[14], [-0.6, 1.5, 0.8], [-0.4, 1.45, 0.5], [0.3, 1.1, -0.8], [0.3, 1.1, -0.8], 50, DEE, 5),
+  S(T[13], [0.0, 1.62, 1.35], [-0.08, 1.58, 0.95], [-0.13, 1.5, -0.8], [-0.13, 1.47, -0.8], 47, DEE, 5),
+  S(T[14], [-0.18, 1.42, 1.15], [-0.08, 1.36, 0.62], [-0.03, 1.26, -0.6], [-0.02, 1.22, -0.6], 45, DEE, 5),
   S(T[15], [0.1, 1.85, 1.7], [0.05, 1.8, 1.2], [0, 1.6, -0.7], [0, 1.65, -0.7], 48, DEE, 5),
   S(T[16], [-0.12, 1.75, 0.9], [-0.18, 1.85, 0.05], [-0.22, 1.95, -0.9], [-0.22, 1.95, -0.9], 42, [-0.2, 1.95, -0.9], 6),
 ];
@@ -38,14 +38,15 @@ const cards = (t: number): Record<string, Card> => {
   const unfold = ease((t - T[8]) / 3.4), two = Math.floor(t * 12) / 12;
   // the conductor drawings are full length; bust height h -> whole figure hung from the same head position
   const C = (c: Card): Card => ({ ...c, h: c.h * 1.786, pos: [c.pos[0], c.pos[1] - c.h * 0.786, c.pos[2]], roll: (c.roll ?? 0) * 0.55 });
+  // once the fist closes he yanks: a sharp tug, then a slow release; before that she trembles
+  const g = t - T[14] - 2.95, pull = g < 0 ? 0 : 0.45 + 0.55 * Math.exp(-2.6 * (g % 1.7)) * Math.min(1, (g % 1.7) * 14), tremble = t > T[12] ? 0.0028 * Math.sin(t * 41) : 0;
   return {
     // frame 0: one long grey finger on the bell
     press: { show: t < T[1], tex: "press", pos: [0.3 + 0.12 * ease((t - 0.3) / 0.5), 1.06, 1.47], h: 0.56 },
-    dee: { show: (on(1, 4) && !on(3, 4)) || on(5, 6) || (on(10, 11)) || back, tex: shock ? (on(10, 11) ? "d_shock_bang" : "d_shock") : fr % 83 < 4 ? "d_blink" : "d_calm", pos: dee, h: 1.72 },
-    stairs: C({ show: on(8, 10), tex: on(9) && t > T[9] + 1.6 ? "con_open" : "con_shut", pos: [-0.62 + 0.22 * unfold, 2.35 - 1.75 * unfold + (on(9) ? 0 : 0.03 * Math.sin(two * 11)), 1.35], h: 1.3, roll: on(9) ? 0.28 * ease((t - T[9]) / 1.2) : -0.35 * (1 - unfold) }),
-    behind: C({ show: on(12, 14) || on(15, 16), tex: t > T[15] ? "con_grin" : "con_open", pos: [-0.42, 0.62, -0.95], h: 1.6, roll: on(13) ? -0.3 * ease((t - T[13]) / 1.5) : 0 }),
-    lurk: C({ show: on(14, 15), tex: "con_shut", pos: [-0.5, 0.4 + 0.3 * ease((t - T[14]) / 3), -1.15], h: 1.6 }),
-    hand: { show: on(14, 16), tex: "hand", pos: [0.07 - 0.55 * (1 - ease((t - T[14]) / 1.6)), 0.86 + 0.012 * Math.sin(t * 5), -0.45], h: 1.32, roll: 1.02 },
+    dee: { show: (on(1, 4) && !on(3, 4)) || on(5, 6) || (on(10, 11)) || back, tex: t >= T[14] + 0.6 ? `g${Math.min(19, Math.round(19 * (0.74 * ease((t - T[14] - 0.6) / 2.0) + 0.26 * ease((t - T[14] - 2.75) / 0.4))))}` : shock ? (on(10, 11) ? "d_shock_bang" : "d_shock") : fr % 83 < 4 ? "d_blink" : "d_calm", pos: [dee[0] - pull * 0.03 + tremble, dee[1], dee[2]], h: 1.76, roll: pull * 0.022 },
+    stairs: C({ show: on(8, 10), tex: on(9) && t > T[9] + 1.6 ? "con_open" : "con_shut", pos: [-0.62 + 0.22 * unfold, 2.35 - 1.75 * unfold + (on(9) ? 0 : 0.03 * Math.sin(two * 11)), 1.35], h: 1.3, roll: on(9) ? 0.1 * ease((t - T[9]) / 1.2) : -0.35 * (1 - unfold) }),
+    behind: C({ show: on(12, 14) || on(15, 16), tex: t > T[15] ? "con_grin" : "con_open", pos: [-0.42, 0.62, -0.95], h: 1.6, roll: on(13) ? -0.09 * ease((t - T[13]) / 1.5) : 0 }),
+    lurk: C({ show: on(14, 15), tex: "con_open", pos: [-0.4, 0.5 + 0.12 * ease((t - T[14]) / 3), -1.15], h: 1.6 }),
     face: C({ show: on(16), tex: "con_grin", pos: [-0.22, 0.95, -0.9], h: 1.6 }),
   };
 };
@@ -188,5 +189,5 @@ const build = (_maps: Maps) => {
   };
 };
 
-const cfg: Cfg = { dir: "bus1", names: ["press", "d_calm", "d_blink", "d_shock", "d_shock_bang", "con_shut", "con_open", "con_grin", "hand"], frames: BUS_FRAMES, shots, cards, build, dim: /con|hand|stairs|behind|lurk|face/, kick: T[16], bg: "#060814", sway: (t) => (t < T[6] || (t > T[8] && t < T[14]) ? 0.007 : 0.002) };
+const cfg: Cfg = { dir: "bus1", names: ["press", "d_calm", "d_blink", "d_shock", "d_shock_bang", "con_shut", "con_open", "con_grin", ...Array.from({ length: 20 }, (_, i) => `g${i}`)], frames: BUS_FRAMES, shots, cards, build, dim: /con|hand|stairs|behind|lurk|face/, kick: T[16], bg: "#060814", grade: { sat: [0.86, 0.94, 0.92] }, sway: (t) => (t < T[6] || (t > T[8] && t < T[14]) ? 0.007 : 0.002) };
 export const BusShort: React.FC = () => <CardShort cfg={cfg} />;

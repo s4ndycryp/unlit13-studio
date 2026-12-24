@@ -1,6 +1,6 @@
 """Night Bus drawings -> public/bus1/*.png, painted kit."""
 exec(open("kit/draw.py").read())
-DEE=dict(skin="#dba37f",shade="#a8674f",iris="#3f8f7a",lip="#a8505a",hair="#4a2416",hairlight="#b5653a",coat="#c98a22",coatS="#8a5614",coatL="#efb84e",legs="#2c3650",shoe="#8d2f33",hand="#d0936f",fur=1)
+DEE=dict(skin="#dcb59c",shade="#9c6c5a",iris="#3f8f7a",lip="#a8505a",hair="#40241a",hairlight="#8d5a40",coat="#b98836",coatS="#74501f",coatL="#dcb469",legs="#2c3650",shoe="#8d2f33",hand="#d3a78f",fur=1)
 STRAP=limb("M 262 340 Q 380 520 470 690",16,"#5b3a26")+line("M 262 340 Q 380 520 470 690",2,"#e0b27a",.5)
 G,GS,GL="#a3a69e","#565c5c","#c9ccc0"
 def con(mode):  # the conductor: peaked cap, long drowned face, eye pits
@@ -30,20 +30,46 @@ def con(mode):  # the conductor: peaked cap, long drowned face, eye pits
     d+=p("M 190 206 Q 350 164 510 206 L 512 246 Q 350 206 188 246 Z","#6e1f26",5)+line("M 194 214 Q 350 172 506 214",3,"#d6a94a",.9)+p("M 184 240 Q 350 196 516 240 C 540 262 536 280 524 284 Q 350 236 176 284 C 164 280 160 262 184 240 Z","#0a0c13")+line("M 200 252 Q 350 212 480 246",4,"#8fa0c0",.6)
     d+=p("M 350 128 l 26 12 v 26 q -8 20 -26 28 q -18 -8 -26 -28 v -26 z","#c69a3e",5)+line("M 340 152 h 20 M 340 162 h 20",3,K,.8)
     return d
+NAIL="#4a4038"
 def grey(x0,y0,L,rot,w=20):  # one long jointed finger with a dirty nail
-    return f'<g transform="translate({x0} {y0}) rotate({rot})">'+limb(f"M 0 0 Q {w*.5} {L*.45} 0 {L}",w,G)+''.join(line(f"M {-w*.45} {L*q} q {w*.45} 6 {w*.9} 0 M {-w*.4} {L*q+7} q {w*.4} 5 {w*.8} 0",2.5,K,.6) for q in (.36,.68))+p(f"M {-w*.42} {L-4} Q 0 {L-14} {w*.42} {L-4} L {w*.1} {L+w*1.5} Z","#2b2622",4)+'</g>'
-def hnd(_):  # the hand on the shoulder, 600x700
-    d=limb("M 380 -760 Q 300 -300 312 150",124,"#1d222c")+line("M 352 -500 q 30 30 70 26 M 300 -200 q 40 30 80 10 M 280 -60 q 40 30 70 18",5,K,.6)+p("M 240 110 L 392 122 L 384 176 L 236 160 Z","#7d2228",5)+line("M 244 122 L 388 134",3,"#d6a94a")
-    for x,L,r in ((232,330,16),(278,390,6),(326,400,-3),(370,350,-13)): d+=grey(x,280,L,r,34)
-    d+=grey(400,230,220,-48,34)
-    d+=p("M 226 164 C 200 240 204 300 214 326 Q 300 350 390 320 C 410 280 402 220 386 172 Z",G)+clip("hd","M 226 164 C 200 240 204 300 214 326 Q 300 350 390 320 C 410 280 402 220 386 172 Z",soft("M 330 170 q 80 60 40 170 l 60 0 l 0 -170 z",GS,.9))+''.join(line(f"M {x} 200 Q {x-6} 260 {x-14+i*4} 318",4,"#3f5a68",.5) for i,x in enumerate((258,296,332,366)))
-    return d
+    return f'<g transform="translate({x0} {y0}) rotate({rot})">'+finger([(0,0),(w*.3,L*.35),(w*.35,L*.7),(0,L)],w,w*.72,G,NAIL,.9,4)+'</g>'
 def press(_):  # one long grey finger reaching to a red bell button, 640x520
     d=limb("M 660 460 Q 560 440 470 372",92,"#1d222c")+p("M 420 318 L 500 280 L 540 340 L 462 408 Z","#7d2228",5)+line("M 432 322 L 502 290",3,"#d6a94a")
-    d+=''.join(f'<g transform="translate({x} {y}) rotate({r})">'+limb("M 0 0 q -62 6 -74 48 q 10 26 50 22",25,G)+line("M -62 26 q 10 2 14 12 M -30 -4 q 0 10 6 16",3,K,.6)+'</g>' for x,y,r in ((404,404,-6),(394,374,0),(388,342,6)))
-    d+=p("M 372 272 C 420 254 470 290 474 330 C 478 388 440 420 402 418 C 366 390 346 300 372 272 Z",G)+line("M 400 300 q 30 30 28 90 M 424 290 q 26 30 26 70",4,"#3f5a68",.5)
-    d+=limb("M 384 292 Q 300 214 206 226 Q 130 232 84 250",30,G)+line("M 290 218 q 8 12 2 28 M 300 220 q 8 12 2 28 M 186 216 q 6 12 2 26 M 176 216 q 6 12 2 26",3,K,.65)+p("M 92 236 L 40 256 L 90 268 Q 100 252 92 236 Z","#2b2622",4)
+    d+=p("M 366 268 C 414 246 470 286 478 330 C 480 392 442 424 404 420 C 372 398 350 320 366 268 Z",G)+line("M 398 290 q 34 34 34 92 M 424 284 q 30 30 32 76",4,"#3f5a68",.4)
+    for y,q in ((392,6),(354,2),(318,0)): d+=finger([(414,y-8),(372,y-12),(340+q,y+2),(346+q,y+26),(380+q,y+30)],33,24,G,None,0,4,(.36,.62))
+    d+=finger([(388,280),(330,232),(262,216),(176,224),(74,250)],38,24,G,NAIL,1.1,4.5,(.3,.62))
+    d+=finger([(438,330),(404,372),(372,384),(338,374)],34,23,G,NAIL,.4,4,(.45,))
     return d
+RIDGE=((206,372,186,-10),(232,352,212,-3),(259,338,206,5),(286,328,166,14))  # where each finger comes over her shoulder: x, y, length, lean
+def grab(k):  # 0 nothing .. .7 fingers laid over the shoulder .. 1 clenched, coat bunched in the fist
+    u=lambda a,b:(lambda z:z*z*(3-2*z))(max(0,min(1,(k-a)/(b-a)))); c=u(.74,1); J,JS,JL=DEE["coat"],DEE["coatS"],DEE["coatL"]
+    up=u(0,.3); bh=(1-up)*80  # back of the hand rises behind the shoulder
+    under=f'<g transform="translate(0 {bh+c*8:.1f})">'+limb("M 200 640 Q 196 480 226 384",70,"#1d222c")+p("M 178 392 C 172 330 204 302 236 300 Q 268 286 300 296 C 322 306 320 350 312 380 Z",G,5)+line("M 212 324 q 6 20 4 40 M 240 312 q 4 20 4 40 M 268 306 q 4 20 6 36",3.5,"#3f5a68",.45)+'</g>' if k>0 else ""
+    F=[];SH="";over=""
+    for i,(x,y,L,a) in enumerate(RIDGE):
+        g=u(.1+.07*(3-i),.42+.09*(3-i))
+        if g<=.02: continue
+        a=math.radians(a); l=L*g; o=(x,y-12); 
+        A=[(x-2,y-14),(x-math.sin(a)*-l*.33-4,y+l*.33),(x+math.sin(a)*l*.7-2,y+l*.68),(x+math.sin(a)*l,y+l)]
+        gx,gy=250+(i-1.5)*21,462-abs(i-1.3)*7     # the fist closes on the cloth here
+        B=[(x-2,y-14),(x*.72+gx*.28-7,y+(gy-y)*.5),(gx-5+i*2,gy-6),(gx+3,gy+26)]
+        P=[(p0[0]+(q0[0]-p0[0])*c,p0[1]+(q0[1]-p0[1])*c) for p0,q0 in zip(A,B)]
+        pts=" L ".join(f"{X+9:.0f} {Y+11:.0f}" for X,Y in _curve(P)); SH+=f'<path d="M {pts}" fill="none" stroke="#120a08" stroke-width="36" stroke-linecap="round" opacity=".6" filter="url(#bl9)"/>'
+        F.append(finger(P,30,21,G,NAIL,.9-.5*c,4.5))
+        X,Y=P[-1]; over+=soft(f"M {X-15} {Y+4} q 15 -9 30 0 l 0 20 q -15 8 -30 0 Z","#1a0e06",.55*g,4)
+    # cloth: pulled tight towards the fist, bunched between and under the fingers
+    T=''.join(soft(q,JS,.95*c) for q in ("M 262 486 Q 330 520 350 600 Q 300 560 250 500 Z","M 240 492 Q 236 580 262 690 Q 214 600 222 490 Z","M 286 476 Q 330 470 352 430 L 352 470 Q 320 500 288 490 Z","M 222 470 Q 196 480 188 520 L 196 560 Q 206 510 230 490 Z"))
+    T+=line("M 268 488 Q 322 524 346 606 M 252 496 Q 262 590 300 690 M 238 494 Q 222 580 240 700 M 224 484 Q 200 520 206 580 M 290 478 Q 326 474 350 448 M 292 462 Q 322 446 346 420",5,K,.7*c)+line("M 276 486 Q 330 520 352 596 M 260 498 Q 270 590 306 684 M 246 498 Q 230 584 248 694",4,JL,.55*c)
+    lump=""
+    if c>.05:  # a pinched fold of coat closes over the fingertips; below it the cloth runs on, only pulled into creases
+        y=lambda v:f"{v+(1-c)*26:.0f}"
+        top=f"M 188 {y(502)} C 202 {y(478)} 222 {y(482)} 240 {y(479)} C 258 {y(473)} 280 {y(480)} 296 {y(476)} C 308 {y(476)} 316 {y(486)} 326 {y(500)}"
+        R=top+f" L 318 {y(530)} Q 256 {y(552)} 196 {y(532)} Z"
+        lump=f'<g opacity="{min(1,c*1.8):.2f}">'+clip("rl",f"M 180 440 H 340 V 640 H 180 Z",f'<path d="{R}" fill="{J}"/>'+soft(R,J,1,4)+soft(f"M 194 {y(516)} Q 256 {y(538)} 320 {y(512)} L 314 {y(540)} Q 256 {y(562)} 202 {y(544)} Z",JS,.75)+soft(f"M 204 {y(490)} Q 256 {y(484)} 312 {y(490)} L 308 {y(500)} Q 256 {y(496)} 208 {y(502)} Z",JL,.7,4))+line(top,4.5)+line(f"M 214 {y(500)} Q 236 {y(516)} 268 {y(512)} M 246 {y(494)} Q 276 {y(506)} 308 {y(500)}",3,K,.45)+'</g>'
+    body="M 296 322 C 232 336 194 360 186 430 C 192 520 220 560 222 640 L 216 786 Q 350 826 486 786 L 480 640 C 482 560 510 520 516 430 C 508 360 470 336 404 322 Q 350 362 296 322 Z"
+    extra=clip("gb",body,T+SH)+''.join(F)+over+lump
+    return hero("shock" if k<.45 else "shockL",DEE,"bob","grabbed",extra,under)
+GRABS=20
 if __name__=="__main__":
-    save("bus1",{"press":(640,520,0,press(0)),"hand":(600,740,-600,hnd(0)),**{f"con_{m}":(700,1560,60,con(m)) for m in ("shut","open","grin")},
+    save("bus1",{"press":(640,520,0,press(0)),**{f"g{i}":(700,1200,-60,grab(i/(GRABS-1))) for i in range(GRABS)},**{f"con_{m}":(700,1560,60,con(m)) for m in ("shut","open","grin")},
       **{n:(700,1200,-60,hero(m,DEE,"bob",ps,"" if ps!="down" else STRAP)) for n,m,ps in (("d_calm","calm","down"),("d_blink","blink","down"),("d_shock","shock","hands"),("d_shock_bang","shock","bang"))}})
