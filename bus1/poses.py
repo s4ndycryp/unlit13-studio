@@ -1,41 +1,49 @@
-"""Night Bus drawings -> public/bus1/*.png. Reuses the pool drawing helpers."""
-from playwright.sync_api import sync_playwright
-exec(open("pool1/poses.py").read().split("SPEC=")[0])
-def rider(mode,hold="none"):  # the passenger: mustard coat, bobbed hair, no lifeguard cross
-    s=dee(mode,hold).replace("#e23a3f","#d99a2b").replace("#a8222f","#a86f17").replace("#2a1c26","#5a2e1a").replace("#1c2440","#2b2b30")
-    s=s.replace(p("M 388 450 h 46 v 14 h -46 z m 16 -16 h 14 v 46 h -14 z","#fff",0),p("M 300 340 q 50 40 100 0","none",14,"#3f6f6a"))
-    return s
-def con(mode):  # the conductor: peaked cap, long grey face, black eye pits with red pinpricks
-    C,CS="#a9aaa6","#6d6f70"
-    d=p("M 120 900 C 130 700 240 650 300 640 L 400 640 C 470 650 570 700 590 900 Z","#2c3038")+p("M 350 660 L 320 900 M 350 660 L 380 900","none",7,"#14161c")+''.join(e(350,y,11,11,"#c9a54a",3) for y in (740,800,860))
-    d+=p("M 318 540 h 64 v 120 q -32 26 -64 0 z",CS)
-    d+=p("M 215 320 C 215 130 485 130 485 320 C 490 470 440 610 350 660 C 260 610 210 470 215 320 Z",C)+p("M 420 210 C 495 260 490 340 485 320 C 490 470 440 610 350 660 C 440 540 455 380 420 210 Z",CS,0)
-    for x in (286,414):
-        d+=p(f"M {x-52} 320 C {x-45} 262 {x+45} 262 {x+52} 322 C {x+38} 392 {x-38} 392 {x-52} 320 Z","#030405",6)+e(x,332,7,7,"#ff2a2a")+p(f"M {x-40} 398 q 40 24 80 -4 M {x-34} 420 q 34 16 66 -2","none",5,CS)
-    d+=p("M 342 390 q -4 34 -14 46 M 358 390 q 4 34 14 46","none",6,CS)
-    o={"shut":0,"open":1,"grin":2}[mode]
-    top,bot,w=(486,500,100) if o==0 else (468,575,80) if o==1 else (455,575,135)
-    d+=p(f"M {350-w} {top-8 if o==2 else top} Q 350 {top+34} {350+w} {top-12 if o==2 else top} Q 350 {bot+44} {350-w} {top-8 if o==2 else top} Z","#14020a",6)
-    if o:
-        for k in range(11):
-            x=350-w*.8+k*w*.16; u=1-((x-350)/w)**2
-            d+=p(f"M {x-7} {top+16*u} l 7 {16+22*u} l 8 {-16-22*u}","#dcd9bd",2)+p(f"M {x-6} {top+(bot+42-top)*u*.55} l 6 {-12-14*u} l 7 {12+14*u}","#dcd9bd",2)
-    else: d+=''.join(p(f"M {350-w+18+k*27} {492+(8 if 0<k<6 else 0)} l 0 26","none",5,"#14020a") for k in range(7))
-    d+=p("M 190 232 C 180 90 520 90 510 232 Q 350 190 190 232 Z","#141c33")+p("M 186 230 Q 350 186 514 230 L 530 262 Q 350 232 170 262 Z","#0b0f1c")+e(350,170,26,30,"#c9a54a",4)
-    d+=''.join(p(f"M {x} 262 q {dx} 110 {dx*.4} 230","none",5,"#20242a") for x,dx in ((225,-30),(245,-12),(462,26),(482,34)))
+"""Night Bus drawings -> public/bus1/*.png, painted kit."""
+exec(open("kit/draw.py").read())
+DEE=dict(skin="#dba37f",shade="#a8674f",iris="#3f8f7a",lip="#a8505a",hair="#4a2416",hairlight="#b5653a",coat="#c98a22",coatS="#8a5614",coatL="#efb84e",legs="#2c3650",shoe="#8d2f33",hand="#d0936f",fur=1)
+STRAP=limb("M 262 340 Q 380 520 470 690",16,"#5b3a26")+line("M 262 340 Q 380 520 470 690",2,"#e0b27a",.5)
+G,GS,GL="#a3a69e","#565c5c","#c9ccc0"
+def con(mode):  # the conductor: peaked cap, long drowned face, eye pits
+    # greatcoat
+    body="M 96 910 C 104 730 210 668 290 648 L 412 648 C 492 668 598 730 606 910 L 600 1300 L 626 1580 L 74 1580 L 102 1300 Z"
+    d=p(body,"#1d222c")+clip("ct",body,soft("M 420 660 C 520 690 590 760 606 910 L 640 1600 L 440 1600 Z","#05060a",.8))
+    d+=''.join(line(q,5,K,.6) for q in ("M 200 960 Q 220 1260 170 1580","M 500 960 Q 480 1260 530 1580","M 270 1010 q 20 300 0 570","M 430 1010 q -20 300 0 570"))+''.join(e(x,y,12,12,"#b08a3c",4) for x in (318,388) for y in (980,1080,1180))+line("M 350 900 V 1580",5)+p("M 104 1040 H 598 V 1078 H 104 Z","#12151d",5)+p("M 322 1032 h 58 v 54 h -58 z","#8d713a",5)
+    for m in (-1,1): d+=limb(f"M {350+m*216} 790 Q {350+m*270} 1010 {350+m*246} 1210",74,"#1d222c")+p(f"M {350+m*246-44} 1196 h 88 v 40 h -88 z","#7d2228",5)+''.join(grey(350+m*246+k*17,1246,150+(k!=0)*-14,-k*5,17) for k in (-1,0,1))+p(f"M {350+m*246-34} 1232 h 68 l -6 44 h -56 z",G,5)
+    d+=p("M 290 646 L 238 700 L 326 860 L 350 720 Z","#272d3a",5)+p("M 412 646 L 464 700 L 376 860 L 350 720 Z","#181c26",5)+line("M 350 720 V 910",5)
+    d+=''.join(e(x,y,12,12,"#b08a3c",4)+e(x-3,y-4,3,3,"#fff3c4") for x,y in ((318,884),(388,884)))+p("M 150 800 h 62 v 22 h -62 z","#7d2228",4)+line("M 156 811 h 50",3,"#e0c070")
+    d+=line("M 130 760 q 30 60 24 150 M 566 760 q -26 60 -20 150 M 210 700 q 24 60 30 120",4,K,.6)
+    d+=p("M 306 540 L 300 668 Q 350 716 402 668 L 396 540 Z",GS)+line("M 326 590 L 330 676 M 376 590 L 372 676 M 350 600 V 690",4,K,.5)
+    # face
+    F="M 214 318 C 206 150 494 150 486 318 C 494 420 470 470 452 540 C 436 616 396 664 350 668 C 304 664 264 616 248 540 C 230 470 206 420 214 318 Z"
+    d+=p(F,G,7)+f'<clipPath id="cf"><path d="{F}"/></clipPath><g clip-path="url(#cf)">'
+    d+=soft("M 400 160 C 440 300 440 480 372 690 L 520 690 L 520 160 Z","#2a2f38",.75)+soft("M 200 230 H 500 V 300 Q 350 330 200 300 Z","#0a0c14",.75)
+    d+=soft("M 230 420 Q 280 440 268 560 Q 230 520 220 420 Z M 470 420 Q 420 440 432 560 Q 470 520 482 420 Z","#1f262c",.85)+soft("M 300 200 Q 270 380 300 470 L 318 470 Q 300 330 330 220 Z",GL,.5)
+    d+=''.join(line(q,3.5,K,.5) for q in ("M 290 296 q 60 -16 120 2","M 300 282 q 50 -12 100 0","M 252 418 q 34 26 66 4","M 256 436 q 30 24 56 6","M 262 456 q 24 18 44 6","M 448 418 q -34 26 -66 4","M 444 436 q -30 24 -56 6","M 438 456 q -24 18 -44 6","M 244 470 q 24 40 18 90","M 458 470 q -24 40 -18 90","M 330 632 q 20 10 40 0","M 330 640 q 20 8 40 0"))
+    d+=''.join(line(q,2.5,"#3f5a68",.55) for q in ("M 232 380 q 14 30 4 60 q 14 20 8 50","M 466 370 q -16 34 -4 62 q -12 24 -4 44","M 300 640 q -20 -24 -34 -30","M 410 590 q 10 -30 30 -44"))+'</g>'
+    d+=pits((286,414),345,48,"#15161e")
+    d+=line("M 340 404 q -8 40 -18 52 q 6 10 16 4 M 362 404 q 8 40 16 50 q -6 12 -16 6",5)+soft("M 332 440 h 38 v 26 h -38 z","#0a0c14",.7,4)
+    if mode=="shut": d+=line("M 252 520 Q 350 560 448 514",8)+''.join(line(f"M {x} {524+16*(1-((x-350)/98)**2):.0f} l -2 -13 m 3 26 l 2 -13",4) for x in range(270,440,20))+line("M 246 516 q -14 -8 -16 -22 M 454 510 q 14 -8 16 -22",4,K,.6)
+    else: d+=teeth(350,484,572,86,11) if mode=="open" else teeth(350,462,588,128,15)
+    # dripping hair and cap
+    d+=''.join(line(f"M {x} 250 q {dx} 120 {dx*.3:.0f} {L}",w,"#0c0e14")+line(f"M {x+2} 262 q {dx} 110 {dx*.3:.0f} {L-40}",1.5,"#5d6a78",.6) for x,dx,L,w in ((206,-26,300,7),(220,-14,250,6),(234,-4,190,5),(246,4,140,4),(494,26,310,7),(482,16,240,6),(468,6,180,5),(456,-4,130,4)))
+    d+=p("M 176 214 C 150 70 550 70 524 214 C 530 236 520 244 506 246 Q 350 206 194 246 C 180 244 170 236 176 214 Z","#1b2338")+clip("cap","M 176 214 C 150 70 550 70 524 214 C 530 236 520 244 506 246 Q 350 206 194 246 C 180 244 170 236 176 214 Z",soft("M 380 90 C 470 100 520 150 520 240 L 420 220 Z","#05070e",.8))+soft("M 210 150 Q 270 104 350 104 Q 270 130 226 190 Z","#6d7ea8",.6)
+    d+=p("M 190 206 Q 350 164 510 206 L 512 246 Q 350 206 188 246 Z","#6e1f26",5)+line("M 194 214 Q 350 172 506 214",3,"#d6a94a",.9)+p("M 184 240 Q 350 196 516 240 C 540 262 536 280 524 284 Q 350 236 176 284 C 164 280 160 262 184 240 Z","#0a0c13")+line("M 200 252 Q 350 212 480 246",4,"#8fa0c0",.6)
+    d+=p("M 350 128 l 26 12 v 26 q -8 20 -26 28 q -18 -8 -26 -28 v -26 z","#c69a3e",5)+line("M 340 152 h 20 M 340 162 h 20",3,K,.8)
     return d
-def press(_):  # one long grey finger reaching to a red bell button
-    c="#a9aaa6"
-    d=limb("M 640 430 Q 500 420 400 340",70,"#2c3038")+e(380,320,62,50,c,7)
-    for y in (330,366,398): d+=limb(f"M 390 {y} q -50 24 -86 {4}",22,c)
-    d+=limb("M 370 290 Q 250 210 70 250",30,c)+p("M 66 236 l -46 16 l 46 18 z","#20262a",4)
+def grey(x0,y0,L,rot,w=20):  # one long jointed finger with a dirty nail
+    return f'<g transform="translate({x0} {y0}) rotate({rot})">'+limb(f"M 0 0 Q {w*.5} {L*.45} 0 {L}",w,G)+''.join(line(f"M {-w*.45} {L*q} q {w*.45} 6 {w*.9} 0 M {-w*.4} {L*q+7} q {w*.4} 5 {w*.8} 0",2.5,K,.6) for q in (.36,.68))+p(f"M {-w*.42} {L-4} Q 0 {L-14} {w*.42} {L-4} L {w*.1} {L+w*1.5} Z","#2b2622",4)+'</g>'
+def hnd(_):  # the hand on the shoulder, 600x700
+    d=limb("M 380 -760 Q 300 -300 312 150",124,"#1d222c")+line("M 352 -500 q 30 30 70 26 M 300 -200 q 40 30 80 10 M 280 -60 q 40 30 70 18",5,K,.6)+p("M 240 110 L 392 122 L 384 176 L 236 160 Z","#7d2228",5)+line("M 244 122 L 388 134",3,"#d6a94a")
+    for x,L,r in ((232,330,16),(278,390,6),(326,400,-3),(370,350,-13)): d+=grey(x,280,L,r,34)
+    d+=grey(400,230,220,-48,34)
+    d+=p("M 226 164 C 200 240 204 300 214 326 Q 300 350 390 320 C 410 280 402 220 386 172 Z",G)+clip("hd","M 226 164 C 200 240 204 300 214 326 Q 300 350 390 320 C 410 280 402 220 386 172 Z",soft("M 330 170 q 80 60 40 170 l 60 0 l 0 -170 z",GS,.9))+''.join(line(f"M {x} 200 Q {x-6} 260 {x-14+i*4} 318",4,"#3f5a68",.5) for i,x in enumerate((258,296,332,366)))
     return d
-SPEC={"press":(640,520,press(0)),"hand":(600,700,hand("a")),**{f"con_{m}":(700,900,con(m)) for m in ("shut","open","grin")},
-      "d_calm":(700,1200,rider("calm")),"d_blink":(700,1200,rider("blink")),"d_shock":(700,1200,rider("shock")),"d_shock_bang":(700,1200,rider("shock"))}
-with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path="/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); g=b.new_page()
-    for n,(w,h,body) in SPEC.items():
-        y=-60 if n.startswith("d_") else 0
-        g.set_viewport_size({"width":w,"height":h}); g.set_content(f'<body style="margin:0"><svg width="{w}" height="{h}" viewBox="0 {y} {w} {h-y}" preserveAspectRatio="none">{body}</svg></body>')
-        g.screenshot(path=f"public/bus1/{n}.png", omit_background=True)
-    b.close()
+def press(_):  # one long grey finger reaching to a red bell button, 640x520
+    d=limb("M 660 460 Q 560 440 470 372",92,"#1d222c")+p("M 420 318 L 500 280 L 540 340 L 462 408 Z","#7d2228",5)+line("M 432 322 L 502 290",3,"#d6a94a")
+    d+=''.join(f'<g transform="translate({x} {y}) rotate({r})">'+limb("M 0 0 q -62 6 -74 48 q 10 26 50 22",25,G)+line("M -62 26 q 10 2 14 12 M -30 -4 q 0 10 6 16",3,K,.6)+'</g>' for x,y,r in ((404,404,-6),(394,374,0),(388,342,6)))
+    d+=p("M 372 272 C 420 254 470 290 474 330 C 478 388 440 420 402 418 C 366 390 346 300 372 272 Z",G)+line("M 400 300 q 30 30 28 90 M 424 290 q 26 30 26 70",4,"#3f5a68",.5)
+    d+=limb("M 384 292 Q 300 214 206 226 Q 130 232 84 250",30,G)+line("M 290 218 q 8 12 2 28 M 300 220 q 8 12 2 28 M 186 216 q 6 12 2 26 M 176 216 q 6 12 2 26",3,K,.65)+p("M 92 236 L 40 256 L 90 268 Q 100 252 92 236 Z","#2b2622",4)
+    return d
+if __name__=="__main__":
+    save("bus1",{"press":(640,520,0,press(0)),"hand":(600,740,-600,hnd(0)),**{f"con_{m}":(700,1560,60,con(m)) for m in ("shut","open","grin")},
+      **{n:(700,1200,-60,hero(m,DEE,"bob",ps,"" if ps!="down" else STRAP)) for n,m,ps in (("d_calm","calm","down"),("d_blink","blink","down"),("d_shock","shock","hands"),("d_shock_bang","shock","bang"))}})

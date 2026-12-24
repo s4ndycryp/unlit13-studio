@@ -1,42 +1,36 @@
-"""Mirror drawings -> public/mir2/*.png. Reuses the pool drawing helpers."""
-from playwright.sync_api import sync_playwright
-exec(open("pool1/poses.py").read().split("SPEC=")[0])
-def me(mode,hold="none",up=False):  # green T-shirt, short black hair
-    s=dee(mode,hold).replace("#e23a3f","#4f8a5b").replace("#a8222f","#376340").replace("#2a1c26","#14100f").replace("#d99a72","#b98260").replace("#c98a66","#a8714f").replace("#1c2440","#39404c")
-    s=s.replace(p("M 388 450 h 46 v 14 h -46 z m 16 -16 h 14 v 46 h -14 z","#fff",0),"")
-    if up: s+=limb("M 215 430 Q 110 400 120 240",54,"#4f8a5b")+e(122,215,34,40,"#a8714f",6)+fingers(100,190,1,"#a8714f",-48)
-    return s
-def scream():  # both hands on the face, mouth wide
-    s=me("shock")+e(352,248,30,36,"#2a0810",7)+p("M 334 222 q 18 8 36 0","none",8,"#efe9c9")
-    for d_,x in ((-1,238),(1,462)): s+=limb(f"M {x+d_*30} 470 Q {x+d_*110} 440 {x} 270",50,"#4f8a5b")+e(x,240,34,44,"#a8714f",6)+fingers(x-20,215,1,"#a8714f",-56)
-    return s
-def back(up):  # seen from behind
-    d=p("M 280 760 L 258 1150 L 330 1155 L 350 850 L 380 1155 L 452 1150 L 422 760 Z","#2b303a")+p("M 300 300 C 200 330 180 400 175 500 L 165 720 L 225 725 L 245 540 L 245 790 Q 350 815 458 790 L 462 540 L 480 725 L 540 720 L 525 500 C 515 390 480 330 405 300 Z","#3f7049")
-    d+=p("M 314 250 h 72 v 70 q -36 24 -72 0 z","#8f6040")+p("M 250 150 C 240 0 470 0 458 150 C 462 250 420 300 352 300 C 285 300 248 250 250 150 Z","#14100f")+e(250,170,20,32,"#a8714f",6)+e(458,170,20,32,"#a8714f",6)
-    if up: d+=limb("M 205 420 Q 90 380 110 220",54,"#3f7049")+e(112,195,34,40,"#a8714f",6)
+"""Mirror drawings -> public/mir3/*.png, painted kit."""
+exec(open("kit/draw.py").read())
+ME=dict(skin="#c98f69",shade="#8d5842",iris="#6b4a2a",lip="#9a5348",hair="#1b1412",hairlight="#5d4a44",coat="#3f7f5a",coatS="#234a37",coatL="#74b189",legs="#3b414f",shoe="#d8d2c4",hand="#bf8560",fur=1)
+def back(up):
+    J,JS,JL=ME["coat"],ME["coatS"],ME["coatL"]
+    d=p("M 268 742 C 256 900 250 1020 248 1150 L 334 1156 C 338 1020 344 930 352 850 C 360 930 366 1020 370 1156 L 456 1150 C 454 1020 446 900 434 742 Z",ME["legs"])
+    d+=limb("M 214 420 C 176 520 176 600 190 690",66,J)+hand(192,712,4,ME["hand"],1,.3) if not up else limb("M 214 420 C 110 480 96 400 128 260",66,J)+hand(130,244,184,ME["hand"],1,.5)+p("M 92 262 L 164 266 L 160 296 L 90 290 Z",JS,5)
+    d+=limb("M 488 420 C 528 520 528 600 514 690",66,J)+hand(512,712,-4,ME["hand"],-1,.3)+p("M 478 676 L 548 686 L 542 722 L 476 712 Z",JS,5)+("" if up else p("M 156 686 L 226 676 L 228 712 L 162 722 Z",JS,5))
+    B="M 296 322 C 232 336 194 360 186 430 C 192 520 220 560 222 640 L 216 786 Q 350 826 486 786 L 480 640 C 482 560 510 520 516 430 C 508 360 470 336 404 322 Q 350 340 296 322 Z"
+    d+=p(B,J)+clip("bk",B,soft("M 400 320 C 470 450 440 640 440 830 L 560 830 L 560 320 Z",JS,.9)+soft("M 210 390 q 40 -40 80 -40 l -20 90 q -40 30 -50 70 Z",JL,.5)+line("M 350 470 Q 344 640 350 800 M 240 500 q 50 30 90 20 M 460 500 q -50 30 -90 20 M 240 620 q 40 26 84 14 M 460 620 q -40 26 -84 14",5,K,.35)+line("M 218 744 Q 350 784 484 744",4,K,.6))
+    d+=p("M 306 240 h 88 v 90 q -44 30 -88 0 z",ME["shade"])+p("M 262 322 Q 350 280 438 322 C 470 380 420 452 350 474 C 280 452 230 380 262 322 Z",J)+clip("hd","M 262 322 Q 350 280 438 322 C 470 380 420 452 350 474 C 280 452 230 380 262 322 Z",soft("M 280 316 Q 350 390 420 316 L 420 340 Q 350 430 280 340 Z","#0c1c14",.8))+line("M 286 340 Q 350 420 414 340",5)
+    for m in (-1,1): d+=p(f"M {350+m*94} 128 C {350+m*124} 108 {350+m*126} 172 {350+m*96} 196 Z",ME["skin"],5)
+    H="M 250 150 C 226 -34 330 -56 366 -50 C 476 -46 476 60 452 150 C 452 190 440 220 424 236 L 408 226 L 392 246 L 368 230 L 350 250 L 330 230 L 308 246 L 294 226 L 278 236 C 262 220 246 190 250 150 Z"
+    return d+p(H,ME["hair"])+clip("hb",H,soft("M 270 60 Q 350 0 430 50 Q 420 74 350 50 Q 300 66 276 90 Z",ME["hairlight"],.7)+''.join(line(f"M {352+(i-4)*5} -30 Q {352+(i-4)*30} 90 {352+(i-4)*22} 236",3,ME["hairlight"] if i%2 else K,.4) for i in range(9)))
+def tall(mode):  # my own face, stretched long, in my own hoodie; 700x1800
+    C,CS,CL="#ad988c","#5f4e4c","#d6c6b8"; J,JS="#26463a","#101f1a"
+    d=''.join(limb(f"M {350+s*46} 1160 C {350+s*66} 1400 {350+s*60} 1600 {350+s*56} 1776",50,"#1f242b")+p(f"M {350+s*56-34} 1764 h 68 l {s*14} 32 h -84 z",CS,5) for s in (-1,1))
+    for s in (-1,1):
+        d+=limb(f"M {350+s*96} 720 C {350+s*190} 900 {350+s*150} 1100 {350+s*196} 1290",44,J)+p(f"M {350+s*196-28} 1268 h 56 v 34 h -56 z",JS,5)
+        for k,(a,L) in enumerate(((-9,190),(-2,220),(5,210),(13,170))): d+=f'<g transform="translate({350+s*196+(k-1.5)*13} 1330) rotate({-a})">'+limb(f"M 0 0 q 8 {L*.45} 0 {L}",13,C)+line(f"M -6 {L*.38} h 12 M -6 {L*.7} h 12",2.5,K,.6)+p(f"M -5 {L} L 5 {L} L 1 {L+20} Z","#2b2220",3)+'</g>'
+        d+=p(f"M {350+s*196-26} 1300 h 52 l 4 48 h -60 z",C,5)
+    B="M 290 640 C 230 660 214 700 220 780 C 240 900 268 980 268 1200 Q 350 1236 432 1200 C 432 980 460 900 480 780 C 486 700 470 660 410 640 Z"
+    d+=p(B,J)+clip("tb",B,soft("M 390 640 C 470 800 410 1000 420 1240 L 520 1240 L 520 640 Z","#040a08",.85)+line("M 250 800 q 60 40 90 20 M 270 930 q 50 30 70 16 M 450 800 q -60 40 -90 20 M 430 930 q -50 30 -70 16 M 280 1080 q 40 26 64 12 M 420 1080 q -40 26 -64 12",5,K,.45))+line("M 350 690 V 1220",8)+line("M 350 694 V 1216",2.5,"#98a29c")
+    d+=p("M 312 540 L 300 680 Q 350 730 400 680 L 388 540 Z",CS)+line("M 332 600 L 326 690 M 370 600 L 376 690",5,K,.5)+p("M 290 632 C 244 640 232 676 246 712 C 290 700 322 720 346 756 C 342 700 326 656 290 632 Z",J)+p("M 410 632 C 456 640 468 676 454 712 C 410 700 378 720 354 756 C 358 700 374 656 410 632 Z",JS)
+    for s in (-1,1): d+=p(f"M {350+s*106} 236 C {350+s*140} 214 {350+s*138} 330 {350+s*104} 336 Z",C,5)
+    F="M 240 210 C 238 20 462 20 460 210 C 466 330 452 440 424 520 C 404 590 380 622 350 624 C 320 622 296 590 276 520 C 248 440 234 330 240 210 Z"
+    d+=p(F,C,7)+f'<clipPath id="tf"><path d="{F}"/></clipPath><g clip-path="url(#tf)">'+soft("M 392 60 C 440 240 430 480 366 640 L 490 640 L 490 60 Z",CS,.9)+soft("M 230 60 H 470 V 160 Q 350 210 230 160 Z","#120a10",.7)+soft("M 244 330 Q 296 370 290 520 Q 250 470 240 330 Z M 456 330 Q 404 370 410 520 Q 450 470 460 330 Z","#2a1c22",.8)+soft("M 308 120 Q 290 260 306 340 L 324 340 Q 314 230 330 130 Z",CL,.6)
+    d+=''.join(line(q,3.5,K,.45) for q in ("M 290 178 q 60 -14 120 0","M 300 160 q 50 -12 100 0","M 258 318 q 30 24 60 2","M 264 336 q 26 20 48 4","M 442 318 q -30 24 -60 2","M 436 336 q -26 20 -48 4","M 262 380 q 22 50 18 110","M 438 380 q -22 50 -18 110"))+line("M 262 220 q 12 60 -2 100 M 440 200 q -14 50 0 90 M 300 560 q -8 -40 -20 -60",2.5,"#6b3f52",.5)+'</g>'
+    d+=pits((300,400),240,40,"#1c1218").replace("url(#redg)","#e9f3ff\" opacity=\".25").replace("#ffd9c0","#ffffff")
+    d+=line("M 342 300 q -8 44 -18 56 q 8 10 16 4 M 360 300 q 8 44 18 54 q -8 12 -18 6",5)
+    d+=teeth(350,402,560,78,11) if mode=="grin" else line("M 270 430 Q 350 476 432 424",8)+''.join(line(f"M {x} {436+14*(1-((x-350)/82)**2):.0f} l -2 -12 m 3 24 l 2 -12",4) for x in range(288,420,18))
+    H="M 232 230 C 206 -10 300 -34 356 -20 C 440 -36 500 20 468 230 C 462 190 452 150 436 122 C 430 150 420 158 408 160 C 408 140 402 126 394 118 C 376 142 352 150 330 148 C 334 134 334 126 330 116 C 304 138 280 144 264 146 C 246 170 238 200 232 230 Z"
+    d+=p(H,"#120d0d")+clip("th",H,soft("M 260 60 Q 340 0 430 50 Q 420 70 350 46 Q 300 60 270 86 Z","#54464a",.7))+''.join(line(f"M {x} 170 q {dx} 110 {dx*.4:.0f} {L}",5,"#120d0d") for x,dx,L in ((236,-18,240),(246,-6,190),(466,18,250),(456,6,180)))
     return d
-def tall(mode):  # my face stretched long; 700x1800, feet at bottom
-    C,CS="#b3988a","#80685e"
-    d=''.join(limb(f"M {350+s*50} 1100 L {350+s*80} 1450 L {350+s*60} 1770",36,"#232a2c") for s in (-1,1))+p("M 275 620 Q 350 590 425 620 L 410 1130 L 290 1130 Z","#2c4734")
-    for s in (-1,1): d+=limb(f"M {350+s*70} 640 Q {350+s*200} 900 {350+s*185} 1330",28,C)+fingers(350+s*185-18,1335,1,C,120)
-    d+=p("M 320 520 h 60 v 110 q -30 22 -60 0 z",CS)+p("M 240 210 C 240 20 460 20 460 210 C 466 400 420 560 350 600 C 280 560 234 400 240 210 Z",C)+p("M 410 90 C 465 160 465 250 460 210 C 466 400 420 560 350 600 C 430 470 440 300 410 90 Z",CS,0)
-    for x in (298,402): d+=p(f"M {x-40} 225 C {x-35} 165 {x+35} 165 {x+40} 225 C {x+28} 300 {x-28} 300 {x-40} 225 Z","#040304",6)+e(x,232,6,6,"#fff")+p(f"M {x-30} 306 q 30 18 60 -4","none",5,CS)
-    d+=p("M 345 300 q -4 40 -12 52 M 356 300 q 4 40 12 52","none",5,CS)
-    top,bot,w=(400,425,70) if mode=="shut" else (385,505,100)
-    d+=p(f"M {350-w} {top} Q 350 {top+28} {350+w} {top} Q 350 {bot+38} {350-w} {top} Z","#17030a",6)
-    if mode!="shut":
-        for k in range(9):
-            x=350-w*.78+k*w*.195; u=1-((x-350)/w)**2
-            d+=p(f"M {x-7} {top+13*u} l 7 {14+18*u} l 8 {-14-18*u}","#e6e2cd",2)+p(f"M {x-6} {top+(bot+36-top)*u*.55} l 6 {-10-12*u} l 7 {10+12*u}","#e6e2cd",2)
-    else: d+=''.join(p(f"M {350-44+k*22} 408 l 0 18","none",4,"#17030a") for k in range(5))
-    d+=p("M 236 200 C 215 -10 485 -10 464 200 C 440 90 400 80 370 96 C 320 70 270 90 236 200 Z","#14100f",4)
-    return d
-SPEC={"calm":me("calm"),"look":me("look"),"shock":me("shock"),"scream":scream(),"up":me("calm",up=True),"back":back(False),"back_up":back(True)}
-SPEC={**{k:(700,1200,v) for k,v in SPEC.items()},"tall_shut":(700,1800,tall("shut")),"tall_grin":(700,1800,tall("grin"))}
-with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path="/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"); g=b.new_page()
-    for n,(w,h,body) in SPEC.items():
-        y=0 if n.startswith("tall") else -60
-        g.set_viewport_size({"width":w,"height":h}); g.set_content(f'<body style="margin:0"><svg width="{w}" height="{h}" viewBox="0 {y} {w} {h-y}" preserveAspectRatio="none">{body}</svg></body>')
-        g.screenshot(path=f"public/mir2/{n}.png", omit_background=True)
-    b.close()
+if __name__=="__main__":
+    save("mir3",{**{n:(700,1200,-60,hero(m,ME,"short",ps)) for n,m,ps in (("calm","calm","down"),("look","look","down"),("shock","shock","hands"),("scream","scream","face"),("up","calm","up"))},"back":(700,1200,-60,back(0)),"back_up":(700,1200,-60,back(1)),"tall_shut":(700,1800,-40,tall("shut")),"tall_grin":(700,1800,-40,tall("grin"))})
