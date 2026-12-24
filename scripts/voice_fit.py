@@ -17,11 +17,21 @@ def f0sd(x):  # pitch liveliness in semitones
         c = np.correlate(w, w, "full")[1199:]; k = 65 + int(np.argmax(c[65:340]))
         if c[k] > .45 * c[0]: r.append(12 * np.log2(SR / k / 100))
     return float(np.std(r)) if len(r) > 5 else 0
-out = np.zeros(int((old[-1]["end"] + .1) * SR)); T, words, bad = [], [], []
+def tighten(x, need):  # too long for its slot: shorten the silences inside the line (keep 0.16 s) before touching the speed
+    e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")); q = e < .012; i = 0; cut = np.zeros(len(x), bool)
+    while i < len(x):
+        j = i
+        while j < len(x) and q[j]: j += 1
+        if j - i > int(.16 * SR) and need > 0: k = min(j - i - int(.16 * SR), need); m0 = (i + j - k) // 2; cut[m0: m0 + k] = True; need -= k
+        i = max(j, i + 1)
+    y, p = [], 0; edge = np.flatnonzero(np.diff(cut.astype(int))) + 1
+    return x[~cut] if len(edge) else x
+out = np.zeros(int((old[-1]["end"] + .8) * SR)); T, words, bad = [], [], []
 for i, l in enumerate(old):
-    slot = (old[i + 1]["start"] - .1 if i + 1 < len(old) else old[-1]["end"] + .1) - l["start"]; best = None
+    slot = (old[i + 1]["start"] - .1 if i + 1 < len(old) else old[-1]["end"] + .65) - l["start"]; best = None
     for f in sorted(glob.glob(f"{P}/cb/{i:02d}_*.wav")):
         x, _ = sf.read(f, dtype="float32"); q = np.flatnonzero(np.abs(x) > .012); x = x[max(0, q[0] - 360): q[-1] + 1200]
+        x = tighten(x, int(len(x) - slot * SR))
         ww = [(w.word.strip(), w.start, w.end) for s in m.transcribe(ff(x, 1, 16000), word_timestamps=True)[0] for w in s.words]
         wer = 1 - difflib.SequenceMatcher(None, norm(l["text"]), norm(" ".join(w[0] for w in ww))).ratio()
         rate = max(1.0, len(x) / SR / slot); sc = 6 * wer + 3 * max(0, rate - 1.12) - .06 * min(f0sd(x), 5)
