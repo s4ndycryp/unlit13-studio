@@ -1,7 +1,7 @@
 """Shared sound helpers + final assembly. A video's make.py sets NAME, OUT, STAMP, Q, A, B, execs head, adds sounds, execs tail."""
 import json, subprocess as sp, glob, wave, numpy as np, os
-B = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
-os.environ.update(HYPERFRAMES_BROWSER_PATH=B, PRODUCER_HEADLESS_SHELL_PATH=B)
+BROWSER_BIN = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+os.environ.update(HYPERFRAMES_BROWSER_PATH=BROWSER_BIN, PRODUCER_HEADLESS_SHELL_PATH=BROWSER_BIN)
 P, O, V, SR = NAME, f"out/{NAME}", f"{NAME}/voice", 48000; rng = np.random.default_rng(5)
 def run(*a): sp.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 def rd(p): return np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
