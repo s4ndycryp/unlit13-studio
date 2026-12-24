@@ -1,0 +1,17 @@
+1.228 | 0.20 | none | I never pressed the bell. So why is the bus stopping?
+1.228 | 0.16 | none | The N twelve night bus, three seventeen in the morning. I'm the only one on it.
+1.228 | 0.20 | none | Most of the Tube is shut now, so this bus is my only way home.
+1.228 | 0.24 | none | Then I hear it. Ding. The bell, ringing from upstairs.
+1.058 | 0.28 | none | Ding... ding... ding.
+1.228 | 0.28 | none | Hello? Is someone up there? The ringing stops.
+1.228 | 0.24 | none | The doors fold open on my old street. They knocked it down years ago.
+1.228 | 0.20 | none | Nobody gets on. But wet footprints are walking up the floor towards me.
+1.181 | 0.24 | none | Then something long and grey starts folding itself down the stairs.
+1.181 | 0.24 | none | It has no eyes. Just two holes. It sniffs, and turns its head my way.
+1.228 | 0.20 | none | I run to the front and bang on the driver's glass. "Let me off!"
+1.228 | 0.20 | none | The driver doesn't turn. The sign says next stop, and then my name.
+1.228 | 0.20 | none | I check the window. In the reflection, it's standing right behind me.
+1.162 | 0.32 | none | It bends to my ear and whispers in my own voice. "This is us."
+1.228 | 0.20 | none | The doors open again. Long grey fingers already have hold of my coat.
+1.228 | 0.16 | none | A, jump off at the old street. B, stay on to the end of the line.
+1.162 | 0.16 | none | Choose quickly. It's ringing the bell.
