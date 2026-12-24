@@ -30,6 +30,7 @@ MAKING A VIDEO (cheapest path first):
   audio, HyperFrames overlay (hf.json), hook, assemble with limiter.
 - QA once: one 20-frame contact sheet + loudness. Fix real problems only.
 Rules: LENGTH 61-63 s (user: 74 s too long, aim ~60; TikTok Creator Rewards only pays for videos OVER 1 minute, so never 60 s or less; script ~150 words), no bells, no Part N banner, word-by-word captions, end card <= 5 s, scary original villains, no copying other channels.
+LOOK (24 Dec, user: old look "cheap and rubbish", style itself is good): every new video uses the upgraded kit. Set = src/videos/kit/Stage.tsx (pbr, painted/grime, halo, soft rounded boxes, shadow spots, corner shadows, dust). Characters = kit/draw.py hero()/pits()/teeth(). Copy bus1 or mir2 as the starting point; never flat one-colour surfaces, empty walls or cut-off arms/bodies.
 If anything fails, don't post a broken video: tell the user.
 WHAT IF videos (user 2026-12-14): keep the IDEAS.txt order. Every one gets its OWN world built in code: a new set (sky, sea, space,
 city, ocean floor...), new palette and lighting, new props/creature - never reuse the bedroom look for them. Copy an engine only for
