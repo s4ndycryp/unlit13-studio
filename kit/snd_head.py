@@ -6,10 +6,26 @@ P, O, V, SR = NAME, f"out/{NAME}", f"{NAME}/voice", 48000; rng = np.random.defau
 def run(*a): sp.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 def rd(p): return np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-i", p, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
 L = json.load(open(f"{V}/body.json")); T = [l["start"] for l in L]; BT = round((L[-1]["end"] + 0.9) * 30) / 30; N = int(BT * SR); t = np.arange(N) / SR
-def lib(cat, k=0): x = rd(sorted(glob.glob(f"sfxlib/{cat}/*.flac"))[k]); return x / (np.abs(x).max() + 1e-9)
+def lib(cat, k=0): raise SystemExit("lib() is banned (24 Dec): it picked sounds blind and put a growling voice under every story. Use snd('name') from SND below; check new ones with research/listen.py")
 sfx = np.zeros(N)
 def add(at, x, g):
     i = int(at * SR)
     if 0 <= i < N: sfx[i:i + len(x)] += g * x[:N - i]
+# every sound here was listened to one by one (24 Dec). Recipe from Creepy Dilemmas: research/creepy_sound/RECIPE.md
+_K, _H = "sfxlib/kit/sounds/", "sfxlib/horror/"
+SND = dict(metal=_K+"cinematic-hits/cinematic-metal-massive.wav", slam=_K+"cinematic-hits/cinematic-slam-massive.wav", boom=_K+"booms-and-bass/boom-hit-strong.wav", subdrop=_K+"booms-and-bass/bass-sub-drop-long.wav",
+  screech=_H+"horror_hit.flac", rise1=_K+"risers-and-fallers/riser-1s-strong.wav", rise2=_K+"risers-and-fallers/riser-2s-strong.wav", rise4=_K+"risers-and-fallers/riser-4s-soft.wav", rev=_K+"reverse-whooshes/reverse-whoosh-medium-strong.wav",
+  whoosh=_K+"whooshes/whoosh-fast-medium.wav", whooshslow=_K+"whooshes/whoosh-slow-soft.wav", click=_K+"mechanical/mechanical-switch-heavy.wav", power=_H+"power_fail.flac", fluoro=_H+"fluoro.flac",
+  air=_H+"bus_air.flac", brake=_H+"bus_leaves.flac", tram=_H+"tram.flac", rain=_H+"rain_window.flac", dread=("sfxlib/drone/435147.flac"), chime="sfxlib/drone/16594.flac", creak="sfxlib/creak/487045.flac", heart="sfxlib/heartbeat/488827.flac",
+  wetsteps=_H+"squelch_steps.flac", breath=_H+"hard_breath.flac", cloth=_H+"cloth4.flac", grab=_K+"foley/foley-fabric-slide.wav", glass=_H+"glass_break.flac", hitglass=_K+"foley/foley-glass-touch.wav", thump=_K+"impacts/impact-heavy-hard.wav", soft=_K+"impacts/impact-deep-soft.wav", deep=_K+"impacts/impact-deep-hard.wav", tick=_K+"time/time-clock.wav")
+def snd(name, a=0, d=None, fade=.05):
+    x = rd(SND[name]).copy(); x = x[int(a * SR):][: int(d * SR) if d else None]; k = max(1, min(len(x), int(fade * SR))); x[-k:] *= np.linspace(1, 0, k); x[:96] *= np.linspace(0, 1, 96); return x / (np.abs(x).max() + 1e-9)
+def ends(at, x, g): add(at - len(x) / SR, x, g)  # a riser that finishes exactly on the hit
+def bed(name, rms, a=0):  # seamless loop of a place sound at a fixed level
+    x = snd(name, a, None, 1.0); k = SR; y = np.zeros(N + len(x)); i = 0; x[:k] *= np.linspace(0, 1, k)
+    while i < N: y[i:i + len(x)] += x; i += len(x) - k
+    return rms * y[:N] / (np.sqrt(np.mean(y[:N] ** 2)) + 1e-9)
+def curve(*p): return np.interp(t, [q[0] for q in p], [q[1] for q in p])
+under = np.zeros(N)  # beds: ducked hard under the voice; hits (sfx) are ducked only a little
 def noise(d, w, k): u = np.arange(int(d * SR)) / SR; return np.convolve(rng.standard_normal(len(u)), np.ones(w) / w, "same") * np.exp(-u * k) * np.minimum(1, u * 80)
 def thud(f, d, k): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (f - f * .4 * u / d) * u) * np.exp(-u * k) * np.minimum(1, u * 300)

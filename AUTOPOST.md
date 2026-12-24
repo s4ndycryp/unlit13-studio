@@ -26,9 +26,10 @@ DAILY RUN:
 MAKING A VIDEO (cheapest path first):
 - Copy the closest engine (src/videos/<name>/; ring1/stairs1 = night bedroom + landing + stairs; mom1 = flat + peephole; hide3 = old house)
   and change only SCRIPT.txt, the timings, the camera keys that need it and the villain. Reuse sets; new sets only when the story needs one.
-- Narrator (24 Dec, user: the Kokoro voice "sounds a bit weird"): Higgs Audio v2 panicked George first; when its free quota is used up, scripts/chatter_direct.py
+- Narrator (24 Dec, user: the Kokoro voice "sounds a bit weird"; likes the Chatterbox one on the night bus): Higgs Audio v2 panicked George first; when its free quota is used up, scripts/chatter_direct.py
   (Chatterbox copying those takes; ~40 s a line; needs a venv with chatterbox-tts) then scripts/voice_fit.py <proj> (whisper-checks, picks takes, fits pauses/tempo, writes body.wav + timings).
   Contact shots (a grab, a touch) are drawn as a frame sequence with finger() and grab() as in bus1/poses.py, never a flat hand card.
+- SOUND (24 Dec, user rule): follow research/creepy_sound/RECIPE.md. Copy the sound block of bus1/make.py, not older make.py files (their lib() sounds are banned: one was a growling voice).
 - Old narrator, last resort = Kokoro George v2 via scripts/kokoro_direct.py (from 17 Dec, user picked Voice 4; whole connected sentences per line, see the dashboard Voice note; example vanish1/voice/body.txt; whisper-check with faster-whisper on a raw f32 array), first person with a panicked opening (see dashboard "Viral format" note) (hole1/voice/gen_edge.py: whisper/panic per line, normal speed, needs host speech.platform.bing.com; Chatterbox gen_cb.py is the fallback), whisper check, 2K render in 3 chunks,
   audio, HyperFrames overlay (hf.json), hook, assemble with limiter.
 - QA once: one 20-frame contact sheet + loudness. Fix real problems only.

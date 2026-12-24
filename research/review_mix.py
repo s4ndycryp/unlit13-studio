@@ -1,0 +1,3 @@
+import sys; sys.path.insert(0, "research"); from listen import ask
+q = sys.argv[2] if len(sys.argv) > 2 else "You are a strict sound mixer for animated horror shorts. Listen to this whole 62 s mix (narrator + effects). 1) Is there any monster voice, growl, moan or spoken voice besides the narrator? Give times. 2) List each effect you hear with its time and whether it sounds real, cheap/synthetic or wrong. 3) Any moment where effects mask the narrator, or a hit too weak or too loud? 4) Is the hook in the first 3 s strong? 5) Score 1-10 and the 4 most valuable changes. Be concise."
+print(ask(q, [sys.argv[1]], 70))

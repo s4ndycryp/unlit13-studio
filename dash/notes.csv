@@ -29,3 +29,4 @@ Voice,"17 Dec: user picked Kokoro George (Voice 4). Use scripts/kokoro_direct.py
 Look,"24 Dec: user said the old look was cheap and rubbish but the style is good. Every new video uses the upgraded painted kit (kit/draw.py + src/videos/kit/Stage.tsx); bus1 and mir2 are the examples."
 Voice,"24 Dec: narrator is now a free local copy of the panicked voice you picked (used whenever the Higgs free limit is spent). The plain Kokoro voice is only a last resort."
 2026-12-24,mirror_ahead scheduled 21:00 and night_bus (new drawing + new voice) 22:30 TT+YT; bus moved from 19:30
+Sound,"24 Dec: monster growl removed for good. Real, individually checked effects following the Creepy Dilemmas recipe (research/creepy_sound/RECIPE.md). User likes the new narrator voice: keep it."
