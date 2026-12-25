@@ -1,0 +1,4 @@
+0 | Twenty. Nineteen. Eighteen. Seventeen. Sixteen.
+0 | Fifteen. Fourteen. Thirteen. Twelve. Eleven.
+0 | Ten. Nine. Eight. Seven. Six.
+0 | Five. Four. Three. Two. One.

@@ -1,0 +1,694 @@
+[
+{
+"text": "You live alone. Someone in your kitchen is counting down.",
+"start": 0.05,
+"end": 3.031,
+"w": [
+[
+"you",
+0.05
+],
+[
+"live",
+0.21
+],
+[
+"alone",
+0.35
+],
+[
+"someone",
+1.19
+],
+[
+"in",
+1.35
+],
+[
+"your",
+1.55
+],
+[
+"kitchen",
+1.67
+],
+[
+"is",
+1.95
+],
+[
+"counting",
+2.15
+],
+[
+"down",
+2.45
+]
+],
+"gaps": []
+},
+{
+"text": "It's ten past two in the morning, and you only came out for a glass of water.",
+"start": 3.851,
+"end": 7.902,
+"w": [
+[
+"it's",
+3.851
+],
+[
+"ten",
+4.071
+],
+[
+"past",
+4.271
+],
+[
+"two",
+4.591
+],
+[
+"in",
+4.911
+],
+[
+"the",
+5.091
+],
+[
+"morning",
+5.191
+],
+[
+"and",
+5.791
+],
+[
+"you",
+5.931
+],
+[
+"only",
+6.031
+],
+[
+"came",
+6.251
+],
+[
+"out",
+6.511
+],
+[
+"for",
+6.711
+],
+[
+"a",
+6.871
+],
+[
+"glass",
+6.971
+],
+[
+"of",
+7.131
+],
+[
+"water",
+7.331
+]
+],
+"gaps": []
+},
+{
+"text": "It can't see you. It only looks where it hears you.",
+"start": 8.38,
+"end": 11.048,
+"w": [
+[
+"it",
+8.38
+],
+[
+"can't",
+8.52
+],
+[
+"see",
+8.8
+],
+[
+"you",
+9.06
+],
+[
+"it",
+9.48
+],
+[
+"only",
+9.58
+],
+[
+"looks",
+9.78
+],
+[
+"where",
+10.06
+],
+[
+"it",
+10.36
+],
+[
+"hears",
+10.48
+],
+[
+"you",
+10.74
+]
+],
+"gaps": []
+},
+{
+"text": "And when it gets to zero, it comes looking.",
+"start": 11.526,
+"end": 13.734,
+"w": [
+[
+"and",
+11.526
+],
+[
+"when",
+11.626
+],
+[
+"it",
+11.726
+],
+[
+"gets",
+11.846
+],
+[
+"to",
+12.006
+],
+[
+"zero",
+12.226
+],
+[
+"it",
+12.866
+],
+[
+"comes",
+13.006
+],
+[
+"looking",
+13.266
+]
+],
+"gaps": []
+},
+{
+"text": "So you back away. One step. Then another.",
+"start": 14.417,
+"end": 16.886,
+"w": [
+[
+"so",
+14.417
+],
+[
+"you",
+14.597
+],
+[
+"back",
+14.737
+],
+[
+"away",
+14.917
+],
+[
+"one",
+15.497
+],
+[
+"step",
+15.737
+],
+[
+"then",
+16.397
+],
+[
+"another",
+16.457
+]
+],
+"gaps": []
+},
+{
+"text": "Then a floorboard creaks.",
+"start": 18.799,
+"end": 20.382,
+"w": [
+[
+"then",
+18.799
+],
+[
+"a",
+19.099
+],
+[
+"floorboard",
+19.259
+],
+[
+"creaks",
+19.779
+]
+],
+"gaps": []
+},
+{
+"text": "And now, it counts faster.",
+"start": 22.432,
+"end": 24.318,
+"w": [
+[
+"and",
+22.432
+],
+[
+"now",
+22.592
+],
+[
+"it",
+22.972
+],
+[
+"counts",
+23.412
+],
+[
+"faster",
+23.692
+]
+],
+"gaps": []
+},
+{
+"text": "You make it to your bedroom. The wardrobe door is already open.",
+"start": 25.001,
+"end": 28.785,
+"w": [
+[
+"you",
+25.001
+],
+[
+"make",
+25.141
+],
+[
+"it",
+25.401
+],
+[
+"to",
+25.601
+],
+[
+"your",
+25.761
+],
+[
+"bedroom",
+25.921
+],
+[
+"the",
+26.741
+],
+[
+"wardrobe",
+26.841
+],
+[
+"door",
+27.241
+],
+[
+"is",
+27.621
+],
+[
+"already",
+27.821
+],
+[
+"open",
+28.161
+]
+],
+"gaps": []
+},
+{
+"text": "You don't remember opening it.",
+"start": 29.332,
+"end": 30.72,
+"w": [
+[
+"you",
+29.332
+],
+[
+"don't",
+29.452
+],
+[
+"remember",
+30.092
+],
+[
+"opening",
+30.092
+],
+[
+"it",
+30.472
+]
+],
+"gaps": []
+},
+{
+"text": "But you climb inside, and pull it shut.",
+"start": 31.266,
+"end": 33.563,
+"w": [
+[
+"but",
+31.266
+],
+[
+"you",
+31.386
+],
+[
+"climb",
+31.526
+],
+[
+"inside",
+31.766
+],
+[
+"and",
+32.286
+],
+[
+"pull",
+32.786
+],
+[
+"it",
+32.966
+],
+[
+"shut",
+33.126
+]
+],
+"gaps": []
+},
+{
+"text": "Through the gap, you watch it walk in.",
+"start": 35.339,
+"end": 37.378,
+"w": [
+[
+"through",
+35.339
+],
+[
+"the",
+35.519
+],
+[
+"gap",
+35.699
+],
+[
+"you",
+36.199
+],
+[
+"watch",
+36.299
+],
+[
+"it",
+36.539
+],
+[
+"walk",
+36.739
+],
+[
+"in",
+36.959
+]
+],
+"gaps": []
+},
+{
+"text": "At three, the counting stops.",
+"start": 39.565,
+"end": 41.622,
+"w": [
+[
+"at",
+39.565
+],
+[
+"three",
+39.725
+],
+[
+"the",
+40.445
+],
+[
+"counting",
+40.545
+],
+[
+"stops",
+40.925
+]
+],
+"gaps": []
+},
+{
+"text": "Then, very quietly, you hear it say, two.",
+"start": 44.628,
+"end": 47.882,
+"w": [
+[
+"then",
+44.628
+],
+[
+"very",
+45.028
+],
+[
+"quietly",
+45.368
+],
+[
+"you",
+46.328
+],
+[
+"hear",
+46.428
+],
+[
+"it",
+46.648
+],
+[
+"say",
+46.828
+],
+[
+"two",
+47.388
+]
+],
+"gaps": []
+},
+{
+"text": "But that came from inside the wardrobe. Behind you.",
+"start": 49.659,
+"end": 52.607,
+"w": [
+[
+"but",
+49.659
+],
+[
+"that",
+49.799
+],
+[
+"came",
+49.979
+],
+[
+"from",
+50.239
+],
+[
+"inside",
+50.499
+],
+[
+"the",
+50.839
+],
+[
+"wardrobe",
+51.039
+],
+[
+"behind",
+51.539
+],
+[
+"you",
+52.179
+]
+],
+"gaps": []
+},
+{
+"text": "Hide, and hold your breath next to it. Scream, and the one outside will hear you.",
+"start": 53.427,
+"end": 58.119,
+"w": [
+[
+"hide",
+53.427
+],
+[
+"and",
+53.767
+],
+[
+"hold",
+54.187
+],
+[
+"your",
+54.407
+],
+[
+"breath",
+54.607
+],
+[
+"next",
+54.827
+],
+[
+"to",
+55.127
+],
+[
+"it",
+55.327
+],
+[
+"scream",
+55.987
+],
+[
+"and",
+56.047
+],
+[
+"the",
+56.587
+],
+[
+"one",
+56.687
+],
+[
+"outside",
+56.847
+],
+[
+"will",
+57.307
+],
+[
+"hear",
+57.567
+],
+[
+"you",
+57.807
+]
+],
+"gaps": []
+},
+{
+"text": "Choose now. Before it says one.",
+"start": 58.665,
+"end": 61.35,
+"w": [
+[
+"choose",
+58.665
+],
+[
+"now",
+59.085
+],
+[
+"before",
+59.825
+],
+[
+"it",
+60.425
+],
+[
+"says",
+60.605
+],
+[
+"one",
+60.805
+]
+],
+"gaps": []
+}
+]

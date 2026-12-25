@@ -36,9 +36,9 @@ for gi, g in enumerate(groups):
         if k + 1 < len(g):
             tw.append(f'tl.to("#w{gi}_{k} i",{{scaleX:0,transformOrigin:"right center",duration:0.1}},{g[k + 1]["a"]:.3f});')
 emb = []
-for j, (t, txt) in enumerate(EMB):
-    h = html.escape(txt).replace("\n", "<br/>"); d = 2.4 if "\n" in txt else 1.5
-    emb.append(f'<div class="clip emb" id="e{j}" data-layout-allow-overlap data-start="{t:.3f}" data-duration="{d}" data-track-index="4"><div>{h}<div class="r">{h}</div><div class="c">{h}</div></div></div>')
+for j, (t, txt, *dd) in enumerate(EMB):   # optional third value = seconds on screen; bare numbers are drawn big (a countdown)
+    h = html.escape(txt).replace("\n", "<br/>"); d = dd[0] if dd else 2.4 if "\n" in txt else 1.5
+    emb.append(f'<div class="clip emb{" num" if txt.isdigit() else ""}" id="e{j}" data-layout-allow-overlap data-start="{t:.3f}" data-duration="{d}" data-track-index="4"><div>{h}<div class="r">{h}</div><div class="c">{h}</div></div></div>')
     tw.append(f'tl.fromTo("#e{j} > div",{{scale:{1.25 if t == 0 else 1.6},opacity:{1 if t == 0 else 0}}},{{scale:1,opacity:1,duration:0.18,ease:"power4.out"}},{t:.3f});'
               f'tl.fromTo("#e{j} .r",{{x:-26}},{{x:0,duration:0.5,ease:"steps(6)"}},{t:.3f});tl.fromTo("#e{j} .c",{{x:26}},{{x:0,duration:0.5,ease:"steps(6)"}},{t:.3f});'
               f'tl.to("#e{j} .r",{{x:12,duration:0.06,yoyo:true,repeat:3}},{t + d * 0.5:.3f});tl.to("#e{j} .c",{{x:-12,duration:0.06,yoyo:true,repeat:3}},{t + d * 0.5:.3f});'
@@ -47,8 +47,8 @@ end = ""
 if END is not None:
     L = TOTAL - END
     end = (f'<div class="clip" id="end" data-start="{END:.3f}" data-duration="{L:.3f}" data-track-index="6"><div class="q" id="eq">{html.escape(C["q"])}</div>'
-           f'<div class="opt" id="oa"><span>A</span>{html.escape(C["a"])}</div><div class="opt" id="ob"><span>B</span>{html.escape(C["b"])}</div>'
-           f'<div id="bar"><i></i></div><div id="cta">COMMENT A OR B</div></div>')
+           f'<div class="opt{" solo" if C.get("sa") == "" else ""}" id="oa">{C.get("sa", "<span>A</span>")}{html.escape(C["a"])}</div><div class="opt{" solo" if C.get("sb") == "" else ""}" id="ob">{C.get("sb", "<span>B</span>")}{html.escape(C["b"])}</div>'
+           f'<div id="bar"><i></i></div><div id="cta">{html.escape(C.get("cta", "COMMENT A OR B"))}</div></div>')
     E = END
     tw.append(f'tl.fromTo("#eq",{{y:60,opacity:0}},{{y:0,opacity:1,duration:0.3,ease:"power4.out"}},{E:.3f});'
               f'tl.fromTo("#oa",{{x:-760}},{{x:0,duration:0.38,ease:"power4.out"}},{E + 0.15:.3f});tl.fromTo("#ob",{{x:760}},{{x:0,duration:0.38,ease:"power4.out"}},{E + 0.3:.3f});'
@@ -72,10 +72,12 @@ html,body {{ width:1440px; height:2560px; overflow:hidden; background:transparen
 .w b {{ position:relative; font-weight:900; font-size:{92 if big else 78}px; color:#fff; line-height:1; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-shadow:0 5px 0 #000, 0 0 18px #000; }}
 .emb {{ position:absolute; top:150px; left:0; width:100%; text-align:center; z-index:12; }}
 .emb > div {{ position:relative; display:inline-block; background:#000a; box-shadow:0 0 0 22px #000a; border-radius:6px; font-weight:900; font-size:100px; line-height:.95; color:#fff; -webkit-text-stroke:4px #000; paint-order:stroke fill; }}
+.emb.num > div {{ font-size:230px; line-height:.85; padding:0 26px; }}
 .emb .r, .emb .c {{ position:absolute; inset:0; mix-blend-mode:screen; -webkit-text-stroke:0; }} .emb .r {{ color:#ff1f3d; }} .emb .c {{ color:#20e6ff; }}
 #end {{ position:absolute; inset:0; z-index:15; display:flex; flex-direction:column; align-items:center; justify-content:{END_AT}; padding:{END_PAD}; gap:20px; }}
 #end .q {{ font-weight:900; font-size:64px; color:#fff; -webkit-text-stroke:3px #000; paint-order:stroke fill; text-align:center; line-height:1; }}
 .opt {{ display:flex; align-items:center; gap:26px; width:760px; padding:22px 30px; border-radius:30px; background:rgba(10,6,18,.88); border:6px solid; font-weight:900; font-size:58px; color:#fff; }}
+.opt.solo {{ justify-content:center; font-size:66px; padding:30px; }}
 .opt span {{ display:flex; align-items:center; justify-content:center; width:96px; height:96px; border-radius:50%; font-size:60px; color:#0b0712; flex:none; }}
 #oa {{ border-color:var(--green); box-shadow:0 0 50px #38e07b66; }} #oa span {{ background:var(--green); }}
 #ob {{ border-color:var(--red); box-shadow:0 0 50px #ff1f3d66; }} #ob span {{ background:var(--red); }}

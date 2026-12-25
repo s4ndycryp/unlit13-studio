@@ -7,7 +7,7 @@ if os.environ.get("SOUND_ONLY"):  # new sound on the finished picture, in second
     run("-i", OUT, "-i", f"{O}/mix.wav", "-map", "0:v:0", "-map", "1:a", "-c:v", "copy", "-af", AF, "-c:a", "aac", "-b:a", "256k", "-t", f"{BT}", "-movflags", "+faststart", f"{O}/new.mp4"); os.replace(f"{O}/new.mp4", OUT); print("sound swapped", BT); raise SystemExit
 W = json.load(open(f"{V}/words_fixed.json")); W["words"][0]["a"] = 0.0; json.dump(W, open(f"{V}/words_fixed.json", "w"))
 json.dump({"words": f"{V}/words_fixed.json", "hook": "", "dur": BT, "vend": round(BT - 5.0, 3), "phone": [], "top": 1440, "end_top": True,
-           "embeds": [[T[1], STAMP]], "q": Q, "a": A, "b": B}, open(f"{P}/hf.json", "w"))
+           "embeds": [[T[1], STAMP]] + globals().get("EXTRA", []), "q": Q, "a": A, "b": B, **globals().get("CARD", {})}, open(f"{P}/hf.json", "w"))
 sp.run(["python3", "scripts/hf_overlay.py", P, "body"], check=True, stdout=sp.DEVNULL)
 run("-i", f"{O}/render.mp4", "-i", f"{O}/ov_body.mov", "-i", f"{O}/mix.wav", "-filter_complex",
     "[0:v]scale=1440:2560:flags=lanczos,unsharp=5:5:0.4[u];[u][1:v]overlay=0:0:eof_action=pass,format=yuv420p[v];[2:a]" + AF + "[a]",

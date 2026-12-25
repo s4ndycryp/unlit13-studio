@@ -1,0 +1,16 @@
+0.6 | You live alone. Someone in your kitchen is counting down.
+0.35 | It's ten past two in the morning, and you only came out for a glass of water.
+0.35 | It can't see you. It only looks where it hears you.
+0.5 | And when it gets to zero, it comes looking.
+1.4 | So you back away. One step. Then another.
+1.5 | Then a floorboard creaks.
+0.5 | And now, it counts faster.
+0.4 | You make it to your bedroom. The wardrobe door is already open.
+0.4 | You don't remember opening it.
+1.3 | But you climb inside, and pull it shut.
+1.6 | Through the gap, you watch it walk in.
+2.2 | At three, the counting stops.
+1.3 | Then, very quietly, you hear it say, two.
+0.6 | But that came from inside the wardrobe. Behind you.
+0.4 | Hide, and hold your breath next to it. Scream, and the one outside will hear you.
+0 | Choose now. Before it says one.

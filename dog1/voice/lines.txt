@@ -1,0 +1,14 @@
+0.6 | Your dog is scratching to come in. Your dog is asleep on your feet.
+0.35 | It's half past eleven. You're on the sofa, and every door is locked.
+0.5 | There's one rule. Whatever is out there, don't say his name.
+1.3 | It scratches again. Low down, where a dog would.
+1.4 | Then higher. Next to the handle.
+1.5 | Then right at the top of the door.
+0.5 | No dog is that tall.
+1.4 | So you hide under the blanket, and the scratching stops.
+0.4 | You reach down to stroke him, just to feel safe.
+1.0 | He isn't wearing his collar.
+1.5 | Then, outside the door, a collar jingles.
+1.4 | So if that thing has his collar, what is asleep on your feet?
+0.4 | Hide, and stay under the blanket with it. Scream, and they both know you're awake.
+0 | Choose now. The one on your feet just said your name.
