@@ -17,7 +17,7 @@ add(T[2], snd("whooshslow"), .16); add(END_[2] - .9, snd("bubbles", 2, 1.6, .5),
 add(T[3], snd("whoosh"), .15); ends(LIT, snd("rev"), .3); add(LIT, snd("click"), .5); add(LIT, snd("boom"), .45)                 # their eyes light up
 add(COVER, snd("cloth", 0, 1.0, .3), .4); add(FLASH, snd("click"), .55); add(FLASH + .45, snd("click"), .45)
 add(REPLY, snd("boom"), .7); add(REPLY, snd("screech", 0, .9, .6), .26); add(REPLY, snd("rise1"), .16)                             # GAP: the whole sea answers
-add(GONE, snd("power", 0, 1.4, .5), .5); beats(GONE + .5, T[6], .4, .5)                                                            # GAP: dark and quiet
+add(GONE, snd("click"), .5); add(GONE, snd("subdrop", 0, 2.0, .8), .4); beats(GONE + .5, T[6], .4, .5)                                                            # GAP: dark and quiet
 add(at_(6, "one") - .05, snd("click"), .45); add(at_(6, "one"), snd("subdrop", 0, 2.4, .9), .32); add(END_[6] + .1, snd("bubbles", 2, 1.0, .4), .4)
 add(T[7] + .1, snd("creak", 0, 2.0, .5), .32); add(at_(7, "down"), snd("click"), .5); ends(T[8], snd("rise1"), .3)                  # GAP: the lamp swings down
 add(T[8], snd("slam"), .7); add(T[8], snd("metal"), .5); add(T[8], snd("screech", 0, 1.2, .7), .32)
