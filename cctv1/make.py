@@ -1,7 +1,7 @@
 """The Man on Camera Six. Run from the repo root."""
 NAME, OUT, STAMP, Q, A, B = "cctv1", "camera_six.mp4", "DERBY CAR PARK\n2:50 AM", "WHAT DO YOU DO?", "KILL THE LIGHTS", "RUN FOR THE STAIRS"
 exec(open("kit/snd_head.py").read())
-HIT, FEED, LOOKS, OPS, PRESS, B6, B5, B4, DRAG, FEET, SLAP, GONE, RUN, RISE, LUNGE = END_[0] + .1, at_(2, "a") - .1, at_(3, "then") - .05, at_(5, "you") - .05, at_(5, "press") + .25, at_(7, "black"), at_(7, "five"), at_(7, "four"), at_(8, "and") - .05, END_[9] + .35, at_(11, "just") - .1, at_(12, "they") - .05, at_(13, "b") - .1, at_(14, "he's") - .1, at_(14, "keys") + .05   # same beats as Cctv.tsx
+HIT, FEED, LOOKS, OPS, PRESS, B6, B5, B4, DRAG, FEET, SLAP, GONE, RUN, RISE, LUNGE = END_[0] + .1, at_(2, "a") - .1, at_(3, "then") - .05, at_(5, "speak") - .05, at_(5, "press") + .25, at_(7, "black"), at_(7, "five"), at_(7, "four"), at_(8, "and") - .05, END_[9] + .35, at_(11, "just") - .1, at_(12, "they") - .05, at_(13, "b") - .1, at_(14, "he's") - .1, at_(14, "keys") + .05   # same beats as Cctv.tsx
 EXTRA = [[round(PRESS, 3), "999, THEN 55"]]
 gate = np.ones(N)
 for a, b, v in ((END_[0], T[1] - .1, .03), (END_[3], T[4], .2), (END_[4], T[5], .25), (END_[6], T[7], .3), (END_[9], T[10], .0), (END_[11], T[12], .25), (LUNGE - .35, LUNGE, .04)): gate[(t > a) & (t < b)] = v

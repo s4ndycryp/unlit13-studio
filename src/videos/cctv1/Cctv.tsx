@@ -9,7 +9,7 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const CCTV_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
-const HIT = E[0] + 0.1, IN = at(1, "it's") - 0.1, FEED = at(2, "a") - 0.1, LOOKS = at(3, "then") - 0.05, OPS = at(5, "you") - 0.05, PRESS = at(5, "press") + 0.25, B6 = at(7, "black"), B5 = at(7, "five"), B4 = at(7, "four"), DRAG = at(8, "and") - 0.05, FEET = E[9] + 0.35, STILL = at(10, "it's") - 0.05, SLAP = at(11, "just") - 0.1, GONE = at(12, "they") - 0.05, RUN = at(13, "b") - 0.1, RISE = at(14, "he's") - 0.1, LUNGE = at(14, "keys") + 0.05;
+const HIT = E[0] + 0.1, IN = at(1, "it's") - 0.1, FEED = at(2, "a") - 0.1, LOOKS = at(3, "then") - 0.05, OPS = at(5, "speak") - 0.05, PRESS = at(5, "press") + 0.25, B6 = at(7, "black"), B5 = at(7, "five"), B4 = at(7, "four"), DRAG = at(8, "and") - 0.05, FEET = E[9] + 0.35, STILL = at(10, "it's") - 0.05, SLAP = at(11, "just") - 0.1, GONE = at(12, "they") - 0.05, RUN = at(13, "b") - 0.1, RISE = at(14, "he's") - 0.1, LUNGE = at(14, "keys") + 0.05;
 // control room at x 0 (monitor wall z 0, desk z 0.45, me z 1.75, door in the back wall z 3.2); car park at x 100; corridor behind the door at x 200
 const G = 1.75, C = 100, D = 200;
 const shots = [
