@@ -4,7 +4,7 @@
 import json, html, sys, subprocess, shutil, os
 proj, mode = sys.argv[1], sys.argv[2]
 C = json.load(open(f"{proj}/hf.json"))
-HF = ["node", "/root/.claude/plugins/cache/hyperframes/hyperframes/0.10.15/skills/hyperframes/scripts/plugin-cli.mjs"]
+HF = "/root/.claude/plugins/cache/hyperframes/hyperframes/0.10.15/skills/hyperframes/scripts/plugin-cli.mjs"; HF = ["node", HF] if os.path.exists(HF) else ["npx", "-y", "hyperframes@0.10.15"]   # new chats may not have the plugin
 if mode == "body":
     W = json.load(open(C["words"])); W = W["words"] if isinstance(W, dict) else W
     W = [{"text": w["text"], "a": w["a"]} for w in W]; TOTAL = C["dur"]; END = C["vend"]

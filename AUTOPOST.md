@@ -1,3 +1,8 @@
+TWO CHATS (user, 25 Dec): each TikTok has its own chat, slot and file. Read channels/unlit13.md or channels/hideorscream.md FIRST: where it differs from this file, it wins. This file = shared rules for making a video.
+NEW OR REBUILT MACHINE: `bash bootstrap.sh` in the clone (links /home/user/shorts, builds the voice tools, ~2 min). Finish a render with kit/finish.sh.
+SHARED REPO: `git pull --rebase` before you start and before every push; commit small. The repo is PUBLIC: no keys, upload URLs, private details or other channels' scripts.
+SCRIPT CHECK (from research/TOP_ACCOUNTS.md): rule on screen by 10 s, one clock, one sound that stops, one planted object that pays off, two short choices in capitals. New picture every 2-3 s outside the big gaps.
+
 START HERE: read the dashboard card "Notes for Claude" (source: dash/notes.csv) instead of old chat history. Add new standing rules to dash/notes.csv, then refresh the dashboard.
 
 # Daily auto-post routine (unlit13) — rewritten 2026-12-13 (Windsor dropped; everything posts through Zernio)
@@ -13,9 +18,9 @@ POSTING (Zernio, free plan): key is a network secret on zernio.com; never write 
 - No GitHub hosting needed any more (unlit13-videos is only a backup).
 
 SLOTS (user, 15 Dec: "2 videos posting a night"; replaces the old 3-a-day ramp):
-- 2 a night, every night: 18:30 and 21:00 UK, both on TikTok + YouTube.
-- 20 Dec, user: "Keep two a night" even when the buffer is empty. The daily run makes BOTH slots for the next empty night; never fall back to 1.
-- Keep the buffer at 2 nights ahead (4 videos).
+- 2 a night in total: 18:30 (@unlit13 chat) and 21:00 (@hideorscream chat), both also on YouTube.
+- 20 Dec, user: "Keep two a night" even when the buffer is empty. Each chat fills its own slot every night.
+- Each chat keeps 2 nights ahead (2 videos).
 
 DAILY RUN:
 1. Post: every BUFFER.txt line dated today -> schedule on both platforms at its slot (above), then remove it from BUFFER.txt.
@@ -84,4 +89,4 @@ POSTING (user, 25 Dec): offered a hand-posted TikTok for tonight's aquarium as p
 SECOND TIKTOK @hideorscream (live 25 Dec; name Hide or Scream, picture brand/avatar_b.png): a week's test beside @unlit13. SPLIT: 18:30 video = @unlit13 TikTok + YouTube (zpost.py); 21:00 video = @hideorscream TikTok (Buffer) + YouTube (zpost.py ... 21:00 youtube). Never the same video on both TikToks. First post: lighthouse, 26 Dec 21:00, Buffer post 6b2ece1c20526577bb7befbd. Compare views and 2-second retention from 2 Jan.
 BUFFER STEPS (connector tools mcp__Buffer__*, no API key): 1) upload_asset(organizationId 6b2ecc4783bf5bf96a63802c, file {name, exact size}), max 100 MB; 2) curl -sS --fail-with-body -X PUT --data-binary @file "<upload.url>" -> status ready; 3) create_post(channelId 6b2ecc7101be4a856cf9c523, schedulingType automatic, mode customScheduled, dueAt, text = TIKTOK CAPTION, assets [{video:{id,metadata:{thumbnailOffset:0}}}], metadata {tiktok:{isAiGenerated:false}}); 4) next day get_post: status must be sent. Free plan: 10 scheduled posts at a time. Never write upload URLs to files.
 
-COMPETITORS (vidIQ, 25 Dec): @cursed.cells 249K followers/49 videos, @sana.animations 177K/52, @nightmarespin 150K/39, @317amstoriess 148K/73, @fableloop 84K, @signalost0 78K. Each has ONE repeatable format named in the brand and bio (a daily spin, 3:17 AM, a wheel that saves or hunts). Study their top videos before the next idea batch.
+COMPETITORS (vidIQ, 25 Dec): @cursed.cells 249K followers/49 videos, @sana.animations 177K/52, @nightmarespin 150K/39, @317amstoriess 148K/73, @fableloop 84K, @signalost0 78K. Each has ONE repeatable format named in the brand and bio (a daily spin, 3:17 AM, a wheel that saves or hunts). Studied 25 Dec: research/TOP_ACCOUNTS.md.
