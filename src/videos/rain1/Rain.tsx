@@ -10,6 +10,7 @@ export const RAIN_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string) => ((lines as any)[i].w?.find((x: any) => x[0] === k)?.[1] ?? T[i]) as number;
 const HIT = E[0] + 0.1, STREET = at(1, "street") - 0.3, SKY = at(2, "two") - 0.05, TURN = at(14, "handle"), LUNGE = at(14, "turning") + 0.4, REACT = E[9] + 0.25;
 const KNOCK = [0.3, 0.72, 1.14].map((q) => E[4] - 0.1 + q);
+const OLD = at(2, "on") - 0.04; // OLD: he was already there 230 million years ago
 // window wall at z=0 (hole x +-0.8, y 0.95..2.45), room z 0..4, street z<0 with the water at y=WL, flats opposite at z=-10
 const WL = 0.35;
 const shots = [
@@ -33,7 +34,20 @@ const shots = [
   S(T[13], [0.3, 1.72, 1.9], [0.1, 1.76, 1.35], [0, 1.7, -0.3], [0, 1.74, -0.3], 44, [0, 1.8, -0.4], 5),
   S(T[14], [0.5, 1.72, 1.05], [0.46, 1.7, 0.86], [0.27, 1.72, 0], [0.29, 1.7, 0], 44, [0.4, 1.65, -0.05], 5),
   S(LUNGE, [0.05, 1.8, 0.95], [0.02, 1.84, 0.7], [0, 1.82, -0.3], [0, 1.86, -0.3], 46, [0, 1.85, -0.2], 6),
-];
+  // swipe check (user, 25 Dec): a new picture on a word wherever one shot sat for over ~3 s
+  S(at(1, "ten") - 0.1, [0.42, 1.9, -1.55], [0.22, 1.8, -1.2], [0, 1.58, 0.4], [0, 1.6, 0.4], 38, [0, 1.6, 0.4], 6),
+  S(at(1, "it's") - 0.04, [-0.6, 0.95, -3.3], [0.1, 0.8, -3.6], [2.9, 0.75, -5.9], [3.1, 0.8, -5.9], 50, [2.5, 0.8, -5.6], 4),
+  S(at(2, "the") - 0.04, [98.2, 1.75, -2.2], [98.5, 2.0, -3.0], [98.75, 2.35, -5.2], [98.85, 2.42, -5.2], 40, [98.8, 2.4, -5.2], 5),
+  S(OLD, [101.25, 0.8, -1.7], [101.1, 0.85, -2.7], [101.0, 1.45, -8], [101.0, 1.5, -8], 42, [101, 1.5, -8], 2),
+  S(at(3, "bumping") - 0.04, [-0.95, 1.15, -1.75], [-0.7, 0.95, -1.5], [0.1, 0.55, -0.5], [0.05, 0.5, -0.5], 48, [0, 0.5, -0.6], 6),
+  S(E[6] + 0.1, [0.16, 1.86, -2.5], [0.06, 1.88, -3.0], [0, 1.84, -4.2], [0, 1.86, -4.2], 34, [0, 1.85, -4.2], 7),
+  S(at(8, "running") - 0.08, [0.75, 1.15, -2.9], [0.62, 0.95, -3.1], [0.3, 0.95, -4.2], [0.3, 0.8, -4.2], 34, [0.3, 0.95, -4.2], 7),
+  S(at(9, "and") - 0.04, [0.12, 1.78, 0.45], [0.04, 1.82, 0.22], [0, 1.78, -0.55], [0, 1.8, -0.55], 34, [0, 1.8, -0.5], 6),
+  S(at(10, "across") - 0.04, [0.5, 2.0, -3.2], [0.25, 1.9, -5.0], [-0.1, 1.85, -10], [0, 1.8, -10], 40, [0, 1.8, -10], 4),
+  S(at(11, "single") - 0.06, [0.3, 1.9, -6.6], [0.1, 1.85, -7.7], [0, 1.75, -10], [0, 1.78, -10], 40, [0, 1.8, -10], 5),
+  S(at(12, "through") - 0.04, [-0.3, 1.52, 0.6], [-0.2, 1.54, 1.0], [-0.1, 1.5, 1.9], [-0.1, 1.52, 1.9], 40, [-0.1, 1.5, 1.9], 7),
+  S(at(13, "b") - 0.06, [-0.35, 1.5, 0.75], [-0.2, 1.52, 0.5], [0, 1.72, -0.5], [0, 1.76, -0.5], 46, [0, 1.75, -0.5], 6),
+].sort((a, b) => a.t - b.t);
 const on = (t: number, a: number, b = 99) => t >= T[a] && t < (b > 14 ? 1e9 : T[b]);
 const JUMP = [0.55, 1.15, 1.8], manZ = (t: number) => t < T[1] ? [-5.2, -3.4, -1.9, -0.75][JUMP.filter((j) => t >= j).length] : t < T[9] ? -4.2 : t < T[10] ? -0.55 : t < T[13] ? -2.7 : t < LUNGE ? -0.5 : -0.5 + 0.38 * ease((t - LUNGE) / 0.22);
 const cards = (t: number): Record<string, Card> => {
@@ -42,7 +56,7 @@ const cards = (t: number): Record<string, Card> => {
   const slap = t >= HIT && t < T[1];
   const inWin = on(t, 1, 2) && t < STREET;
   return {
-    man: { show: t < HIT || on(t, 6, 9) || on(t, 10, 11) || (on(t, 9, 10) && t < REACT) || on(t, 13), tex: t < T[9] || on(t, 10, 11) ? "m_far" : t < T[13] ? "m_near" : "m_grin", pos: [on(t, 10, 11) ? -0.66 : 0, WL - 0.02 + (t < T[9] ? bob : 0), manZ(t)], h: 1.92, roll: 0.015 * Math.sin(t * 1.1) },
+    man: { show: (t >= OLD && t < T[3]) || t < HIT || on(t, 6, 9) || on(t, 10, 11) || (on(t, 9, 10) && t < REACT) || on(t, 13), tex: t < T[9] || on(t, 10, 11) ? "m_far" : t < T[13] ? "m_near" : "m_grin", pos: [on(t, 2, 3) ? 101 : on(t, 10, 11) ? -0.66 : 0, WL - 0.02 + (t < T[9] ? bob : 0), on(t, 2, 3) ? -8 : manZ(t)], h: 1.92, roll: 0.015 * Math.sin(t * 1.1) },
     nate: { show: inWin || (t >= REACT && t < T[10]) || on(t, 12, 13), tex: inWin ? (fr % 70 < 4 ? "n_blink" : "n_look") : t < T[10] ? "n_stare" : t < T[12] + 1.0 ? "n_shock" : "n_side", pos: [inWin ? 0 : (t < T[10] ? 0 : -0.12) + sh, inWin ? 0.2 + br : br, inWin ? 0.4 : 1.9], h: 1.74 },
     hand: { show: slap || (on(t, 4, 5) && t > KNOCK[0] - 0.2), tex: "hand", pos: [slap ? 0.02 : 0.12, slap ? 1.36 + 0.03 * ease(1 - (t - HIT) / 0.12) - 0.05 * (t - HIT) : 1.38, slap ? -0.03 : -0.05 - 0.45 * (1 - tap)], h: slap ? 0.66 : 0.5, roll: slap ? -0.1 : 0.12 },
   };
@@ -132,7 +146,7 @@ const build = (maps: Maps) => {
     handle.rotation.z = -1.25 * ease((t - TURN - 0.35) / 1.0);
     const k = (t - T[11] + 0.05) / 0.07; them.children.forEach((o) => { o.visible = t >= T[11] - 0.05 && k > o.userData.k; });
     const leak = t >= T[12]; stain.visible = leak; const gr = 0.4 + 0.6 * ease((t - T[12]) / 3); stain.scale.set(gr, gr, 1); drips.forEach((d) => { const m = d.userData, u = (t * 1.25 + m.a) % 1; d.visible = leak && m.n < 2 + 14 * ease((t - T[12] - 0.6) / 3.2); d.position.set(LX + m.x * gr, 2.78 - 2.5 * u * u, LZ + m.z * gr); });
-    const bolt = [...JUMP, SKY + 0.25, SKY + 0.42, T[11] + 0.02, LUNGE].some((q) => t >= q && t < q + 0.09) ? 1 : 0, fk = t >= T[12] && t < T[13] ? (Math.sin(t * 47) > 0.55 ? 0.45 : 1) : 1;
+    const bolt = [...JUMP, SKY + 0.25, SKY + 0.42, OLD + 0.3, OLD + 1.1, T[11] + 0.02, LUNGE].some((q) => t >= q && t < q + 0.09) ? 1 : 0, fk = t >= T[12] && t < T[13] ? (Math.sin(t * 47) > 0.55 ? 0.45 : 1) : 1;
     hemi.intensity = (past ? 2.4 : on(t, 1, 4) || on(t, 6, 12) ? 2.3 : 1.5) + 2.2 * bolt; sky.intensity = 2.5 + 3 * bolt; lamp.intensity = 9 * fk; fill.intensity = 5 * fk * (t >= T[13] ? 0.5 : 1); key.position.set(0.7, 2.2, mz + 1.5); key.intensity = out ? 8 : t >= T[9] ? 5 : 3; street.intensity = 9;
   } };
 };

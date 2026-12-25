@@ -29,4 +29,5 @@ add(at_(12, "four"), snd("boom"), .5); add(at_(12, "four"), snd("screech", 0, .8
 beats(T[13], T[14], .3, .4); [step_(s, .5) for s in np.arange(T[13] + .4, T[14], .95)]
 add(T[14], snd("tick", 0, 3.2, .1), .2); ends(LUNGE - .4, snd("rise4"), .45)
 add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, snd("screech", 0, .8, .4), .36)
+add(at_(10, "i") - .05, snd("boom"), .5); add(at_(10, "i") - .05, snd("metal"), .3)                                              # one of them is in the doorway
 exec(open("kit/snd_tail.py").read())

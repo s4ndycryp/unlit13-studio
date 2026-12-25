@@ -65,6 +65,11 @@ Keep captions at y 1180 (1080 scale) or higher: lower sits in TikTok/Shorts' but
 - Idea pick: if the network allows it, use last30days / social-media-skills (OpenShortForm) to check what horror shorts are trending
   this month before choosing from IDEAS.txt; otherwise pick from IDEAS.txt as before. Never copy another channel's characters.
 - QA: watch-for-me can "watch" the finished mp4 (local speech-to-text + keyframes) as a second opinion on pacing and hook.
+- 1AM SWIPE CHECK (user, 25 Dec: on every video, BEFORE the thumbnail step). Treat yourself as a 15-year-old scrolling at 1am who swipes at anything even slightly boring.
+  1. While planning shots: a new picture on a word at least every ~3 s. Two or three `S(at(line, "word") - 0.04, ...)` cuts per long line, each SHOWING something new (face, hands, sign, the thing hiding in the back), never just the same shot nearer.
+  2. After the final mp4: `python3 scripts/swipe.py <final.mp4>` lists every shot over 3 s and every nearly black stretch. Then LOOK at `out/swipe_<name>.jpg` (2 pictures a second, 8 s a row) and write down each second you would swipe: slow hook, dead air, same picture too long, empty or black picture, subject cut off.
+  3. Fix the worst first, by adding cuts or a reveal, and check stills. Voice, captions and length stay the same, so delete only the `out/<proj>/cN.mp4` pieces that changed and run render.sh + make.py again. Repeat until nothing on the list is boring. Max 3 rounds.
+  4. KEEP the deliberate silences: in a silence the picture must move or reveal something. A shot over 3 s is fine only if something new happens inside it (it lunges, the eyes light up, the end card).
 - THUMBNAIL (user, 25 Dec: on every video, both sites). After the final mp4: `python3 scripts/thumb.py <proj> <second> "TOP LINE|RED LINE" <final.mp4> [brightness] [px up]`,
   then LOOK at `<final>_cover.jpg`: villain's whole face (eyes AND teeth) above the words, 3-5 words that ask a question or warn, readable at 2 cm wide. Bigger face = better.
   It also puts the picture on the last 0.1 s of the video, so run it ONCE, before posting (redo the picture alone with --jpg). zpost.py attaches it by itself and refuses to post without it.

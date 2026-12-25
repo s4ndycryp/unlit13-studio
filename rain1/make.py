@@ -29,4 +29,5 @@ add(T[11], snd("slam"), .75); add(T[11], snd("metal"), .55); add(T[11], snd("scr
 add(T[13], snd("whoosh"), .2); add(T[14], snd("tick", 0, 3.2, .1), .2)
 add(TURN + .3, snd("creak", 0, 1.1, .3), .45); add(TURN + .35, snd("click"), .5); ends(LUNGE - .4, snd("rise4"), .4)
 add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, snd("screech", 0, .8, .4), .36); add(LUNGE + .03, snd("splash"), .5)
+add(at_(2, "on") - .04, snd("boom"), .5); add(at_(2, "on") - .04, snd("metal"), .3)                                            # he was already there
 exec(open("kit/snd_tail.py").read())
