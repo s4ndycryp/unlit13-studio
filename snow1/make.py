@@ -20,11 +20,11 @@ add(B1 - .1, snd("whoosh"), .16); steps = np.linspace(B1 + .2, T[6] - .45, 3)
 add(T[6], snd("boom"), .75); add(T[6], snd("screech", 0, .8, .5), .28); add(at_(6, "tilted"), snd("creak", 0, 1.2, .3), .4)
 [add(T[7] + q, snd("soft"), .22) for q in (.7, 1.5)]
 beats(T[8] + .2, END_[8], .35, .5); add(END_[8] + .1, snd("breath", 0, 1.3, .3), .4)                  # GAP: wind in his open eyes
-add(B2, snd("whoosh"), .16); add(OPEN2, snd("slam"), .7); add(OPEN2, snd("screech", 0, .9, .5), .26); add(at_(9, "not"), snd("bones", 0, 1.6, .3), .5)
-[add(T[10] + q, snd("icehit"), g) for q, g in ((.1, .6), (.9, .5), (1.5, .7))]; add(T[10] + .2, snd("icecrack", 5, 2.2, .5), .5); add(END_[10] + .1, snd("breath", 0, 1.1, .3), .6); add(END_[10] + .4, snd("icehit"), .5)   # GAP: it breathes
+add(B2, snd("whoosh"), .16); add(OPEN2, snd("slam"), .7); add(OPEN2, snd("screech", 0, .9, .5), .26); add(at_(9, "not"), snd("bones", 0, 1.6, .3), .32)
+[add(T[10] + q, snd("icehit"), g) for q, g in ((.1, .42), (.9, .35), (1.5, .45))]; add(T[10] + .2, snd("icecrack", 5, 2.2, .5), .33); add(END_[10] + .1, snd("breath", 0, 1.1, .3), .4); add(END_[10] + .4, snd("icehit"), .5)   # GAP: it breathes
 add(T[11] + .1, snd("snowstep", 6, 1.6, .2), .5); [add(s, snd("drop1", 2, .5, .2), .75) for s in np.arange(END_[11] + .05, T[12], .52)]   # GAP: drips behind him
 add(T[12] + .1, snd("subdrop", 0, 2.0, .8), .3); ends(T[13] - .3, snd("rise1"), .4)
-add(T[13], snd("slam"), .75); add(T[13], snd("metal"), .5); add(T[13], snd("screech", 0, 1.3, .7), .38); add(END_[13] + .1, snd("breath", 0, .8, .2), .55); add(END_[13] + .1, snd("bones", 2, .8, .2), .35)
+add(T[13], snd("slam"), .75); add(T[13], snd("metal"), .5); add(T[13], snd("screech", 0, 1.3, .7), .38); add(END_[13] + .1, snd("bones", 2, .8, .2), .35)
 beats(T[14], LUNGE - .4, .42, .62); add(T[15], snd("tick", 0, 3.6, .1), .2); ends(LUNGE - .35, snd("rise4"), .45)
-add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, snd("screech", 0, .72, .35), .36); add(LUNGE + .1, snd("icecrack", 0, .6, .3), .5)
+add(LUNGE, snd("slam"), .68); add(LUNGE, snd("metal"), .45); add(LUNGE, snd("screech", 0, .72, .35), .36); add(LUNGE + .1, snd("icecrack", 0, .6, .3), .5)
 exec(open("kit/snd_tail.py").read())
