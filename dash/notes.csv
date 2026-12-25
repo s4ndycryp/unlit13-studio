@@ -30,3 +30,4 @@ Look,"24 Dec: user said the old look was cheap and rubbish but the style is good
 Voice,"24 Dec: narrator is now a free local copy of the panicked voice you picked (used whenever the Higgs free limit is spent). The plain Kokoro voice is only a last resort."
 2026-12-24,mirror_ahead scheduled 21:00 and night_bus (new drawing + new voice) 22:30 TT+YT; bus moved from 19:30
 Sound,"24 Dec: monster growl removed for good. Real, individually checked effects following the Creepy Dilemmas recipe (research/creepy_sound/RECIPE.md). User likes the new narrator voice: keep it."
+Pauses + hook,"25 Dec: every video now opens on a question over a rising metal string, then a glitch hit; 3-5 silent gaps of 1.2-2.5 s before each scare. Rules: research/creepy_tension/RULES.md and research/creepy_hooks/RECIPE.md."
