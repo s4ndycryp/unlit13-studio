@@ -70,6 +70,7 @@ def face2(mode):  # the one in the wardrobe: only head, neck and one finger to i
     s=p("M 300 400 Q 296 640 240 760 H 460 Q 404 640 400 400 Z",SD,7)+f'{headv(mode)}'
     if mode=="grin": s+=limb("M 560 800 Q 520 640 440 560",46,SK)+finger([(404,540),(372,470),(356,400),(350,322)],38,22,SK,"#6a5a3a",1.2,5)+''.join(finger([(430+i*16,556+i*18),(392+i*12,520+i*26),(376+i*12,548+i*28),(408+i*12,582+i*24)],32,24,SK,None,0,5) for i in range(3))+p("M 400 540 Q 440 520 486 580 Q 500 640 460 652 Q 410 620 400 540 Z",SK,6)
     return s
+def tips(): return ''.join(finger([(420,70+i*92),(300,58+i*92),(180,62+i*92),(70+abs(i-1.3)*22,92+i*90)],62,42,SK,"#6a5a3a",1.1,8) for i in range(4))  # its fingers, already round the edge of a coat
 if __name__=="__main__":
-    save("count1",{**{n:(700,1600,-60,body(ps,m,tl)) for n,ps,m,tl in (("v_cover","cover","calm",0),("v_coverO","cover","open",0),("v_stand","stand","calm",0),("v_listen","listen","calm",-9),("v_open","stand","open",7),("v_walk","walk","o",0),("v_walk2","walk","calm",5))},
+    save("count1",{"tips":(420,440,0,tips()),**{n:(700,1600,-60,body(ps,m,tl)) for n,ps,m,tl in (("v_cover","cover","calm",0),("v_coverO","cover","open",0),("v_stand","stand","calm",0),("v_listen","listen","calm",-9),("v_open","stand","open",7),("v_walk","walk","o",0),("v_walk2","walk","calm",5))},
       **{f"f_{m}":(700,820,-20,face2(m)) for m in ("calm","grin","open","o")},"y_glass":(700,900,0,yours("glass")),"y_pull":(800,1000,0,yours("pull")),**{f"c_{k}":(600,1140,0,coat(k)) for k in range(4)}},1.4)

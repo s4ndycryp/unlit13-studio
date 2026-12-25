@@ -82,7 +82,7 @@ html,body {{ width:1440px; height:2560px; overflow:hidden; background:transparen
 #oa {{ border-color:var(--green); box-shadow:0 0 50px #38e07b66; }} #oa span {{ background:var(--green); }}
 #ob {{ border-color:var(--red); box-shadow:0 0 50px #ff1f3d66; }} #ob span {{ background:var(--red); }}
 #bar {{ width:760px; height:14px; border-radius:7px; background:#ffffff22; overflow:hidden; }} #bar i {{ display:block; height:100%; width:100%; background:#fff; transform-origin:left center; }}
-#cta {{ font-weight:900; font-size:46px; color:#ffd23f; letter-spacing:.08em; }}
+#cta {{ font-weight:900; font-size:44px; color:#ffd23f; letter-spacing:.06em; background:rgba(10,6,18,.88); border-radius:18px; padding:10px 26px; }}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL:.3f}" data-width="1440" data-height="2560"><div id="ui">
 {"".join(caps)}

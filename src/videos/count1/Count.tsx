@@ -14,7 +14,7 @@ const HIT = E[0] + 0.1, TURN = E[5] + 0.45, SHUT = at(9, "shut") - 0.1, THREE_ =
 const BX = 40, WZ = -2.05;
 const shots = [
   S(0, [0.12, 1.45, 1.7], [0.08, 1.5, 1.25], [0, 1.3, -3], [0, 1.45, -3], 46, [0, 1.6, -1.8], 4),
-  S(HIT, [0.1, 1.72, -0.1], [0.04, 1.8, -0.42], [0, 1.88, -1.6], [0, 1.94, -1.6], 40, [0, 1.9, -1.5], 6),
+  S(HIT, [0.1, 1.62, -0.05], [0.04, 1.66, -0.35], [0, 1.68, -1.6], [0, 1.72, -1.6], 42, [0, 1.9, -1.5], 6),
   S(T[1], [0.5, 1.6, 2.3], [0.35, 1.58, 1.7], [-0.1, 1.15, -3], [-0.1, 1.2, -3], 52, [0, 1.3, -3], 2),
   S(at(1, "glass") - 0.25, [0.2, 1.55, 1.3], [0.16, 1.52, 1.1], [0.05, 1.32, -1], [0.05, 1.36, -1], 44, [0.15, 1.3, 0.45], 8),
   S(T[2], [0.35, 1.8, -1.35], [0.12, 1.86, -1.75], [0, 1.86, -3], [0, 1.92, -3], 40, [0, 1.9, -3], 6),
@@ -27,10 +27,10 @@ const shots = [
   S(T[7], [BX + 1.0, 1.6, 2.4], [BX + 0.7, 1.55, 1.5], [BX + 0.1, 1.15, -1], [BX - 0.1, 1.2, -2], 58, [BX, 1.2, -2], 2),
   S(T[8], [BX + 0.45, 1.5, 0.55], [BX + 0.1, 1.45, -0.55], [BX - 0.25, 1.35, -2.4], [BX - 0.25, 1.35, -2.4], 46, [BX - 0.2, 1.35, -2.3], 5),
   S(T[9], [BX, 1.42, -2.66], [BX, 1.42, -2.7], [BX, 1.36, 0], [BX, 1.36, 0], 66, [BX, 1.4, -1.9], 3),
-  S(T[10], [BX + 0.02, 0.62, -2.62], [BX, 1.05, -2.62], [BX, 0.55, 0], [BX, 1.2, 0], 50, [BX, 0.8, 0.4], 5),
+  S(T[10], [BX + 0.02, 0.7, -2.62], [BX, 1.25, -2.62], [BX, 0.75, 0], [BX, 1.62, 0], 54, [BX, 0.8, 0.4], 5),
   S(T[11], [BX, 1.42, -2.55], [BX, 1.45, -2.42], [BX, 1.62, -0.6], [BX, 1.7, -0.6], 44, [BX, 1.7, -1.2], 6),
   S(THREE_ + 1.25, [BX + 0.03, 1.66, -2.3], [BX + 0.0, 1.68, -2.16], [BX + 0.08, 1.74, -0.9], [BX + 0.08, 1.75, -0.9], 27, [BX, 1.7, -1.1], 7),
-  S(T[12], [BX, 1.5, -2.3], [BX, 1.52, -2.2], [BX, 1.6, -0.9], [BX, 1.61, -0.9], 25, [BX, 1.6, -1.1], 7),
+  S(T[12], [BX, 1.56, -2.3], [BX, 1.58, -2.22], [BX, 1.71, -0.9], [BX, 1.72, -0.9], 29, [BX, 1.6, -1.1], 7),
   S(T[13], [BX + 0.5, 1.45, -2.4], [BX + 0.42, 1.45, -2.4], [BX - 0.7, 1.35, -2.42], [BX - 0.7, 1.38, -2.42], 54, [BX - 0.3, 1.4, -2.4], 6),
   S(BEHIND, [BX + 0.42, 1.44, -2.4], [BX + 0.26, 1.42, -2.4], [BX - 0.7, 1.4, -2.42], [BX - 0.7, 1.4, -2.42], 48, [BX - 0.3, 1.4, -2.4], 7),
   S(SCREAM, [BX, 1.45, -2.5], [BX, 1.5, -2.36], [BX, 1.66, -0.6], [BX, 1.7, -0.6], 42, [BX, 1.7, -1.3], 6),
@@ -102,7 +102,7 @@ const build = (maps: Maps) => {
   const side = [[-0.6, -2.2, 0], [-0.62, -2.62, 3], [-0.36, -2.18, 1], [-0.34, -2.66, 2]].map(([x, z, k], i) => { const o = sheet([BX + x, 1.36, z], 0.62, 1.22, coatM[k], Math.PI / 2 + (i % 2 ? 0.25 : -0.25)); o.layers.set(NOINK); o.userData = { z, s: i % 2 ? -1 : 1, i }; return o; });
   for (let i = 0; i < 4; i++) soft([BX - 0.6 + i * 0.32, 0.16, -2.35], [0.12, 0.12, 0.3], 0.04, toon(["#5a2f2c", "#2d3a4e", "#d8c9b0", "#3a2a40"][i]));
   // the plant: four pale fingertips already round the coat
-  const tips = Array.from({ length: 4 }, (_, i) => { const o = add(new THREE.SphereGeometry(0.0115, 12, 10), toon("#b9ae8e"), [BX - 0.25, 1.5 - i * 0.031, -2.36]); o.scale.set(3.4, 1, 1); return o; });
+  const tips = [sheet([BX - 0.31, 1.47, -2.3], 0.2, 0.2, new THREE.MeshLambertMaterial({ map: maps.tips, alphaTest: 0.5, emissive: "#ffffff", emissiveMap: maps.tips, emissiveIntensity: 0.12 }))]; tips[0].layers.set(NOINK);
   // bed, lamp, rug
   soft([BX - 1.65, 0.28, 0.5], [1.3, 0.4, 2.3], 0.06, trim); soft([BX - 1.65, 0.52, 0.5], [1.26, 0.24, 2.24], 0.1, toon("#ffffff", painted("#d9c7dc", 256, 256, 1.2))); soft([BX - 1.62, 0.6, 0.85], [1.36, 0.2, 1.6], 0.09, toon("#ffffff", painted("#4f8a86", 256, 256, 1.4, (g) => { g.fillStyle = "rgba(255,235,200,.28)"; for (let x = 0; x < 256; x += 64) g.fillRect(x, 0, 14, 256); for (let y = 0; y < 256; y += 64) g.fillRect(0, y, 256, 14); }))); soft([BX - 1.7, 0.72, -0.35], [0.8, 0.2, 0.4], 0.09, toon("#efe4ee")); soft([BX - 1.95, 0.3, -1.05], [0.5, 0.6, 0.45], 0.02, wd); cyl([BX - 1.95, 0.72, -1.05], 0.05, 0.24, brass); cyl([BX - 1.95, 0.92, -1.05], 0.17, 0.2, glow("#ffb0a0", 0.95), root, 0.11); const bl = halo("#ff9aa0", 0.9, 1.7, 0.5); bl.position.set(BX - 1.9, 0.95, -0.95); root.add(bl);
   const rug = cyl([BX + 0.3, 0.012, 0.3], 0.85, 0.02, toon("#ffffff", painted("#b0607a", 256, 256, 1.6)), root, 0.85, 40); rug.castShadow = false; soft([BX + 1.95, 0.5, -1.4], [0.7, 1.0, 0.5], 0.02, wdL); for (const y of [0.25, 0.55, 0.85]) soft([BX + 1.95, y, -1.13], [0.62, 0.24, 0.03], 0.01, wd); sheet([BX + 2.36, 1.75, 0.3], 0.8, 0.6, toon("#ffffff", painted("#8a6f9e", 128, 96, 2)), -Math.PI / 2);
@@ -119,10 +119,10 @@ const build = (maps: Maps) => {
     doors[0].rotation.y = inside ? -open : -1.2; doors[1].rotation.y = inside ? open : 0.06; const turned = t >= T[13] && !(t >= SCREAM && t < T[15]);
     front.forEach((o) => { o.visible = !inside; }); tips.forEach((o) => { o.visible = on(t, 7, 9); });
     const part = ease((t - BEHIND + 0.35) / 0.5); side.forEach((o) => { const u = o.userData; o.visible = turned; o.position.z = u.z + u.s * (0.17 * part - 0.2 * (1 - part)) ; o.rotation.z = 0.03 * Math.sin(t * 1.7 + u.i) * (1 + 2 * part); });
-    bed.intensity = A ? 0 : 8; doorL.intensity = A ? 0 : on(t, 10, 11) ? 9 : 5; roomF.intensity = A ? 0 : 5; if (on(t, 11, 13) || (t >= SCREAM && t < T[15])) roomF.position.set(BX + 0.5, 1.9, -1.7); else roomF.position.set(BX + 0.8, 2.2, 0.6);
+    bed.intensity = A ? 0 : 8; doorL.intensity = A ? 0 : on(t, 10, 11) ? 9 : 5; bed.position.z = on(t, 10, 11) ? -1.5 : -0.7; roomF.intensity = A ? 0 : 5; if (on(t, 11, 13) || (t >= SCREAM && t < T[15])) roomF.position.set(BX + 0.5, 1.9, -1.7); else if (on(t, 10, 11)) roomF.position.set(BX + 0.35, 1.9, -1.75); else roomF.position.set(BX + 0.8, 2.2, 0.6);
     inL.intensity = turned ? 2.2 + 1.2 * ease((t - BEHIND) / 0.2) : inside && t < T[10] ? 0.8 : on(t, 8, 9) ? 0.9 : 0; inL.position.set(BX + (turned ? 0.22 : 0.35), 1.7, turned ? -2.2 : -2.3);
     hemi.intensity = A ? 0.5 : turned ? 0.5 : inside ? 0.75 : 1.1;
   } };
 };
-const cfg: Cfg = { dir: "count1", names: ["v_cover", "v_coverO", "v_stand", "v_listen", "v_open", "v_walk", "v_walk2", "f_calm", "f_grin", "f_open", "f_o", "y_glass", "y_pull", "c_0", "c_1", "c_2", "c_3"], frames: COUNT_FRAMES, shots, cards, build, dim: /^[vw]/, hit: HIT, kick: BEHIND, bg: "#0a1412", grade: { sat: [1.0, 1.1, 1.08] }, sway: () => 0.004, dust: "#d8ffe8" };
+const cfg: Cfg = { dir: "count1", names: ["v_cover", "v_coverO", "v_stand", "v_listen", "v_open", "v_walk", "v_walk2", "f_calm", "f_grin", "f_open", "f_o", "y_glass", "y_pull", "tips", "c_0", "c_1", "c_2", "c_3"], frames: COUNT_FRAMES, shots, cards, build, dim: /^[vw]/, hit: HIT, kick: BEHIND, bg: "#0a1412", grade: { sat: [1.0, 1.1, 1.08] }, sway: () => 0.004, dust: "#d8ffe8" };
 export const CountShort: React.FC = () => <CardShort cfg={cfg} />;
