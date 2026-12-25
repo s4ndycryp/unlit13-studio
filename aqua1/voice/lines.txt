@@ -1,16 +1,16 @@
-0.18 | Tank nine is empty. And the wet handprints are on my side of the glass.
-0.20 | The night shift at the aquarium, two fifty in the morning. I'm the only one here.
-0.20 | My job is easy. Walk round, count the tanks, and never tap the glass.
-0.24 | In twenty sixteen, an octopus called Inky squeezed out of its tank, and escaped down a drain to the sea.
-0.24 | So I tell myself, it's just an octopus.
-0.35 | But an octopus doesn't have hands.
-0.24 | The wet trail leads across the floor, and into the shark tunnel.
-0.24 | Even the sharks are hiding. All of them, squashed into one corner.
-0.28 | Then the trail just stops, right in the middle of the floor.
-0.24 | It doesn't go left. It doesn't go right.
-0.40 | So I point my torch up.
-0.24 | It's stretched across the ceiling, long and pale, with a mouth full of needles.
-0.28 | My torch dies. And something wet drops to the floor behind me.
-0.24 | It taps me on the shoulder. Three times. Just like people tap on its glass.
-0.18 | A, follow the water, and run for the drain. B, lock myself in the pump room.
-0.10 | Choose quickly. It's stopped tapping.
+0.8 | What do you do when the handprints are on your side of the glass?
+0.3 | The night shift at the aquarium, two fifty in the morning. I'm the only one here.
+0.35 | My job is easy. Count the tanks, and never tap the glass.
+0.35 | In twenty sixteen, an octopus called Inky squeezed out of its tank and escaped down a drain.
+0.6 | So I tell myself, it's just an octopus.
+1.1 | But an octopus doesn't have hands.
+0.9 | The wet trail leads into the shark tunnel.
+1.4 | Even the sharks are hiding.
+1.4 | Then the trail just stops. Right in the middle of the floor.
+1.4 | It doesn't go left. It doesn't go right.
+1.0 | So I point my torch up.
+0.5 | It's stretched across the ceiling, with a mouthful of needles.
+1.6 | My torch dies. [1.3] And something wet drops to the floor behind me.
+0.7 | It taps me on the shoulder. [1.7] Just like people tap on its glass.
+0.4 | A, follow the water, and run. B, lock myself in the pump room.
+0 | Choose quickly. It's stopped tapping.

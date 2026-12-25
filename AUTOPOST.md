@@ -71,3 +71,6 @@ BUFFER: BUFFER.txt lines are "date | slot HH:MM | mp4 | POSTING file". Finished,
 WEEKLY CHANGES (adopted 2026-12-20, from the week 14-20 Dec stats):
 - Hook line names ONE impossible thing plainly ("the sun went out", "there were no stairs yesterday"); these won on TikTok. Avoid vague mystery hooks.
 - Watched-to-end is low (best 7.5%): keep the hook cold open at 3 s or less, with the first kick before 2 s of the body.
+
+HOOK (user, 25 Dec): every video opens per research/creepy_hooks/RECIPE.md.
+PAUSES AND TENSION (user, 25 Dec): follow research/creepy_tension/RULES.md for every script: ~145 words, 10-14 s of silence, 3-5 big gaps where the picture and one real sound act alone. New videos: write <proj>/voice/lines.txt, chatter_direct.py <proj>:1, then scripts/voice_new.py <proj>. Look at drawings with kit/cards.sh, render with kit/render.sh.

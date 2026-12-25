@@ -1,82 +1,800 @@
 [
 {
-"text": "Tank nine is empty. And the wet handprints are on my side of the glass.",
-"start": 0.25,
-"end": 4.365
+"text": "What do you do when the handprints are on your side of the glass?",
+"start": 0.05,
+"end": 2.856,
+"w": [
+[
+"what",
+0.05
+],
+[
+"do",
+0.21
+],
+[
+"you",
+0.35
+],
+[
+"do",
+0.43
+],
+[
+"when",
+0.61
+],
+[
+"the",
+0.79
+],
+[
+"handprints",
+0.89
+],
+[
+"are",
+1.37
+],
+[
+"on",
+1.55
+],
+[
+"your",
+1.67
+],
+[
+"side",
+1.89
+],
+[
+"of",
+2.17
+],
+[
+"the",
+2.29
+],
+[
+"glass",
+2.37
+]
+],
+"gaps": []
 },
 {
 "text": "The night shift at the aquarium, two fifty in the morning. I'm the only one here.",
-"start": 4.545,
-"end": 8.365
+"start": 3.492,
+"end": 7.519,
+"w": [
+[
+"the",
+3.492
+],
+[
+"night",
+3.585
+],
+[
+"shift",
+3.75
+],
+[
+"at",
+3.997
+],
+[
+"the",
+4.159
+],
+[
+"aquarium",
+4.31
+],
+[
+"two",
+4.989
+],
+[
+"fifty",
+5.289
+],
+[
+"in",
+5.797
+],
+[
+"the",
+5.878
+],
+[
+"morning",
+6.084
+],
+[
+"i'm",
+6.631
+],
+[
+"the",
+6.74
+],
+[
+"only",
+6.823
+],
+[
+"one",
+6.965
+],
+[
+"here",
+7.131
+]
+],
+"gaps": []
 },
 {
-"text": "My job is easy. Walk round, count the tanks, and never tap the glass.",
-"start": 8.565,
-"end": 13.467
+"text": "My job is easy. Count the tanks, and never tap the glass.",
+"start": 7.758,
+"end": 11.464,
+"w": [
+[
+"my",
+7.758
+],
+[
+"job",
+7.938
+],
+[
+"is",
+8.178
+],
+[
+"easy",
+8.358
+],
+[
+"count",
+9.178
+],
+[
+"the",
+9.238
+],
+[
+"tanks",
+9.418
+],
+[
+"and",
+9.758
+],
+[
+"never",
+10.238
+],
+[
+"tap",
+10.558
+],
+[
+"the",
+10.838
+],
+[
+"glass",
+11.018
+]
+],
+"gaps": []
 },
 {
-"text": "In twenty sixteen, an octopus called Inky squeezed out of its tank, and escaped down a drain to the sea.",
-"start": 13.667,
-"end": 20.061
+"text": "In twenty sixteen, an octopus called Inky squeezed out of its tank and escaped down a drain.",
+"start": 11.742,
+"end": 17.593,
+"w": [
+[
+"in",
+11.742
+],
+[
+"twenty",
+11.867
+],
+[
+"sixteen",
+13.146
+],
+[
+"an",
+13.489
+],
+[
+"octopus",
+13.623
+],
+[
+"called",
+14.067
+],
+[
+"inky",
+14.625
+],
+[
+"squeezed",
+14.903
+],
+[
+"out",
+15.442
+],
+[
+"of",
+15.58
+],
+[
+"its",
+15.673
+],
+[
+"tank",
+15.895
+],
+[
+"and",
+16.267
+],
+[
+"escaped",
+16.476
+],
+[
+"down",
+16.792
+],
+[
+"a",
+17.069
+],
+[
+"drain",
+17.167
+]
+],
+"gaps": []
 },
 {
 "text": "So I tell myself, it's just an octopus.",
-"start": 20.301,
-"end": 22.668
+"start": 17.871,
+"end": 20.297,
+"w": [
+[
+"so",
+17.871
+],
+[
+"i",
+18.031
+],
+[
+"tell",
+18.131
+],
+[
+"myself",
+18.311
+],
+[
+"it's",
+18.951
+],
+[
+"just",
+19.231
+],
+[
+"an",
+19.371
+],
+[
+"octopus",
+19.551
+]
+],
+"gaps": []
 },
 {
 "text": "But an octopus doesn't have hands.",
-"start": 22.908,
-"end": 25.399
+"start": 20.773,
+"end": 23.316,
+"w": [
+[
+"but",
+20.773
+],
+[
+"an",
+21.033
+],
+[
+"octopus",
+21.453
+],
+[
+"doesn't",
+21.893
+],
+[
+"have",
+22.393
+],
+[
+"hands",
+22.593
+]
+],
+"gaps": []
 },
 {
-"text": "The wet trail leads across the floor, and into the shark tunnel.",
-"start": 25.749,
-"end": 28.77
+"text": "The wet trail leads into the shark tunnel.",
+"start": 24.19,
+"end": 26.716,
+"w": [
+[
+"the",
+24.19
+],
+[
+"wet",
+24.29
+],
+[
+"trail",
+24.49
+],
+[
+"leads",
+24.91
+],
+[
+"into",
+25.49
+],
+[
+"the",
+25.85
+],
+[
+"shark",
+26.01
+],
+[
+"tunnel",
+26.27
+]
+],
+"gaps": []
 },
 {
-"text": "Even the sharks are hiding. All of them, squashed into one corner.",
-"start": 29.01,
-"end": 32.601
+"text": "Even the sharks are hiding.",
+"start": 27.431,
+"end": 29.192,
+"w": [
+[
+"even",
+27.431
+],
+[
+"the",
+27.771
+],
+[
+"sharks",
+27.991
+],
+[
+"are",
+28.391
+],
+[
+"hiding",
+28.651
+]
+],
+"gaps": []
 },
 {
-"text": "Then the trail just stops, right in the middle of the floor.",
-"start": 32.841,
-"end": 35.673
+"text": "Then the trail just stops. Right in the middle of the floor.",
+"start": 30.304,
+"end": 33.205,
+"w": [
+[
+"then",
+30.304
+],
+[
+"the",
+30.464
+],
+[
+"trail",
+30.604
+],
+[
+"just",
+30.904
+],
+[
+"stops",
+31.104
+],
+[
+"right",
+31.884
+],
+[
+"in",
+32.064
+],
+[
+"the",
+32.244
+],
+[
+"middle",
+32.344
+],
+[
+"of",
+32.464
+],
+[
+"the",
+32.664
+],
+[
+"floor",
+32.784
+]
+],
+"gaps": []
 },
 {
 "text": "It doesn't go left. It doesn't go right.",
-"start": 35.953,
-"end": 38.189
+"start": 34.318,
+"end": 36.609,
+"w": [
+[
+"it",
+34.318
+],
+[
+"doesn't",
+34.458
+],
+[
+"go",
+34.778
+],
+[
+"left",
+34.918
+],
+[
+"it",
+35.498
+],
+[
+"doesn't",
+35.598
+],
+[
+"go",
+35.958
+],
+[
+"right",
+36.058
+]
+],
+"gaps": []
 },
 {
 "text": "So I point my torch up.",
-"start": 38.429,
-"end": 39.824
+"start": 37.722,
+"end": 39.157,
+"w": [
+[
+"so",
+37.722
+],
+[
+"i",
+37.862
+],
+[
+"point",
+38.002
+],
+[
+"my",
+38.222
+],
+[
+"torch",
+38.422
+],
+[
+"up",
+38.802
+]
+],
+"gaps": []
 },
 {
-"text": "It's stretched across the ceiling, long and pale, with a mouth full of needles.",
-"start": 40.224,
-"end": 44.725
+"text": "It's stretched across the ceiling, with a mouthful of needles.",
+"start": 39.952,
+"end": 43.101,
+"w": [
+[
+"it's",
+39.952
+],
+[
+"stretched",
+40.192
+],
+[
+"across",
+40.472
+],
+[
+"the",
+40.772
+],
+[
+"ceiling",
+40.992
+],
+[
+"with",
+41.352
+],
+[
+"a",
+41.812
+],
+[
+"mouthful",
+41.912
+],
+[
+"of",
+42.332
+],
+[
+"needles",
+42.472
+]
+],
+"gaps": []
 },
 {
 "text": "My torch dies. And something wet drops to the floor behind me.",
-"start": 44.965,
-"end": 49.21
+"start": 43.498,
+"end": 48.882,
+"w": [
+[
+"my",
+43.498
+],
+[
+"torch",
+43.678
+],
+[
+"dies",
+44.098
+],
+[
+"and",
+46.071
+],
+[
+"something",
+46.231
+],
+[
+"wet",
+46.551
+],
+[
+"drops",
+46.991
+],
+[
+"to",
+47.431
+],
+[
+"the",
+47.711
+],
+[
+"floor",
+47.831
+],
+[
+"behind",
+48.111
+],
+[
+"me",
+48.511
+]
+],
+"gaps": [
+[
+44.946,
+45.979
+]
+]
 },
 {
-"text": "It taps me on the shoulder. Three times. Just like people tap on its glass.",
-"start": 49.49,
-"end": 54.151
+"text": "It taps me on the shoulder. Just like people tap on its glass.",
+"start": 50.153,
+"end": 54.719,
+"w": [
+[
+"it",
+50.153
+],
+[
+"taps",
+50.273
+],
+[
+"me",
+50.533
+],
+[
+"on",
+50.713
+],
+[
+"the",
+50.833
+],
+[
+"shoulder",
+50.953
+],
+[
+"just",
+52.944
+],
+[
+"like",
+53.084
+],
+[
+"people",
+53.284
+],
+[
+"tap",
+53.544
+],
+[
+"on",
+53.864
+],
+[
+"its",
+54.044
+],
+[
+"glass",
+54.204
+]
+],
+"gaps": [
+[
+51.512,
+52.863
+]
+]
 },
 {
-"text": "A, follow the water, and run for the drain. B, lock myself in the pump room.",
-"start": 54.391,
-"end": 59.103
+"text": "A, follow the water, and run. B, lock myself in the pump room.",
+"start": 55.275,
+"end": 59.487,
+"w": [
+[
+"a",
+55.275
+],
+[
+"follow",
+55.875
+],
+[
+"the",
+55.915
+],
+[
+"water",
+56.115
+],
+[
+"and",
+56.415
+],
+[
+"run",
+56.835
+],
+[
+"b",
+57.475
+],
+[
+"lock",
+58.115
+],
+[
+"myself",
+58.175
+],
+[
+"in",
+58.495
+],
+[
+"the",
+58.755
+],
+[
+"pump",
+58.875
+],
+[
+"room",
+59.035
+]
+],
+"gaps": []
 },
 {
 "text": "Choose quickly. It's stopped tapping.",
-"start": 59.283,
-"end": 61.433
+"start": 59.804,
+"end": 62.0,
+"w": [
+[
+"choose",
+59.804
+],
+[
+"quickly",
+60.084
+],
+[
+"it's",
+60.964
+],
+[
+"stopped",
+61.004
+],
+[
+"tapping",
+61.324
+]
+],
+"gaps": []
 }
 ]

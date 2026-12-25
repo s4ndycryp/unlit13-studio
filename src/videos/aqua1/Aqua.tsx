@@ -8,9 +8,11 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const AQUA_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // hall: x -2.4..2.4, z -2..4, tank nine on the left wall, fish on the right. Shark tunnel: half pipe r=1.5 from z=-2 to -10
-const DROP = T[12] + 2.45, TAP = T[13] + 1.4, SEA: V = [0, 1.4, -4.8];
+const at = (i: number, k: string) => ((lines as any)[i].w?.find((x: any) => x[0] === k)?.[1] ?? T[i]) as number;   // when that word is spoken in that line
+const HIT = E[0] + 0.1, DIE = at(12, "dies"), DROP = at(12, "drops") - 0.05, TAP = ((lines as any)[13].gaps?.[0]?.[0] ?? T[13] + 1.2) + 0.25, LUNGE = at(15, "tapping") + 0.15, SEA: V = [0, 1.4, -4.8];
 const shots = [
-  S(0, [1.9, 1.6, 1.7], [1.35, 1.56, 1.35], [-2.4, 1.42, 0.4], [-2.4, 1.42, 0.3], 44, [-2.3, 1.5, 0.3], 4),
+  S(0, [1.9, 1.6, 1.7], [1.735, 1.588, 1.595], [-2.4, 1.42, 0.4], [-2.4, 1.42, 0.37], 44, [-2.3, 1.5, 0.3], 4),
+  S(HIT, [-1.25, 1.42, 0.3], [-1.45, 1.42, 0.3], [-2.4, 1.4, 0.18], [-2.4, 1.4, 0.18], 54, [-2.3, 1.4, 0.2], 6),   // hook: a fifth hand slaps the glass
   S(T[1], [0.5, 1.95, 3.8], [0.3, 1.8, 3.0], [0, 1.25, -2], [0, 1.25, -2], 56, [0.2, 1.4, -0.4], 2),
   S(T[2], [-1.7, 1.65, 2.6], [-1.45, 1.6, 1.9], [1.9, 1.35, -0.1], [1.9, 1.35, -0.3], 48, [0.9, 1.4, 0.4], 3),
   S(T[3], [0.9, 1.1, 2.7], [0.55, 0.85, 2.0], [-0.35, 0.3, 0.3], [-0.45, 0.15, 0.2], 46, [-0.3, 0.2, 0.4], 6),
@@ -30,14 +32,14 @@ const shots = [
 const cards = (t: number): Record<string, Card> => {
   const on = (a: number, b = 99) => t >= T[a] && t < (b > 15 ? 1e9 : T[b]);
   const fr = Math.floor(t * 30), br = 0.006 * Math.sin(t * 4), shiver = t > T[11] ? 0.003 * Math.sin(t * 43) : 0;
-  const taps = [0, 0.42, 0.84].reduce((m, d) => { const u = t - TAP - d; return Math.max(m, u > -0.16 && u < 0 ? 1 + u / 0.16 : u >= 0 && u < 0.1 ? 1 : u >= 0.1 && u < 0.26 ? 1 - (u - 0.1) / 0.16 : 0); }, 0);
+  const taps = [0, 0.5, 1.0].reduce((m, d) => { const u = t - TAP - d; return Math.max(m, u > -0.16 && u < 0 ? 1 + u / 0.16 : u >= 0 && u < 0.1 ? 1 : u >= 0.1 && u < 0.26 ? 1 - (u - 0.1) / 0.16 : 0); }, 0);
   const walk = ease((t - T[2]) / 4);
   const pos: V = t < T[1] ? [-1.65, 0, 1.15] : on(1, 2) ? [0.35, 0, -0.4] : on(2, 3) ? [0.75, 0.02 * Math.abs(Math.sin(t * 6)) * (1 - walk), 0.5 - 0.35 * walk] : on(4, 5) ? [-0.4, 0, 0.4] : [0, 0, -4.8];
-  const tx = t < T[1] ? "y_shock" : on(9, 10) ? (t < T[9] + 1.6 ? "y_look" : fr % 60 < 5 ? "y_blink" : "y_calm") : on(10, 11) ? "y_up" : on(12, 13) ? (t > DROP ? "y_shock" : "y_up") : on(13, 14) ? `t${Math.round(5 * taps)}` : on(14) ? "y_scream" : fr % 84 < 4 ? "y_blink" : "y_calm";
-  const crawl = ease((t - T[3] + 0.4) / 5.2), suck = ease((t - T[3] - 5.0) / 0.9);
-  const lunge = ease((t - T[15] - 1.62) / 0.28);
+  const tx = t < T[1] ? "y_shock" : on(9, 10) ? (t < E[9] ? "y_look" : fr % 60 < 5 ? "y_blink" : "y_calm") : on(10, 11) ? "y_up" : on(12, 13) ? (t > DROP ? "y_shock" : "y_up") : on(13, 14) ? `t${Math.round(5 * taps)}` : on(14) ? "y_scream" : fr % 84 < 4 ? "y_blink" : "y_calm";
+  const crawl = ease((t - T[3] + 0.4) / (at(3, "down") - T[3])), suck = ease((t - at(3, "down") + 0.1) / 0.8);
+  const lunge = ease((t - LUNGE) / 0.28);
   return {
-    maya: { show: t < T[3] || on(4, 5) || on(9, 11) || on(12, 15), tex: tx, pos: [pos[0] + shiver, pos[1] + br, pos[2]], h: 1.72 },
+    maya: { show: t < HIT || on(1, 3) || on(4, 5) || on(9, 11) || on(12, 15), tex: tx, pos: [pos[0] + shiver, pos[1] + br, pos[2]], h: 1.72 },
     octo: { show: on(3, 4) && suck < 0.97, tex: "octo", pos: [-1.5 + 1.15 * crawl, 0.01, 0.35 + 0.03 * Math.sin(t * 7)], h: 0.42 * (1 - 0.9 * suck) * (1 + 0.07 * Math.sin(t * 7)), roll: 0.05 * Math.sin(t * 5) },
     mer: { show: t > DROP - 0.12, tex: "m_face", pos: [on(13, 14) ? -0.62 : on(14, 15) ? -0.4 : on(15) ? -0.02 : -0.42, t < DROP ? 1.4 * (1 - ease((t - DROP + 0.12) / 0.12)) : -0.05 + 0.012 * Math.sin(t * 3), on(15) ? -5.5 + 0.55 * ease((t - T[15]) / 1.2) + 0.25 * lunge : -5.75], h: on(15) ? 2.05 : 2.12, roll: 0.03 * Math.sin(t * 1.7) },
   };
@@ -77,7 +79,9 @@ const build = (maps: Maps) => {
   sheet([-2.36, 2.84, 0.3], 1.0, 0.44, sign("TANK 9", "DO NOT TAP", "#7d1f28", "#ffe9cf"), Math.PI / 2); sheet([2.36, 2.84, -0.4], 0.9, 0.4, sign("TANK 7", "REEF FISH", "#174a63", "#d9f4ff"), -Math.PI / 2); sheet([2.36, 2.84, 2.35], 0.9, 0.4, sign("TANK 6", "REEF FISH", "#174a63", "#d9f4ff"), -Math.PI / 2);
   // the clue: long webbed handprints in water, with drips running down, on the outside of the glass
   const print = tex(256, 512, (g) => { const col = (c: string, o: number) => { g.save(); g.translate(o, o); g.fillStyle = c; g.strokeStyle = c; g.lineCap = "round"; g.beginPath(); g.ellipse(128, 262, 44, 50, 0, 0, 7); g.fill(); const F: [number, number, number][] = [[-46, -62, 118], [-17, -22, 176], [15, 20, 172], [46, 60, 120]]; for (const [x, dx, L] of F) { g.lineWidth = 22; g.beginPath(); g.moveTo(128 + x * 0.7, 240); g.quadraticCurveTo(128 + x, 240 - L * 0.5, 128 + x + dx * 0.6, 240 - L); g.stroke(); g.lineWidth = 6; g.beginPath(); g.moveTo(128 + x + dx * 0.6, 236 - L); g.lineTo(128 + x + dx * 0.72, 206 - L); g.stroke(); } g.lineWidth = 20; g.beginPath(); g.moveTo(90, 280); g.quadraticCurveTo(50, 270, 32, 226); g.stroke(); for (const [x, L] of [[96, 90], [118, 190], [146, 130], [166, 70]]) { g.lineWidth = 6; g.beginPath(); g.moveTo(x, 300); g.lineTo(x + 2, 300 + L); g.stroke(); g.beginPath(); g.arc(x + 2, 302 + L, 6, 0, 7); g.fill(); } g.restore(); }; g.globalAlpha = 0.9; col("rgba(4,20,34,.9)", 4); col("rgba(196,240,248,.95)", -2); col("rgba(120,186,204,.9)", 1); g.globalAlpha = 1; g.fillStyle = "rgba(255,255,255,.8)"; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(rnd(50, 210), rnd(80, 320), rnd(1, 3.5), 0, 7); g.fill(); } });
-  for (const [y, z, r, s] of [[1.5, 0.42, 0.12, 1], [1.62, -0.08, -0.14, -1], [1.12, 0.12, 0.3, 1], [0.98, -0.5, -0.2, -1]] as const) { const o = sheet([-2.4, y, z], 0.4, 0.8, flat(print), Math.PI / 2); o.rotation.order = "YXZ"; o.rotation.z = r; o.scale.x = s; o.layers.set(NOINK); }
+  const prints: THREE.Object3D[] = [];
+  for (const [y, z, r, s] of [[1.5, 0.42, 0.12, 1], [1.62, -0.08, -0.14, -1], [1.12, 0.12, 0.3, 1], [0.98, -0.5, -0.2, -1]] as const) { const o = sheet([-2.4, y, z], 0.4, 0.8, flat(print), Math.PI / 2); o.rotation.order = "YXZ"; o.rotation.z = r; o.scale.x = s; o.layers.set(NOINK); prints.push(o); }
+  const slap = sheet([-2.385, 1.4, 0.18], 0.56, 1.0, flat(print), Math.PI / 2); slap.layers.set(NOINK);
   // wet trail: puddles, dragged smears and webbed prints from tank nine into the tunnel, then nothing
   const pud = tex(256, 256, (g) => { g.filter = "blur(3px)"; g.fillStyle = "rgba(6,18,32,.8)"; g.beginPath(); for (let i = 0; i <= 14; i++) { const a = (i / 14) * 6.283, r = 92 + 24 * Math.sin(i * 2.4); g.lineTo(128 + r * Math.cos(a), 128 + r * Math.sin(a)); } g.fill(); g.filter = "none"; g.fillStyle = "rgba(150,226,244,.5)"; g.beginPath(); g.ellipse(100, 92, 52, 11, 0.4, 0, 7); g.ellipse(160, 168, 30, 6, 0.4, 0, 7); g.fill(); });
   const path = (u: number): V => u < 0.25 ? [-2.0 + 8 * u, 0, 0.2 - 2.4 * u] : [0.05 * Math.sin(u * 22), 0, -0.4 - 6.1 * (u - 0.25)];
@@ -119,12 +123,13 @@ const build = (maps: Maps) => {
   const aim: [number, V, V][] = [[0, [1.6, 1.8, 1.9], [-2.4, 1.4, 0.35]], [1, [0.6, 1.9, 3.4], [0.2, 0.7, -1.5]], [2, [-1.2, 1.7, 2.4], [1.3, 1.1, 0.2]], [3, [0.8, 1.7, 2.3], [-0.5, 0, 0.3]], [4, [0.6, 1.9, 2.2], [-0.4, 1.3, 0.3]], [5, [-0.6, 1.8, 1.0], [-2.4, 1.45, 0.15]], [6, [0.3, 1.7, 1.2], [0, 0, -2.6]], [7, [-0.4, 1.4, -3.4], [3, 1.6, -6.8]], [8, [0.3, 1.7, -3.0], [0, 0, -5.3]], [9, [0.3, 1.8, -2.9], [0, 1.2, -5]], [10, [0.4, 1.0, -3.4], [0.05, 2.0, -5.2]], [11, [0.3, 0.5, -4.2], [0, 1.95, -5.45]], [12, [0.3, 1.7, -2.8], [0, 1.4, -5]]];
   return { root, update: (t: number) => {
     let i = 0; while (i + 1 < T.length && t >= T[i + 1]) i++;
-    const a = aim[Math.min(i, 12)], die = t - T[12], s = t - T[i]; torch.position.set(...a[1]); torch.target.position.set(a[2][0] + 0.1 * Math.sin(t * 1.3), a[2][1] + 0.05 * Math.sin(t * 1.9), a[2][2] + (i === 6 ? -2 * ease(s / 4) : 0));
+    const a = aim[Math.min(i, 12)], die = t - DIE + 0.4, s = t - T[i]; torch.position.set(...a[1]); torch.target.position.set(a[2][0] + 0.1 * Math.sin(t * 1.3), a[2][1] + 0.05 * Math.sin(t * 1.9), a[2][2] + (i === 6 ? -2 * ease(s / 4) : 0));
     const dead = die > 0.95, stut = die > 0 && !dead ? (Math.sin(t * 60) > 0 ? 0.15 : 1) : 1, spot = t > T[15] && Math.sin(t * 38) > 0.3 ? 1.5 : 1;
     torch.intensity = dead ? 0 : ([14, 40, 13, 34, 12, 20, 34, 26, 30, 12, 9, 12, 12][Math.min(i, 12)]) * stut; beam.visible = i === 10 || (i === 12 && !dead && stut === 1);
     hemi.intensity = dead ? 0.8 : i >= 6 ? 1.0 : 1.2; tanks[2].intensity = dead ? 5.5 * spot : 8; tanks[3].intensity = dead ? 9 : 7; face.intensity = dead ? 2.6 * spot : 0;
     tanks[0].intensity = 13 + 1.5 * Math.sin(t * 2.3) + Math.sin(t * 5.1);
     onRoof.visible = i === 11; onRoof.position.x = 0.012 * Math.sin(t * 2.1); onRoof.rotation.z = 0.04 * Math.sin(t * 0.9); onRoof.position.z = i === 11 ? -5.75 + 0.18 * ease(s / 4) : -5.75;
+    slap.visible = t >= HIT && t < T[1]; prints.forEach((p) => { p.visible = !slap.visible; });
     drips.forEach((d) => { const u = (t * 1.1 + d.userData.a) % 1; d.visible = t > T[8] && t < T[12]; d.position.y = 1.8 - 1.8 * u * u; });
     ca.offset.set(0.04 * t + 0.03 * Math.sin(t), 0.05 * t);
     fishes.forEach((o) => { const m = o.userData, q = t * m.v + m.a; o.position.z = m.c + m.r * Math.sin(q); o.position.y = m.y + 0.05 * Math.sin(t * 2 + m.a); o.scale.x = Math.cos(q) > 0 ? -1 : 1; o.rotation.z = 0.08 * Math.sin(t * 5 + m.a); });
@@ -132,5 +137,5 @@ const build = (maps: Maps) => {
     kelp.forEach((m) => { const p = m.geometry.attributes.position, b = m.userData.b as Float32Array; for (let k = 0; k < p.count; k++) { const y = b[k * 3 + 1]; p.setX(k, b[k * 3] + 0.11 * y * Math.sin(t * 1.4 + y * 2.6 + m.userData.a)); } p.needsUpdate = true; });
   } };
 };
-const cfg: Cfg = { dir: "aqua1", names: ["m_ceil", "m_face", "octo", "shark", "fish1", "fish2", "fish3", ...Array.from({ length: 6 }, (_, i) => `t${i}`), ...["calm", "blink", "look", "up", "shock", "scream"].map((n) => `y_${n}`)], frames: AQUA_FRAMES, shots, cards, build, dim: /mer/, kick: T[15] + 1.62, bg: "#04101c", grade: { sat: [0.95, 1.02, 1.0] }, sway: () => 0.004, dust: "#c9f2ff" };
+const cfg: Cfg = { dir: "aqua1", names: ["m_ceil", "m_face", "octo", "shark", "fish1", "fish2", "fish3", ...Array.from({ length: 6 }, (_, i) => `t${i}`), ...["calm", "blink", "look", "up", "shock", "scream"].map((n) => `y_${n}`)], frames: AQUA_FRAMES, shots, cards, build, dim: /mer/, hit: HIT, kick: LUNGE, bg: "#04101c", grade: { sat: [0.95, 1.02, 1.0] }, sway: () => 0.004, dust: "#c9f2ff" };
 export const AquaShort: React.FC = () => <CardShort cfg={cfg} />;

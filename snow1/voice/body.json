@@ -1,87 +1,810 @@
 [
 {
-"text": "I didn't build that snowman. And it's closer than it was.",
-"start": 0.25,
-"end": 3.026
+"text": "What do you do when the snowman moves every time you blink?",
+"start": 0.05,
+"end": 2.952,
+"w": [
+[
+"what",
+0.05
+],
+[
+"do",
+0.19
+],
+[
+"you",
+0.37
+],
+[
+"do",
+0.49
+],
+[
+"when",
+0.69
+],
+[
+"the",
+0.87
+],
+[
+"snowman",
+0.99
+],
+[
+"moves",
+1.49
+],
+[
+"every",
+1.81
+],
+[
+"time",
+2.11
+],
+[
+"you",
+2.35
+],
+[
+"blink",
+2.53
+]
+],
+"gaps": []
 },
 {
-"text": "My back garden in Leeds, one fifteen in the morning. It's snowing, and I live alone.",
-"start": 3.206,
-"end": 8.237
+"text": "My back garden in Leeds, one fifteen in the morning.",
+"start": 3.514,
+"end": 6.931,
+"w": [
+[
+"my",
+3.514
+],
+[
+"back",
+3.654
+],
+[
+"garden",
+3.914
+],
+[
+"in",
+4.354
+],
+[
+"leeds",
+4.574
+],
+[
+"one",
+5.454
+],
+[
+"fifteen",
+5.534
+],
+[
+"in",
+6.074
+],
+[
+"the",
+6.314
+],
+[
+"morning",
+6.434
+]
+],
+"gaps": []
 },
 {
 "text": "Ten minutes ago it stood by the far fence. Now it's halfway up the lawn.",
-"start": 8.437,
-"end": 12.101
+"start": 7.177,
+"end": 11.094,
+"w": [
+[
+"ten",
+7.177
+],
+[
+"minutes",
+7.377
+],
+[
+"ago",
+7.617
+],
+[
+"it",
+8.117
+],
+[
+"stood",
+8.157
+],
+[
+"by",
+8.397
+],
+[
+"the",
+8.617
+],
+[
+"far",
+8.757
+],
+[
+"fence",
+8.937
+],
+[
+"now",
+9.757
+],
+[
+"it's",
+9.797
+],
+[
+"halfway",
+10.097
+],
+[
+"up",
+10.337
+],
+[
+"the",
+10.557
+],
+[
+"lawn",
+10.697
+]
+],
+"gaps": []
 },
 {
-"text": "But there are no footprints. Just one long, smooth drag mark in the snow.",
-"start": 12.302,
-"end": 16.088
+"text": "But there are no footprints. Just one long drag mark.",
+"start": 11.383,
+"end": 14.541,
+"w": [
+[
+"but",
+11.383
+],
+[
+"there",
+11.523
+],
+[
+"are",
+11.663
+],
+[
+"no",
+11.803
+],
+[
+"footprints",
+11.943
+],
+[
+"just",
+12.843
+],
+[
+"one",
+13.003
+],
+[
+"long",
+13.363
+],
+[
+"drag",
+13.723
+],
+[
+"mark",
+14.083
+]
+],
+"gaps": []
 },
 {
 "text": "So I step outside, and I stare straight at it. It doesn't move.",
-"start": 16.328,
-"end": 19.981
+"start": 14.87,
+"end": 18.764,
+"w": [
+[
+"so",
+14.87
+],
+[
+"i",
+15.03
+],
+[
+"step",
+15.15
+],
+[
+"outside",
+15.33
+],
+[
+"and",
+15.91
+],
+[
+"i",
+16.37
+],
+[
+"stare",
+16.47
+],
+[
+"straight",
+16.77
+],
+[
+"at",
+17.13
+],
+[
+"it",
+17.39
+],
+[
+"it",
+17.73
+],
+[
+"doesn't",
+17.93
+],
+[
+"move",
+18.27
+]
+],
+"gaps": []
 },
 {
 "text": "Then I blink.",
-"start": 20.221,
-"end": 21.044
+"start": 20.164,
+"end": 21.037,
+"w": [
+[
+"then",
+20.164
+],
+[
+"i",
+20.384
+],
+[
+"blink",
+20.544
+]
+],
+"gaps": []
 },
 {
 "text": "It's three steps closer. And now its head is tilted.",
-"start": 21.494,
-"end": 24.502
+"start": 22.107,
+"end": 25.317,
+"w": [
+[
+"it's",
+22.107
+],
+[
+"three",
+22.327
+],
+[
+"steps",
+22.527
+],
+[
+"closer",
+22.827
+],
+[
+"and",
+23.607
+],
+[
+"now",
+23.787
+],
+[
+"its",
+24.047
+],
+[
+"head",
+24.247
+],
+[
+"is",
+24.527
+],
+[
+"tilted",
+24.727
+]
+],
+"gaps": []
 },
 {
-"text": "You blink about fifteen times a minute. So fifteen times a minute, nobody's watching it.",
-"start": 24.742,
-"end": 28.859
+"text": "You blink fifteen times a minute. You can't stop it.",
+"start": 25.811,
+"end": 28.738,
+"w": [
+[
+"you",
+25.811
+],
+[
+"blink",
+25.951
+],
+[
+"fifteen",
+26.151
+],
+[
+"times",
+26.671
+],
+[
+"a",
+27.091
+],
+[
+"minute",
+27.291
+],
+[
+"you",
+27.851
+],
+[
+"can't",
+27.951
+],
+[
+"stop",
+28.211
+],
+[
+"it",
+28.431
+]
+],
+"gaps": []
 },
 {
-"text": "I hold my eyes open until they burn, and the wind throws snow in my face.",
-"start": 29.099,
-"end": 33.184
+"text": "I hold my eyes open until they burn.",
+"start": 29.026,
+"end": 31.123,
+"w": [
+[
+"i",
+29.026
+],
+[
+"hold",
+29.146
+],
+[
+"my",
+29.326
+],
+[
+"eyes",
+29.546
+],
+[
+"open",
+29.826
+],
+[
+"until",
+30.166
+],
+[
+"they",
+30.466
+],
+[
+"burn",
+30.666
+]
+],
+"gaps": []
 },
 {
 "text": "I blink again. Now it has arms. Not sticks. Arms.",
-"start": 33.424,
-"end": 37.08
+"start": 32.193,
+"end": 36.106,
+"w": [
+[
+"i",
+32.193
+],
+[
+"blink",
+32.333
+],
+[
+"again",
+32.553
+],
+[
+"now",
+33.413
+],
+[
+"it",
+33.493
+],
+[
+"has",
+33.693
+],
+[
+"arms",
+33.913
+],
+[
+"not",
+34.713
+],
+[
+"sticks",
+34.733
+],
+[
+"arms",
+35.553
+]
+],
+"gaps": []
 },
 {
-"text": "The snow on its face is cracking, and something is breathing underneath.",
-"start": 37.32,
-"end": 40.833
+"text": "The snow on its face is cracking. And something is breathing underneath.",
+"start": 36.682,
+"end": 40.432,
+"w": [
+[
+"the",
+36.682
+],
+[
+"snow",
+36.822
+],
+[
+"on",
+37.042
+],
+[
+"its",
+37.202
+],
+[
+"face",
+37.362
+],
+[
+"is",
+37.622
+],
+[
+"cracking",
+37.842
+],
+[
+"and",
+38.182
+],
+[
+"something",
+38.722
+],
+[
+"is",
+39.002
+],
+[
+"breathing",
+39.222
+],
+[
+"underneath",
+39.662
+]
+],
+"gaps": []
 },
 {
 "text": "I back up to my kitchen door. And inside the house, I hear dripping.",
-"start": 41.113,
-"end": 44.823
+"start": 41.502,
+"end": 45.488,
+"w": [
+[
+"i",
+41.502
+],
+[
+"back",
+41.622
+],
+[
+"up",
+41.822
+],
+[
+"to",
+42.002
+],
+[
+"my",
+42.142
+],
+[
+"kitchen",
+42.262
+],
+[
+"door",
+42.562
+],
+[
+"and",
+42.922
+],
+[
+"inside",
+43.302
+],
+[
+"the",
+43.662
+],
+[
+"house",
+43.862
+],
+[
+"i",
+44.662
+],
+[
+"hear",
+44.682
+],
+[
+"dripping",
+44.882
+]
+],
+"gaps": []
 },
 {
 "text": "There's snow all over my kitchen floor.",
-"start": 45.063,
-"end": 46.977
+"start": 46.722,
+"end": 48.771,
+"w": [
+[
+"there's",
+46.722
+],
+[
+"snow",
+46.962
+],
+[
+"all",
+47.222
+],
+[
+"over",
+47.442
+],
+[
+"my",
+47.682
+],
+[
+"kitchen",
+47.822
+],
+[
+"floor",
+48.202
+]
+],
+"gaps": []
 },
 {
 "text": "I turn back, and it's close enough to touch. It's smiling at me.",
-"start": 47.257,
-"end": 50.563
+"start": 49.676,
+"end": 53.204,
+"w": [
+[
+"i",
+49.676
+],
+[
+"turn",
+49.796
+],
+[
+"back",
+50.016
+],
+[
+"and",
+50.396
+],
+[
+"it's",
+50.676
+],
+[
+"close",
+50.896
+],
+[
+"enough",
+51.096
+],
+[
+"to",
+51.376
+],
+[
+"touch",
+51.576
+],
+[
+"it's",
+52.156
+],
+[
+"smiling",
+52.436
+],
+[
+"at",
+52.736
+],
+[
+"me",
+52.976
+]
+],
+"gaps": []
 },
 {
-"text": "My eyes are streaming. I can't hold them open much longer.",
-"start": 50.803,
-"end": 53.765
+"text": "I can't hold them open.",
+"start": 54.027,
+"end": 55.34,
+"w": [
+[
+"i",
+54.027
+],
+[
+"can't",
+54.167
+],
+[
+"hold",
+54.507
+],
+[
+"them",
+54.667
+],
+[
+"open",
+54.847
+]
+],
+"gaps": []
 },
 {
-"text": "A, keep staring, and don't you dare blink. B, run inside, and hope it's empty.",
-"start": 54.005,
-"end": 59.178
+"text": "A, keep staring. B, run inside, and hope it's empty.",
+"start": 55.669,
+"end": 59.509,
+"w": [
+[
+"a",
+55.669
+],
+[
+"keep",
+56.329
+],
+[
+"staring",
+56.329
+],
+[
+"b",
+57.369
+],
+[
+"run",
+57.889
+],
+[
+"inside",
+57.929
+],
+[
+"and",
+58.369
+],
+[
+"hope",
+58.589
+],
+[
+"it's",
+58.769
+],
+[
+"empty",
+59.009
+]
+],
+"gaps": []
 },
 {
 "text": "Choose quickly. I'm about to blink.",
-"start": 59.358,
-"end": 61.387
+"start": 59.838,
+"end": 62.0,
+"w": [
+[
+"choose",
+59.838
+],
+[
+"quickly",
+60.178
+],
+[
+"i'm",
+61.018
+],
+[
+"about",
+61.118
+],
+[
+"to",
+61.338
+],
+[
+"blink",
+61.538
+]
+],
+"gaps": []
 }
 ]

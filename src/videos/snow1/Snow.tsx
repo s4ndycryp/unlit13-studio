@@ -9,11 +9,13 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const SNOW_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // garden: fence at z=-7, house wall at z=2.6 with the kitchen door at x=0.5; kitchen behind it to z=6
-const HOP = T[0] + 1.72, FAR = T[2] + 2.42, LOOK = T[4] + 1.5;           // the picture jumps on these words
-const B1 = E[5] - 0.12, B2 = T[9] + 0.5;                              // the two blinks
+const at = (i: number, k: string) => ((lines as any)[i].w?.find((x: any) => x[0] === k)?.[1] ?? T[i]) as number;   // when that word is spoken in that line
+const HOP = E[0] + 0.1, MOVE = at(0, "moves"), BLINK = at(0, "blink") + 0.12, FAR = at(2, "now") - 0.02, LOOK = at(4, "stare");           // the picture jumps on these words
+const B1 = E[5] - 0.05, B2 = at(9, "again") + 0.25, LUNGE = at(16, "blink") + 0.05;                              // the two blinks
 const DOOR: V = [0.5, 1.3, 2.4];
 const shots = [
   S(0, [0.28, 1.45, 0.75], [0.22, 1.45, 0.6], [0.03, 1.22, -2], [0.03, 1.27, -2], 44, [0, 1.3, -1.3], 6),
+  S(HOP, [0.04, 1.42, 0.42], [0.02, 1.42, 0.2], [0.02, 1.4, -2], [0.02, 1.42, -2], 46, [0, 1.4, -0.5], 6),
   S(T[1], [-1.7, 1.9, -3.4], [-1.3, 1.75, -2.7], [0.5, 1.25, 2.4], [0.5, 1.25, 2.4], 50, DOOR, 2),
   S(T[2], [0.7, 2.0, 1.7], [0.5, 1.85, 1.1], [-0.1, 0.9, -5], [-0.1, 0.9, -5], 46, [0, 1, -5], 2),
   S(T[3], [0.75, 2.3, -0.9], [0.6, 1.5, -1.5], [-0.1, 0.15, -3.4], [-0.05, 0.75, -4], 50, [0, 0.4, -3.4], 3),
@@ -36,14 +38,14 @@ const cards = (t: number): Record<string, Card> => {
   const on = (a: number, b = 99) => t >= T[a] && t < (b > 16 ? 1e9 : T[b]);
   const br = 0.006 * Math.sin(t * 4), shiver = t > T[8] ? 0.003 * Math.sin(t * 43) : 0, fr = Math.floor(t * 30);
   let tx = "still", z = -5.9, h = 1.95, roll = 0;
-  if (t < HOP) z = -1.9; else if (t < T[1]) z = -0.8;
+  if (t < HOP) z = t < MOVE + 0.05 ? -1.9 : -1.45; else if (t < T[1]) z = -0.8;
   else if (t < FAR) z = -5.9; else if (t < T[3]) z = -3.7; else if (t < T[6] && t < B1 + 0.1) z = t < T[4] ? -4.4 : -3.2;
   else if (t < B2 + 0.1) { z = -1.75; tx = "tilt"; }
   else if (t < T[10]) { z = -1.35; tx = "arms"; }
   else if (t < T[13]) { z = -1.2; tx = "crack"; roll = 0.012 * Math.sin(t * 3); }
-  else { z = t < T[16] ? -0.45 : -0.45 + 0.35 * ease((t - T[16] - 1.5) / 0.3); tx = "grin"; roll = 0.02 * Math.sin(t * 2.2); }
-  const blinkNow = on(7, 8) && [0.9, 2.0, 3.3].some((q) => t - T[7] > q && t - T[7] < q + 0.14);
-  const o = blinkNow ? "blink" : on(8, 9) ? (fr % 50 < 22 ? "shut" : "side") : on(11, 12) ? (t > T[11] + 1.7 ? "side" : "shock") : on(7) || on(14) || t >= T[4] ? "stare" : fr % 80 < 4 ? "blink" : "calm";
+  else { z = t < T[16] ? -0.45 : -0.45 + 0.35 * ease((t - LUNGE + 0.03) / 0.3); tx = "grin"; roll = 0.02 * Math.sin(t * 2.2); }
+  const blinkNow = on(7, 8) && [0.7, 1.5].some((q) => t - T[7] > q && t - T[7] < q + 0.14);
+  const o = blinkNow ? "blink" : on(8, 9) ? "stare" : on(11, 12) ? (t > T[11] + 1.7 ? "side" : "shock") : on(7) || on(14) || t >= T[4] ? "stare" : fr % 80 < 4 ? "blink" : "calm";
   return {
     snowman: { show: !on(1, 2) && !on(12, 13) && !on(7, 9) && !(t >= T[4] && t < LOOK) && !on(11, 12) && !on(14, 15), tex: `s_${tx}`, pos: [0, -0.02, z], h, roll },
     owen: { show: on(1, 2) || (t >= T[4] && t < LOOK) || on(7, 9) || on(11, 12) || on(14, 15), tex: `o_${o}`, pos: [0.5 + shiver, 0.06 + br, on(1, 2) ? 2.35 : on(11) ? 1.7 + 0.45 * ease((t - T[11]) / 1.5) : 1.9], h: 1.74 },
@@ -125,17 +127,17 @@ const build = (_maps: Maps) => {
     fl.forEach((s) => { const m = s.userData; s.position.set((((m.x + gone * (0.7 + m.v) + 0.15 * Math.sin(t * 1.3 + m.a) + 4) % 8) + 8) % 8 - 4, 4.6 - ((m.y + t * m.v) % 4.6), m.z + 0.12 * Math.cos(t + m.a)); });
     inside.visible = t >= T[12] - 0.05;
     wash.forEach((o, i) => { o.rotation.z = 0.05 * wind * Math.sin(t * 3 + i); o.rotation.x = 0.12 * wind * Math.sin(t * 2.3 + i); });
-    const fk = t > T[10] && t < T[10] + 0.9 || (t > T[13] - 0.05 && t < T[13] + 0.7) ? (Math.sin(t * 51) > 0 ? 0.25 : 1) : 1, dim = t < T[9] ? 1 : t < T[13] ? 0.8 : 0.62;
+    const fk = t > T[10] && t < T[10] + 0.9 || (t > E[10] + 0.35 && t < E[10] + 0.75) || (t > T[13] - 0.05 && t < T[13] + 0.7) ? (Math.sin(t * 51) > 0 ? 0.25 : 1) : 1, dim = t < T[9] ? 1 : t < T[13] ? 0.8 : 0.62;
     spill.intensity = 60 * dim * fk; wall.intensity = 9 * dim * fk; front.intensity = 3.2 * dim * fk; kit.intensity = 11 * (t > T[12] ? 0.75 : 1); lampB.visible = lh.visible = fk === 1; hemi.intensity = t < T[13] ? 1.25 : 1.05;
   } };
 };
-const cfg: Cfg = { dir: "snow1", names: ["s_still", "s_tilt", "s_arms", "s_crack", "s_grin", ...["calm", "blink", "look", "stare", "shock", "shut", "side"].map((n) => `o_${n}`)], frames: SNOW_FRAMES, shots, cards, build, dim: /snowman/, kick: T[16] + 1.58, bg: "#0c1230", grade: { sat: [0.92, 1.0, 1.0] }, sway: () => 0.003, dust: "#dfe9ff" };
+const cfg: Cfg = { dir: "snow1", names: ["s_still", "s_tilt", "s_arms", "s_crack", "s_grin", ...["calm", "blink", "look", "stare", "shock", "shut", "side"].map((n) => `o_${n}`)], frames: SNOW_FRAMES, shots, cards, build, dim: /snowman/, hit: HOP, kick: LUNGE + 0.03, bg: "#0c1230", grade: { sat: [0.92, 1.0, 1.0] }, sway: () => 0.003, dust: "#dfe9ff" };
 /** eyelids: what the viewer sees when he blinks */
 const Lids: React.FC = () => {
   const t = useCurrentFrame() / 30, W = 1080, H = 1920;
   const shut = (at: number, c = 0.1, o = 0.16, hold = 0.07) => (t < at - c ? 0 : t < at ? ease((t - at + c) / c) : t < at + hold ? 1 : 1 - ease((t - at - hold) / o));
-  const droop = t >= T[16] ? 0.34 + 0.16 * Math.sin((t - T[16]) * 9) : t >= T[15] ? 0.1 * (1 + Math.sin(t * 5)) : 0;
-  const k = clamp(Math.max(shut(HOP, 0.06, 0.1, 0.03), shut(B1 + 0.1), shut(B2 + 0.1), t < T[16] + 1.55 ? droop : 0, shut(T[16] + 1.55, 0.08, 0.06, 0.08)));
+  const droop = t > E[4] && t < B1 ? 0.13 * ease((t - E[4]) / 1.4) * (1 + 0.5 * Math.sin(t * 13)) : t >= T[16] ? 0.34 + 0.16 * Math.sin((t - T[16]) * 9) : t >= T[15] ? 0.1 * (1 + Math.sin(t * 5)) : 0;
+  const k = clamp(Math.max(shut(MOVE + 0.03, 0.05, 0.08, 0.03), shut(BLINK, 0.1, 0.05, HOP - BLINK), shut(B1 + 0.1, 0.12, 0.14, T[6] - B1 - 0.16), shut(B2 + 0.1, 0.1, 0.16, Math.max(0.1, at(9, "now") - B2 - 0.2)), t < LUNGE ? droop : 0, shut(LUNGE, 0.08, 0.06, 0.08)));
   if (k < 0.01) return null;
   const y = (H / 2 + 30) * k, c = 150 * (1 - k);
   return <AbsoluteFill><svg width={W} height={H}><defs><filter id="lb"><feGaussianBlur stdDeviation={16 * (1 - k) + 2} /></filter></defs><g fill="#0a0406" filter="url(#lb)"><path d={`M -80 -80 H ${W + 80} V ${y - c} Q ${W / 2} ${y + c * 0.35} -80 ${y - c} Z`} /><path d={`M -80 ${H + 80} H ${W + 80} V ${H - y + c} Q ${W / 2} ${H - y - c * 0.35} -80 ${H - y + c} Z`} /></g></svg></AbsoluteFill>;

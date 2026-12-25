@@ -19,7 +19,7 @@ export const S = (t: number, a: V, b: V, l: V, m: V, v: number, f: V, c = 6): Sh
 export type Card = { show: boolean; tex: string; pos: V; h: number; roll?: number };
 export type Maps = Record<string, THREE.Texture>;
 export type World = { root: THREE.Group; update: (t: number) => void };
-export type Cfg = { dir: string; names: string[]; frames: number; shots: Shot[]; cards: (t: number) => Record<string, Card>; build: (maps: Maps) => World; dim: RegExp; kick: number; bg: string; grade?: Partial<GradeParams>; dust?: string; sway?: (t: number) => number };
+export type Cfg = { dir: string; names: string[]; frames: number; shots: Shot[]; cards: (t: number) => Record<string, Card>; build: (maps: Maps) => World; dim: RegExp; kick: number; hit?: number; bg: string; grade?: Partial<GradeParams>; dust?: string; sway?: (t: number) => number };
 let seed = 7; export const reseed = () => { seed = 7; }; export const rnd = (a: number, b: number) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
 export const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, rx = 1, ry = 1) => {
   const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!);
@@ -79,7 +79,7 @@ const Inner: React.FC<{ maps: Maps; cfg: Cfg }> = ({ maps, cfg }) => {
   const s = cfg.shots[i], end = i + 1 < cfg.shots.length ? cfg.shots[i + 1].t : cfg.frames / 30, k = clamp((t - s.t) / (end - s.t));
   const u = 1 - (1 - k) ** 1.6; // keeps creeping, never stops dead
   const cam = camera as THREE.PerspectiveCamera, pos = mix(s.a, s.b, u), look = mix(s.l, s.m, u);
-  const age = f - Math.round(cfg.kick * 30), kick = age >= 0 && age < 14 ? 0.04 * (age % 2 ? 1 : -1) * (1 - age / 14) : 0;
+  const kf = Math.round(cfg.kick * 30), age = cfg.hit && f < kf ? f - Math.round(cfg.hit * 30) : f - kf, kick = age >= 0 && age < 14 ? 0.04 * (age % 2 ? 1 : -1) * (1 - age / 14) : 0;
   const sw = cfg.sway?.(t) ?? 0; cam.position.set(pos[0] + kick + sw * 0.6 * Math.sin(t * 2.1), pos[1] + kick + sw * (0.5 * Math.sin(t * 9.3) + 0.5 * Math.sin(t * 5.7)), pos[2]); cam.lookAt(look[0], look[1], look[2]); cam.fov = s.v; cam.updateProjectionMatrix(); cam.layers.enable(NOINK);
   for (const [n, c] of Object.entries(cfg.cards(t))) {
     const o = w.card[n], m = o.material as THREE.MeshLambertMaterial, map = maps[c.tex], img = map.image as HTMLImageElement;
@@ -96,6 +96,12 @@ const Inner: React.FC<{ maps: Maps; cfg: Cfg }> = ({ maps, cfg }) => {
   return <><primitive object={w.root} dispose={null} />{post}</>;
 };
 
+/** the opening hit: three frames of glitch over the picture, exactly on the slam */
+const HookHit: React.FC<{ at?: number }> = ({ at }) => {
+  const a = useCurrentFrame() - Math.round((at ?? -9) * 30); if (a < 0 || a > 5) return null;
+  if (a === 0) return <AbsoluteFill style={{ background: "#fff", opacity: 0.55 }} />;
+  return <AbsoluteFill>{Array.from({ length: 7 }, (_, i) => { const r = Math.abs(Math.sin((i + 1) * 12.9 + a * 78.2) * 43758) % 1; return <div key={i} style={{ position: "absolute", left: `${(r * 60) - 30}%`, width: "110%", top: `${(i * 14 + r * 9) % 100}%`, height: `${1 + 4 * r}%`, background: ["#ff2038", "#19e6ff", "#fff"][(i + a) % 3], opacity: 0.6 - a * 0.1, mixBlendMode: "screen" }} />; })}</AbsoluteFill>;
+};
 export const CardShort: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
   const maps = useMaps(cfg);
   return (
@@ -105,6 +111,7 @@ export const CardShort: React.FC<{ cfg: Cfg }> = ({ cfg }) => {
           <Inner maps={maps} cfg={cfg} />
         </ThreeCanvas>
       )}
+      <HookHit at={cfg.hit} />
     </AbsoluteFill>
   );
 };
