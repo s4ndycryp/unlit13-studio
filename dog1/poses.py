@@ -7,7 +7,6 @@ def fur(P,c,n,seed,w=(5,9),L=(26,52)):  # tufts along a list of (x,y,dx,dy)
 def sleepbody(up=0):  # curled on a blanket, 1100x640, head at the left on its paws
     B="M 250 420 C 250 250 420 150 620 150 C 860 150 1010 290 1010 440 C 1010 560 900 590 640 590 C 380 590 250 560 250 420 Z"
     s=limb("M 940 500 C 1040 560 880 640 700 610 C 640 600 600 596 560 604",46,FU)+p(B,FU,8)+clip("db",B,soft("M 260 500 Q 640 640 1010 470 V 620 H 260 Z",FS,.9)+soft("M 420 230 Q 620 150 860 230 Q 640 210 420 290 Z",FL,.7)+line("M 800 250 C 700 330 700 470 800 580",9,FS,.8)+fur([(x,y,34,26) for x in range(320,980,56) for y in range(200,560,56)],[FS,FL,"#6b3a20","#a8683a"],2,3))
-    s+=clip("nk",B,line("M 512 150 Q 590 330 556 520",50,"#4a2416",.9)+line("M 512 150 Q 590 330 556 520",36,"#c99a68",.95)+line("M 500 170 Q 574 330 542 510 M 526 160 Q 604 330 572 510",3,"#5a2f1c",.7))  # the bare ring where a collar has always been
     s+=fur([(300+i*46,250-90*math.sin(i/14*3.14),20,-26) for i in range(15)],[FU,"#6b3a20"],3,5)
     for x in (330,430): s+=limb(f"M {x+60} 540 Q {x-20} 590 {x-90} 586",56,FU)+p(f"M {x-60} 552 Q {x-140} 548 {x-150} 590 Q {x-140} 620 {x-60} 616 Z",CR,6)+line(f"M {x-128} 574 v 30 M {x-108} 570 v 36",4)
     return s
@@ -52,7 +51,7 @@ def shape(mode):  # behind the frosted glass, 700x1500; only a soft shape is eve
     if mode=="collar": s+=f'<ellipse cx="516" cy="262" rx="66" ry="74" fill="none" stroke="#c81f2c" stroke-width="24"/><circle cx="516" cy="356" r="28" fill="#f0c04a"/>'
     return s
 def paw(n=4):  # claws dragged over the glass
-    return limb("M 246 660 Q 260 1000 330 1500",150,"#2a2028")+''.join(finger([(150+i*62,560),(140+i*66,400),(136+i*70,250),(134+i*72,130+abs(i-1.5)*26)],44,24,"#2a2028","#d8ccb0",1.6,6) for i in range(n))+finger([(120,650),(40,560),(20,450)],46,26,"#2a2028","#d8ccb0",1.6,6)+p("M 100 520 Q 250 474 388 520 Q 410 640 330 730 Q 240 760 170 724 Q 90 640 100 520 Z","#2a2028",7)
+    return limb("M 246 660 Q 260 1100 330 2100",150,"#2a2028")+''.join(finger([(150+i*62,560),(140+i*66,400),(136+i*70,250),(134+i*72,130+abs(i-1.5)*26)],44,24,"#2a2028","#d8ccb0",1.6,6) for i in range(n))+finger([(120,650),(40,560),(20,450)],46,26,"#2a2028","#d8ccb0",1.6,6)+p("M 100 520 Q 250 474 388 520 Q 410 640 330 730 Q 240 760 170 724 Q 90 640 100 520 Z","#2a2028",7)
 YS="#cf9f84"
 def arm(mode):  # your arm in a mustard jumper
     S=lambda x,y,r,h: f'<g transform="translate({x} {y}) rotate({r})">'+p("M -56 40 Q -80 300 -96 760 H 96 Q 80 300 56 40 Q 0 16 -56 40 Z","#c98f2e",7)+''.join(line(f"M {q} 70 Q {q*1.4} 380 {q*1.8} 760",5,"#7a4d14",.5) for q in (-36,-12,12,36))+soft("M 10 60 Q 30 300 46 740 H 72 Q 56 300 38 60 Z","#5e3a12",.8)+p("M -60 36 Q 0 8 60 36 L 62 92 Q 0 70 -62 92 Z","#a8701e",6)+h+'</g>'
@@ -61,4 +60,4 @@ def arm(mode):  # your arm in a mustard jumper
     return H(170,470,170,1,.1)+H(630,470,190,-1,.1)+S(150,440,14,"")+S(650,440,-14,"")
 def collar(): return f'<ellipse cx="260" cy="210" rx="190" ry="120" fill="none" stroke="{K}" stroke-width="66"/><ellipse cx="260" cy="210" rx="190" ry="120" fill="none" stroke="#b3202e" stroke-width="50" filter="url(#vm)"/>'+line("M 80 190 Q 120 90 260 84 Q 400 90 440 190",5,"#ff8a80",.6)+''.join(e(260+190*math.cos(a),210+120*math.sin(a),9,9,"#d6d9de",3) for a in [k*.52 for k in range(12)])+e(260,392,62,62,"#e8b84a",8)+line("M 226 376 h 68 M 232 398 h 56 M 240 418 h 40",7,"#6a4410")
 if __name__=="__main__":
-    save("dog1",{**{f"d_{m}":(1100,680,0,lie(m)) for m in ("sleep","wide")},**{f"r_{m}":(800,1300,-60,rise(m)) for m in ("wide","grin")},**{f"s_{m}":(700,1500,0,shape(m)) for m in ("low","mid","high","collar")},"paw":(500,1400,0,paw()),"y_reach":(700,1100,0,arm("reach")),"y_hold":(800,1000,0,arm("hold")),"collar":(520,470,0,collar())},1.3)
+    save("dog1",{**{f"d_{m}":(1100,680,0,lie(m)) for m in ("sleep","wide")},**{f"r_{m}":(800,1300,-60,rise(m)) for m in ("wide","grin")},**{f"s_{m}":(700,1500,0,shape(m)) for m in ("low","mid","high","collar")},"paw":(500,2000,0,paw()),"y_reach":(700,1100,0,arm("reach")),"y_hold":(800,1000,0,arm("hold")),"collar":(520,470,0,collar())},1.3)

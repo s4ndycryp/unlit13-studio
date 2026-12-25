@@ -29,7 +29,7 @@ const shots = [
   S(T[9], [0.14, 1.3, 0.2], [0.12, 1.2, 0.02], [0.08, 0.86, -0.5], [0.1, 0.87, -0.5], 38, [-0.2, 0.7, -0.45], 7),
   S(T[10], [0.3, 1.45, 0.2], [0.18, 1.4, -0.9], [0, 1.25, DZ], [0.05, 1.4, DZ], 44, [0, 1.3, DZ], 4),
   S(JING, [0.35, 1.72, -3.2], [0.32, 1.74, -3.5], [0.26, 1.66, DZ], [0.28, 1.68, DZ], 40, [0.2, 1.7, DZ], 6),
-  S(T[11], [-0.02, 1.2, 0.75], [-0.1, 1.02, 0.2], [-0.12, 0.78, -0.45], [-0.17, 0.84, -0.45], 46, [-0.15, 0.8, -0.45], 6),
+  S(T[11], [-0.02, 1.2, 0.75], [-0.04, 1.04, 0.3], [-0.08, 0.78, -0.45], [-0.03, 0.85, -0.45], 46, [-0.15, 0.8, -0.45], 6),
   S(T[12], [0.08, 1.02, 1.05], [0.04, 1.02, 0.8], [0, 1.02, -0.6], [0, 1.06, -0.6], 54, [0, 1.1, -0.45], 5),
   S(SCREAM, [0.1, 1.5, -2.7], [0.05, 1.5, -3.2], [0, 1.4, DZ], [0, 1.45, DZ], 46, [0, 1.4, DZ], 4),
   S(T[13], [0.04, 1.1, 0.85], [0.0, 1.14, 0.62], [0, 1.12, -0.6], [0, 1.18, -0.6], 50, [0, 1.2, -0.4], 6),
@@ -70,7 +70,7 @@ const build = (maps: Maps) => {
   // claw marks appear on the glass, higher every time
   const claw = tex(256, 128, (g) => { g.lineCap = "round"; for (let i = 0; i < 4; i++) for (const [c, w, o] of [["rgba(20,30,60,.7)", 9, 2], ["rgba(240,250,255,.95)", 5, 0]] as const) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(40 + i * 48 + o, 10 + (i % 2) * 8); g.quadraticCurveTo(34 + i * 50 + o, 64, 22 + i * 52 + o, 118 - (i % 3) * 10); g.stroke(); } });
   const marks = [[0, -0.18, 0.5], [0.62, 0.02, 0.56], [1.24, 0.2, 0.47], [LOW, 0.12, 0.46], [LOW + 0.5, -0.12, 0.58], [MID, 0.16, 1.0], [MID + 0.5, -0.05, 1.1], [TOP, 0.02, 1.8], [TOP + 0.45, -0.2, 1.72], [TOP + 0.9, -0.1, 1.86]].map(([w, x, y], i) => { const o = sheet([x, y, DZ + 0.012], 0.3, 0.24, new THREE.MeshBasicMaterial({ map: claw, transparent: true, depthWrite: false, fog: false })); o.layers.set(NOINK); o.renderOrder = 3; o.userData.w = w; o.userData.h = i < 3; o.scale.x = i % 2 ? -1 : 1; return o; });
-  const paws = [-1, 1].map((s) => { const o = sheet([s * 0.2, 1.7, DZ - 0.06], 0.34, 0.952, new THREE.MeshBasicMaterial({ map: maps.paw, alphaTest: 0.4, fog: false })); o.renderOrder = 1; o.visible = false; o.userData.s = s; return o; });
+  const paws = [-1, 1].map((s) => { const o = sheet([s * 0.2, 1.7, DZ - 0.06], 0.34, 1.36, new THREE.MeshBasicMaterial({ map: maps.paw, alphaTest: 0.4, fog: false })); o.renderOrder = 1; o.visible = false; o.userData.s = s; return o; });
   // --- sofa, your legs under the blanket
   const sofa = toon("#ffffff", painted("#2f6a62", 512, 512, 1.6, (g) => { for (let i = 0; i < 900; i++) { g.fillStyle = "rgba(180,240,220,.08)"; g.fillRect(rnd(0, 512), rnd(0, 512), 2, 8); } })); soft([0, 0.26, 0.6], [1.6, 0.44, 2.9], 0.1, sofa); soft([-0.86, 0.5, 0.6], [0.26, 0.7, 2.9], 0.11, sofa); soft([0.86, 0.4, 0.95], [0.24, 0.5, 2.2], 0.11, sofa); for (const x of [-0.7, 0.7]) cyl([x, 0.05, -0.75], 0.04, 0.12, trim);
   const plaid = toon("#ffffff", painted("#c8862e", 512, 512, 1.4, (g) => { for (let i = 0; i < 512; i += 128) { g.fillStyle = "rgba(120,30,24,.55)"; g.fillRect(i, 0, 46, 512); g.fillRect(0, i, 512, 46); g.fillStyle = "rgba(255,240,200,.5)"; g.fillRect(i + 74, 0, 8, 512); g.fillRect(0, i + 74, 512, 8); } for (let i = 0; i < 512; i += 6) { g.fillStyle = "rgba(40,14,8,.12)"; g.fillRect(0, i, 512, 2); } }, 2, 2));
@@ -93,7 +93,7 @@ const build = (maps: Maps) => {
     const dig = claws && t < STOP ? Math.sin(t * 19) * 0.012 : 0;
     for (const [n, o] of Object.entries(shapes)) { o.visible = n === k; const near = t >= HIT && t < T[1] ? 1.22 : t >= JING && t < T[11] ? 1.12 : t >= SCREAM && t < T[13] ? 1.1 + 0.12 * ease((t - SCREAM) / 1.5) : 1; o.scale.set(near, near, 1); o.position.set(0.02 * Math.sin(t * 0.9) + (n === "low" ? 0.05 : 0), 1.1 + dig + (n === "high" ? 0.05 : 0), DZ - 0.2 + (near > 1 ? 0.08 : 0)); }
     marks.forEach((o) => { const w = o.userData.w; o.visible = o.userData.h ? t >= w && (t < HIT || w < 1) : t >= w; });
-    paws.forEach((o) => { const a = scr(HIT, T[1]) || scr(SCREAM, T[13]) ? 1 : 0, b0 = a ? (t >= SCREAM ? SCREAM + 0.4 : HIT) : 0; o.visible = !!a && t >= b0; o.position.y = 1.44 - 0.16 * ease((t - b0 - (o.userData.s > 0 ? 0.12 : 0)) / 0.5); });
+    paws.forEach((o) => { const a = scr(HIT, T[1]) || scr(SCREAM, T[13]) ? 1 : 0, b0 = a ? (t >= SCREAM ? SCREAM + 0.4 : HIT) : 0; o.visible = !!a && t >= b0; o.position.y = 1.236 - 0.16 * ease((t - b0 - (o.userData.s > 0 ? 0.12 : 0)) / 0.5); });
     handle.rotation.z = on(t, 4, 5) && t > MID ? 0.35 * Math.max(0, Math.sin((t - MID) * 9)) : 0;
   } };
 };

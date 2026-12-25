@@ -1,0 +1,662 @@
+[
+{
+"text": "Your dog is scratching to come in. Your dog is asleep on your feet.",
+"start": 0.05,
+"end": 3.847,
+"w": [
+[
+"your",
+0.05
+],
+[
+"dog",
+0.21
+],
+[
+"is",
+0.47
+],
+[
+"scratching",
+0.65
+],
+[
+"to",
+1.11
+],
+[
+"come",
+1.47
+],
+[
+"in",
+1.67
+],
+[
+"your",
+2.13
+],
+[
+"dog",
+2.23
+],
+[
+"is",
+2.47
+],
+[
+"asleep",
+2.63
+],
+[
+"on",
+2.97
+],
+[
+"your",
+3.21
+],
+[
+"feet",
+3.37
+]
+],
+"gaps": []
+},
+{
+"text": "It's half past eleven. You're on the sofa, and every door is locked.",
+"start": 4.811,
+"end": 8.857,
+"w": [
+[
+"it's",
+4.811
+],
+[
+"half",
+5.111
+],
+[
+"past",
+5.251
+],
+[
+"eleven",
+5.491
+],
+[
+"you're",
+6.231
+],
+[
+"on",
+6.431
+],
+[
+"the",
+6.531
+],
+[
+"sofa",
+6.671
+],
+[
+"and",
+7.031
+],
+[
+"every",
+7.491
+],
+[
+"door",
+7.911
+],
+[
+"is",
+8.171
+],
+[
+"locked",
+8.371
+]
+],
+"gaps": []
+},
+{
+"text": "There's one rule. Whatever is out there, don't say his name.",
+"start": 9.419,
+"end": 13.219,
+"w": [
+[
+"there's",
+9.419
+],
+[
+"one",
+9.679
+],
+[
+"rule",
+9.959
+],
+[
+"whatever",
+10.919
+],
+[
+"is",
+11.079
+],
+[
+"out",
+11.339
+],
+[
+"there",
+11.559
+],
+[
+"don't",
+12.259
+],
+[
+"say",
+12.419
+],
+[
+"his",
+12.619
+],
+[
+"name",
+12.799
+]
+],
+"gaps": []
+},
+{
+"text": "It scratches again. Low down, where a dog would.",
+"start": 14.021,
+"end": 17.105,
+"w": [
+[
+"it",
+14.021
+],
+[
+"scratches",
+14.141
+],
+[
+"again",
+14.541
+],
+[
+"low",
+15.301
+],
+[
+"down",
+15.501
+],
+[
+"where",
+16.221
+],
+[
+"a",
+16.381
+],
+[
+"dog",
+16.521
+],
+[
+"would",
+16.721
+]
+],
+"gaps": []
+},
+{
+"text": "Then higher. Next to the handle.",
+"start": 19.192,
+"end": 21.205,
+"w": [
+[
+"then",
+19.192
+],
+[
+"higher",
+19.412
+],
+[
+"next",
+20.172
+],
+[
+"to",
+20.412
+],
+[
+"the",
+20.632
+],
+[
+"handle",
+20.732
+]
+],
+"gaps": []
+},
+{
+"text": "Then right at the top of the door.",
+"start": 23.453,
+"end": 25.443,
+"w": [
+[
+"then",
+23.453
+],
+[
+"right",
+23.793
+],
+[
+"at",
+24.373
+],
+[
+"the",
+24.533
+],
+[
+"top",
+24.653
+],
+[
+"of",
+24.813
+],
+[
+"the",
+24.953
+],
+[
+"door",
+25.053
+]
+],
+"gaps": []
+},
+{
+"text": "No dog is that tall.",
+"start": 27.851,
+"end": 29.131,
+"w": [
+[
+"no",
+27.851
+],
+[
+"dog",
+28.051
+],
+[
+"is",
+28.251
+],
+[
+"that",
+28.411
+],
+[
+"tall",
+28.631
+]
+],
+"gaps": []
+},
+{
+"text": "So you hide under the blanket, and the scratching stops.",
+"start": 29.933,
+"end": 33.169,
+"w": [
+[
+"so",
+29.933
+],
+[
+"you",
+30.093
+],
+[
+"hide",
+30.253
+],
+[
+"under",
+30.533
+],
+[
+"the",
+30.833
+],
+[
+"blanket",
+30.973
+],
+[
+"and",
+31.373
+],
+[
+"the",
+31.873
+],
+[
+"scratching",
+31.993
+],
+[
+"stops",
+32.413
+]
+],
+"gaps": []
+},
+{
+"text": "You reach down to stroke him, just to feel safe.",
+"start": 35.416,
+"end": 38.732,
+"w": [
+[
+"you",
+35.416
+],
+[
+"reach",
+35.556
+],
+[
+"down",
+35.796
+],
+[
+"to",
+36.276
+],
+[
+"stroke",
+36.696
+],
+[
+"him",
+37.036
+],
+[
+"just",
+37.556
+],
+[
+"to",
+37.776
+],
+[
+"feel",
+37.956
+],
+[
+"safe",
+38.156
+]
+],
+"gaps": []
+},
+{
+"text": "He isn't wearing his collar.",
+"start": 39.374,
+"end": 40.654,
+"w": [
+[
+"he",
+39.374
+],
+[
+"isn't",
+39.494
+],
+[
+"wearing",
+39.754
+],
+[
+"his",
+39.994
+],
+[
+"collar",
+40.254
+]
+],
+"gaps": []
+},
+{
+"text": "Then, outside the door, a collar jingles.",
+"start": 42.259,
+"end": 45.025,
+"w": [
+[
+"then",
+42.259
+],
+[
+"outside",
+42.539
+],
+[
+"the",
+42.999
+],
+[
+"door",
+43.259
+],
+[
+"a",
+43.979
+],
+[
+"collar",
+44.039
+],
+[
+"jingles",
+44.259
+]
+],
+"gaps": []
+},
+{
+"text": "So if that thing has his collar, what is asleep on your feet?",
+"start": 47.433,
+"end": 50.72,
+"w": [
+[
+"so",
+47.433
+],
+[
+"if",
+47.553
+],
+[
+"that",
+47.653
+],
+[
+"thing",
+47.813
+],
+[
+"has",
+48.073
+],
+[
+"his",
+48.273
+],
+[
+"collar",
+48.433
+],
+[
+"what",
+49.133
+],
+[
+"is",
+49.253
+],
+[
+"asleep",
+49.373
+],
+[
+"on",
+49.753
+],
+[
+"your",
+49.993
+],
+[
+"feet",
+50.173
+]
+],
+"gaps": []
+},
+{
+"text": "Hide, and stay under the blanket with it. Scream, and they both know you're awake.",
+"start": 52.967,
+"end": 57.832,
+"w": [
+[
+"hide",
+52.967
+],
+[
+"and",
+53.287
+],
+[
+"stay",
+53.707
+],
+[
+"under",
+53.967
+],
+[
+"the",
+54.167
+],
+[
+"blanket",
+54.347
+],
+[
+"with",
+54.627
+],
+[
+"it",
+54.907
+],
+[
+"scream",
+55.687
+],
+[
+"and",
+55.787
+],
+[
+"they",
+56.307
+],
+[
+"both",
+56.467
+],
+[
+"know",
+56.707
+],
+[
+"you're",
+57.027
+],
+[
+"awake",
+57.307
+]
+],
+"gaps": []
+},
+{
+"text": "Choose now. The one on your feet just said your name.",
+"start": 58.474,
+"end": 61.35,
+"w": [
+[
+"choose",
+58.474
+],
+[
+"now",
+58.774
+],
+[
+"the",
+59.614
+],
+[
+"one",
+59.674
+],
+[
+"on",
+59.794
+],
+[
+"your",
+59.934
+],
+[
+"feet",
+60.074
+],
+[
+"just",
+60.274
+],
+[
+"said",
+60.494
+],
+[
+"your",
+60.714
+],
+[
+"name",
+60.874
+]
+],
+"gaps": []
+}
+]
