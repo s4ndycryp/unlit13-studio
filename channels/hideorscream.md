@@ -2,7 +2,7 @@
 FORMAT, every night: second person "you", at home, something is in the house and you are hiding. One rule on screen by 10 s, one clock, last card always HIDE or SCREAM? (the story makes both bad). Different villain and room each time.
 BIO: Something is behind the door. 🚪 / Hide or scream? / New animated horror every night 🩸. Picture: brand/avatar_b.png.
 SLOT: 1 video a night, 21:00 UK.
-- TikTok: Buffer connector, steps in AUTOPOST.md (BUFFER STEPS).
+- TikTok: Buffer connector, steps in AUTOPOST.md (BUFFER STEPS). The tools may have a long id instead of "Buffer" in their name here: search for upload_asset / create_post.
 - YouTube (shared channel): `python3 scripts/zpost.py <mp4> <POSTING> <date> 21:00 youtube`. ALWAYS with the word youtube: without it the video also lands on @unlit13.
 BUFFER: 2 nights ahead.
 ALREADY SCHEDULED: 26 Dec 21:00 lighthouse (Buffer 6b2ece1c20526577bb7befbd, YT 6b2eb38b0848fc6519627f84). On 27 Dec check get_post says sent. First empty slot: 27 Dec 21:00.
