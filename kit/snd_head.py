@@ -13,7 +13,8 @@ def add(at, x, g):
     if 0 <= i < N: sfx[i:i + len(x)] += g * x[:N - i]
 # every sound here was listened to one by one (24 Dec). Recipe from Creepy Dilemmas: research/creepy_sound/RECIPE.md
 _K, _H = "sfxlib/kit/sounds/", "sfxlib/horror/"
-SND = dict(metal=_K+"cinematic-hits/cinematic-metal-massive.wav", slam=_K+"cinematic-hits/cinematic-slam-massive.wav", boom=_K+"booms-and-bass/boom-hit-strong.wav", subdrop=_K+"booms-and-bass/bass-sub-drop-long.wav",
+SND = dict(wind=_H+"wind2.flac", snowstep=_H+"snowstep.flac", icecrack=_H+"icecrack.flac", icehit=_H+"icehit.flac", drip=_H+"drip.flac", drop1=_H+"drop1.flac", bubbles=_H+"bubbles.flac", splash=_H+"splash.flac", tapglass=_H+"tapglass.flac", squish=_H+"squish.flac", bones=_H+"bones.flac",
+  metal=_K+"cinematic-hits/cinematic-metal-massive.wav", slam=_K+"cinematic-hits/cinematic-slam-massive.wav", boom=_K+"booms-and-bass/boom-hit-strong.wav", subdrop=_K+"booms-and-bass/bass-sub-drop-long.wav",
   screech=_H+"horror_hit.flac", rise1=_K+"risers-and-fallers/riser-1s-strong.wav", rise2=_K+"risers-and-fallers/riser-2s-strong.wav", rise4=_K+"risers-and-fallers/riser-4s-soft.wav", rev=_K+"reverse-whooshes/reverse-whoosh-medium-strong.wav",
   whoosh=_K+"whooshes/whoosh-fast-medium.wav", whooshslow=_K+"whooshes/whoosh-slow-soft.wav", click=_K+"mechanical/mechanical-switch-heavy.wav", power=_H+"power_fail.flac", fluoro=_H+"fluoro.flac",
   air=_H+"bus_air.flac", brake=_H+"bus_leaves.flac", tram=_H+"tram.flac", rain=_H+"rain_window.flac", dread=("sfxlib/drone/435147.flac"), chime="sfxlib/drone/16594.flac", creak="sfxlib/creak/487045.flac", heart="sfxlib/heartbeat/488827.flac",

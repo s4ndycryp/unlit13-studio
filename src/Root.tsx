@@ -1,3 +1,5 @@
+import { SnowShort, SNOW_FRAMES } from "./videos/snow1/Snow";
+import { AquaShort, AQUA_FRAMES } from "./videos/aqua1/Aqua";
 import { PoolShort, POOL_FRAMES } from "./videos/pool1/Pool";
 import { BusShort, BUS_FRAMES } from "./videos/bus1/Bus";
 import { MirShort, MIR_FRAMES } from "./videos/mir2/Mirror";
@@ -85,4 +87,6 @@ export const Root: React.FC = () => (<>
   <Composition id="Pool1" component={PoolShort} durationInFrames={POOL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Bus1" component={BusShort} durationInFrames={BUS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Mir2" component={MirShort} durationInFrames={MIR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Snow1" component={SnowShort} durationInFrames={SNOW_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Aqua1" component={AquaShort} durationInFrames={AQUA_FRAMES} fps={30} width={1080} height={1920} />
 </>);
