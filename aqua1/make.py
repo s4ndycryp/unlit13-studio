@@ -12,7 +12,7 @@ fear = curve((0, .5), (T[1], .3), (T[5], .7), (T[7], .8), (T[10], 1.0), (T[11], 
 under += (.013 * hum + .016 * tank * inside + bed("dread", .032) * fear) * gate
 def drop_(at, g): add(at, snd("drop1", 2, .5, .2), g)
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
-HIT = END_[0] + .1; hook(HIT); add(at_(0, "handprints"), snd("squish", 1, .7, .2), .5); add(HIT, snd("hitglass"), .5)
+HIT = END_[0] + .1; hook(HIT); [(add(q, snd("tapglass"), .5), add(q, snd("squish", 1, .3, .15), .5)) for q in (.5, 1.1, 1.67)]; add(HIT, snd("hitglass"), .5)
 ends(T[1] + .1, snd("rev"), .25); drop_(T[1] + 1.6, .4); drop_(T[1] + 2.9, .35)
 add(T[2], snd("whooshslow"), .12); add(at_(2, "tap"), snd("tapglass"), .5)
 add(T[3], snd("whooshslow"), .12); add(T[3] + .4, snd("squish", 1, 3.8, .4), .24); add(at_(3, "down"), snd("whoosh"), .2); add(at_(3, "down") + .35, snd("splash", 0, 1.2, .3), .4)
@@ -24,7 +24,7 @@ add(T[8] + 1.0, snd("rev"), .2); [drop_(s, .75) for s in np.arange(END_[8] + .1,
 beats(T[9], END_[9], .34, .4); [drop_(s, .85) for s in (END_[9] + .25, END_[9] + .85)]                                      # GAP: ...on her
 add(T[10] + .2, snd("click"), .5); ends(T[11] - .3, snd("rise2"), .4)                                                       # GAP: silence, then
 add(T[11], snd("slam"), .75); add(T[11], snd("metal"), .5); add(T[11], snd("screech", 0, 1.3, .7), .38); add(T[11] + .5, snd("bones", 0, 2.4, .5), .4); add(T[11] + 2.4, snd("squish", 2, 1.0, .3), .3)
-add(DIE, snd("power"), .6); add(DIE + .75, snd("breath", 0, .8, .2), .45); add(DROP, snd("splash"), .85); add(DROP, snd("thump"), .6); add(DROP, snd("boom"), .4)
+add(DIE, snd("click"), .6); add(DIE + .02, snd("soft", 0, .5, .3), .3); add(DROP, snd("splash"), .85); add(DROP, snd("thump"), .6); add(DROP, snd("boom"), .4)
 beats(END_[12] + .05, T[13], .45, .6)                                                                                       # GAP: it is behind her
 [(add(TAP + d, snd("tapglass"), g), add(TAP + d, snd("thump"), g * .8), add(TAP + d, snd("squish", 1, .22, .1), g * .7)) for d, g in ((0, .6), (.5, .7), (1.0, .85))]   # GAP: three taps
 beats(TAP + 1.7, LUNGE - .4, .42, .62); add(T[14], snd("tick", 0, 3.6, .1), .2); ends(LUNGE - .4, snd("rise4"), .45)

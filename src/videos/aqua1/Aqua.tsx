@@ -129,7 +129,7 @@ const build = (maps: Maps) => {
     hemi.intensity = dead ? 0.8 : i >= 6 ? 1.0 : 1.2; tanks[2].intensity = dead ? 5.5 * spot : 8; tanks[3].intensity = dead ? 9 : 7; face.intensity = dead ? 2.6 * spot : 0;
     tanks[0].intensity = 13 + 1.5 * Math.sin(t * 2.3) + Math.sin(t * 5.1);
     onRoof.visible = i === 11; onRoof.position.x = 0.012 * Math.sin(t * 2.1); onRoof.rotation.z = 0.04 * Math.sin(t * 0.9); onRoof.position.z = i === 11 ? -5.75 + 0.18 * ease(s / 4) : -5.75;
-    slap.visible = t >= HIT && t < T[1]; prints.forEach((p) => { p.visible = !slap.visible; });
+    slap.visible = t >= HIT && t < T[1]; prints.forEach((p, i) => { const age = t - [-1, 0.5, 1.1, 1.67][i], k = t < HIT ? 1 + 0.45 * (1 - ease(age / 0.1)) : 1; p.visible = !slap.visible && (t >= HIT || age >= 0); p.scale.set((i % 2 ? -1 : 1) * k, k, 1); });
     drips.forEach((d) => { const u = (t * 1.1 + d.userData.a) % 1; d.visible = t > T[8] && t < T[12]; d.position.y = 1.8 - 1.8 * u * u; });
     ca.offset.set(0.04 * t + 0.03 * Math.sin(t), 0.05 * t);
     fishes.forEach((o) => { const m = o.userData, q = t * m.v + m.a; o.position.z = m.c + m.r * Math.sin(q); o.position.y = m.y + 0.05 * Math.sin(t * 2 + m.a); o.scale.x = Math.cos(q) > 0 ? -1 : 1; o.rotation.z = 0.08 * Math.sin(t * 5 + m.a); });
