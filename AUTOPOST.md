@@ -81,4 +81,6 @@ CAPTION ZONE: captions sit at 74-82% of the frame height. Keep faces, signs and 
 
 POSTING (user, 25 Dec): offered a hand-posted TikTok for tonight's aquarium as part of a hand-posted vs automatic test; the user said "Keep it automatic". Post both platforms through zpost.py and don't ask again.
 
-SECOND TIKTOK (user, 25 Dec): testing a new account beside @unlit13 for a week, posted through Buffer's free plan (api.buffer.com; key as a network secret, never in files). Suggested name @itpickedyou, picture brand/avatar_b.png. One NEW video a night on each TikTok, never the same video on both; YouTube gets both.
+SECOND TIKTOK (user, 25 Dec): testing a new account beside @unlit13 for a week, posted through Buffer's free plan (api.buffer.com; key as a network secret, never in files). Suggested name Choose Quickly, @choosequicklytv (free on TikTok and YouTube on 25 Dec; it is the narrator's last line), picture brand/avatar_b.png (brand/avatar.py). One NEW video a night on each TikTok, never the same video on both; YouTube gets both.
+
+COMPETITORS (vidIQ, 25 Dec): @cursed.cells 249K followers/49 videos, @sana.animations 177K/52, @nightmarespin 150K/39, @317amstoriess 148K/73, @fableloop 84K, @signalost0 78K. Each has ONE repeatable format named in the brand and bio (a daily spin, 3:17 AM, a wheel that saves or hunts). Study their top videos before the next idea batch.
