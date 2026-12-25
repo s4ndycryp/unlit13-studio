@@ -11,7 +11,7 @@ fear = curve((0, .5), (T[1], .3), (T[4], .5), (T[6], .8), (T[8], 1.1), (T[11], 1
 under += (.017 * sw * outd + bed("wind", .014) * outd + bed("dread", .031) * fear) * gate
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
 def step_(at, g): add(at, snd("soft", 0, .5, .3), g); add(at + .02, snd("wetsteps", 1.0, .3, .15), g * .6)
-hook(HIT); add(HIT, snd("splash"), .55); [add(q, snd("click"), .2) for q in (0.02, .62, 1.24)]
+hook(HIT); add(HIT, snd("splash"), .55); [add(q, snd("click"), .2) for q in (0.02, .62, 1.24)]; [add(q, snd('splash', 0, .5, .3), .3) for q in (.62, 1.24, 1.9)]
 ends(T[1] + .1, snd("rev"), .22); add(T[1], snd("whooshslow"), .16)
 add(T[2], snd("whooshslow"), .16); add(END_[2] - .9, snd("bubbles", 2, 1.6, .5), .35)
 add(T[3], snd("whoosh"), .15); ends(LIT, snd("rev"), .3); add(LIT, snd("click"), .5); add(LIT, snd("boom"), .45)                 # their eyes light up

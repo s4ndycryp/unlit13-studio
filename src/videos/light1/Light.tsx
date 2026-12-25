@@ -34,7 +34,7 @@ const on = (t: number, a: number, b = 99) => t >= T[a] && t < (b > 14 ? 1e9 : T[
 type K = { show: boolean; tex: string; pos: V; h: number; roll: number };
 const keeper = (i: number, t: number): K => {
   const wob = 0.02 * Math.sin(t * 1.3 + i * 2);
-  if (t < T[1]) return { show: t < HIT || i === 0, tex: `k${i}_stand`.replace("stand", t < HIT ? "stand" : "climb"), pos: t < HIT ? [[0, -0.85, 0.95][i], [-1.12, -1.0, -0.98][i] + 0.14 * ease(t / HIT) + 0.03 * Math.sin(t * 2 + i), [-7.5, -9.6, -10.2][i]] : [0, -1.02 + 0.12 * ease((t - HIT) / 0.4), -7.4], h: 1.75, roll: 0 };
+  if (t < T[1]) return { show: t < HIT || i === 0, tex: `k${i}_stand`.replace("stand", t < HIT ? "stand" : "climb"), pos: t < HIT ? [[0, -0.85, 0.95][i], [-1.12, -1.0, -0.98][i] - 0.3 + 0.15 * [0.62, 1.24, 1.9].reduce((q, j) => q + ease((t - j) / 0.18), 0) + 0.03 * Math.sin(t * 2 + i), [-7.5, -9.6, -10.2][i]] : [0, -1.02 + 0.12 * ease((t - HIT) / 0.4), -7.4], h: 1.75, roll: 0 };
   if (on(t, 8, 10)) { const c = (t < T[9] ? (t - T[8]) * 0.34 : (t - T[9]) * 0.13) + i * 0.3, st = (Math.floor(c * 2.2) + ease((c * 2.2) % 1 / 0.6)) / 2.2; return { show: true, tex: `k${i}_climb`, pos: [[0, -0.86, 0.9][i], (t < T[9] ? 2.6 + [0.7, 0, -0.5][i] : 4.38 + [0, -0.9, -1.2][i]) + 0.55 * st, -2.5 - (i ? 0 : 0.12)], h: 1.72, roll: 0.07 * Math.sin(c * 6.9 + i) }; }
   if (t >= T[13]) { const top = t >= T[14], l = ease((t - LUNGE) / 0.26), z = top ? [-0.75, -1.35, -1.6][i] + (i ? 0 : 0.95 * l) : -2.4 - i * 0.75 + 0.25 * (t - T[13]); return { show: true, tex: i === 0 && t >= LUNGE ? "k0_reach" : `k${i}_stand`, pos: [WX + [0, -0.5, 0.52][i], step(z) - 0.02 + (i ? 0 : 0.1 * l), z], h: 1.86, roll: wob }; }
   return { show: false, tex: `k${i}_stand`, pos: [0, 0, 0], h: 1.86, roll: 0 };

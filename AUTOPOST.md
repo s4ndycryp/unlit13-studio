@@ -74,3 +74,5 @@ WEEKLY CHANGES (adopted 2026-12-20, from the week 14-20 Dec stats):
 
 HOOK (user, 25 Dec): every video opens per research/creepy_hooks/RECIPE.md.
 PAUSES AND TENSION (user, 25 Dec): follow research/creepy_tension/RULES.md for every script: ~145 words, 10-14 s of silence, 3-5 big gaps where the picture and one real sound act alone. New videos: write <proj>/voice/lines.txt, chatter_direct.py <proj>:1, then scripts/voice_new.py <proj>. Look at drawings with kit/cards.sh, render with kit/render.sh.
+
+FIRST 2 SECONDS (25 Dec stats): about half the viewers leave by 2 s, target 65%+. Something new must visibly happen every ~0.6 s during the hook question (a print slaps on, he jumps closer, a head rises), never one still picture.

@@ -35,7 +35,7 @@ const shots = [
   S(LUNGE, [0.05, 1.8, 0.95], [0.02, 1.84, 0.7], [0, 1.82, -0.3], [0, 1.86, -0.3], 46, [0, 1.85, -0.2], 6),
 ];
 const on = (t: number, a: number, b = 99) => t >= T[a] && t < (b > 14 ? 1e9 : T[b]);
-const manZ = (t: number) => t < T[1] ? -0.75 : t < T[9] ? -4.2 : t < T[10] ? -0.55 : t < T[13] ? -2.7 : t < LUNGE ? -0.5 : -0.5 + 0.38 * ease((t - LUNGE) / 0.22);
+const JUMP = [0.55, 1.15, 1.8], manZ = (t: number) => t < T[1] ? [-5.2, -3.4, -1.9, -0.75][JUMP.filter((j) => t >= j).length] : t < T[9] ? -4.2 : t < T[10] ? -0.55 : t < T[13] ? -2.7 : t < LUNGE ? -0.5 : -0.5 + 0.38 * ease((t - LUNGE) / 0.22);
 const cards = (t: number): Record<string, Card> => {
   const fr = Math.floor(t * 30), bob = 0.025 * Math.sin(t * 1.5), br = 0.006 * Math.sin(t * 4), sh = t > T[9] ? 0.003 * Math.sin(t * 43) : 0;
   const tap = KNOCK.reduce((m, k) => Math.max(m, t > k - 0.14 && t < k + 0.2 ? (t < k ? 1 + (t - k) / 0.14 : 1 - (t - k) / 0.2) : 0), 0);
@@ -132,7 +132,7 @@ const build = (maps: Maps) => {
     handle.rotation.z = -1.25 * ease((t - TURN - 0.35) / 1.0);
     const k = (t - T[11] + 0.05) / 0.07; them.children.forEach((o) => { o.visible = t >= T[11] - 0.05 && k > o.userData.k; });
     const leak = t >= T[12]; stain.visible = leak; const gr = 0.4 + 0.6 * ease((t - T[12]) / 3); stain.scale.set(gr, gr, 1); drips.forEach((d) => { const m = d.userData, u = (t * 1.25 + m.a) % 1; d.visible = leak && m.n < 2 + 14 * ease((t - T[12] - 0.6) / 3.2); d.position.set(LX + m.x * gr, 2.78 - 2.5 * u * u, LZ + m.z * gr); });
-    const bolt = [SKY + 0.25, SKY + 0.42, T[11] + 0.02, LUNGE].some((q) => t >= q && t < q + 0.09) ? 1 : 0, fk = t >= T[12] && t < T[13] ? (Math.sin(t * 47) > 0.55 ? 0.45 : 1) : 1;
+    const bolt = [...JUMP, SKY + 0.25, SKY + 0.42, T[11] + 0.02, LUNGE].some((q) => t >= q && t < q + 0.09) ? 1 : 0, fk = t >= T[12] && t < T[13] ? (Math.sin(t * 47) > 0.55 ? 0.45 : 1) : 1;
     hemi.intensity = (past ? 2.4 : on(t, 1, 4) || on(t, 6, 12) ? 2.3 : 1.5) + 2.2 * bolt; sky.intensity = 2.5 + 3 * bolt; lamp.intensity = 9 * fk; fill.intensity = 5 * fk * (t >= T[13] ? 0.5 : 1); key.position.set(0.7, 2.2, mz + 1.5); key.intensity = out ? 8 : t >= T[9] ? 5 : 3; street.intensity = 9;
   } };
 };

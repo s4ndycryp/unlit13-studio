@@ -23,10 +23,10 @@ add(T[7] + .1, snd("subdrop", 0, 2.4, .9), .4); add(END_[7] + .1, snd("bubbles",
 add(T[8] + 1.0, snd("rev"), .2); [drop_(s, .75) for s in np.arange(END_[8] + .1, T[9], .6)]                                 # GAP: drips from above
 beats(T[9], END_[9], .34, .4); [drop_(s, .85) for s in (END_[9] + .25, END_[9] + .85)]                                      # GAP: ...on her
 add(T[10] + .2, snd("click"), .5); ends(T[11] - .3, snd("rise2"), .4)                                                       # GAP: silence, then
-add(T[11], snd("slam"), .75); add(T[11], snd("metal"), .5); add(T[11], snd("screech", 0, 1.3, .7), .38); add(T[11] + .5, snd("bones", 0, 2.4, .5), .4); add(T[11] + 2.4, snd("squish", 2, 1.0, .3), .3)
+add(T[11], snd("slam"), .75); add(T[11], snd("metal"), .5); add(T[11], snd("screech", 0, .9, .6), .24); add(T[11] + .5, snd("bones", 0, 2.4, .5), .4); add(T[11] + 2.4, snd("squish", 2, 1.0, .3), .3)
 add(DIE, snd("click"), .6); add(DIE + .02, snd("soft", 0, .5, .3), .3); add(DROP, snd("splash"), .85); add(DROP, snd("thump"), .6); add(DROP, snd("boom"), .4)
 beats(END_[12] + .05, T[13], .45, .6)                                                                                       # GAP: it is behind her
-[(add(TAP + d, snd("tapglass"), g), add(TAP + d, snd("thump"), g * .8), add(TAP + d, snd("squish", 1, .22, .1), g * .7)) for d, g in ((0, .6), (.5, .7), (1.0, .85))]   # GAP: three taps
+[(add(TAP + d, snd("tapglass"), g), add(TAP + d, snd("thump"), g * .8), add(TAP + d, snd("squish", 1, .22, .1), g * .7)) for d, g in ((0, .85), (.5, 1.0), (1.0, 1.2))]   # GAP: three taps
 beats(TAP + 1.7, LUNGE - .4, .42, .62); add(T[14], snd("tick", 0, 3.6, .1), .2); ends(LUNGE - .4, snd("rise4"), .45)
 add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, snd("screech", 0, .8, .4), .36); add(LUNGE + .05, snd("splash"), .5)
 exec(open("kit/snd_tail.py").read())

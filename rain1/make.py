@@ -12,7 +12,7 @@ under += (bed("rain", .026) * out + bed("dread", .03) * fear) * gate
 def drop_(at, g): add(at, snd("drop1", 2, .5, .2), g)
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
 def knock(at, g): add(at, snd("tapglass"), g); add(at, snd("thump", 0, .5, .3), g * .7)
-hook(HIT); add(at_(0, "knocks"), snd("tapglass"), .5); add(HIT, snd("hitglass"), .5); add(HIT, snd("splash", 0, 1.0, .4), .4)
+hook(HIT); [(add(j, snd("boom"), .4), add(j, snd("whoosh"), .22)) for j in (.55, 1.15, 1.8)]; add(at_(0, "knocks"), snd("tapglass"), .5); add(HIT, snd("hitglass"), .5); add(HIT, snd("splash", 0, 1.0, .4), .4)
 ends(T[1] + .1, snd("rev"), .22); add(at_(1, "gone"), snd("subdrop", 0, 2.2, .9), .3)
 add(at_(2, "two") - .05, snd("whooshslow"), .2); add(at_(2, "two") + .5, snd("boom"), .4)                                  # thunder over the flats
 [add(T[3] + s, snd("soft", 0, .6, .3), .35) for s in (.9, 1.75, 2.6) if T[3] + s < END_[3] + .4]                            # driftwood on the glass
