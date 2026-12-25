@@ -65,8 +65,10 @@ Keep captions at y 1180 (1080 scale) or higher: lower sits in TikTok/Shorts' but
 - Idea pick: if the network allows it, use last30days / social-media-skills (OpenShortForm) to check what horror shorts are trending
   this month before choosing from IDEAS.txt; otherwise pick from IDEAS.txt as before. Never copy another channel's characters.
 - QA: watch-for-me can "watch" the finished mp4 (local speech-to-text + keyframes) as a second opinion on pacing and hook.
-- Cover: follow frontend-design (one deliberate visual direction, real text only) for brand/cover*.html; screenshot it with
-  agent-browser (AGENT_BROWSER_EXECUTABLE_PATH is set) and look before sending.
+- THUMBNAIL (user, 25 Dec: on every video, both sites). After the final mp4: `python3 scripts/thumb.py <proj> <second> "TOP LINE|RED LINE" <final.mp4> [brightness] [px up]`,
+  then LOOK at `<final>_cover.jpg`: villain's whole face (eyes AND teeth) above the words, 3-5 words that ask a question or warn, readable at 2 cm wide. Bigger face = better.
+  It also puts the picture on the last 0.1 s of the video, so run it ONCE, before posting (redo the picture alone with --jpg). zpost.py attaches it by itself and refuses to post without it.
+  Buffer: use that same mp4 and thumbnailOffset = the "cover at" number it prints. Live YouTube video: scripts/ytthumb.py. A TikTok cover cannot be changed once live.
 - Overlay styles: reelstyles-free kits are available for HyperFrames looks; keep the red-sweep captions unless the user asks.
 - TikTok posting: rizamo / kreatix are installed but need the user's sign-in and may be paid; do not use until the user approves.
 - grill-me: only when the user asks to stress-test a plan.
@@ -87,6 +89,6 @@ CAPTION ZONE: captions sit at 74-82% of the frame height. Keep faces, signs and 
 POSTING (user, 25 Dec): offered a hand-posted TikTok for tonight's aquarium as part of a hand-posted vs automatic test; the user said "Keep it automatic". Post both platforms through zpost.py and don't ask again.
 
 SECOND TIKTOK @hideorscream (live 25 Dec; name Hide or Scream, picture brand/avatar_b.png): a week's test beside @unlit13. SPLIT: 18:30 video = @unlit13 TikTok + YouTube (zpost.py); 21:00 video = @hideorscream TikTok (Buffer) + YouTube (zpost.py ... 21:00 youtube). Never the same video on both TikToks. First post: lighthouse, 26 Dec 21:00, Buffer post 6b2ece1c20526577bb7befbd. Compare views and 2-second retention from 2 Jan.
-BUFFER STEPS (connector tools mcp__Buffer__*, no API key): 1) upload_asset(organizationId 6b2ecc4783bf5bf96a63802c, file {name, exact size}), max 100 MB; 2) curl -sS --fail-with-body -X PUT --data-binary @file "<upload.url>" -> status ready; 3) create_post(channelId 6b2ecc7101be4a856cf9c523, schedulingType automatic, mode customScheduled, dueAt, text = TIKTOK CAPTION, assets [{video:{id,metadata:{thumbnailOffset:0}}}], metadata {tiktok:{isAiGenerated:false}}); 4) next day get_post: status must be sent. Free plan: 10 scheduled posts at a time. Never write upload URLs to files.
+BUFFER STEPS (connector tools mcp__Buffer__*, no API key): 1) upload_asset(organizationId 6b2ecc4783bf5bf96a63802c, file {name, exact size}), max 100 MB; 2) curl -sS --fail-with-body -X PUT --data-binary @file "<upload.url>" -> status ready; 3) create_post(channelId 6b2ecc7101be4a856cf9c523, schedulingType automatic, mode customScheduled, dueAt, text = TIKTOK CAPTION, assets [{video:{id,metadata:{thumbnailOffset:<cover ms from thumb.py>}}}], metadata {tiktok:{isAiGenerated:false}}); 4) next day get_post: status must be sent. Free plan: 10 scheduled posts at a time. Never write upload URLs to files.
 
 COMPETITORS (vidIQ, 25 Dec): @cursed.cells 249K followers/49 videos, @sana.animations 177K/52, @nightmarespin 150K/39, @317amstoriess 148K/73, @fableloop 84K, @signalost0 78K. Each has ONE repeatable format named in the brand and bio (a daily spin, 3:17 AM, a wheel that saves or hunts). Studied 25 Dec: research/TOP_ACCOUNTS.md.
