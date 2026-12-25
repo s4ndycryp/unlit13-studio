@@ -1,6 +1,6 @@
 0.35 | What do you do when something knocks, and your street is underwater?
-0.3 | My flat in Hull, ten past three in the morning. The street is gone. It's all water now.
-0.35 | It's happened before. Two hundred and thirty million years ago, it rained on and off for over a million years.
+0.3 | I live in Hull, three floors up. It is ten past three in the morning. The street is gone. It's all water now.
+0.35 | It's happened before. Two hundred and thirty million years ago, the rain came back, on and off, for over a million years.
 0.5 | So I tell myself it's driftwood, bumping on the glass.
 1.4 | Then it knocks again.
 1.0 | I wipe the fog off the window.

@@ -1,0 +1,750 @@
+[
+{
+"text": "What do you do when something knocks, and your street is underwater?",
+"start": 0.05,
+"end": 3.468,
+"w": [
+[
+"what",
+0.05
+],
+[
+"do",
+0.21
+],
+[
+"you",
+0.35
+],
+[
+"do",
+0.43
+],
+[
+"when",
+0.61
+],
+[
+"something",
+0.83
+],
+[
+"knocks",
+1.23
+],
+[
+"and",
+1.745
+],
+[
+"your",
+2.17
+],
+[
+"street",
+2.29
+],
+[
+"is",
+2.59
+],
+[
+"underwater",
+2.747
+]
+],
+"gaps": []
+},
+{
+"text": "My flat in Hull, ten past three in the morning. The street is gone. It's all water now.",
+"start": 3.94,
+"end": 9.142,
+"w": [
+[
+"my",
+3.94
+],
+[
+"flat",
+4.12
+],
+[
+"in",
+4.432
+],
+[
+"hull",
+4.62
+],
+[
+"ten",
+5.12
+],
+[
+"past",
+5.26
+],
+[
+"three",
+5.54
+],
+[
+"in",
+5.86
+],
+[
+"the",
+5.98
+],
+[
+"morning",
+6.08
+],
+[
+"the",
+6.8
+],
+[
+"street",
+6.9
+],
+[
+"is",
+7.16
+],
+[
+"gone",
+7.42
+],
+[
+"it's",
+8.0
+],
+[
+"all",
+8.16
+],
+[
+"water",
+8.34
+],
+[
+"now",
+8.66
+]
+],
+"gaps": []
+},
+{
+"text": "It's happened before. Two hundred and thirty million years ago, it rained on and off for over a million years.",
+"start": 9.547,
+"end": 15.98,
+"w": [
+[
+"it's",
+9.547
+],
+[
+"happened",
+9.714
+],
+[
+"before",
+9.911
+],
+[
+"two",
+10.465
+],
+[
+"hundred",
+10.842
+],
+[
+"and",
+11.803
+],
+[
+"thirty",
+11.988
+],
+[
+"million",
+12.378
+],
+[
+"years",
+13.181
+],
+[
+"ago",
+13.355
+],
+[
+"it",
+13.554
+],
+[
+"rained",
+13.677
+],
+[
+"on",
+13.992
+],
+[
+"and",
+14.118
+],
+[
+"off",
+14.34
+],
+[
+"for",
+14.62
+],
+[
+"over",
+14.821
+],
+[
+"a",
+15.109
+],
+[
+"million",
+15.16
+],
+[
+"years",
+15.405
+]
+],
+"gaps": []
+},
+{
+"text": "So I tell myself it's driftwood, bumping on the glass.",
+"start": 16.453,
+"end": 19.285,
+"w": [
+[
+"so",
+16.453
+],
+[
+"i",
+16.613
+],
+[
+"tell",
+16.713
+],
+[
+"myself",
+16.873
+],
+[
+"it's",
+17.233
+],
+[
+"driftwood",
+17.513
+],
+[
+"bumping",
+18.233
+],
+[
+"on",
+18.553
+],
+[
+"the",
+18.693
+],
+[
+"glass",
+18.793
+]
+],
+"gaps": []
+},
+{
+"text": "Then it knocks again.",
+"start": 19.96,
+"end": 20.967,
+"w": [
+[
+"then",
+19.96
+],
+[
+"it",
+20.08
+],
+[
+"knocks",
+20.2
+],
+[
+"again",
+20.44
+]
+],
+"gaps": []
+},
+{
+"text": "I wipe the fog off the window.",
+"start": 22.857,
+"end": 24.449,
+"w": [
+[
+"i",
+22.857
+],
+[
+"wipe",
+22.977
+],
+[
+"the",
+23.197
+],
+[
+"fog",
+23.377
+],
+[
+"off",
+23.617
+],
+[
+"the",
+23.777
+],
+[
+"window",
+23.937
+]
+],
+"gaps": []
+},
+{
+"text": "There's a man out there in a yellow raincoat.",
+"start": 25.799,
+"end": 28.023,
+"w": [
+[
+"there's",
+25.799
+],
+[
+"a",
+25.959
+],
+[
+"man",
+26.039
+],
+[
+"out",
+26.159
+],
+[
+"there",
+26.359
+],
+[
+"in",
+26.779
+],
+[
+"a",
+26.939
+],
+[
+"yellow",
+27.019
+],
+[
+"raincoat",
+27.199
+]
+],
+"gaps": []
+},
+{
+"text": "He's standing on the water.",
+"start": 29.642,
+"end": 30.938,
+"w": [
+[
+"he's",
+29.642
+],
+[
+"standing",
+29.842
+],
+[
+"on",
+30.042
+],
+[
+"the",
+30.322
+],
+[
+"water",
+30.442
+]
+],
+"gaps": []
+},
+{
+"text": "And the rain isn't landing on him. It's running out of his sleeves.",
+"start": 32.692,
+"end": 35.839,
+"w": [
+[
+"and",
+32.692
+],
+[
+"the",
+32.792
+],
+[
+"rain",
+32.892
+],
+[
+"isn't",
+33.112
+],
+[
+"landing",
+33.432
+],
+[
+"on",
+33.692
+],
+[
+"him",
+33.932
+],
+[
+"it's",
+34.392
+],
+[
+"running",
+34.532
+],
+[
+"out",
+34.712
+],
+[
+"of",
+34.952
+],
+[
+"his",
+35.052
+],
+[
+"sleeves",
+35.172
+]
+],
+"gaps": []
+},
+{
+"text": "He says, let me in. And he says it in my voice.",
+"start": 36.919,
+"end": 39.865,
+"w": [
+[
+"he",
+36.919
+],
+[
+"says",
+37.039
+],
+[
+"let",
+37.499
+],
+[
+"me",
+37.779
+],
+[
+"in",
+37.979
+],
+[
+"and",
+38.499
+],
+[
+"he",
+38.599
+],
+[
+"says",
+38.719
+],
+[
+"it",
+38.899
+],
+[
+"in",
+39.039
+],
+[
+"my",
+39.159
+],
+[
+"voice",
+39.339
+]
+],
+"gaps": []
+},
+{
+"text": "Then I look past him, at the flats across the road.",
+"start": 41.889,
+"end": 44.56,
+"w": [
+[
+"then",
+41.889
+],
+[
+"i",
+42.009
+],
+[
+"look",
+42.129
+],
+[
+"past",
+42.289
+],
+[
+"him",
+42.569
+],
+[
+"at",
+43.049
+],
+[
+"the",
+43.209
+],
+[
+"flats",
+43.329
+],
+[
+"across",
+43.569
+],
+[
+"the",
+43.909
+],
+[
+"road",
+44.149
+]
+],
+"gaps": []
+},
+{
+"text": "There's a yellow raincoat at every single window.",
+"start": 46.314,
+"end": 48.646,
+"w": [
+[
+"there's",
+46.314
+],
+[
+"a",
+46.474
+],
+[
+"yellow",
+46.594
+],
+[
+"raincoat",
+46.774
+],
+[
+"at",
+47.374
+],
+[
+"every",
+47.574
+],
+[
+"single",
+47.814
+],
+[
+"window",
+48.034
+]
+],
+"gaps": []
+},
+{
+"text": "And behind me, water starts dripping through my ceiling.",
+"start": 49.726,
+"end": 52.74,
+"w": [
+[
+"and",
+49.726
+],
+[
+"behind",
+49.866
+],
+[
+"me",
+50.166
+],
+[
+"water",
+50.786
+],
+[
+"starts",
+50.986
+],
+[
+"dripping",
+51.366
+],
+[
+"through",
+51.726
+],
+[
+"my",
+52.026
+],
+[
+"ceiling",
+52.246
+]
+],
+"gaps": []
+},
+{
+"text": "A, open the window. B, climb to the roof, and pray it's empty.",
+"start": 54.765,
+"end": 59.29,
+"w": [
+[
+"a",
+54.765
+],
+[
+"open",
+55.565
+],
+[
+"the",
+55.565
+],
+[
+"window",
+55.725
+],
+[
+"b",
+56.545
+],
+[
+"climb",
+57.065
+],
+[
+"to",
+57.165
+],
+[
+"the",
+57.345
+],
+[
+"roof",
+57.465
+],
+[
+"and",
+57.705
+],
+[
+"pray",
+58.125
+],
+[
+"it's",
+58.465
+],
+[
+"empty",
+58.805
+]
+],
+"gaps": []
+},
+{
+"text": "Choose quickly. The handle is turning.",
+"start": 59.83,
+"end": 62.0,
+"w": [
+[
+"choose",
+59.83
+],
+[
+"quickly",
+60.07
+],
+[
+"the",
+60.87
+],
+[
+"handle",
+60.95
+],
+[
+"is",
+61.21
+],
+[
+"turning",
+61.41
+]
+],
+"gaps": []
+}
+]
