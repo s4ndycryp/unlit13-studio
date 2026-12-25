@@ -8,7 +8,7 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const WAX_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string) => ((lines as any)[i].w?.find((x: any) => x[0] === k)?.[1] ?? T[i]) as number;
-const HIT = E[0] + 0.1, IN = at(1, "it's") - 0.1, THEY = at(2, "they") - 0.05, HEADS = at(3, "madame") - 0.05, GO = E[4] - 0.1, CLICK = T[5] + 0.1, LOOK = at(6, "somebody") - 0.1, DARK = E[7] + 0.05, FIND = at(8, "so") - 0.1, BLINK = E[8] + 0.55, CROWD = at(11, "breathe") - 0.15, REACT = CROWD + 1.25, BB = at(12, "b") - 0.1, FACE = at(13, "one") - 0.1, LUNGE = at(13, "face") + 0.1;
+const HIT = E[0] + 0.1, IN = at(1, "it's") - 0.1, THEY = at(2, "they") - 0.05, HEADS = at(3, "madame") - 0.05, GO = E[4] - 0.1, CLICK = T[5] + 0.1, LOCK = at(5, "there") - 0.1, LOOK = at(6, "somebody") - 0.1, DARK = E[7] + 0.05, FIND = at(8, "so") - 0.1, BLINK = E[8] + 0.55, CROWD = at(11, "breathe") - 0.15, REACT = CROWD + 1.25, BB = at(12, "b") - 0.1, FACE = at(13, "one") - 0.1, LUNGE = at(13, "face") + 0.1;
 // gallery x +-2.5, z 4.5 -> -8.4, carpet down the middle. I walk from z 1.2; the empty stand is at z -7
 const me0 = 1.2, me1 = -5.1, SZ = -7;
 const third = (a: number, b: number, k: number) => a + ((b - a) * k) / 3;
@@ -24,6 +24,7 @@ const shots = [
   S(T[4], [0, 1.62, 1.6], [0, 1.62, 0.9], [0, 1.5, -4], [0, 1.5, -4], 56, [0, 1.5, -1], 3),
   S(GO, [0.1, 1.62, 0.6], [-0.1, 1.62, -2.6], [0, 1.52, -8], [0, 1.52, -8], 58, [0, 1.5, -5], 2),
   S(T[5], [0.06, 1.48, me0 - 0.98], [0, 1.46, me0 - 0.84], [0, 1.42, me0], [0, 1.42, me0], 40, [0, 1.4, me0], 8),
+  S(LOCK, [0.25, 1.7, 0.4], [0, 1.66, -0.7], [0, 1.45, -4], [0, 1.45, -4], 56, [0, 1.5, -2], 3),
   S(T[6], [-0.35, 1.56, me0 - 1.35], [-0.2, 1.56, me0 - 1.15], [0.05, 1.46, me0], [0.02, 1.48, me0], 48, [0, 1.5, me0], 5),
   S(LOOK, [0, 1.6, 0.9], [0, 1.6, 0.2], [0.15, 1.45, -4], [0, 1.45, -4], 54, [0, 1.5, -1.5], 3),
   S(T[7], [0.2, 1.6, me0 - 1.0], [0.08, 1.6, me0 - 0.8], [0, 1.52, me0], [0, 1.54, me0], 42, [0, 1.5, me0], 7),
@@ -44,7 +45,7 @@ const on = (t: number, a: number, b = 99) => t >= T[a] && t < (b > 13 ? 1e9 : T[
 const JUMP = [0.55, 1.15, 1.8, 2.5], fakeZ = (t: number) => -3.9 - 0.35 * ease((t - FACE) / 1.2) - 0.4 * ease((t - LUNGE) / 0.18);
 const cards = (t: number): Record<string, Card> => {
   const fr = Math.floor(t * 30), br = 0.006 * Math.sin(t * 4), sh = t > T[5] ? 0.003 * Math.sin(t * 41) : 0, late = t >= T[9];
-  const me = (t >= T[1] && t < T[2]) || (t >= T[6] && t < LOOK) || (t >= T[7] && t < DARK) || (t >= T[11] && t < T[12]) || (t >= T[13] && t < FACE), tal = on(t, 5, 6) || (t >= BB && t < T[13]);
+  const me = (t >= T[1] && t < T[2]) || (t >= T[6] && t < LOOK) || (t >= T[7] && t < DARK) || (t >= T[11] && t < T[12]) || (t >= T[13] && t < FACE), tal = (t >= T[5] && t < LOCK) || (t >= BB && t < T[13]);
   return {
     me: { show: me, tex: t < T[2] ? (fr % 80 < 4 ? "g_blink" : t < IN + 0.7 ? "g_look" : "g_side") : t < T[7] ? "g_side" : t < DARK ? "g_calm" : t < CROWD ? "g_stare" : t < REACT ? "g_sideL" : "g_stare", pos: [sh, br * (t >= T[7] && t < DARK ? 0 : 0.6), late ? me1 : me0], h: 1.76 },
     tally: { show: tal, tex: t < CLICK ? "t41" : t < CLICK + 0.14 ? "tp" : "t42", pos: [0.02 + sh, 1.08 + br, late ? me1 : me0], h: 0.64, roll: 0.03 * Math.sin(t * 1.3) },
@@ -107,7 +108,7 @@ const build = (maps: Maps) => {
       const breath = (crowd && t < CROWD + 1.5 ? 0.05 * ease((t - CROWD) / 0.8) : on(t, 6, 7) && f.n === 0 ? 0.014 * Math.sin(t * 3) : 0); f.o.visible = !(on(t, 3, 4) && f.home[0] > 0) && !(on(t, 2, 3) && t < THEY && f.home[0] < 0) && !(t >= T[11] && t < CROWD) && !(hook && f.n > 21) && !(!crowd && t >= T[12]) ; f.o.material = fm[`${f.kind}_${st}`]; f.o.position.set(x, y, z); f.o.scale.set(0.985 * (1 + breath), 2.2 * (1 + breath * 0.5), 1); const back = crowd || f.n >= 22; f.o.rotation.y = back ? Math.atan2(c[0] - x, c[2] - z) : (st === "shut" && !hook ? -Math.sign(x) * 0.55 : Math.atan2(c[0] - x, c[2] - z)); }
     sg.visible = t >= T[9]; masks.forEach((m) => { m.o.material = mk[t > at(3, "heads") + 0.15 * ((m.i * 3) % 8) && t < T[4] ? 1 : 0]; });
     const fl = (on(t, 4, 5) || on(t, 11, 12)) && Math.sin(t * 53) > 0.7 ? 0.35 : 1, dark = t >= DARK && t < T[8] ? 0.35 : t >= T[11] && t < CROWD ? 0.4 : 1, bolt = [...(hook ? JUMP : []), CROWD, LUNGE].some((q) => t >= q && t < q + 0.08) ? 1 : 0;
-    hemi.intensity = (hook ? 1.6 : 1.45) * (0.5 + 0.5 * dark) * (0.7 + 0.3 * fl) + 1.3 * bolt; dl.intensity = 0.9 * dark; warm.intensity = 7 * fl * dark; warm.position.z = Math.max(-5, c[2] - 1.5); far.intensity = 10; blue.intensity = 4 * dark; blue.position.z = Math.min(4, c[2] + 2.4); key.position.set(c[0] + 0.35, c[1] + 0.35, c[2]); key.intensity = (crowd ? 5 : on(t, 5, 6) || (t >= BB && t < T[13]) ? 1.6 : t >= T[9] && t < T[11] ? 3 : 4.2) * (0.4 + 0.6 * dark) * fl; cones.forEach((o) => { (o.material as THREE.MeshBasicMaterial).opacity = 0.14 * fl * dark; }); (end.material as THREE.MeshBasicMaterial).opacity = (t >= T[11] && t < T[12]) || t >= BB ? 0 : t >= T[9] ? 0.6 : 0.4;
+    hemi.intensity = (hook ? 1.6 : 1.45) * (0.5 + 0.5 * dark) * (0.7 + 0.3 * fl) + 1.3 * bolt; dl.intensity = 0.9 * dark; warm.intensity = 7 * fl * dark; warm.position.z = Math.max(-5, c[2] - 1.5); far.intensity = 10; blue.intensity = 4 * dark; blue.position.z = Math.min(4, c[2] + 2.4); key.position.set(c[0] + 0.35, c[1] + 0.35, c[2]); key.intensity = (crowd ? 5 : (t >= T[5] && t < LOCK) || (t >= BB && t < T[13]) ? 1.6 : t >= T[9] && t < T[11] ? 3 : 4.2) * (0.4 + 0.6 * dark) * fl; cones.forEach((o) => { (o.material as THREE.MeshBasicMaterial).opacity = 0.14 * fl * dark; }); (end.material as THREE.MeshBasicMaterial).opacity = (t >= T[11] && t < T[12]) || t >= BB ? 0 : t >= T[9] ? 0.6 : 0.4;
   } };
 };
 const cfg: Cfg = { dir: "wax1", names: ["fake", "t41", "t42", "tp", "mask0", "mask1", ...["queen", "soldier", "girl", "gent"].flatMap((k) => ["shut", "open", "smile"].map((m) => `${k}_${m}`)), ...["look", "blink", "side", "shock", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: WAX_FRAMES, shots, cards, build, dim: /fake/, hit: HIT, kick: LUNGE, bg: "#160a16", grade: { sat: [0.98, 1.06, 1.05] }, sway: () => 0.003, dust: "#ffe2b0" };

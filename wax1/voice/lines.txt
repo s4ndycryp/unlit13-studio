@@ -3,12 +3,12 @@
 0.4 | The night guard's rule is simple. They only move while you're counting.
 0.4 | Some of these faces were real. Madame Tussaud made masks from heads cut off in the French Revolution.
 1.3 | So I count again, slowly.
-1.2 | Forty-two.
+1.2 | Forty-two. There were forty when I locked the doors.
 1.2 | I stop. Somebody in this room is breathing.
 1.6 | I hold my breath. And the breathing stops too.
 1.0 | Wax can't blink. So I look for the one that does.
 1.3 | Then I see an empty stand, right at the end.
-1.3 | The sign has my name on it.
+1.3 | The sign has my name on it. And today's date.
 1.3 | And behind me, forty-two people breathe in.
 0.4 | A, get on the stand, and don't blink. B, count them again.
 0 | Choose quickly. One of them is wearing my face.
