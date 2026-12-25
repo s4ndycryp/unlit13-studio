@@ -1,0 +1,706 @@
+[
+{
+"text": "What do you do when every plant wakes up, and starts counting your touches?",
+"start": 0.05,
+"end": 3.95,
+"w": [
+[
+"what",
+0.05
+],
+[
+"do",
+0.21
+],
+[
+"you",
+0.37
+],
+[
+"do",
+0.45
+],
+[
+"when",
+0.65
+],
+[
+"every",
+0.85
+],
+[
+"plant",
+1.11
+],
+[
+"wakes",
+1.43
+],
+[
+"up",
+1.71
+],
+[
+"and",
+2.05
+],
+[
+"starts",
+2.37
+],
+[
+"counting",
+2.67
+],
+[
+"your",
+3.13
+],
+[
+"touches",
+3.39
+]
+],
+"gaps": []
+},
+{
+"text": "I work nights in a glasshouse in Leeds. It's three in the morning.",
+"start": 4.384,
+"end": 8.079,
+"w": [
+[
+"i",
+4.384
+],
+[
+"work",
+4.505
+],
+[
+"nights",
+4.67
+],
+[
+"in",
+5.084
+],
+[
+"a",
+5.354
+],
+[
+"glasshouse",
+5.433
+],
+[
+"in",
+5.84
+],
+[
+"leeds",
+6.114
+],
+[
+"it's",
+6.937
+],
+[
+"three",
+7.134
+],
+[
+"in",
+7.336
+],
+[
+"the",
+7.438
+],
+[
+"morning",
+7.56
+]
+],
+"gaps": []
+},
+{
+"text": "A Venus flytrap can count. That's real. One touch, it waits. Two touches in twenty seconds, it shuts.",
+"start": 8.45,
+"end": 15.777,
+"w": [
+[
+"a",
+8.45
+],
+[
+"venus",
+8.59
+],
+[
+"flytrap",
+8.87
+],
+[
+"can",
+9.47
+],
+[
+"count",
+9.77
+],
+[
+"that's",
+10.53
+],
+[
+"real",
+10.87
+],
+[
+"one",
+11.61
+],
+[
+"touch",
+11.67
+],
+[
+"it",
+12.33
+],
+[
+"waits",
+12.39
+],
+[
+"two",
+13.23
+],
+[
+"touches",
+13.35
+],
+[
+"in",
+13.65
+],
+[
+"twenty",
+13.89
+],
+[
+"seconds",
+14.29
+],
+[
+"it",
+15.11
+],
+[
+"shuts",
+15.23
+]
+],
+"gaps": []
+},
+{
+"text": "The ones in here are taller than me. And tonight, they're awake.",
+"start": 16.273,
+"end": 19.726,
+"w": [
+[
+"the",
+16.273
+],
+[
+"ones",
+16.393
+],
+[
+"in",
+16.573
+],
+[
+"here",
+16.833
+],
+[
+"are",
+17.093
+],
+[
+"taller",
+17.313
+],
+[
+"than",
+17.613
+],
+[
+"me",
+17.853
+],
+[
+"and",
+18.313
+],
+[
+"tonight",
+18.493
+],
+[
+"they're",
+19.113
+],
+[
+"awake",
+19.273
+]
+],
+"gaps": []
+},
+{
+"text": "I step back. My hand brushes a leaf.",
+"start": 21.214,
+"end": 23.495,
+"w": [
+[
+"i",
+21.214
+],
+[
+"step",
+21.334
+],
+[
+"back",
+21.574
+],
+[
+"my",
+22.274
+],
+[
+"hand",
+22.354
+],
+[
+"brushes",
+22.594
+],
+[
+"a",
+22.894
+],
+[
+"leaf",
+23.094
+]
+],
+"gaps": []
+},
+{
+"text": "That's one.",
+"start": 24.982,
+"end": 25.621,
+"w": [
+[
+"that's",
+24.982
+],
+[
+"one",
+25.242
+]
+],
+"gaps": []
+},
+{
+"text": "Then the flowers turn towards me, one by one.",
+"start": 27.108,
+"end": 29.717,
+"w": [
+[
+"then",
+27.108
+],
+[
+"the",
+27.268
+],
+[
+"flowers",
+27.448
+],
+[
+"turn",
+27.728
+],
+[
+"towards",
+28.068
+],
+[
+"me",
+28.428
+],
+[
+"one",
+28.928
+],
+[
+"by",
+29.088
+],
+[
+"one",
+29.308
+]
+],
+"gaps": []
+},
+{
+"text": "And the rustling stops.",
+"start": 31.08,
+"end": 32.334,
+"w": [
+[
+"and",
+31.08
+],
+[
+"the",
+31.22
+],
+[
+"rustling",
+31.3
+],
+[
+"stops",
+31.66
+]
+],
+"gaps": []
+},
+{
+"text": "I reach for the watering can. It was Dave's. He had this job before me.",
+"start": 34.317,
+"end": 38.229,
+"w": [
+[
+"i",
+34.317
+],
+[
+"reach",
+34.437
+],
+[
+"for",
+34.597
+],
+[
+"the",
+34.797
+],
+[
+"watering",
+34.877
+],
+[
+"can",
+35.217
+],
+[
+"it",
+35.977
+],
+[
+"was",
+35.997
+],
+[
+"dave's",
+36.177
+],
+[
+"he",
+36.957
+],
+[
+"had",
+37.017
+],
+[
+"this",
+37.157
+],
+[
+"job",
+37.337
+],
+[
+"before",
+37.557
+],
+[
+"me",
+37.897
+]
+],
+"gaps": []
+},
+{
+"text": "It's full. But that isn't water.",
+"start": 38.849,
+"end": 40.602,
+"w": [
+[
+"it's",
+38.849
+],
+[
+"full",
+39.069
+],
+[
+"but",
+39.589
+],
+[
+"that",
+39.689
+],
+[
+"isn't",
+39.809
+],
+[
+"water",
+40.149
+]
+],
+"gaps": []
+},
+{
+"text": "At the end of the path, the biggest trap starts to open.",
+"start": 42.337,
+"end": 45.128,
+"w": [
+[
+"at",
+42.337
+],
+[
+"the",
+42.457
+],
+[
+"end",
+42.557
+],
+[
+"of",
+42.677
+],
+[
+"the",
+42.797
+],
+[
+"path",
+42.877
+],
+[
+"the",
+43.397
+],
+[
+"biggest",
+43.437
+],
+[
+"trap",
+43.677
+],
+[
+"starts",
+44.017
+],
+[
+"to",
+44.417
+],
+[
+"open",
+44.677
+]
+],
+"gaps": []
+},
+{
+"text": "Dave's still in there. And he's smiling.",
+"start": 46.739,
+"end": 48.824,
+"w": [
+[
+"dave's",
+46.739
+],
+[
+"still",
+47.139
+],
+[
+"in",
+47.299
+],
+[
+"there",
+47.459
+],
+[
+"and",
+47.959
+],
+[
+"he's",
+48.039
+],
+[
+"smiling",
+48.239
+]
+],
+"gaps": []
+},
+{
+"text": "He says, don't move. It's only counted one.",
+"start": 50.559,
+"end": 53.392,
+"w": [
+[
+"he",
+50.559
+],
+[
+"says",
+50.659
+],
+[
+"don't",
+51.159
+],
+[
+"move",
+51.519
+],
+[
+"it's",
+52.119
+],
+[
+"only",
+52.259
+],
+[
+"counted",
+52.499
+],
+[
+"one",
+52.859
+]
+],
+"gaps": []
+},
+{
+"text": "A, freeze for twenty seconds. B, cut it, and hope that isn't two.",
+"start": 54.508,
+"end": 59.025,
+"w": [
+[
+"a",
+54.508
+],
+[
+"freeze",
+55.248
+],
+[
+"for",
+55.248
+],
+[
+"twenty",
+55.428
+],
+[
+"seconds",
+55.748
+],
+[
+"b",
+56.688
+],
+[
+"cut",
+57.228
+],
+[
+"it",
+57.268
+],
+[
+"and",
+57.508
+],
+[
+"hope",
+57.828
+],
+[
+"that",
+58.028
+],
+[
+"isn't",
+58.228
+],
+[
+"two",
+58.588
+]
+],
+"gaps": []
+},
+{
+"text": "Choose quickly. It's leaning in.",
+"start": 59.52,
+"end": 61.35,
+"w": [
+[
+"choose",
+59.52
+],
+[
+"quickly",
+59.8
+],
+[
+"it's",
+60.62
+],
+[
+"leaning",
+60.74
+],
+[
+"in",
+60.96
+]
+],
+"gaps": []
+}
+]

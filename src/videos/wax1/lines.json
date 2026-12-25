@@ -1,0 +1,666 @@
+[
+{
+"text": "What do you do when there are forty wax figures, and you just counted forty-one?",
+"start": 0.05,
+"end": 5.567,
+"w": [
+[
+"what",
+0.05
+],
+[
+"do",
+0.395
+],
+[
+"you",
+0.602
+],
+[
+"do",
+0.878
+],
+[
+"when",
+1.084
+],
+[
+"there",
+1.429
+],
+[
+"are",
+1.843
+],
+[
+"forty",
+2.119
+],
+[
+"wax",
+2.533
+],
+[
+"figures",
+2.809
+],
+[
+"and",
+3.429
+],
+[
+"you",
+3.705
+],
+[
+"just",
+3.981
+],
+[
+"counted",
+4.326
+],
+[
+"fortyone",
+4.878
+]
+],
+"gaps": []
+},
+{
+"text": "I guard a wax museum in Blackpool. It's ten past two in the morning.",
+"start": 5.921,
+"end": 10.611,
+"w": [
+[
+"i",
+5.921
+],
+[
+"guard",
+6.059
+],
+[
+"a",
+6.473
+],
+[
+"wax",
+6.611
+],
+[
+"museum",
+6.887
+],
+[
+"in",
+7.37
+],
+[
+"blackpool",
+7.577
+],
+[
+"it's",
+8.335
+],
+[
+"ten",
+8.68
+],
+[
+"past",
+8.956
+],
+[
+"two",
+9.301
+],
+[
+"in",
+9.577
+],
+[
+"the",
+9.784
+],
+[
+"morning",
+10.059
+]
+],
+"gaps": []
+},
+{
+"text": "The night guard's rule is simple. They only move while you're counting.",
+"start": 10.915,
+"end": 15.811,
+"w": [
+[
+"the",
+10.915
+],
+[
+"night",
+11.191
+],
+[
+"guard's",
+11.604
+],
+[
+"rule",
+12.156
+],
+[
+"is",
+12.501
+],
+[
+"simple",
+12.708
+],
+[
+"they",
+13.26
+],
+[
+"only",
+13.604
+],
+[
+"move",
+13.949
+],
+[
+"while",
+14.294
+],
+[
+"you're",
+14.708
+],
+[
+"counting",
+15.191
+]
+],
+"gaps": []
+},
+{
+"text": "Some of these faces were real. Madame Tussaud made masks from heads cut off in the French Revolution.",
+"start": 16.216,
+"end": 23.182,
+"w": [
+[
+"some",
+16.216
+],
+[
+"of",
+16.561
+],
+[
+"these",
+16.768
+],
+[
+"faces",
+17.182
+],
+[
+"were",
+17.596
+],
+[
+"real",
+17.94
+],
+[
+"madame",
+18.354
+],
+[
+"tussaud",
+18.837
+],
+[
+"made",
+19.389
+],
+[
+"masks",
+19.733
+],
+[
+"from",
+20.147
+],
+[
+"heads",
+20.492
+],
+[
+"cut",
+20.906
+],
+[
+"off",
+21.182
+],
+[
+"in",
+21.458
+],
+[
+"the",
+21.664
+],
+[
+"french",
+21.94
+],
+[
+"revolution",
+22.423
+]
+],
+"gaps": []
+},
+{
+"text": "So I count again, slowly.",
+"start": 23.587,
+"end": 25.311,
+"w": [
+[
+"so",
+23.587
+],
+[
+"i",
+23.793
+],
+[
+"count",
+23.931
+],
+[
+"again",
+24.345
+],
+[
+"slowly",
+24.828
+]
+],
+"gaps": []
+},
+{
+"text": "Forty-two.",
+"start": 26.627,
+"end": 27.316,
+"w": [
+[
+"fortytwo",
+26.627
+]
+],
+"gaps": []
+},
+{
+"text": "I stop. Somebody in this room is breathing.",
+"start": 28.531,
+"end": 31.496,
+"w": [
+[
+"i",
+28.531
+],
+[
+"stop",
+28.669
+],
+[
+"somebody",
+29.083
+],
+[
+"in",
+29.703
+],
+[
+"this",
+29.91
+],
+[
+"room",
+30.255
+],
+[
+"is",
+30.6
+],
+[
+"breathing",
+30.807
+]
+],
+"gaps": []
+},
+{
+"text": "I hold my breath. And the breathing stops too.",
+"start": 32.711,
+"end": 35.883,
+"w": [
+[
+"i",
+32.711
+],
+[
+"hold",
+32.849
+],
+[
+"my",
+33.194
+],
+[
+"breath",
+33.401
+],
+[
+"and",
+33.952
+],
+[
+"the",
+34.228
+],
+[
+"breathing",
+34.504
+],
+[
+"stops",
+35.194
+],
+[
+"too",
+35.607
+]
+],
+"gaps": []
+},
+{
+"text": "Wax can't blink. So I look for the one that does.",
+"start": 37.503,
+"end": 40.882,
+"w": [
+[
+"wax",
+37.503
+],
+[
+"can't",
+37.779
+],
+[
+"blink",
+38.192
+],
+[
+"so",
+38.675
+],
+[
+"i",
+38.882
+],
+[
+"look",
+39.02
+],
+[
+"for",
+39.365
+],
+[
+"the",
+39.641
+],
+[
+"one",
+39.917
+],
+[
+"that",
+40.192
+],
+[
+"does",
+40.537
+]
+],
+"gaps": []
+},
+{
+"text": "Then I see an empty stand, right at the end.",
+"start": 41.894,
+"end": 44.929,
+"w": [
+[
+"then",
+41.894
+],
+[
+"i",
+42.239
+],
+[
+"see",
+42.377
+],
+[
+"an",
+42.653
+],
+[
+"empty",
+42.86
+],
+[
+"stand",
+43.274
+],
+[
+"right",
+43.756
+],
+[
+"at",
+44.17
+],
+[
+"the",
+44.377
+],
+[
+"end",
+44.653
+]
+],
+"gaps": []
+},
+{
+"text": "The sign has my name on it.",
+"start": 46.245,
+"end": 48.107,
+"w": [
+[
+"the",
+46.245
+],
+[
+"sign",
+46.52
+],
+[
+"has",
+46.865
+],
+[
+"my",
+47.141
+],
+[
+"name",
+47.348
+],
+[
+"on",
+47.693
+],
+[
+"it",
+47.9
+]
+],
+"gaps": []
+},
+{
+"text": "And behind me, forty-two people breathe in.",
+"start": 49.422,
+"end": 52.388,
+"w": [
+[
+"and",
+49.422
+],
+[
+"behind",
+49.698
+],
+[
+"me",
+50.181
+],
+[
+"fortytwo",
+50.457
+],
+[
+"people",
+51.147
+],
+[
+"breathe",
+51.629
+],
+[
+"in",
+52.181
+]
+],
+"gaps": []
+},
+{
+"text": "A, get on the stand, and don't blink. B, count them again.",
+"start": 53.704,
+"end": 57.704,
+"w": [
+[
+"a",
+53.704
+],
+[
+"get",
+53.911
+],
+[
+"on",
+54.187
+],
+[
+"the",
+54.393
+],
+[
+"stand",
+54.669
+],
+[
+"and",
+55.152
+],
+[
+"don't",
+55.428
+],
+[
+"blink",
+55.842
+],
+[
+"b",
+56.324
+],
+[
+"count",
+56.531
+],
+[
+"them",
+56.945
+],
+[
+"again",
+57.29
+]
+],
+"gaps": []
+},
+{
+"text": "Choose quickly. One of them is wearing my face.",
+"start": 58.109,
+"end": 61.35,
+"w": [
+[
+"choose",
+58.109
+],
+[
+"quickly",
+58.591
+],
+[
+"one",
+59.212
+],
+[
+"of",
+59.488
+],
+[
+"them",
+59.695
+],
+[
+"is",
+60.04
+],
+[
+"wearing",
+60.247
+],
+[
+"my",
+60.798
+],
+[
+"face",
+61.005
+]
+],
+"gaps": []
+}
+]
