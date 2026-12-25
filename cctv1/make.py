@@ -17,7 +17,7 @@ ends(T[1] + .1, snd("rev"), .22); add(at_(2, "camera"), snd("click"), .3); add(F
 add(T[3], snd("cloth", 0, 1.3, .4), .4); ends(LOOKS + .5, snd("rise1"), .22); add(LOOKS + .5, snd("boom"), .5); add(LOOKS + .5, snd("metal"), .25); beats(END_[3], T[4], .4, .5)      # GAP: he looks at me
 [add(T[4] + .15 + .35 * k, snd("whoosh", 0, .3, .15), .1) for k in range(int((T[5] - T[4]) / .35))]; add(END_[4] + .1, snd("screech", 0, .9, .6), .14)                          # GAP: he waves
 add(T[5], snd("whoosh"), .12); [add(T[5] + .35 + .22 * k, snd("tick", 0, .12, .05), .45) for k in range(3)]; [add(PRESS + q, snd("tick", 0, .12, .05), .7) for q in (0, .31)]
-add(T[6] + .1, snd("breath", 0, .9, .3), .35); beats(END_[6], T[7], .45, .5)
+add(T[6] + .1, snd("breath", 0, .9, .3), .35); beats(END_[6] + .3, T[7], .45, .5)
 [(add(b, snd("power", 0, .6, .3), .4), add(b, snd("click"), .7), add(b, snd("boom"), g)) for b, g in ((B6, .3), (B5, .4), (B4, .5))]                                                # screens die one by one
 [(step(T[8] + .63 * k, .4), drag_(T[8] + .25 + .63 * k, .5, .4)) for k in range(int((T[9] + .1 - T[8]) / .63))]                                                                   # his steps and what he pulls
 ends(T[9] + .5, snd("rev"), .2); beats(END_[9] + .1, FEET, .4, .4); add(FEET + .55, snd("boom"), .55); add(FEET + .55, snd("creak", 0, .9, .3), .3); beats(FEET + 1.0, T[10], .5, .55) # GAP: silence, then feet at the door
@@ -27,4 +27,7 @@ add(T[12] + .3, snd("cloth", 0, .6, .2), .3); add(GONE, snd("subdrop", 0, 2.0, .
 add(T[13], snd("tick", 0, 7, .2), .2); add(T[13] + .75, snd("click"), .7); add(RUN, snd("whoosh"), .16); [step(RUN + .3 * k, .25) for k in range(5)]
 [add(RISE + .12 * k, snd("tapglass", 0, .1, .05), .22) for k in range(5)]; add(RISE, snd("creak", 0, .8, .3), .35); ends(LUNGE - .02, snd("rise1"), .34)
 add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, thud(52, .9, 3), .8); add(LUNGE, snd("screech", 0, .7, .4), .36)
+FLOOR, STARE, DIAL, EMPTY, DEADF, KNOB = at_(2, "someone") - .04, at_(5, "can't") - .04, [a for w, a in L[5]["w"] if w == "you"][1] - .04, END_[6] + .15, B4 + .55, at_(10, "right") - .04
+add(FLOOR, snd("whoosh"), .13); add(FLOOR + .1, snd("drop1", 2, .5, .2), .4); add(STARE, snd("boom"), .4); add(STARE, snd("metal", 0, .8, .5), .16); add(DIAL, snd("click"), .3)
+add(EMPTY, snd("click"), .5); add(EMPTY + .05, snd("subdrop", 0, 1.8, .9), .32); add(DEADF, snd("breath", 0, .8, .3), .35); add(KNOB + .45, snd("creak", 0, .9, .3), .5); add(KNOB + 1.1, snd("click"), .5)
 exec(open("kit/snd_tail.py").read())
