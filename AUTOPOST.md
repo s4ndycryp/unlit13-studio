@@ -80,3 +80,5 @@ FIRST 2 SECONDS (25 Dec stats): about half the viewers leave by 2 s, target 65%+
 CAPTION ZONE: captions sit at 74-82% of the frame height. Keep faces, signs and plaques above 72%, checked in the stills.
 
 POSTING (user, 25 Dec): offered a hand-posted TikTok for tonight's aquarium as part of a hand-posted vs automatic test; the user said "Keep it automatic". Post both platforms through zpost.py and don't ask again.
+
+SECOND TIKTOK (user, 25 Dec): testing a new account beside @unlit13 for a week, posted through Buffer's free plan (api.buffer.com; key as a network secret, never in files). Suggested name @itpickedyou, picture brand/avatar_b.png. One NEW video a night on each TikTok, never the same video on both; YouTube gets both.
