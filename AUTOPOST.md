@@ -78,3 +78,5 @@ PAUSES AND TENSION (user, 25 Dec): follow research/creepy_tension/RULES.md for e
 FIRST 2 SECONDS (25 Dec stats): about half the viewers leave by 2 s, target 65%+. Something new must visibly happen every ~0.6 s during the hook question (a print slaps on, he jumps closer, a head rises), never one still picture.
 
 CAPTION ZONE: captions sit at 74-82% of the frame height. Keep faces, signs and plaques above 72%, checked in the stills.
+
+POSTING (user, 25 Dec): offered a hand-posted TikTok for tonight's aquarium as part of a hand-posted vs automatic test; the user said "Keep it automatic". Post both platforms through zpost.py and don't ask again.
