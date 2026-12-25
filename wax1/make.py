@@ -14,7 +14,7 @@ hook(HIT); [(add(j, snd("boom"), .35), add(j, snd("click"), .4), step(j + .03, .
 ends(T[1] + .1, snd("rev"), .22); [step(T[1] + .5 + .62 * k, .16) for k in range(5)]
 add(THEY, snd("whoosh"), .12); add(HEADS, snd("whoosh"), .14); add(at_(3, "heads"), snd("metal", 0, 1.4, .8), .22); [add(at_(3, "heads") + .15 * k, snd("tick", 0, .12, .05), .3) for k in range(8)]   # the masks open their eyes
 [add(GO + .32 * k, snd("click"), .5) for k in range(int((T[5] - GO) / .32))]; [step(GO + .32 * k + .1, .2 + .05 * k) for k in range(int((T[5] - GO) / .32))]; ends(T[5] - .05, snd("rise1"), .22)   # GAP: one click, one step
-add(CLICK, snd("click"), .8); add(CLICK + .03, snd("boom"), .4); add(CLICK + .1, snd("subdrop", 0, 1.8, .9), .3); beats(END_[5] + .1, T[6], .4, .45)
+add(CLICK, snd("click"), .8); add(CLICK + .03, snd("boom"), .4); add(CLICK + .1, snd("subdrop", 0, 1.8, .9), .3); beats(END_[5] + .1, T[6], .4, .45); add(at_(5, "there") - .1, snd("whoosh"), .14); add(at_(10, "today's"), snd("boom"), .4)
 for s in np.arange(LOOK - .9, T[7] - .5, 1.7): breath(s, .42)                                                                   # somebody, close
 breath(END_[6] + .15, .6)
 add(T[7] + .1, snd("breath", 0, .45, .1), .35); add(DARK + .1, snd("power", 0, .5, .3), .2); beats(DARK + .7, T[8], .25, .4)       # GAP: nothing at all
