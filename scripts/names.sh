@@ -1,0 +1,1 @@
+r=$(curl -s -m 15 "https://www.tiktok.com/oembed?url=https://www.tiktok.com/@$1" | grep -oE '"title":"[^"]*"|"code":[0-9]+' | head -1); y=$(curl -sL -m 15 -o /dev/null -w '%{http_code}' "https://www.youtube.com/@$1"); echo "$1 | TT ${r:-none} | YT $y"
