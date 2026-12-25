@@ -1,6 +1,50 @@
 {
-"as_of": "2026-12-25T16:50:36Z",
+"as_of": "2026-12-25T18:18:55Z",
 "posts": [
+{
+"date": "2026-12-26",
+"platform": "YouTube",
+"title": "The Lighthouse That Signals Back | Horror Story",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2eb38b0848fc6519627f84-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "YouTube",
+"title": "What If It Never Stopped Raining? | Horror Story",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2ea6f78f44963d3470b00e-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "TikTok",
+"title": "Storytelling video: what do you do when a light flashes at you from un",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2eb385d8f5679b88830286-tiktok"
+},
+{
+"date": "2026-12-26",
+"platform": "TikTok",
+"title": "Storytelling video: what do you do when something knocks, and your str",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2ea6f28f44963d3470afff-tiktok"
+},
 {
 "date": "2026-12-25",
 "platform": "YouTube",
@@ -11,17 +55,6 @@
 "completion_pct": null,
 "length_s": null,
 "post_id": "6b2e9e7d4947d978eb93e99f-youtube"
-},
-{
-"date": "2026-12-25",
-"platform": "YouTube",
-"title": "The Snowman That Moves When You Blink | Horror Story",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2e8ab900732e531935fb1a-youtube"
 },
 {
 "date": "2026-12-25",
@@ -780,6 +813,13 @@
 "date": "2026-12-26",
 "week": 2,
 "slot_uk": "18:30",
+"title": "",
+"state": "scheduled"
+},
+{
+"date": "2026-12-27",
+"week": 2,
+"slot_uk": "12:30",
 "title": "2026-12-18",
 "state": "to make",
 "hook": "You wake up. Every person on Earth is gone. Except the one who just texted you.",
@@ -788,16 +828,16 @@
 {
 "date": "2026-12-27",
 "week": 2,
-"slot_uk": "12:30",
+"slot_uk": "18:30",
 "title": "DONE: scheduled 19 Dec 21:00 both platforms (TT 6b253a15341193aaaf7dcf17, YT 6b253a02a7a8852bd0199869), 62.6 s",
 "state": "to make",
 "hook": "You've taken this train 1,000 times. Tonight it stops at a station that closed in 1934.",
 "ab": "get off / stay on"
 },
 {
-"date": "2026-12-27",
-"week": 2,
-"slot_uk": "18:30",
+"date": "2026-12-28",
+"week": 3,
+"slot_uk": "08:30",
 "title": "DONE: scheduled 19 Dec 18:30 both platforms (TT 6b247ac0aebfefcfcc44752d, YT 6b247aab0bbc2e1d9d593260)",
 "state": "to make",
 "hook": "Right now you are moving at 1,000 mph. If Earth stopped, you wouldn't.",
@@ -806,7 +846,7 @@
 {
 "date": "2026-12-28",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "13:30",
 "title": "DONE: scheduled 20 Dec 18:30 both platforms (TT 6b2697cbab296fcc6b3c652d, YT 6b2697ce4ac3dbd439d68959), 61.0 s",
 "state": "to make",
 "hook": "You have one new voicemail. Sent: tomorrow. It's your voice, screaming.",
@@ -815,16 +855,16 @@
 {
 "date": "2026-12-28",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "19:00",
 "title": "DONE 20 Dec 21:00 (TT 6b27e7fb1840acaac2b7a7bd, YT 6b27e7ff506759a643929db3)",
 "state": "to make",
 "hook": "Imagine hearing what your best friend thinks about you. Every. Single. Word.",
 "ab": "tell them / keep the secret"
 },
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "week": 3,
-"slot_uk": "19:00",
+"slot_uk": "08:30",
 "title": "The Elevator Button You Must Never Press",
 "state": "to make",
 "hook": "Your building has no floor 0. So why is there a button for it?",
@@ -833,7 +873,7 @@
 {
 "date": "2026-12-29",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "13:30",
 "title": "What If Gravity Flipped for 10 Seconds?",
 "state": "to make",
 "hook": "If gravity flips, in 10 seconds you're higher than the Eiffel Tower.",
@@ -842,16 +882,16 @@
 {
 "date": "2026-12-29",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "19:00",
 "title": "The Thing Wearing the Delivery Driver",
 "state": "to make",
 "hook": "You didn't order anything. It knows your name anyway.",
 "ab": "sign for it / hide | DONE 22 Dec 18:30 TT 6b293180556fb3b6017a3342 YT 6b293187a2a673cd5ec88b97"
 },
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "week": 3,
-"slot_uk": "19:00",
+"slot_uk": "08:30",
 "title": "What If a Second Moon Appeared?",
 "state": "to make",
 "hook": "Look up. Count the moons. If it's two, it's already too late.",
@@ -860,7 +900,7 @@
 {
 "date": "2026-12-30",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "13:30",
 "title": "What If You Woke Up 1,000 Years Later?",
 "state": "to make",
 "hook": "You open your eyes in the year 3026. And there's a statue of YOU.",
@@ -869,16 +909,16 @@
 {
 "date": "2026-12-30",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "19:00",
 "title": "The Game Your Shadow Wants to Play",
 "state": "to make",
 "hook": "Your shadow just waved. You didn't.",
 "ab": "play the game / turn on every light | DONE 2026-12-23 21:00 TT 6b2a8d0d6758469bf6569f62 YT 6b2a8d101e6f7a4492dc946a"
 },
 {
-"date": "2026-12-30",
+"date": "2026-12-31",
 "week": 3,
-"slot_uk": "19:00",
+"slot_uk": "08:30",
 "title": "What If the Oceans Disappeared Overnight?",
 "state": "to make",
 "hook": "You wake up and the sea is gone. Your beach is now a cliff 4 km high.",
@@ -887,7 +927,7 @@
 {
 "date": "2026-12-31",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "13:30",
 "title": "DONE (scheduled 24 Dec 21:00 both; TT 6b2d7404ff3ab6780702cf9b, YT 6b2d7409ba7d2def9b9404a7)",
 "state": "to make",
 "hook": "Your reflection just screamed. You haven't yet.",
@@ -896,25 +936,7 @@
 {
 "date": "2026-12-31",
 "week": 3,
-"slot_uk": "13:30",
-"title": "What If It Never Stopped Raining?",
-"state": "to make",
-"hook": "Day 200 of the rain. Something just knocked on my upstairs window.",
-"ab": "open the window / climb to the roof"
-},
-{
-"date": "2026-12-31",
-"week": 3,
 "slot_uk": "19:00",
-"title": "The Lighthouse That Signals Back",
-"state": "to make",
-"hook": "I'm the only keeper here. So who is flashing the light from the sea?",
-"ab": "answer the signal / switch the light off"
-},
-{
-"date": "2027-01-01",
-"week": 3,
-"slot_uk": "08:30",
 "title": "What If Every Plant Woke Up at Night?",
 "state": "to make",
 "hook": "My houseplant was on the shelf when I went to sleep. It's on my pillow.",
@@ -923,7 +945,7 @@
 {
 "date": "2027-01-01",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "08:30",
 "title": "The Wax Figure That Breathes",
 "state": "to make",
 "hook": "The museum has 40 wax figures. Tonight I counted 41.",
@@ -932,11 +954,18 @@
 {
 "date": "2027-01-01",
 "week": 3,
-"slot_uk": "19:00",
+"slot_uk": "13:30",
 "title": "DONE (scheduled 24 Dec 22:30 both; TT 6b2d8ee6e865ec45e0903fd8, YT 6b2d8eebe865ec45e0903fea)",
 "state": "to make",
 "hook": "You never pressed the bell. The bus stopped outside your old house.",
 "ab": "get off / ride to the end"
+},
+{
+"date": "2027-01-01",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
 },
 {
 "date": "2027-01-02",
