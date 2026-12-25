@@ -16,7 +16,7 @@ const shots = [
   S(HIT, [0.05, 1.6, -0.55], [0, 1.6, -0.85], [0, 1.58, -3], [0, 1.58, -3], 54, [0, 1.6, -1.7], 6),
   S(T[1], [0.3, 4.3, 4.6], [0.15, 3.3, 3.9], [0, 1.4, -2], [0, 1.6, -3], 58, [0, 1, 1], 1),
   S(IN, [-0.55, 1.5, 3.3], [-0.3, 1.55, 2.9], [0.12, 1.45, 1.4], [0.05, 1.5, 1.4], 44, [0, 1.5, 1.4], 5),
-  S(SIGN, [-0.35, 1.3, 2.05], [-0.5, 1.25, 1.85], [-0.97, 1.12, 0.7], [-0.95, 1.12, 0.7], 46, [-0.9, 1.1, 0.7], 6),
+  S(SIGN, [-0.35, 1.3, 2.05], [-0.5, 1.25, 1.85], [-0.97, 1.04, 0.7], [-0.93, 0.98, 0.7], 50, [-0.9, 1.1, 0.7], 6),
   S(FLY, [-0.55, 1.42, 1.5], [-0.62, 1.38, 1.32], [-0.93, 1.27, 0.6], [-0.93, 1.27, 0.6], 34, [-0.92, 1.27, 0.65], 7),
   S(T[3], [-0.5, 0.5, 2.9], [-0.35, 0.6, 2.5], [0.2, 1.75, 0], [0.2, 1.75, 0], 58, [0, 1.6, 1], 3),
   S(AWAKE, [0, 1.65, 1.6], [0, 1.65, 0.7], [0, 1.65, -3], [0, 1.65, -3], 58, [0, 1.6, -1.6], 3),
@@ -44,7 +44,7 @@ const cards = (t: number): Record<string, Card> => {
   const u = clamp((t - T[4]) / (TOUCH - T[4])), back = ease((t - TOUCH - 0.12) / 0.3);
   return {
     me: { show: me, tex: t < SIGN ? (fr % 80 < 4 ? "g_blink" : t < IN + 0.8 ? "g_look" : "g_side") : t < T[4] ? "g_look" : t < T[8] ? "g_sideL" : t < T[12] ? "g_shock" : "g_stare", pos: [sh, br * 0.6, ME], h: 1.76 },
-    dave: { show: t >= OPEN - 0.1 && !(t >= T[13] && t < T[14]), tex: on(t, 12, 13) && Math.sin(t * 17) > 0 && t < E[12] ? "d_talk" : "d_grin", pos: [0, 0.42 + 0.012 * Math.sin(t * 1.3), KZ + 0.42 + lean(t)], h: 2.1, roll: 0.02 * Math.sin(t * 1.1) },
+    dave: { show: t >= T[11] - 0.35 && !(t >= T[13] && t < T[14]), tex: on(t, 12, 13) && Math.sin(t * 17) > 0 && t < E[12] ? "d_talk" : "d_grin", pos: [0, 0.42 + 0.012 * Math.sin(t * 1.3), KZ + 0.42 + lean(t)], h: 2.1, roll: 0.02 * Math.sin(t * 1.1) },
     hand: { show: on(t, 4, 5), tex: t > TOUCH ? "hand1" : "hand0", pos: [0.1 + 0.33 * ease(u) - 0.14 * back, 0.86 + 0.07 * back, 0.62], h: 0.56, roll: 0.12 - 0.2 * back },
   };
 };
@@ -95,6 +95,8 @@ const build = (maps: Maps) => {
   // the small one in a pot beside its plaque, and the fly that proves the rule
   const clay = toon("#ffffff", painted("#b5653f", 256, 128, 1.3)); cyl([-0.93, 0.62, 0.55], 0.1, 0.3, clay, root, 0.15); cyl([-0.93, 0.79, 0.55], 0.165, 0.07, clay); cyl([-0.93, 0.83, 0.55], 0.14, 0.02, soil); const pl = sheet([-0.93, 0.98, 0.82], 0.62, 0.3, toon("#ffffff", tex(620, 300, (g) => { g.fillStyle = "#1d4a3c"; g.fillRect(0, 0, 620, 300); g.strokeStyle = "#e8d9a0"; g.lineWidth = 8; g.strokeRect(14, 14, 592, 272); g.fillStyle = "#f6ebc0"; g.textAlign = "center"; g.font = "bold 62px Georgia"; g.fillText("VENUS FLYTRAP", 310, 88); g.font = "bold 50px Arial"; g.fillText("1 TOUCH: IT WAITS", 310, 166); g.fillStyle = "#ff8b78"; g.fillText("2 TOUCHES: IT SHUTS", 310, 238); })), 0.55); pl.position.set(-0.88, 0.99, 0.86); cyl([-0.88, 0.65, 0.84], 0.012, 0.5, iron);
   const fly = new THREE.Group(); { const b = add(new THREE.SphereGeometry(0.014, 12, 10), pbr("#16202a", 0.2, 0.5), [0, 0, 0], fly); b.scale.z = 1.7; add(new THREE.SphereGeometry(0.009, 10, 8), pbr("#7a1a1a", 0.3), [0, 0.003, 0.025], fly); for (const s of [-1, 1]) { const w = add(new THREE.SphereGeometry(0.018, 10, 6), new THREE.MeshBasicMaterial({ color: "#d8ecee", transparent: true, opacity: 0.7 }), [s * 0.016, 0.012, -0.008], fly); w.scale.set(0.9, 0.08, 0.5); w.userData.s = s; } } root.add(fly);
+  // something looking out of the dark throat
+  const eyesOf = (q: Trap) => { const g = new THREE.Group(); g.position.set(0, 0.16, 0.2); q.head.add(g); for (const s of [-1, 1]) { const b = add(new THREE.SphereGeometry(0.022, 16, 12), glow("#ff3818", 1.5), [s * 0.085, 0, 0], g); b.castShadow = false; const h = halo("#ff2a18", 1, 0.26, 0.9); h.position.set(s * 0.085, 0, 0.02); g.add(h); } return g; }; const hookEyes = eyesOf(hook), kingEyes = eyesOf(king);
   // --- sunflowers with a pinprick eye; they turn one by one
   const sunM = two(new THREE.MeshToonMaterial({ map: maps.sun, alphaTest: 0.5 })); const suns = Array.from({ length: 14 }, (_, i) => { const s = i % 2 ? 1 : -1, z = 0.35 - Math.floor(i / 2) * 0.68, x = s * (0.98 + (i % 3) * 0.2), h = 1.05 + ((i * 7) % 5) * 0.2; const g = new THREE.Group(); g.position.set(x, h, z); root.add(g); const f = add(new THREE.PlaneGeometry(0.5, 0.5), sunM, [0, 0, 0.04], g); f.layers.set(NOINK); const b = add(new THREE.CircleGeometry(0.13, 20), toon("#3f7a3c"), [0, 0, -0.01], g); b.rotation.y = Math.PI; tube([[x + s * 0.12, 0.38, z], [x + s * 0.1, h * 0.6, z], [x + s * 0.03, h - 0.04, z - 0.03], [x, h, z]], 0.022, stemM, root, 16); return { g, i, away: s * (1.9 + (i % 4) * 0.3), n: 13 - i }; });
   // --- potting bench: Dave's can, shears, lantern, pots
@@ -118,12 +120,12 @@ const build = (maps: Maps) => {
     let i = 0; while (i + 1 < shots.length && t >= shots[i + 1].t) i++; const still = t >= T[7] - 0.05 && t < T[8], tm = still ? T[7] : t;       // the rustling stops: nothing in the glasshouse moves at all
     const selfie = (t >= IN && t < SIGN) || (t >= T[3] && t < AWAKE) || (t >= E[7] + 0.35 && t < T[8]) || (t >= REACT && t < T[12]) || (t >= T[13] && t < CUT), eyeP: V = selfie || (t >= T[1] && t < IN) ? [0, 1.55, ME] : shots[i].a;
     const wake = (k: number) => t < T[1] ? 1 : t < T[3] ? 0 : t < AWAKE ? 0 : ease((t - AWAKE - 0.15 - (k % 9) * 0.13) / 0.3);
-    hook.all.visible = t < T[1]; king.head.position.z = KZ + lean(t);
+    hook.all.visible = t < T[1]; hookEyes.visible = t >= 3.0; hookEyes.position.y = 0.16 + 0.01 * Math.sin(t * 9); kingEyes.visible = t >= OPEN + 1.0 && t < T[11] - 0.35 && !(t > OPEN + 1.9 && t < OPEN + 2.0); king.head.position.z = KZ + lean(t);
     for (const q of traps) { if (q !== king && q !== hook && q.p[2] < -3) q.all.visible = !(t >= T[11]); const [x, y, z] = q.p, ty = Math.atan2(eyeP[0] - x, eyeP[2] - z), w = q === demo ? 0 : q === king || q === hook ? 1 : q === arm ? 0 : wake(q.k); const base = q.yaw, a = base + wrap(ty - base) * w; const sway = 0.05 * Math.sin(tm * 1.3 + q.k * 1.7);
       q.head.rotation.set(-0.35 * w * Math.atan2(eyeP[1] - y, Math.hypot(eyeP[0] - x, eyeP[2] - z)) + 0.02 * Math.sin(tm * 1.9 + q.k), a + sway * (1 - 0.6 * w), 0.1 * Math.sin(q.k * 2.1), "YXZ");
       let o = 0.32 + 0.22 * w + 0.06 * Math.sin(tm * 1.6 + q.k * 2);
-      if (q === king) o = t < OPEN ? 0.03 : t < T[14] ? 0.03 + 0.85 * ease((t - OPEN) / 1.7) + 1.1 * ease((t - T[11] + 0.5) / 0.5) : t < LUNGE ? 1.35 : 1.35 - 0.8 * ease((t - LUNGE) / 0.16);
-      if (q === hook) { const n = JUMP.filter((j) => t >= j).length, j = n ? JUMP[n - 1] : -9; o = t < HIT ? [0.06, 0.36, 0.72, 1.05][n] - 0.2 * Math.exp(-(t - j) * 9) : 1.15 - 0.75 * ease((t - HIT - 0.16) / 0.14) + 0.55 * ease((t - HIT - 0.4) / 0.4); q.head.position.z = -2.5 + (t < HIT ? 0.32 * n : 0.95 + 0.3 * ease((t - HIT) / 0.12)); }
+      if (q === king) o = t < OPEN ? 0.03 : t < T[14] ? 0.03 + 0.5 * ease((t - OPEN) / 2.4) + 0.05 * Math.sin((t - OPEN) * 5) * ease((t - OPEN) / 2) * (t < T[11] - 0.35 ? 1 : 0) + 1.45 * ease((t - T[11] + 0.35) / 0.28) : t < LUNGE ? 1.35 : 1.35 - 0.8 * ease((t - LUNGE) / 0.16);
+      if (q === hook) { const n = JUMP.filter((j) => t >= j).length, j = n ? JUMP[n - 1] : -9; o = t < HIT ? (t > 2.4 ? (t < 3.0 ? 1.05 - 0.95 * ease((t - 2.4) / 0.13) : 0.1 + (t < 3.5 ? 0.45 : 0.95) * ease((t - (t < 3.5 ? 3.0 : 3.35)) / 0.2)) : [0.06, 0.36, 0.72, 1.05][n] - 0.2 * Math.exp(-(t - j) * 9)) : 1.15 - 0.75 * ease((t - HIT - 0.16) / 0.14) + 0.55 * ease((t - HIT - 0.4) / 0.4); q.head.position.z = -2.5 + (t < HIT ? 0.32 * n : 0.4 + 0.22 * ease((t - HIT) / 0.25)); }
       if (q === arm) o = t < TOUCH ? 0.8 : 0.8 - 0.26 * ease((t - T[5] + 0.05) / 0.2);
       if (q === demo) o = t < at(2, "shuts") ? 0.72 : 0.72 - 0.7 * ease((t - at(2, "shuts")) / 0.1);
       q.L.rotation.y = -o; q.R.rotation.y = o; const jig = q === arm && t >= TOUCH ? 0.5 * Math.sin(t * 40) * Math.exp(-(t - TOUCH) * 1.6) : q === demo ? 0.4 * Math.sin(t * 46) * ([at(2, "one") + 0.05, at(2, "two")].reduce((m, k) => m + (t > k ? Math.exp(-(t - k) * 6) : 0), 0)) : 0; q.hairs.forEach((h, k) => { h.rotation.y = jig; h.rotation.z = (k < 3 ? -1 : 1) * Math.PI / 2 + jig * 0.6; }); }
@@ -132,7 +134,7 @@ const build = (maps: Maps) => {
     leaves.forEach((l) => { l.o.rotation.z = l.r * Math.sin(tm * 1.5 + l.a) * (t >= T[3] && t < T[7] ? 2.4 : 1); l.o.rotation.x = l.r * Math.sin(tm * 1.1 + l.a * 2); });
     drips.forEach((d) => { const u = (t * 0.9 + d.userData.a) % 1; d.visible = t >= T[8]; d.position.set(0.975, 1.165 - 0.29 * u * u, 2.225); }); const g = 0.35 + 0.8 * ease((t - T[8]) / 8); pool.scale.set(g * 1.25, g, 1); pool.visible = t >= T[8];
     mist.forEach((h) => { h.position.set(h.userData.x + 0.3 * Math.sin(tm * 0.4 + h.userData.a), 0.6, h.userData.z); });
-    const bolt = [...JUMP, LUNGE].some((q) => t >= q && t < q + 0.08) ? 1 : 0; hemi.intensity = 1.7 + 1.5 * bolt; ml.intensity = 2.0 + 1.5 * bolt; const c = shots[i].a; if (selfie) key.position.set(c[0] + 0.5, 2.0, c[2] + (c[2] > ME ? 0.2 : -0.1)); else key.position.set(c[0] + 0.5, c[1] + 0.7, c[2] + 0.4); key.intensity = t < T[1] ? 4 : 3.4; pink.position.z = t >= T[10] ? KZ + 1.3 + lean(t) : t < T[1] ? -1.4 : -3.2; pink.intensity = t >= T[10] ? 6 : 4; rim.intensity = 6;
+    const bolt = [...JUMP, 2.45, 3.0, T[11] - 0.3, LUNGE].some((q) => t >= q && t < q + 0.08) ? 1 : 0; hemi.intensity = 1.7 + 1.5 * bolt; ml.intensity = 2.0 + 1.5 * bolt; const c = shots[i].a; if (selfie) key.position.set(c[0] + 0.5, 2.0, c[2] + (c[2] > ME ? 0.2 : -0.1)); else key.position.set(c[0] + 0.5, c[1] + 0.7, c[2] + 0.4); key.intensity = t < T[1] ? 4 : 3.4; pink.position.z = t >= T[10] ? KZ + 1.3 + lean(t) : t < T[1] ? -1.4 : -3.2; pink.intensity = t >= T[10] ? 6 : 4; rim.intensity = 6;
   } };
 };
 const cfg: Cfg = { dir: "plant1", names: ["d_grin", "d_talk", "hand0", "hand1", "sun", ...["look", "blink", "side", "shock", "stare", "sideL"].map((n) => `g_${n}`)], frames: PLANT_FRAMES, shots, cards, build, dim: /dave|hand/, hit: HIT, kick: LUNGE, bg: "#0c1f26", grade: { sat: [0.95, 1.08, 1.06] }, sway: () => 0.003, dust: "#c8f0d8" };

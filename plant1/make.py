@@ -11,7 +11,7 @@ fear = curve((0, .5), (T[1], .35), (T[3], .7), (T[5], 1.0), (T[8], .7), (T[10], 
 under += (bed("bush", .024) * rust + bed("dread", .03) * fear + bed("wind", .008)) * gate
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
 def leaf_(at, g, d=.35): add(at, snd("pom", rng.uniform(.2, 2.5), d, .2), g)
-hook(HIT); [(add(j, snd("boom"), .35), add(j, snd("squish", 0, .4, .2), .5), leaf_(j, .5)) for j in (.55, 1.15, 1.8)]; [leaf_(.25 + .09 * k, .22, .15) for k in range(12)]; add(HIT + .16, snd("squish", 0, .8, .3), .6)
+hook(HIT); [(add(j, snd("boom"), .35), add(j, snd("squish", 0, .4, .2), .5), leaf_(j, .5)) for j in (.55, 1.15, 1.8)]; (add(2.46, snd('squish', 0, .5, .2), .7), add(2.48, snd('thump', 0, .4, .2), .6), add(3.0, snd('creak', 0, .7, .3), .4), add(3.0, snd('boom'), .35)); [leaf_(.25 + .09 * k, .22, .15) for k in range(12)]; add(HIT + .16, snd("squish", 0, .8, .3), .6)
 ends(T[1] + .1, snd("rev"), .22)
 add(at_(2, "one") + .05, snd("tick", 0, .12, .05), .5); add(at_(2, "two"), snd("tick", 0, .12, .05), .6); add(at_(2, "shuts"), snd("squish", 0, .5, .2), .7); add(at_(2, "shuts"), snd("thump", 0, .4, .2), .5)   # fly touches, trap snaps
 add(T[3], snd("whooshslow"), .16); [leaf_(AWAKE + .15 + .13 * k, .4, .3) for k in range(9)]; add(AWAKE + .3, snd("creak", 0, 1.6, .5), .3); add(AWAKE, snd("subdrop", 0, 2.0, .9), .3)
@@ -22,11 +22,11 @@ beats(END_[7] + .5, T[8], .3, .55); add(END_[7] + .55, snd("breath", 0, .9, .3),
 add(at_(8, "watering"), snd("hitglass"), .22); add(at_(8, "dave's"), snd("metal", 0, .8, .5), .14)
 d0 = at_(9, "but"); [add(s, snd("drop1", 2, .5, .2), .75) for s in np.arange(d0 + .3, T[10], .556)]                              # GAP: red drops
 add(T[9], snd("whoosh"), .14); add(d0, snd("subdrop", 0, 2.4, .9), .32)
-add(OPEN, snd("creak", 0, 2.2, .5), .55); add(OPEN + .2, snd("squish", 0, 1.2, .4), .5); ends(T[11] - .3, snd("rise2"), .3)           # GAP: it opens
-add(T[11] - .02, snd("slam"), .7); add(T[11] - .02, snd("screech", 0, 1.2, .7), .34); add(T[11], snd("metal"), .4)
+add(OPEN, snd("creak", 0, 2.2, .5), .42); add(OPEN + .2, snd("squish", 0, 1.2, .4), .35); beats(END_[10] + .1, T[11] - .5, .45, .5); ends(T[11] - .4, snd("rise2"), .24)           # GAP: it opens
+add(T[11] - .33, snd("slam"), .7); add(T[11] - .33, snd("screech", 0, .8, .5), .32); add(T[11] - .33, snd("metal", 0, 1.2, .8), .36)
 add(REACT, snd("breath", 0, 1.0, .3), .5); beats(REACT + .5, T[12], .45, .5)                                                   # GAP: my face
 add(T[12] - .05, snd("whooshslow"), .16); add(T[12], snd("squish", 0, 1.0, .4), .25)
 add(T[13], snd("tick", 0, 6.5, .2), .2); add(CUT + .15, snd("hitglass"), .3); add(CUT + .1, snd("whoosh"), .15)
 add(T[14] - .1, snd("creak", 0, 1.6, .4), .45); ends(LUNGE - .35, snd("rise4"), .4)
-add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, snd("screech", 0, .8, .4), .36); add(LUNGE + .05, snd("squish", 0, .8, .3), .6)
+add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, thud(52, .9, 3), .8); add(LUNGE, snd("screech", 0, .8, .4), .36); add(LUNGE + .05, snd("squish", 0, .8, .3), .6)
 exec(open("kit/snd_tail.py").read())
