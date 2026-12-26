@@ -1,8 +1,8 @@
 [
 {
-"text": "You're holding your breath behind the shower curtain. Something in here isn't.",
+"text": "You're holding your breath. Something in here isn't.",
 "start": 0.05,
-"end": 3.546,
+"end": 2.836,
 "w": [
 [
 "you're",
@@ -14,639 +14,627 @@
 ],
 [
 "your",
-0.51
+0.57
 ],
 [
 "breath",
-0.71
-],
-[
-"behind",
-0.91
-],
-[
-"the",
-1.25
-],
-[
-"shower",
-1.43
-],
-[
-"curtain",
-1.65
+0.79
 ],
 [
 "something",
-2.49
+1.43
 ],
 [
 "in",
-2.63
+1.63
 ],
 [
 "here",
-2.95
+1.97
 ],
 [
 "isn't",
-3.15
+2.23
 ]
 ],
 "gaps": []
 },
 {
-"text": "It's one in the morning, in your own bathroom, and something just walked in.",
-"start": 4.477,
-"end": 8.336,
+"text": "You're behind the shower curtain, at one in the morning, and it just walked in.",
+"start": 3.807,
+"end": 7.676,
 "w": [
 [
-"it's",
-4.477
+"you're",
+3.807
 ],
 [
-"one",
-4.657
-],
-[
-"in",
-4.837
+"behind",
+4.007
 ],
 [
 "the",
-4.957
+4.247
+],
+[
+"shower",
+4.447
+],
+[
+"curtain",
+4.707
+],
+[
+"at",
+5.127
+],
+[
+"one",
+5.507
+],
+[
+"in",
+5.747
+],
+[
+"the",
+5.887
 ],
 [
 "morning",
-5.077
-],
-[
-"in",
-5.437
-],
-[
-"your",
-5.817
-],
-[
-"own",
-5.917
-],
-[
-"bathroom",
-6.097
+6.007
 ],
 [
 "and",
-6.597
+6.327
 ],
 [
-"something",
-7.057
+"it",
+6.707
 ],
 [
 "just",
-7.377
+6.807
 ],
 [
 "walked",
-7.637
+6.967
 ],
 [
 "in",
-7.937
+7.307
 ]
 ],
 "gaps": []
 },
 {
 "text": "There's one rule. Only breathe when it breathes. It's listening for you.",
-"start": 8.88,
-"end": 13.144,
+"start": 8.242,
+"end": 12.506,
 "w": [
 [
 "there's",
-8.88
+8.242
 ],
 [
 "one",
-9.12
+8.482
 ],
 [
 "rule",
-9.3
+8.662
 ],
 [
 "only",
-10.1
+9.462
 ],
 [
 "breathe",
-10.4
+9.762
 ],
 [
 "when",
-10.78
+10.142
 ],
 [
 "it",
-11.04
+10.402
 ],
 [
 "breathes",
-11.18
+10.542
 ],
 [
 "it's",
-11.98
+11.342
 ],
 [
 "listening",
-12.14
+11.502
 ],
 [
 "for",
-12.46
+11.822
 ],
 [
 "you",
-12.74
+12.102
 ]
 ],
 "gaps": []
 },
 {
 "text": "It breathes in. So you breathe in.",
-"start": 14.076,
-"end": 16.228,
+"start": 13.476,
+"end": 15.628,
 "w": [
 [
 "it",
-14.076
+13.476
 ],
 [
 "breathes",
-14.236
+13.636
 ],
 [
 "in",
-14.656
+14.056
 ],
 [
 "so",
-15.156
+14.556
 ],
 [
 "you",
-15.336
+14.736
 ],
 [
 "breathe",
-15.576
+14.976
 ],
 [
 "in",
-15.816
+15.216
 ]
 ],
 "gaps": []
 },
 {
 "text": "It breathes out. So you breathe out.",
-"start": 17.315,
-"end": 19.569,
+"start": 16.76,
+"end": 19.014,
 "w": [
 [
 "it",
-17.315
+16.76
 ],
 [
 "breathes",
-17.475
+16.92
 ],
 [
 "out",
-17.915
+17.36
 ],
 [
 "so",
-18.615
+18.06
 ],
 [
 "you",
-18.655
+18.1
 ],
 [
 "breathe",
-18.815
+18.26
 ],
 [
 "out",
-19.035
+18.48
 ]
 ],
 "gaps": []
 },
 {
 "text": "Then the gaps get longer. Ten seconds. Twenty.",
-"start": 20.967,
-"end": 24.198,
+"start": 20.469,
+"end": 23.7,
 "w": [
 [
 "then",
-20.967
+20.469
 ],
 [
 "the",
-21.127
+20.629
 ],
 [
 "gaps",
-21.307
+20.809
 ],
 [
 "get",
-21.587
+21.089
 ],
 [
 "longer",
-21.847
+21.349
 ],
 [
 "ten",
-22.587
+22.089
 ],
 [
 "seconds",
-22.787
+22.289
 ],
 [
 "twenty",
-23.647
+23.149
 ]
 ],
 "gaps": []
 },
 {
 "text": "Your chest is burning.",
-"start": 25.441,
-"end": 26.735,
+"start": 24.994,
+"end": 26.288,
 "w": [
 [
 "your",
-25.441
+24.994
 ],
 [
 "chest",
-25.601
+25.154
 ],
 [
 "is",
-25.921
+25.474
 ],
 [
 "burning",
-26.201
+25.754
 ]
 ],
 "gaps": []
 },
 {
 "text": "Then the breathing stops, and the door clicks shut.",
-"start": 27.667,
-"end": 30.309,
+"start": 27.258,
+"end": 29.901,
 "w": [
 [
 "then",
-27.667
+27.258
 ],
 [
 "the",
-27.807
+27.398
 ],
 [
 "breathing",
-27.967
+27.558
 ],
 [
 "stops",
-28.267
+27.858
 ],
 [
 "and",
-28.707
+28.298
 ],
 [
 "the",
-29.247
+28.838
 ],
 [
 "door",
-29.367
+28.958
 ],
 [
 "clicks",
-29.567
+29.158
 ],
 [
 "shut",
-29.807
+29.398
 ]
 ],
 "gaps": []
 },
 {
 "text": "It's gone. So you finally breathe out.",
-"start": 32.328,
-"end": 34.777,
+"start": 32.003,
+"end": 34.451,
 "w": [
 [
 "it's",
-32.328
+32.003
 ],
 [
 "gone",
-32.548
+32.223
 ],
 [
 "so",
-33.068
+32.743
 ],
 [
 "you",
-33.268
+32.943
 ],
 [
 "finally",
-33.468
+33.143
 ],
 [
 "breathe",
-33.888
+33.563
 ],
 [
 "out",
-34.268
+33.943
 ]
 ],
 "gaps": []
 },
 {
 "text": "But look at the shower curtain. It's still moving.",
-"start": 35.553,
-"end": 38.175,
+"start": 35.26,
+"end": 37.881,
 "w": [
 [
 "but",
-35.553
+35.26
 ],
 [
 "look",
-35.673
+35.38
 ],
 [
 "at",
-35.873
+35.58
 ],
 [
 "the",
-36.033
+35.74
 ],
 [
 "shower",
-36.153
+35.86
 ],
 [
 "curtain",
-36.433
+36.14
 ],
 [
 "it's",
-37.173
+36.88
 ],
 [
 "still",
-37.413
+37.12
 ],
 [
 "moving",
-37.593
+37.3
 ]
 ],
 "gaps": []
 },
 {
 "text": "In, and out. In, and out.",
-"start": 40.038,
-"end": 42.849,
+"start": 39.821,
+"end": 42.632,
 "w": [
 [
 "in",
-40.038
+39.821
 ],
 [
 "and",
-40.338
+40.121
 ],
 [
 "out",
-40.858
+40.641
 ],
 [
 "in",
-41.598
+41.381
 ],
 [
 "and",
-41.838
+41.621
 ],
 [
 "out",
-42.318
+42.101
 ]
 ],
 "gaps": []
 },
 {
 "text": "The window is locked, and the door is closed.",
-"start": 44.247,
-"end": 46.784,
+"start": 44.087,
+"end": 46.625,
 "w": [
 [
 "the",
-44.247
+44.087
 ],
 [
 "window",
-44.367
+44.207
 ],
 [
 "is",
-44.567
+44.407
 ],
 [
 "locked",
-44.827
+44.667
 ],
 [
 "and",
-45.187
+45.027
 ],
 [
 "the",
-45.627
+45.467
 ],
 [
 "door",
-45.727
+45.567
 ],
 [
 "is",
-45.967
+45.807
 ],
 [
 "closed",
-46.167
+46.007
 ]
 ],
 "gaps": []
 },
 {
 "text": "So if nothing is out there, what is breathing on the back of your neck?",
-"start": 47.561,
-"end": 51.159,
+"start": 47.433,
+"end": 51.032,
 "w": [
 [
 "so",
-47.561
+47.433
 ],
 [
 "if",
-47.721
+47.593
 ],
 [
 "nothing",
-47.841
+47.713
 ],
 [
 "is",
-48.021
+47.893
 ],
 [
 "out",
-48.261
+48.133
 ],
 [
 "there",
-48.461
+48.333
 ],
 [
 "what",
-49.001
+48.873
 ],
 [
 "is",
-49.161
+49.033
 ],
 [
 "breathing",
-49.321
+49.193
 ],
 [
 "on",
-49.721
+49.593
 ],
 [
 "the",
-50.061
+49.933
 ],
 [
 "back",
-50.161
+50.033
 ],
 [
 "of",
-50.321
+50.193
 ],
 [
 "your",
-50.501
+50.373
 ],
 [
 "neck",
-50.661
+50.533
 ]
 ],
 "gaps": []
 },
 {
 "text": "Hide, and hold your breath until it leaves. Scream, and waste the last one you've got.",
-"start": 53.644,
-"end": 58.737,
+"start": 53.619,
+"end": 58.711,
 "w": [
 [
 "hide",
-53.644
+53.619
 ],
 [
 "and",
-54.044
+54.019
 ],
 [
 "hold",
-54.484
+54.459
 ],
 [
 "your",
-54.704
+54.679
 ],
 [
 "breath",
-54.924
+54.899
 ],
 [
 "until",
-55.184
+55.159
 ],
 [
 "it",
-55.504
+55.479
 ],
 [
 "leaves",
-55.664
+55.639
 ],
 [
 "scream",
-56.664
+56.639
 ],
 [
 "and",
-56.764
+56.739
 ],
 [
 "waste",
-57.304
+57.279
 ],
 [
 "the",
-57.564
+57.539
 ],
 [
 "last",
-57.764
+57.739
 ],
 [
 "one",
-57.964
+57.939
 ],
 [
 "you've",
-58.224
+58.199
 ],
 [
 "got",
-58.464
+58.439
 ]
 ],
 "gaps": []
