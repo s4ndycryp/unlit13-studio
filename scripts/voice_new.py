@@ -7,7 +7,7 @@ RAW = [(float(l.split("|")[0]), l.split("|")[1].strip()) for l in open(f"{P}/lin
 GAP = [[(len(t[:g.start()].split()) - sum(1 for _ in re.finditer(r"\[[\d.]+\]", t[:g.start()])), float(g.group(1))) for g in re.finditer(r"\[([\d.]+)\]", t)] for _, t in RAW]   # "[1.2]" inside a line = the narrator stops there
 L = [(p, re.sub(r"\[[\d.]+\]\s*", "", t)) for p, t in RAW]
 m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=2)
-num = {"15": "fifteen", "115": "one fifteen", "250": "two fifty", "2016": "twenty sixteen", "9": "nine", "10": "ten", "3": "three"}
+num = {"1": "one", "2": "two", "11": "eleven", "12": "twelve", "13": "thirteen", "20": "twenty", "15": "fifteen", "115": "one fifteen", "250": "two fifty", "2016": "twenty sixteen", "9": "nine", "10": "ten", "3": "three"}
 norm = lambda s: " ".join(num.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", s.lower().replace("...", " ")).split()).split()
 def ff(x, rate, sr=SR): return np.frombuffer(sp.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-"] + (["-af", f"atempo={rate:.4f}"] if abs(rate - 1) > .005 else []) + ["-ar", str(sr), "-f", "f32le", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)
 def tighten(x, keep=.24):

@@ -1,0 +1,15 @@
+0.6 | Hide, your own voice shouts from upstairs. You haven't said a word.
+0.35 | It's midnight. You're in the hall, at the bottom of the stairs, and you live alone.
+0.6 | There's one rule. Never answer yourself. It only wants your voice.
+0.9 | Then a stair creaks. And another. And another.
+0.6 | It's walking down to you, and it's counting the stairs in your voice.
+1.0 | There are thirteen stairs. It just said nine.
+0.6 | Ten. Eleven. Twelve.
+1.4 | And then it stops.
+0.9 | You look up, and there's nobody on the stairs.
+0.5 | So you back away, until your shoulders touch the big hall mirror.
+1.2 | And right behind you, your own voice whispers, thirteen.
+0.7 | You turn around. Your mouth is shut.
+1.6 | So why is your reflection still talking?
+0.4 | Hide, and it walks out with your face. Scream, and it keeps your voice.
+0 | Choose now. Its hand just came through the glass.

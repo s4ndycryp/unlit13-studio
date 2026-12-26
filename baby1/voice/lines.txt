@@ -1,0 +1,15 @@
+0.6 | The baby monitor just whispered, mummy's coming. You don't have a baby.
+0.35 | It's two in the morning. You found that monitor in a cupboard, and you never plugged it in.
+0.5 | There's one rule. Don't answer her. She finds you by your voice.
+0.9 | One green bar lights up. She's downstairs.
+0.9 | Two bars. She's on the stairs, and she's humming.
+1.2 | Three bars. She's right outside your bedroom door.
+0.8 | Then the humming stops.
+1.2 | But the door never opens.
+0.4 | So you switch the monitor off, and you pull out the batteries.
+1.2 | And you can still hear her breathing.
+0.4 | Baby monitors always come in pairs. One for the mother, and one for the baby.
+0.7 | The other one is switched on. It's under your bed.
+1.6 | So where has she been whispering from, all this time?
+0.4 | Hide, and she'll stay down there with you. Scream, and she'll climb up to hold you.
+0 | Choose now. Something is rocking your bed.
