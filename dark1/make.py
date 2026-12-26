@@ -22,4 +22,5 @@ add(T[9], snd("whooshslow"), .16); add(IN, snd("subdrop", 0, 1.8, .9), .4); add(
 add(T[10], snd("breath", 0, .9, .3), .4); add(HEAR, snd("creak", 0, 1.6, .5), .6); add(G10, snd("boom"), .5); add(G10, snd("bones", 0, .7, .3), .3); beats(G10 + .2, T[11], .5, .55)     # GAP: the cupboard opens
 add(T[11], snd("tick", 0, 7.5, .2), .2); add(RUN, snd("whoosh"), .15); [add(DYING + .15 + .33 * k, snd("click"), .3 + .1 * (k % 2)) for k in range(int((LUNGE - DYING) / .33))]; add(DYING, snd("power", 0, .7, .3), .3)
 ends(LUNGE - .02, snd("rise1"), .34); add(LUNGE, snd("slam"), .8); add(LUNGE, snd("click"), .9); add(LUNGE, thud(52, .9, 3), .8); add(LUNGE, snd("screech", 0, .8, .4), .36)
+snap(END_[2] - .3, .85); add(END_[7] + .35, snd("whoosh"), .12)
 exec(open("kit/snd_tail.py").read())

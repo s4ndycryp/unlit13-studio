@@ -9,7 +9,7 @@ const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const DARK_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
-const SHOW = c4(at(0, "show")), LAST = c4(at(0, "and")), HIT = E[0] + 0.1, MID = c4(at(1, "it's")), ROLL = c4(at(1, "somebody")), TWELVE = c4(at(1, "twelve")), NONAME = c4(at(1, "no")), P2 = c4(at(2, "photo", 1)), BED = c4(at(3, "and")), EYES = E[3] + 0.35, PAPER = c4(at(4, "black")), WORK = c4(at(4, "so")), BULB = c4(at(4, "with")), G5 = E[5] + 0.3, G6 = E[6] + 0.3, LOOK = c4(at(7, "i")), SHUT = c4(at(7, "it's", 1)), BOLT = c4(at(7, "i", 1)), ITSME = c4(at(8, "it's")), G8 = E[8] + 0.35, IN = c4(at(9, "inside")), G9 = E[9] + 0.35, HEAR = c4(at(10, "opening")), G10 = E[10] + 0.4, RUN = c4(at(11, "b")), DYING = E[11] - 0.1, LUNGE = c4(at(12, "dying"));
+const SHOW = c4(at(0, "show")), LAST = c4(at(0, "and")), HIT = E[0] + 0.1, MID = c4(at(1, "it's")), ROLL = c4(at(1, "somebody")), TWELVE = c4(at(1, "twelve")), NONAME = c4(at(1, "no")), P2 = c4(at(2, "photo", 1)), BED = c4(at(3, "and")), EYES = E[3] + 0.35, PAPER = c4(at(4, "black")), WORK = c4(at(4, "so")), BULB = c4(at(4, "with")), G5 = E[5] + 0.3, G6 = E[6] + 0.3, LOOK = c4(at(7, "i")), SHUT = c4(at(7, "it's", 1)), BOLT = c4(at(7, "i", 1)), ITSME = c4(at(8, "it's")), G8 = E[8] + 0.35, IN = c4(at(9, "inside")), G9 = E[9] + 0.35, HEAR = c4(at(10, "opening")), G10 = E[10] + 0.4, RUN = c4(at(11, "b")), DYING = E[11] - 0.1, LUNGE = c4(at(12, "dying")), NEAR = E[2] - 0.3, SAFE = E[7] + 0.35;
 // me x 0.1 z 0.35 (face y 1.52) facing the bench at z -0.75; prints hang on the wall z -0.98, y 1.55, number n at x -1.1 + 0.2(n-1); the cupboard is behind me at x -0.75, z 1.75; the door is on the wall x 1.65
 const MX = 0.1, MZ = 0.35, FY = 1.52, PY = 1.55, PZ = -0.98, CX = -0.75, CZ = 1.78;
 const px = (n: number) => -1.1 + 0.2 * (n - 1);
@@ -24,7 +24,7 @@ const shots = [
   S(ROLL, [0.95, 1.3, -0.25], [0.86, 1.18, -0.38], [0.78, 0.98, -0.72], [0.78, 0.98, -0.72], 40, [0.78, 0.98, -0.72], 7),
   S(TWELVE, [-1.2, 1.62, -0.15], [0.55, 1.62, -0.2], [-0.95, 1.52, PZ], [0.75, 1.52, PZ], 50, [0, 1.55, PZ], 4),
   S(NONAME, [0.42, 1.36, -0.3], [0.45, 1.24, -0.45], [0.45, 0.94, -0.62], [0.45, 0.94, -0.62], 42, [0.45, 0.95, -0.62], 7),
-  ph(T[2], 1), ph(P2, 2, 0.55, 0.33, -0.1), ph(T[3], 6, 0.66, 0.36, -0.12),
+  ph(T[2], 1), ph(P2, 2, 0.55, 0.33, -0.1), ph(NEAR, 5, 0.42, 0.3, 0.06), ph(T[3], 6, 0.66, 0.36, -0.12),
   S(BED, [px(6) + 0.05, PY - 0.02, PZ + 0.34], [px(6) + 0.02, PY - 0.04, PZ + 0.22], [px(6), PY - 0.06, PZ], [px(6), PY - 0.07, PZ], 46, [px(6), PY - 0.05, PZ], 7),
   me(EYES), me(T[4], 1.2, -0.25, 50),
   S(PAPER, [0.5, 1.5, -0.1], [0.3, 1.36, -0.35], [0.1, 0.98, -0.75], [0.1, 0.98, -0.75], 48, [0.1, 0.98, -0.75], 6),
@@ -34,6 +34,7 @@ const shots = [
   S(LOOK, [MX - 0.45, 1.6, -0.6], [MX - 0.3, 1.58, -0.4], [MX, 1.46, MZ], [MX + 0.05, 1.48, MZ], 48, [MX, FY, MZ], 5),
   S(SHUT, [0.2, 1.5, 0.35], [0.5, 1.4, 0.6], [1.65, 1.15, 0.95], [1.65, 1.15, 0.95], 56, [1.65, 1.15, 0.95], 4),
   S(BOLT, [0.75, 1.42, 0.9], [0.98, 1.3, 0.74], [1.65, 1.15, 0.62], [1.65, 1.15, 0.62], 42, [1.65, 1.15, 0.62], 7),
+  me(SAFE, 1.0, 0.12),
   S(T[8], [0.34, 1.5, -0.4], [0.2, 1.34, -0.55], [0.1, 0.97, -0.75], [0.1, 0.97, -0.75], 46, [0.1, 0.97, -0.75], 7),
   S(ITSME, [0.12, 1.36, -0.6], [0.11, 1.24, -0.66], [0.1, 0.97, -0.75], [0.1, 0.97, -0.76], 44, [0.1, 0.97, -0.75], 8),
   me(G8, 0.95, 0.1),
@@ -51,7 +52,7 @@ const shots = [
 const inR = (t: number, ...r: number[][]) => r.some(([a, b]) => t >= a && t < b);
 const cards = (t: number): Record<string, Card> => {
   const fr = Math.floor(t * 30), br = 0.006 * Math.sin(t * 4), sh = t > T[8] ? 0.003 * Math.sin(t * 43) : 0, fin = t >= LUNGE, l = ease((t - LUNGE) / 0.13);
-  const show = inR(t, [T[1], MID], [EYES, PAPER], [WORK, BULB], [G5, T[6]], [G6, T[7]], [LOOK, SHUT], [G8, IN], [T[10], HEAR], [T[11], RUN], [T[12], 99]);
+  const show = inR(t, [T[1], MID], [EYES, PAPER], [WORK, BULB], [G5, T[6]], [G6, T[7]], [LOOK, SHUT], [SAFE, T[8]], [G8, IN], [T[10], HEAR], [T[11], RUN], [T[12], 99]);
   return {
     me: { show, tex: t < PAPER && t >= T[4] ? (fr % 60 < 4 ? "g_blink" : "g_calm") : t < T[4] ? (t < T[2] ? "g_look" : "g_side") : t < T[5] ? "g_look" : t < T[6] ? "g_side" : t < T[7] ? "g_stare" : t < T[8] ? "g_side" : t < T[9] ? "g_stare" : t < T[10] ? "g_side" : t < T[11] ? "g_sideL" : fin ? "g_sideL" : "g_stare", pos: [MX + sh, -0.12 + br * 0.6, MZ], h: 1.76 },
     him: { show: (t >= HEAR && t < T[11]) || (t >= T[12] && !fin), tex: "s_stand", pos: t < T[12] ? [CX + 0.02, 0.02, CZ + 0.26] : [CX + 0.18, 0.0, 1.45], h: 1.92, roll: 0.015 * Math.sin(t * 1.6) },

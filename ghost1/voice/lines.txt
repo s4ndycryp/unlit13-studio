@@ -1,13 +1,13 @@
 0.35 | What do you do when one of the dummies on your ghost train is bleeding?
 0.3 | I run the ghost train on a pier in Blackpool. It's eleven at night. The last customers have gone home.
 0.4 | There are nine dummies in there. I painted every one of them myself.
-1.1 | Tonight I count ten.
+1.1 | Tonight I count ten. And the new one's standing in the wrong place.
 1.1 | The tenth one's dripping. And my paint dried years ago.
 0.4 | This is real. Your eyes need about twenty minutes to get used to the dark. He's been in there all night.
 1.0 | So I send an empty car through, to light him up.
-1.2 | It comes back with a wet mask on the seat.
+1.2 | It comes back with a wet mask on the seat. And the mask is still warm.
 1.1 | I look at the hook where my spare mask hangs. That's gone too.
-1.0 | So I send one more car.
+1.0 | So I send one more car, and I listen.
 1.3 | This time, somebody's sitting in it. It's my boss. He isn't moving.
 0.4 | A, switch on all the lights. B, ride it to the end.
 0 | Choose quickly. Now there are only nine.
