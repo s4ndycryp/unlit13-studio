@@ -14,16 +14,13 @@ for a in np.cumsum(rng.exponential(.16, int(BT / .16) + 60)):   # the fire: litt
 fear = curve((0, .5), (T[1], .2), (T[3], .5), (T[6], .9), (T[8], .5), (T[10], .9), (T[12], 1.2), (BT, 1.6))
 under += (.05 * crackle * curve((0, .6), (T[1], 1), (JING, 1), (JING + .1, .4), (BT, .3)) + bed("wind", .007) + bed("dread", .030) * fear) * gate
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
-def scratch(at, g, f=1.0, d=.42):  # four claws dragged down glass and wood
-    n = int(d * SR); u = np.arange(n) / SR; x = np.zeros(n)
-    for k in range(4):
-        q = np.convolve(rng.standard_normal(n), np.ones(5) / 5, "same") - np.convolve(rng.standard_normal(n), np.ones(24) / 24, "same"); x += q * (.55 + .45 * np.sign(np.sin(2 * np.pi * (58 + 9 * k) * f * u + k))) * np.exp(-((u - d * (.4 + .07 * k)) / (d * .32)) ** 2)
-        x += .16 * np.sin(2 * np.pi * (2300 + 330 * k) * f * u + 5 * np.sin(2 * np.pi * 37 * u)) * np.exp(-((u - d * .5) / (d * .25)) ** 2)
-    add(at, x / np.abs(x).max(), g); add(at, thud(150, .12, 30), g * .4)
-def jingle(at, g):  # a small metal tag against a ring
-    for k, o in enumerate((0, .07, .13, .24, .33, .47)):
-        n = int(.5 * SR); u = np.arange(n) / SR; x = sum(a * np.sin(2 * np.pi * f * (1 + .012 * k) * u) * np.exp(-u * dk) for f, a, dk in ((3130, 1, 16), (4710, .7, 20), (6890, .5, 28), (8820, .3, 36))); add(at + o, x / np.abs(x).max(), g * (1 - .11 * k))
-hook(HIT); [scratch(q, g) for q, g in ((.05, .5), (.62, .6), (1.24, .65), (1.62, .5))]; add(HIT + .02, snd("tapglass", 0, .6, .2), .5); scratch(HIT + .14, .5, .8, .5)
+from scipy.signal import butter, sosfilt
+_SW = snd("scratchwood")
+def scratch(at, g, f=1.0, d=.42):  # the real recording, two strokes close together, plus the hollow of the door
+    n = int(d * SR); r = .85 * f; a = int(rng.uniform(.75, 1.05) * SR); w = lambda o, q: np.interp(a + o + np.arange(n) * r * q, np.arange(len(_SW)), _SW); u = np.arange(n) / n
+    x = (w(0, 1) + .6 * w(2200, .8)) * np.minimum(1, u * 14) * (1 - u) ** .7; x = x + 2.5 * sosfilt(butter(2, [110, 420], "band", fs=SR, output="sos"), x); add(at, x / np.abs(x).max(), g); add(at, thud(90, .2, 18), g * .45)
+def jingle(at, g): add(at, snd("jingle", .35, 1.2, .5), g)
+hook(HIT); [scratch(q, g) for q, g in ((.02, .42), (.62, .5), (1.24, .5))]; add(HIT + .02, snd("tapglass", 0, .6, .2), .5); scratch(HIT + .14, .5, .8, .5)
 ends(T[1] + .1, snd("rev"), .22); add(T[1], snd("whooshslow"), .16); add(at_(1, "locked") - .1, snd("click"), .5)
 add(T[2], snd("whooshslow"), .14); add(at_(2, "don't") - .1, snd("boom"), .4)
 add(T[3], snd("whoosh"), .13); scratch(at_(3, "again") - .1, .4); [scratch(LOW + q, .75) for q in (0, .5, .85)]                       # GAP: low down

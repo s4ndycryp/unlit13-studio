@@ -6,15 +6,15 @@ SLOT: 1 video a night, 21:00 UK.
 - YouTube (shared channel): `python3 scripts/zpost.py <mp4> <POSTING> <date> 21:00 youtube`. ALWAYS with the word youtube: without it the video also lands on @unlit13.
 BUFFER: 2 nights ahead.
 POSTING PERMISSION (user, 25 Dec, "just automatically allow it"): never ask before posting or scheduling here. .claude/settings.json allows the Buffer tools and scripts/zpost.py; run zpost.py as its own command, starting with python3, so the rule matches.
-ALREADY SCHEDULED: 26 Dec 21:00 lighthouse (Buffer 6b2ece1c20526577bb7befbd, YT 6b2eb38b0848fc6519627f84). On 27 Dec check get_post says sent. First empty slot: 27 Dec 21:00.
+ALREADY SCHEDULED: 26 Dec 21:00 lighthouse (Buffer 6b2ece1c20526577bb7befbd, YT 6b2eb38b0848fc6519627f84). On 27 Dec check get_post says sent. 27 Dec 21:00 dog at the door (ids in DONE). First empty slot: 28 Dec 21:00. CHECK on 26 Dec: Countdown (Buffer 6b2ef1b473b72b98a4dd3cf2) had 0 TikTok views after 31 min; tell the user its views. A TikTok cannot be deleted from here, only in the app.
 NOT YOURS: 18:30, IDEAS.txt, the dashboard, the Sunday stats, channels/unlit13.md.
 
 ## IDEAS (top = next; move to DONE with date and post ids)
-The Breathing | HOOK: "You're holding your breath in the wardrobe. Something in here isn't." | RULE: breathe only when it breathes | CLOCK: the gap between breaths gets longer | STOPS: its breathing | PLANT: the row of coats; one has hands
-The Dog at the Door | HOOK: "Your dog is scratching to come in. Your dog is asleep on your feet." | RULE: don't say its name | CLOCK: the scratches climb the door, higher than a dog | STOPS: the scratching | PLANT: the sleeping dog; its collar is on the wrong side of the door
 Seven Sleeping Bags | HOOK: "Six of you went to sleep. There are seven sleeping bags." | RULE: whoever sits up first gets counted | CLOCK: bags unzip one by one | STOPS: the snoring | PLANT: the torch; its light shows your own bag is empty
 The Baby Monitor | HOOK: "The baby monitor just whispered: she's awake. You don't have a baby." | RULE: it only hears answers | CLOCK: the signal bars rise as it comes closer | STOPS: the static | PLANT: the second monitor, found under your bed, switched on
 The Voice Upstairs | HOOK: "Hide, your own voice shouts from upstairs. You haven't said a word." | RULE: never answer yourself | CLOCK: stairs creak, thirteen of them | STOPS: the creaks, at twelve | PLANT: the hall mirror; your reflection is the one shouting
+The Breathing | HOOK: "You're holding your breath in the wardrobe. Something in here isn't." | RULE: breathe only when it breathes | CLOCK: the gap between breaths gets longer | STOPS: its breathing | PLANT: the row of coats; one has hands | NOTE: the Countdown already used hands among wardrobe coats, so give this one a new place and plant
 
 ## DONE
+27 Dec 21:00 scheduled (TikTok via Buffer 6b2f03769150bd720a740c36, YT 6b2f02d1ae5428db1233f042) | The Dog at the Door | HOOK: "Your dog is scratching to come in. Your dog is asleep on your feet." | RULE: don't say its name | CLOCK: the scratches climb the door, higher than a dog | STOPS: the scratching | PLANT: the sleeping dog; its collar is on the wrong side of the door
 25 Dec 22:43, posted at once because the user asked (TikTok via Buffer 6b2ef1b473b72b98a4dd3cf2, YT 6b2ef095175f793b0efbf30e) | The Countdown in the Kitchen | HOOK: "You live alone. Someone in your kitchen is counting down from twenty." | RULE: it only looks where it hears you | CLOCK: the count, said nowhere, seen on screen | STOPS: the counting, at three | PLANT: the wardrobe door you found open; two and one come from inside it, behind you
