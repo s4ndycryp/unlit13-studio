@@ -35,11 +35,11 @@ const shots = [
   S(at(3, "nobody") - 0.05, [CX + 0.06, 1.98, -1.0], [CX, 1.98, -1.36], [CX, 1.96, -1.8], [CX, 1.97, -1.8], 36, [CX, 1.97, -1.78], 5),
   S(at(6, "right") - 0.05, [1.5, 0.85, -8.6], [1.0, 0.75, -7.7], [0.1, 0.7, -5.3], [0.05, 0.6, -5.3], 46, [0, 0.4, -5.3], 5),
   S(at(8, "climbing") - 0.05, [0.35, 2.9, -5.0], [0.2, 3.3, -4.6], [0.05, 4.35, -2.6], [0.03, 4.85, -2.6], 44, [0, 4.4, -2.6], 6),
-  S(at(9, "they") + SECOND, [0.12, 6.0, -3.75], [0.04, 6.02, -3.3], [0, 5.92, -2.6], [0, 5.95, -2.6], 34, [0, 5.9, -2.65], 6),
+  S(at(9, "they") + SECOND, [0.12, 6.0, -3.95], [-0.02, 6.25, -3.6], [0, 5.92, -2.6], [-0.09, 6.17, -2.6], 34, [0, 5.9, -2.65], 6),
   S(at(10, "i") - 0.05, [CX + 0.25, 1.5, 1.0], [CX + 0.14, 1.5, 0.4], [CX + 0.1, 1.35, -3.4], [CX + 0.1, 1.45, -3.4], 44, [CX, 1.4, -3.4], 4),
   S(at(11, "footsteps") + 0.5, [WX + 0.05, 1.0, -0.4], [WX, 0.7, -0.9], [WX, -1.2, -4.6], [WX, -1.0, -4.4], 36, [WX, -1.2, -4.4], 4),
   S(at(12, "there") - 0.05, [0.95, 9.7, 2.6], [0.86, 9.68, 2.25], [0.76, 9.56, 1.15], [0.76, 9.58, 1.15], 40, [0.75, 9.55, 1.15], 7),
-  S(at(13, "b") - 0.05, [WX + 0.12, 0.5, -0.55], [WX + 0.03, 0.42, -0.85], [WX, 0.0, -2.2], [WX, 0.05, -2.0], 44, [WX, 0, -2], 6),
+  S(at(13, "b") - 0.05, [WX + 0.12, 0.55, -0.55], [WX + 0.03, 1.0, 0.35], [WX, 0.15, -2.0], [WX, 0.85, -1.3], 44, [WX, 0, -2], 6),
 ].sort((a, b) => a.t - b.t);
 const on = (t: number, a: number, b = 99) => t >= T[a] && t < (b > 14 ? 1e9 : T[b]);
 type K = { show: boolean; tex: string; pos: V; h: number; roll: number };
@@ -127,7 +127,7 @@ const build = (maps: Maps) => {
     // keepers' eyes shine
     evil.forEach((pr, i) => { const k = keeper(i, t), H = k.tex.endsWith("climb") ? 1330 : 1500, fy = k.tex.endsWith("climb") ? 0.765 : k.tex.endsWith("reach") ? 0.792 : 0.832; pr.forEach((o) => { o.visible = k.show; o.scale.setScalar(k.tex.endsWith("reach") ? 0.55 : 1); const dx = (o.userData.s * 50 / H) * k.h, dy = fy * k.h; const m = k.pos[0] > 30 ? 1 : -1; o.position.set(k.pos[0] + m * (dx * Math.cos(k.roll) - dy * Math.sin(k.roll)), k.pos[1] + dx * Math.sin(k.roll) + dy * Math.cos(k.roll), k.pos[2] + (k.pos[0] > 30 ? 0.05 : -0.05)); }); });
     pairs.forEach((o) => { const i = o.userData.i, u = t - T[11], z = -7.6 - i * 0.7 + 0.42 * (Math.floor(u * 1.35) + ease(((u * 1.35) % 1) / 0.4)); o.visible = on(t, 11, 12) && u > 0.9 + i * 0.45; o.position.set(WX + [0, -0.4, 0.42][i] + 0.03 * Math.sin(u * 4 + i), 0.24 * (z / 0.36) + 1.56, z); });
-    deep.intensity = on(t, 11, 12) ? 20 * ease((t - T[11] - 0.9) / 2) : t >= T[13] ? 5 : 0; deep.position.set(WX, on(t, 11, 12) ? -2.3 : 0.6, on(t, 11, 12) ? -5 : -1.7); const fl = t >= T[11] && Math.sin(t * 39) > 0.72 ? 0.35 : 1; stairL.intensity = (t >= LUNGE ? 16 : t >= T[14] ? 8 : on(t, 11, 12) ? 7 : 5) * fl; bulb.visible = bh.visible = fl === 1;
+    deep.intensity = on(t, 11, 12) ? 20 * ease((t - T[11] + 0.3) / 1.2) : t >= T[13] ? 5 : 0; deep.position.set(WX, on(t, 11, 12) ? -2.3 : 0.6, on(t, 11, 12) ? -5 : -1.7); const fl = t >= T[11] && Math.sin(t * 39) > 0.72 ? 0.35 : 1; stairL.intensity = (t >= LUNGE ? 16 : t >= T[14] ? 8 : on(t, 11, 12) ? 14 : 5) * fl; bulb.visible = bh.visible = fl === 1;
     const op = ease((t - OPEN) / 1.5); doorG.rotation.y = -1.25 * op; wheel.rotation.z = 5 * ease((t - T[10] - 0.1) / 1.2); (doorL.material as THREE.SpriteMaterial).opacity = 0.6 * op; cold.intensity = 11 * op; photo.visible = on(t, 3, 4); eyes.forEach((o) => { o.visible = t >= LIT; }); prints.forEach((o) => { o.visible = t >= T[10] && t > OPEN + 1.0 + 0.22 * o.userData.i; }); roomL.intensity = on(t, 3, 4) ? (t >= LIT ? 9 : 17) : 18;
     hemi.intensity = t >= OUT && t < T[7] ? 0.95 : on(t, 11, 12) || t >= T[13] ? 1.05 : on(t, 10, 11) || on(t, 3, 4) ? 1.5 : 1.7; md.intensity = t > T[2] && (on(t, 3, 4) || on(t, 10, 12) || t >= T[13]) ? 0.1 : t >= OUT && t < T[7] ? 1.0 : 2.3;
   } };
