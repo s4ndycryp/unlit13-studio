@@ -1,0 +1,8 @@
+0.25 | What do you do when something starts dripping from the roof of the lift?
+0.3 | I fix lifts. It's midnight, and I came alone.
+1.2 | So whose tool bag is that?
+0.4 | I press stop. It keeps going down.
+0.3 | Past the ground floor. Past the basement.
+1.4 | And somebody's humming, right above me.
+0.3 | A, open the hatch. B, wait for the doors.
+0 | Choose. The hatch just moved.

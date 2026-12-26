@@ -1,0 +1,13 @@
+0.35 | What do you do when a car pulls up to your drive-through, and the driver's already dead?
+0.3 | I work nights at a burger place outside Derby. It's half past one. I'm the only one on.
+0.4 | My headset beeps. A man orders one burger. He sounds really close.
+1.1 | But the driver isn't talking. His eyes are shut, and his shirt's red.
+0.4 | This is real. These headsets only work close to the building. So whoever's talking is right outside.
+1.1 | He says, and a drink. For my friend.
+1.1 | I look at the back seat. There's nobody there.
+1.0 | So I check the staff lockers. One uniform's gone.
+1.2 | Then he says, you've dropped a cup.
+1.2 | I look down. I have.
+1.3 | And his voice isn't in my headset any more. It's behind me.
+0.4 | A, turn round. B, climb out of the window.
+0 | Choose quickly. Your order's ready.
