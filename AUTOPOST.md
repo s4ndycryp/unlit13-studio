@@ -55,6 +55,16 @@ Refresh = run the script, upload dash/dash.json with Artifact (url above, asset:
 each of the 8 datasets/<id> with source.url = the new /_blob/<id> and updated.at = dash.json's as_of (read each doc's version first).
 Open questions for the user live in dash/asks.csv: remove a row once answered, add one when unsure (never block on it; use your pick).
 
+TOKENS (user, 26 Dec: "just use python scripts to automate the process to use less tokens while keeping video quality high"). Scripts do every step that needs no thinking; you spend tokens only on the story, the drawings, the shots and one look:
+- `python3 scripts/auto.py status` = what went out, what is empty, wrong times. Use it instead of curl calls.
+- `python3 scripts/auto.py voice <proj>` = all narrator takes, best-take pick, word timings.
+- `python3 scripts/auto.py finish <proj> <Comp> <final.mp4>` = render, sound, captions, size/length/loudness checks, swipe check, one picture sheet. After a fix: `--redo 11-19,42-47` re-renders only those seconds.
+- `python3 scripts/auto.py cover ...` = thumbnail. Then `python3 scripts/zpost.py ...` = post.
+- Run voice and finish in the background and END THE TURN; never poll. Several videos: chain their commands with `;` in one background job.
+- About 25 tool calls a video: 1 to read the rules, 1 script, 1 voice, 2-4 drawings and shots, 2 stills checks, 1 finish, 1 look, 1 fix, 1 cover, 1 post, 1 commit.
+- A LONG CHAT IS THE BIGGEST COST: every call re-reads the whole conversation (a 700,000-token chat pays that each time). Everything needed is in the repo, so never re-read old chat, never print whole files (grep/sed the lines), one sheet instead of many pictures.
+- Never save tokens on: the hook, the twist, the scare drawings, the one look at the sheet, the swipe fixes.
+
 TOKEN BUDGET (user asked: get more efficient week by week):
 - Don't re-read big files; grep the lines you need. Keep tool output short (tail/head). No long recaps.
 - Each week, turn the step that cost the most into a script (see SCALE.md "automation backlog") so it runs as one command.
