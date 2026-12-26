@@ -53,529 +53,649 @@
 },
 {
 "text": "It's three in the morning. You're up in the attic, and everyone is snoring.",
-"start": 4.304,
-"end": 7.884,
+"start": 3.822,
+"end": 7.402,
 "w": [
 [
 "it's",
-4.304
+3.822
 ],
 [
 "three",
-4.524
+4.042
 ],
 [
 "in",
-4.744
+4.262
 ],
 [
 "the",
-4.864
+4.382
 ],
 [
 "morning",
-4.964
+4.482
 ],
 [
 "you're",
-5.684
+5.202
 ],
 [
 "up",
-5.764
+5.282
 ],
 [
 "in",
-5.864
+5.382
 ],
 [
 "the",
-5.984
+5.502
 ],
 [
 "attic",
-6.104
+5.622
 ],
 [
 "and",
-6.404
+5.922
 ],
 [
 "everyone",
-6.744
+6.262
 ],
 [
 "is",
-7.024
+6.542
 ],
 [
 "snoring",
-7.264
+6.782
 ]
 ],
 "gaps": []
 },
 {
-"text": "There's one rule. Don't sit up. It takes whoever sits up.",
-"start": 8.603,
-"end": 11.902,
+"text": "There's one rule. Don't sit up. Something in here takes whoever sits up.",
+"start": 7.84,
+"end": 12.573,
 "w": [
 [
 "there's",
-8.603
+7.84
 ],
 [
 "one",
-8.843
+8.1
 ],
 [
 "rule",
-9.003
+8.34
 ],
 [
 "don't",
-9.643
+9.3
 ],
 [
 "sit",
-9.903
+9.66
 ],
 [
 "up",
-10.063
+9.88
 ],
 [
-"it",
-10.563
+"something",
+10.48
+],
+[
+"in",
+10.64
+],
+[
+"here",
+10.92
 ],
 [
 "takes",
-10.623
+11.2
 ],
 [
 "whoever",
-10.863
+11.54
 ],
 [
 "sits",
-11.143
+11.86
 ],
 [
 "up",
-11.523
+12.2
 ]
 ],
 "gaps": []
 },
 {
-"text": "Then a zip opens, by the window.",
-"start": 12.928,
-"end": 14.898,
+"text": "Then a zip opens, slowly, all the way down, by the window.",
+"start": 13.198,
+"end": 16.815,
 "w": [
 [
 "then",
-12.928
+13.198
 ],
 [
 "a",
-13.068
+13.338
 ],
 [
 "zip",
-13.188
+13.438
 ],
 [
 "opens",
-13.348
+13.578
+],
+[
+"slowly",
+14.358
+],
+[
+"all",
+15.058
+],
+[
+"the",
+15.278
+],
+[
+"way",
+15.398
+],
+[
+"down",
+15.558
 ],
 [
 "by",
-13.888
+15.858
 ],
 [
 "the",
-14.268
+16.278
 ],
 [
 "window",
-14.408
+16.398
 ]
 ],
 "gaps": []
 },
 {
-"text": "Your best friend sits up.",
-"start": 17.772,
-"end": 19.092,
+"text": "Your best friend sits up to look.",
+"start": 18.316,
+"end": 20.196,
 "w": [
 [
 "your",
-17.772
+18.316
 ],
 [
 "best",
-17.912
+18.516
 ],
 [
 "friend",
-18.072
+18.756
 ],
 [
 "sits",
-18.352
+19.056
 ],
 [
 "up",
-18.672
+19.336
+],
+[
+"to",
+19.576
+],
+[
+"look",
+19.796
 ]
 ],
 "gaps": []
 },
 {
-"text": "And the bag is empty.",
-"start": 21.967,
-"end": 23.285,
+"text": "And now that bag is empty.",
+"start": 21.947,
+"end": 23.559,
 "w": [
 [
 "and",
-21.967
+21.947
 ],
 [
-"the",
-22.127
+"now",
+22.087
+],
+[
+"that",
+22.327
 ],
 [
 "bag",
-22.267
+22.547
 ],
 [
 "is",
-22.567
+22.847
 ],
 [
 "empty",
-22.767
+23.027
 ]
 ],
 "gaps": []
 },
 {
 "text": "Then the next zip. And the next.",
-"start": 24.312,
-"end": 28.662,
+"start": 24.185,
+"end": 27.848,
 "w": [
 [
 "then",
-24.312
+24.185
 ],
 [
 "the",
-24.692
+24.565
 ],
 [
 "next",
-25.112
+24.985
 ],
 [
 "zip",
-25.412
+25.285
 ],
 [
 "and",
-27.149
+26.335
 ],
 [
 "the",
-27.729
+26.915
 ],
 [
 "next",
-28.109
+27.295
 ]
 ],
 "gaps": [
 [
-25.74,
-27.178
+25.613,
+26.363
 ]
 ]
 },
 {
-"text": "It's coming down the row, to you.",
-"start": 31.332,
-"end": 33.061,
+"text": "It's coming down the row, one bag at a time, straight to you.",
+"start": 29.348,
+"end": 32.864,
 "w": [
 [
 "it's",
-31.332
+29.348
 ],
 [
 "coming",
-31.532
+29.528
 ],
 [
 "down",
-31.732
+29.728
 ],
 [
 "the",
-31.952
+29.968
 ],
 [
 "row",
-32.112
+30.128
+],
+[
+"one",
+30.628
+],
+[
+"bag",
+30.908
+],
+[
+"at",
+31.168
+],
+[
+"a",
+31.288
+],
+[
+"time",
+31.428
+],
+[
+"straight",
+31.988
 ],
 [
 "to",
-32.332
+32.288
 ],
 [
 "you",
-32.732
+32.548
 ]
 ],
 "gaps": []
 },
 {
-"text": "Then all the snoring stops.",
-"start": 34.087,
-"end": 35.754,
+"text": "Then, all at once, the snoring stops.",
+"start": 33.49,
+"end": 36.144,
 "w": [
 [
 "then",
-34.087
+33.49
 ],
 [
 "all",
-34.227
+33.95
+],
+[
+"at",
+34.15
+],
+[
+"once",
+34.29
 ],
 [
 "the",
-34.467
+34.97
 ],
 [
 "snoring",
-34.647
+35.05
 ],
 [
 "stops",
-35.087
+35.49
 ]
 ],
 "gaps": []
 },
 {
-"text": "You grab your torch, and you count the bags again.",
-"start": 38.629,
-"end": 41.342,
+"text": "So you grab your torch, keep your head down, and count the bags again.",
+"start": 37.895,
+"end": 41.967,
 "w": [
 [
+"so",
+37.895
+],
+[
 "you",
-38.629
+38.055
 ],
 [
 "grab",
-38.749
+38.195
 ],
 [
 "your",
-38.969
+38.415
 ],
 [
 "torch",
-39.149
+38.595
 ],
 [
-"and",
-39.509
-],
-[
-"you",
-40.009
-],
-[
-"count",
-40.149
-],
-[
-"the",
-40.389
-],
-[
-"bags",
-40.549
-],
-[
-"again",
-40.809
-]
-],
-"gaps": []
-},
-{
-"text": "One of them has your name on it.",
-"start": 42.163,
-"end": 44.003,
-"w": [
-[
-"one",
-42.163
-],
-[
-"of",
-42.323
-],
-[
-"them",
-42.443
-],
-[
-"has",
-42.643
+"keep",
+39.315
 ],
 [
 "your",
-43.023
+39.495
 ],
 [
-"name",
-43.243
+"head",
+39.695
 ],
 [
-"on",
-43.463
+"down",
+39.855
 ],
 [
-"it",
-43.683
+"and",
+40.235
+],
+[
+"count",
+40.695
+],
+[
+"the",
+40.975
+],
+[
+"bags",
+41.155
+],
+[
+"again",
+41.435
 ]
 ],
 "gaps": []
 },
 {
-"text": "It's empty.",
-"start": 45.851,
-"end": 46.56,
+"text": "One of them, the green one, has your name on it.",
+"start": 42.468,
+"end": 45.438,
+"w": [
+[
+"one",
+42.468
+],
+[
+"of",
+42.688
+],
+[
+"them",
+42.828
+],
+[
+"the",
+43.308
+],
+[
+"green",
+43.468
+],
+[
+"one",
+43.708
+],
+[
+"has",
+44.128
+],
+[
+"your",
+44.468
+],
+[
+"name",
+44.688
+],
+[
+"on",
+44.908
+],
+[
+"it",
+45.128
+]
+],
+"gaps": []
+},
+{
+"text": "It's empty. It's been empty all night.",
+"start": 46.439,
+"end": 48.522,
 "w": [
 [
 "it's",
-45.851
+46.439
 ],
 [
 "empty",
-46.071
+46.659
+],
+[
+"it's",
+47.259
+],
+[
+"been",
+47.439
+],
+[
+"empty",
+47.579
+],
+[
+"all",
+47.919
+],
+[
+"night",
+48.139
 ]
 ],
 "gaps": []
 },
 {
 "text": "So if that's your sleeping bag, whose bag are you in?",
-"start": 47.792,
-"end": 50.485,
+"start": 49.398,
+"end": 52.091,
 "w": [
 [
 "so",
-47.792
+49.398
 ],
 [
 "if",
-47.972
+49.578
 ],
 [
 "that's",
-48.092
+49.698
 ],
 [
 "your",
-48.372
+49.978
 ],
 [
 "sleeping",
-48.472
+50.078
 ],
 [
 "bag",
-48.832
+50.438
 ],
 [
 "whose",
-49.472
+51.078
 ],
 [
 "bag",
-49.632
+51.238
 ],
 [
 "are",
-49.892
+51.498
 ],
 [
 "you",
-50.052
+51.658
 ],
 [
 "in",
-50.172
+51.778
 ]
 ],
 "gaps": []
 },
 {
 "text": "Hide, and zip yourself in with it. Scream, and it knows you're awake.",
-"start": 53.77,
-"end": 58.046,
+"start": 54.091,
+"end": 58.367,
 "w": [
 [
 "hide",
-53.77
+54.091
 ],
 [
 "and",
-54.17
+54.491
 ],
 [
 "zip",
-54.61
+54.931
 ],
 [
 "yourself",
-54.85
+55.171
 ],
 [
 "in",
-55.19
+55.511
 ],
 [
 "with",
-55.41
+55.731
 ],
 [
 "it",
-55.55
+55.871
 ],
 [
 "scream",
-56.15
+56.471
 ],
 [
 "and",
-56.27
+56.591
 ],
 [
 "it",
-56.81
+57.131
 ],
 [
 "knows",
-56.91
+57.231
 ],
 [
 "you're",
-57.19
+57.511
 ],
 [
 "awake",
-57.51
+57.831
 ]
 ],
 "gaps": []

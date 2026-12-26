@@ -138,7 +138,7 @@ const build = (maps: Maps) => {
     bags.forEach((o, i) => {
       const p = prog(i, t), gone = i === 0 ? t >= T[5] : i === 1 ? t >= ZIP3 : i === 2 ? t >= GAP3 : false, br = i < 6 && !o.flat && t < STOP && !gone ? 0.05 * Math.sin(t * 2.6 + i * 1.7) : 0;
       const up = i === 0 && t >= T[4] - 0.05, H = gone ? 0.42 : up ? 0.7 : 1 + br; o.body.scale.y = H; const top = (o.flat ? 0.084 : 0.203) * H, tilt = -(o.flat ? 0.035 : 0.08) * H; o.zipm.rotation.z = o.slit.rotation.z = tilt;
-      o.zipm.position.y = top + 0.012; o.pull.position.x = zx(p); o.zipm.visible = !gone; o.teeth.position.x = (zx(p) + 0.55) / 2; o.teeth.scale.x = Math.max(0.02, (0.55 - zx(p)) / 0.98);
+      o.zipm.position.y = top + 0.022; o.pull.position.x = zx(p); o.zipm.visible = !gone; o.teeth.position.x = (zx(p) + 0.55) / 2; o.teeth.scale.x = Math.max(0.02, (0.55 - zx(p)) / 0.98);
       o.slit.visible = p > 0.02; o.slit.scale.set(Math.max(0.05, p), 1, gone || i === 4 ? 0.95 : 0.4); o.slit.position.set(-0.4 * (1 - p), top + 0.02, 0); o.hd.visible = !(gone || up); o.hd.position.y = 0.17 + br * 0.12;
     });
     const hide = (i: number, v: boolean) => { bags[i].hd.visible = bags[i].hd.visible && !v; bags[i].pil.visible = !v; }; hide(5, b(at(1, "everyone") - 0.04, T[2])); hide(5, b(WAKE - 0.02, T[9]));
