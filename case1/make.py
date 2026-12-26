@@ -6,7 +6,7 @@ LEAK, HIT, CLOCK, NOB, DAYS, WANT, G2, LINE, G3, NUM, SCAN, TYPE, G5, KEY, G6, P
 gate = np.ones(N)
 for a, b, v in ((END_[0], T[1] - .1, .03), (END_[5], T[6], .35), (END_[7], T[8], .15), (END_[10], T[11], .3), (LUNGE - .22, LUNGE, .04)): gate[(t > a) & (t < b)] = v
 gate = np.convolve(gate, np.ones(1920) / 1920, "same")
-belt = curve((0, .9), (T[1] - .1, .9), (T[1], .0), (T[2] - .05, 0), (T[2], 1.0), (G3, .8), (G3 + .3, 0), (GO - .02, 0), (GO + .3, 1.2), (T[9], 1.0), (T[11], .9), (HALT - .05, .9), (HALT + .1, 0), (BT, 0))     # the belt: on, off, on by itself, dead
+belt = curve((0, .9), (T[1] - .1, .9), (T[1], .0), (T[2] - .05, 0), (T[2], 1.0), (G3, .8), (G3 + .3, 0), (GO - .02, 0), (GO + .3, .75), (T[9], .7), (T[11], .9), (HALT - .05, .9), (HALT + .1, 0), (BT, 0))     # the belt: on, off, on by itself, dead
 fear = curve((0, .7), (T[1], .3), (T[3], .8), (T[4], .5), (T[6], .8), (T[7], 1.0), (T[9], 1.1), (T[10], 1.3), (BT, 1.6))
 under += (bed("fluoro", .007) + bed("washer", .026) * belt + bed("dread", .03) * fear) * gate
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
@@ -16,7 +16,7 @@ hook(HIT); add(.1, snd("metal", 0, .5, .3), .3); add(LEAK, snd("boom"), .4); dri
 ends(T[1] + .1, snd("rev"), .22); add(CLOCK, snd("tick", 0, 1.4, .2), .4); add(NOB, snd("breath", 0, .9, .3), .25)
 beep(T[2], 520, .18, .10); add(DAYS, snd("whoosh"), .1); add(WANT, snd("cloth", 0, .6, .2), .25); drip_(WANT + .3, T[3], .55, .5)
 add(T[3], snd("squish", 0, .8, .3), .4); add(LINE, snd("boom"), .45); beats(G3, T[4], .4, .5)
-beep(SCAN + .25, 1480, .12, .13); add(SCAN, snd("whoosh"), .1); [add(TYPE + .1 + .1 * k, snd("click"), .32 + .08 * (k % 3)) for k in range(9)]
+beep(SCAN + .25, 1480, .12, .13); add(SCAN, snd("whoosh"), .1); [add(TYPE + .1 + .1 * k, snd("click"), .18 + .05 * (k % 3)) for k in range(9)]
 add(T[5], snd("boom"), .5); beep(T[5], 300, .3, .12); beats(G5, T[6], .45, .5)
 add(T[6], snd("whooshslow"), .15); add(KEY, snd("metal", 0, .4, .25), .35); add(KEY, snd("boom"), .4); beats(G6, T[7], .45, .5)
 add(T[7], snd("click"), .5); add(PILOT, snd("boom"), .55); add(PILOT, snd("screech", 0, .8, .5), .16); add(EVERY, snd("subdrop", 0, 1.8, .9), .4); beats(G7, T[8], .5, .55)                        # GAP: he is on every screen
