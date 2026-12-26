@@ -1,5 +1,5 @@
 {
-"as_of": "2026-12-26T18:47:16Z",
+"as_of": "2026-12-26T18:55:21Z",
 "posts": [
 {
 "date": "2026-12-28",
@@ -157,6 +157,39 @@
 },
 {
 "date": "2026-12-26",
+"platform": "TikTok Hide or Scream",
+"title": "The Dog at the Door (by hand 12:27)",
+"status": "posted",
+"views": 532,
+"likes": 0,
+"completion_pct": null,
+"length_s": 62,
+"post_id": "7723588413747711271-tiktok-hos"
+},
+{
+"date": "2026-12-26",
+"platform": "TikTok Hide or Scream",
+"title": "Seven Sleeping Bags (by hand 17:32)",
+"status": "posted",
+"views": 186,
+"likes": 0,
+"completion_pct": null,
+"length_s": 62,
+"post_id": "7723666999116680481-tiktok-hos"
+},
+{
+"date": "2026-12-26",
+"platform": "TikTok Hide or Scream",
+"title": "The Lighthouse That Signals Back (Buffer 18:31)",
+"status": "posted",
+"views": 0,
+"likes": 0,
+"completion_pct": null,
+"length_s": 62,
+"post_id": "7723682142110207271-tiktok-hos"
+},
+{
+"date": "2026-12-26",
 "platform": "TikTok",
 "title": "Storytelling video: what do you do when a stranger's washing turns the",
 "status": "posted",
@@ -213,17 +246,6 @@
 {
 "date": "2026-12-25",
 "platform": "TikTok Hide or Scream",
-"title": "The Countdown in the Kitchen (by hand)",
-"status": "posted",
-"views": 320,
-"likes": 7,
-"completion_pct": null,
-"length_s": 62,
-"post_id": "6b2f6879c9fc7d1b2a611ead-tiktok-hos"
-},
-{
-"date": "2026-12-25",
-"platform": "TikTok Hide or Scream",
 "title": "The Countdown in the Kitchen (Buffer)",
 "status": "posted",
 "views": 0,
@@ -231,6 +253,17 @@
 "completion_pct": null,
 "length_s": 62,
 "post_id": "6b2ef1b473b72b98a4dd3cf2-tiktok-hos"
+},
+{
+"date": "2026-12-25",
+"platform": "TikTok Hide or Scream",
+"title": "The Countdown in the Kitchen (by hand)",
+"status": "posted",
+"views": 572,
+"likes": 0,
+"completion_pct": null,
+"length_s": 62,
+"post_id": "7723393991676349735-tiktok-hos"
 },
 {
 "date": "2026-12-25",
@@ -1420,8 +1453,8 @@
 {
 "week_start": "2026-12-21",
 "platform": "TikTok Hide or Scream",
-"views": 320,
-"posts": 3
+"views": 1290,
+"posts": 6
 },
 {
 "week_start": "2026-12-21",
