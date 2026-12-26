@@ -65,552 +65,636 @@
 },
 {
 "text": "I drive the ice machine at a rink in Cardiff. It's one in the morning. Everyone's gone home.",
-"start": 4.22,
-"end": 8.736,
+"start": 4.056,
+"end": 8.573,
 "w": [
 [
 "i",
-4.22
+4.056
 ],
 [
 "drive",
-4.34
+4.176
 ],
 [
 "the",
-4.5
+4.336
 ],
 [
 "ice",
-4.68
+4.516
 ],
 [
 "machine",
-4.86
+4.696
 ],
 [
 "at",
-5.22
+5.056
 ],
 [
 "a",
-5.42
+5.256
 ],
 [
 "rink",
-5.52
+5.356
 ],
 [
 "in",
-5.7
+5.536
 ],
 [
 "cardiff",
-6.12
+5.956
 ],
 [
 "it's",
-6.68
+6.516
 ],
 [
 "one",
-6.74
+6.576
 ],
 [
 "in",
-6.88
+6.716
 ],
 [
 "the",
-7.0
+6.836
 ],
 [
 "morning",
-7.08
+6.916
 ],
 [
 "everyone's",
-7.74
+7.576
 ],
 [
 "gone",
-8.16
+7.996
 ],
 [
 "home",
-8.28
+8.116
 ]
 ],
 "gaps": []
 },
 {
-"text": "One pair of hire skates never came back. Size nine.",
-"start": 9.365,
-"end": 12.565,
+"text": "But one pair of hire skates never came back. Size nine. And the penguin costume's gone.",
+"start": 9.062,
+"end": 14.599,
 "w": [
 [
+"but",
+9.062
+],
+[
 "one",
-9.365
+9.182
 ],
 [
 "pair",
-9.585
+9.522
 ],
 [
 "of",
-9.805
+9.782
 ],
 [
 "hire",
-9.985
+10.002
 ],
 [
 "skates",
-10.225
+10.282
 ],
 [
 "never",
-10.665
+10.762
 ],
 [
 "came",
-10.865
+11.022
 ],
 [
 "back",
-11.165
+11.342
 ],
 [
 "size",
-11.765
+12.102
 ],
 [
 "nine",
-11.925
+12.142
+],
+[
+"and",
+12.602
+],
+[
+"the",
+13.082
+],
+[
+"penguin",
+13.202
+],
+[
+"costume's",
+13.662
+],
+[
+"gone",
+14.202
 ]
 ],
 "gaps": []
 },
 {
 "text": "On my second lap, the ice turns pink.",
-"start": 13.404,
-"end": 15.591,
+"start": 15.251,
+"end": 17.438,
 "w": [
 [
 "on",
-13.404
+15.251
 ],
 [
 "my",
-13.524
+15.371
 ],
 [
 "second",
-13.704
+15.551
 ],
 [
 "lap",
-13.964
+15.811
 ],
 [
 "the",
-14.564
+16.411
 ],
 [
 "ice",
-14.584
+16.431
 ],
 [
 "turns",
-14.764
+16.611
 ],
 [
 "pink",
-15.064
+16.911
 ]
 ],
 "gaps": []
 },
 {
-"text": "On my third, there's a long red line. I didn't make it.",
-"start": 18.318,
-"end": 21.767,
+"text": "On my third, there's a long red line, all the way across. I didn't make it.",
+"start": 19.232,
+"end": 23.661,
 "w": [
 [
 "on",
-18.318
+19.232
 ],
 [
 "my",
-18.458
+19.372
 ],
 [
 "third",
-18.638
+19.552
 ],
 [
 "there's",
-19.398
+20.232
 ],
 [
 "a",
-19.578
+20.372
 ],
 [
 "long",
-19.718
+20.472
 ],
 [
 "red",
-19.898
+20.652
 ],
 [
 "line",
-20.158
+20.892
+],
+[
+"all",
+21.272
+],
+[
+"the",
+21.732
+],
+[
+"way",
+21.852
+],
+[
+"across",
+21.992
 ],
 [
 "i",
-20.918
+22.812
 ],
 [
 "didn't",
-20.998
+22.892
 ],
 [
 "make",
-21.258
+23.212
 ],
 [
 "it",
-21.458
+23.412
 ]
 ],
 "gaps": []
 },
 {
 "text": "This is real. The ice on a rink is only about an inch thick, on solid concrete. Nothing can be under there.",
-"start": 24.284,
-"end": 31.002,
+"start": 25.292,
+"end": 32.01,
 "w": [
 [
 "this",
-24.284
+25.292
 ],
 [
 "is",
-24.564
+25.572
 ],
 [
 "real",
-25.024
+26.032
 ],
 [
 "the",
-25.684
+26.692
 ],
 [
 "ice",
-25.764
+26.772
 ],
 [
 "on",
-25.984
+26.992
 ],
 [
 "a",
-26.164
+27.172
 ],
 [
 "rink",
-26.264
+27.272
 ],
 [
 "is",
-26.484
+27.492
 ],
 [
 "only",
-26.704
+27.712
 ],
 [
 "about",
-26.904
+27.912
 ],
 [
 "an",
-27.184
+28.192
 ],
 [
 "inch",
-27.404
+28.412
 ],
 [
 "thick",
-27.704
+28.712
 ],
 [
 "on",
-28.064
+29.072
 ],
 [
 "solid",
-28.484
+29.492
 ],
 [
 "concrete",
-28.844
+29.852
 ],
 [
 "nothing",
-29.844
+30.852
 ],
 [
 "can",
-29.984
+30.992
 ],
 [
 "be",
-30.264
+31.272
 ],
 [
 "under",
-30.424
+31.432
 ],
 [
 "there",
-30.624
+31.632
 ]
 ],
 "gaps": []
 },
 {
 "text": "So it isn't under the ice. It's a reflection.",
-"start": 31.841,
-"end": 34.397,
+"start": 32.662,
+"end": 35.218,
 "w": [
 [
 "so",
-31.841
+32.662
 ],
 [
 "it",
-32.021
+32.842
 ],
 [
 "isn't",
-32.121
+32.942
 ],
 [
 "under",
-32.341
+33.162
 ],
 [
 "the",
-32.561
+33.382
 ],
 [
 "ice",
-32.721
+33.542
 ],
 [
 "it's",
-33.381
+34.202
 ],
 [
 "a",
-33.601
+34.422
 ],
 [
 "reflection",
-33.681
+34.502
 ]
 ],
 "gaps": []
 },
 {
 "text": "I look up.",
-"start": 36.705,
-"end": 37.319,
+"start": 36.848,
+"end": 37.462,
 "w": [
 [
 "i",
-36.705
+36.848
 ],
 [
 "look",
-36.845
+36.988
 ],
 [
 "up",
-36.985
+37.128
 ]
 ],
 "gaps": []
 },
 {
-"text": "He's standing on the beams, right above me. And he's wearing size nines.",
-"start": 40.255,
-"end": 44.474,
+"text": "He's standing on the beams, right above me. The penguin. And he's wearing size nines.",
+"start": 39.419,
+"end": 44.569,
 "w": [
 [
 "he's",
-40.255
+39.419
 ],
 [
 "standing",
-40.515
+39.679
 ],
 [
 "on",
-40.695
+39.859
 ],
 [
 "the",
-40.955
+40.119
 ],
 [
 "beams",
-41.095
+40.259
 ],
 [
 "right",
-41.475
+40.639
 ],
 [
 "above",
-42.015
+41.179
 ],
 [
 "me",
-42.295
-],
-[
-"and",
-42.575
-],
-[
-"he's",
-42.875
-],
-[
-"wearing",
-43.035
-],
-[
-"size",
-43.355
-],
-[
-"nines",
-43.735
-]
-],
-"gaps": []
-},
-{
-"text": "I turn the engine off.",
-"start": 47.201,
-"end": 48.38,
-"w": [
-[
-"i",
-47.201
-],
-[
-"turn",
-47.321
+41.439
 ],
 [
 "the",
-47.521
+41.999
 ],
 [
-"engine",
-47.681
+"penguin",
+42.059
 ],
 [
-"off",
-47.921
+"and",
+42.859
+],
+[
+"he's",
+42.939
+],
+[
+"wearing",
+43.119
+],
+[
+"size",
+43.419
+],
+[
+"nines",
+43.839
 ]
 ],
 "gaps": []
 },
 {
-"text": "And I hear blades. Behind me.",
-"start": 50.268,
-"end": 52.042,
+"text": "I turn the engine off, so he can't hear where I am.",
+"start": 46.526,
+"end": 49.244,
 "w": [
 [
-"and",
-50.268
+"i",
+46.526
 ],
 [
-"i",
-50.388
+"turn",
+46.666
+],
+[
+"the",
+46.846
+],
+[
+"engine",
+47.006
+],
+[
+"off",
+47.246
+],
+[
+"so",
+47.486
+],
+[
+"he",
+47.806
+],
+[
+"can't",
+47.966
 ],
 [
 "hear",
-50.488
+48.266
+],
+[
+"where",
+48.506
+],
+[
+"i",
+48.726
+],
+[
+"am",
+48.946
+]
+],
+"gaps": []
+},
+{
+"text": "And I hear blades. Slow ones. Behind me.",
+"start": 50.548,
+"end": 53.419,
+"w": [
+[
+"and",
+50.548
+],
+[
+"i",
+50.648
+],
+[
+"hear",
+50.748
 ],
 [
 "blades",
-50.668
+50.908
+],
+[
+"slow",
+52.048
+],
+[
+"ones",
+52.068
 ],
 [
 "behind",
-51.108
+52.748
 ],
 [
 "me",
-51.708
+53.068
 ]
 ],
 "gaps": []
 },
 {
 "text": "A, stay in the machine. B, run across the ice.",
-"start": 55.189,
-"end": 58.531,
+"start": 55.376,
+"end": 58.718,
 "w": [
 [
 "a",
-55.189
+55.376
 ],
 [
 "stay",
-55.929
+56.116
 ],
 [
 "in",
-55.929
+56.116
 ],
 [
 "the",
-56.069
+56.256
 ],
 [
 "machine",
-56.169
+56.356
 ],
 [
 "b",
-57.089
+57.276
 ],
 [
 "run",
-57.489
+57.676
 ],
 [
 "across",
-57.629
+57.816
 ],
 [
 "the",
-57.909
+58.096
 ],
 [
 "ice",
-58.129
+58.316
 ]
 ],
 "gaps": []

@@ -11,41 +11,41 @@ const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any
 const c4 = (x: number) => x - 0.04;
 const RED = 1.35, HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), HOME = c4(at(1, "everyone's")), SIZE = c4(at(2, "size")), COS = c4(at(2, "and")), EYES = E[3] + 0.35, ALL = c4(at(4, "all")), DIDNT = c4(at(4, "i")), INCH = c4(at(5, "the")), NOTH = c4(at(5, "nothing")), REFL = c4(at(6, "it's")), UP = E[7] + 0.15, PENG = c4(at(8, "the", 1)), NINES = c4(at(8, "and")), HEAR = c4(at(9, "so")), SLOW = c4(at(10, "slow")), BEH = c4(at(10, "behind")), CUTS = E[10] + 0.45, RUN = c4(at(11, "b")), LUNGE = c4(at(12, "two"));
 // the machine points at -z: driver x 0 z 0 (face y 2.02), snow tank z -0.8 to -2.7, headlamps on the front; the beam he stands on is at y 4, z -7
-const BZ = -7, BY = 4.06, FY = 2.02;
+const BZ = -7, BY = 3.97, FY = 2.02;
 const shots = [
-  S(0, [0.5, 2.3, -2.2], [0.35, 1.9, -2.9], [0, -1.6, -5.6], [0, -1.7, -5.6], 52, [0, 0, -4.4], 4),
-  S(RED, [0.9, 1.3, -3.3], [0.5, 1.05, -3.9], [0.1, -3.2, -6.6], [0, -3.4, -6.6], 46, [0, -2, -5.6], 5),
+  S(0, [0.5, 2.6, -2.9], [0.35, 2.2, -3.2], [0, -0.9, -5.2], [0, -0.9, -5.2], 54, [0, 0, -4.4], 4),
+  S(RED, [0.7, 1.35, -3.3], [0.6, 0.95, -3.7], [0.75, -1.2, -5.0], [-0.35, -1.2, -5.0], 50, [0.2, -1, -4.9], 5),
   S(HIT, [0.03, 1.62, -2.75], [0, 1.6, -2.9], [0, 1.58, -4], [0, 1.6, -4], 46, [0, 1.58, -4], 7),
   S(T[1], [3.7, 3.3, 3.4], [3.0, 2.8, 2.6], [-0.3, 0.9, -2.6], [-0.3, 1.0, -2.6], 58, [0, 1, 0], 2),
-  S(CLOCK, [0.4, 2.6, -8.8], [0.2, 2.8, -10], [0, 3.55, -15.6], [0, 3.55, -15.6], 36, [0, 3.5, -15.6], 4),
+  S(CLOCK, [0.5, 1.7, -7.6], [0.4, 1.9, -9], [0.3, 2.85, -15.6], [0.3, 2.85, -15.6], 36, [0.3, 2.85, -15.6], 4),
   S(HOME, [0.7, 2.1, -1.9], [0.35, 2.08, -1.55], [0, 1.94, 0], [0, 1.96, 0], 50, [0, FY, 0], 4),
   S(T[2], [-3.7, 1.9, 1.9], [-4.1, 1.75, 2.0], [-6.4, 1.35, 2.2], [-6.4, 1.32, 2.2], 48, [-6.4, 1.35, 2.2], 5),
   S(SIZE, [-5.3, 1.35, 1.95], [-5.6, 1.3, 2.05], [-6.4, 1.17, 2.2], [-6.4, 1.17, 2.2], 42, [-6.4, 1.17, 2.2], 7),
   S(COS, [-4.2, 1.7, 3.9], [-4.6, 1.6, 4.1], [-6.4, 1.45, 4.4], [-6.4, 1.4, 4.4], 50, [-6.4, 1.4, 4.4], 5),
   S(T[3], [0.7, 1.35, -3.0], [0.4, 0.95, -3.5], [0, 0, -5.2], [0, 0, -5.2], 52, [0, 0, -5], 5),
   S(EYES, [0.3, 2.05, -1.35], [0.15, 2.06, -1.1], [0, 1.98, 0], [0, 2.0, 0], 46, [0, FY, 0], 7),
-  S(T[4], [0.15, 2.6, 0.3], [0.1, 2.35, -0.6], [0, 0.35, -6], [0, 0.35, -6], 56, [0, 0, -6], 3),
+  S(T[4], [0.25, 2.9, -1.0], [0.15, 2.4, -1.9], [0, 0.35, -6], [0, 0.35, -6], 56, [0, 0, -6], 3),
   S(ALL, [1.1, 0.35, -3.4], [0.6, 0.28, -4.4], [0, 0.05, -8.4], [0, 0.05, -8.4], 48, [0, 0, -6.4], 6),
   S(DIDNT, [0.1, 2.08, -1.25], [0.05, 2.06, -0.98], [0, 1.99, 0], [0, 2.02, 0], 46, [0, FY, 0], 7),
   S(T[5], [0.6, 2.15, -1.5], [0.42, 2.1, -1.25], [0, 1.96, 0], [0, 1.97, 0], 48, [0, FY, 0], 6),
-  S(INCH, [10.6, 1.0, 2.2], [10.35, 0.85, 1.75], [10, 0.42, 0], [10, 0.42, 0], 44, [10, 0.45, 0.4], 6),
-  S(NOTH, [0.8, 1.6, -3.2], [0.5, 1.4, -3.6], [0.15, -2.8, -6.4], [0, -3.0, -6.4], 48, [0, -1, -5], 5),
-  S(T[6], [-0.7, 1.7, -3.5], [-0.4, 1.5, -4.0], [0, -3.6, -6.8], [0, -3.8, -6.8], 46, [0, -3, -6.2], 4),
-  S(REFL, [-0.15, 1.25, -5.2], [-0.05, 1.05, -5.5], [0, -4.6, -7], [0, -4.9, -7], 40, [0, -4.9, -7], 5),
+  S(INCH, [10.6, 1.0, 2.2], [10.35, 0.85, 1.75], [10, 0.42, 0], [10, 0.42, 0], 60, [10, 0.45, 0.4], 6),
+  S(NOTH, [0.8, 1.9, -3.2], [0.5, 1.6, -3.5], [0.15, -1.0, -5.4], [0, -1.1, -5.4], 48, [0, -1, -5], 5),
+  S(T[6], [-0.7, 2.0, -3.0], [-0.4, 1.6, -3.4], [0, -2.0, -5.6], [0, -2.1, -5.6], 46, [0, -2.2, -5.6], 4),
+  S(REFL, [-0.12, 1.3, -3.5], [-0.04, 0.95, -3.8], [0, -1.6, -5.3], [0, -1.85, -5.3], 46, [0, -1.7, -5.3], 2),
   S(T[7], [0.2, 2.35, -1.0], [0.1, 2.55, -0.85], [0, 2.0, 0], [0, 1.98, 0], 46, [0, FY, 0], 7),
-  S(UP, [0.1, 2.0, -2.9], [0.06, 1.9, -3.3], [0, 3.4, -7], [0, 4.9, -7], 54, [0, 4.9, -7], 3),
+  S(UP, [0.1, 2.0, -2.9], [0.06, 1.9, -3.3], [0, 3.4, -7], [0, 4.9, -7], 46, [0, 4.9, -7], 3),
   S(T[8], [0.9, 2.6, -3.9], [0.5, 3.2, -4.3], [0, 4.95, -7], [0, 5.0, -7], 50, [0, 5, -7], 4),
   S(PENG, [0.12, 5.45, -5.3], [0.06, 5.55, -5.6], [0, 5.62, -7], [0, 5.62, -7], 44, [0, 5.62, -7], 7),
   S(NINES, [0.35, 4.1, -5.5], [0.25, 4.15, -5.9], [0.02, 4.28, -7], [0.02, 4.3, -7], 38, [0, 4.3, -7], 7),
   S(T[9], [0.34, 1.86, -0.18], [0.3, 1.78, -0.32], [0.24, 1.5, -0.78], [0.24, 1.5, -0.78], 44, [0.24, 1.5, -0.78], 7),
   S(HEAR, [-0.35, 2.1, -1.3], [-0.18, 2.08, -1.05], [0, 1.98, 0], [0, 2.0, 0], 46, [0, FY, 0], 7),
-  S(T[10], [0.2, 1.9, -3.2], [0.15, 1.9, -3.7], [0, 4.9, -7], [0, 5.0, -7], 54, [0, 4.9, -7], 3),
+  S(T[10], [0.25, 2.9, -4.0], [0.15, 3.0, -4.5], [0, 4.25, -7], [0, 4.3, -7], 50, [0, 4.1, -7], 4),
   S(SLOW, [1.0, 0.5, 2.2], [0.75, 0.4, 2.6], [0, 0.03, 4.6], [0, 0.03, 4.4], 48, [0, 0, 4], 6),
   S(BEH, [-0.45, 2.1, -1.35], [-0.3, 2.1, -1.2], [0.12, 1.95, 0.4], [0.14, 1.95, 0.4], 52, [0, FY, 0], 4),
   S(CUTS, [-0.8, 0.55, 1.7], [-0.4, 0.4, 1.9], [0.05, 0.05, 3.9], [0.05, 0.05, 3.6], 50, [0, 0, 3.4], 6),
   S(T[11], [0.1, 2.08, -1.25], [0.04, 2.06, -1.0], [0, 1.98, 0], [0, 2.0, 0], 46, [0, FY, 0], 7),
-  S(RUN, [-1.4, 1.4, -5], [-1.4, 1.3, -6.4], [-1.4, 1.1, -13], [-1.4, 1.1, -13], 50, [-1.4, 1, -13], 3),
-  S(T[12], [-1.3, 1.35, -8.6], [-1.35, 1.3, -10.2], [-1.4, 1.2, -14], [-1.4, 1.25, -14], 48, [-1.4, 1.2, -14], 5),
+  S(RUN, [-2.6, 1.4, -5], [-2.8, 1.3, -6.4], [-3.1, 1.1, -13], [-3.1, 1.1, -13], 50, [-3.1, 1, -13], 3),
+  S(T[12], [-2.9, 1.35, -8.6], [-3.0, 1.3, -10.2], [-3.1, 1.2, -14], [-3.1, 1.25, -14], 48, [-3.1, 1.2, -14], 5),
   S(LUNGE, [0.05, 2.15, -1.55], [0.03, 2.18, -1.42], [0.0, 2.12, 0.4], [0.0, 2.15, 0.4], 66, [0, 2.1, 0.1], 4),
 ];
 const inR = (t: number, ...r: number[][]) => r.some(([a, b]) => t >= a && t < b);
@@ -55,9 +55,9 @@ const cards = (t: number): Record<string, Card> => {
   return {
     me: { show: inR(t, [T[1], CLOCK], [HOME, T[2]], [EYES, T[4]], [DIDNT, INCH], [T[7], UP], [HEAR, T[10]], [BEH, CUTS], [T[11], RUN]) || fin, tex: t < T[3] ? (fr % 70 < 4 ? "g_blink" : "g_calm") : t < T[4] ? "g_side" : t < T[5] ? "g_stare" : t < T[6] ? (fr % 70 < 4 ? "g_blink" : "g_calm") : t < T[9] ? "g_look" : t < T[10] ? "g_side" : t < T[11] ? "g_sideL" : fin ? "g_sideL" : "g_stare", pos: [sh, 0.5 + br * 0.6 + hum, 0], h: 1.76 },
     up: { show: inR(t, [UP, T[9]]), tex: "q_stand", pos: [0, BY, BZ], h: 2.1, roll: 0.02 * Math.sin(t * 1.4) },
-    low: { show: below, tex: "q_stand", pos: [drift, -BY, BZ], h: 2.1, roll: Math.PI + 0.02 * Math.sin(t * 1.4) },
-    back: { show: inR(t, [BEH + 0.25, CUTS]) || fin, tex: fin ? "q_reach" : "q_stand", pos: fin ? [-0.52, 0.62 + 0.16 * l, 0.85 - 0.25 * l] : [0.62, 0.0, 4.6 - 0.5 * (t - BEH)], h: fin ? 2.05 : 2.1, roll: fin ? -0.05 * l : 0.05 * Math.sin(t * 2.2) },
-    two: { show: t >= T[12] + 0.35, tex: "q_stand", pos: fin ? [0.62, 0.5, 1.15] : [-1.4, 0, -13.6], h: 2.05, roll: 0.04 * Math.sin(t * 2.6) },
+    low: { show: below, tex: "q_stand", pos: hook || t < T[6] ? [drift, -0.35, hook ? -4.9 : -5.4] : [0, t < REFL ? -1.5 : -0.55, t < REFL ? -5.6 : -5.3], h: 2.1, roll: Math.PI + 0.02 * Math.sin(t * 1.4) },
+    back: { show: inR(t, [BEH + 0.25, CUTS]) || fin, tex: fin ? "q_reach" : "q_stand", pos: fin ? [-0.52, 0.62 + 0.16 * l, 0.85 - 0.25 * l] : [0.1, 0.0, 3.6 - 0.8 * (t - BEH)], h: fin ? 2.05 : 2.1, roll: fin ? -0.05 * l : 0.05 * Math.sin(t * 2.2) },
+    two: { show: t >= T[12] + 0.35, tex: "q_stand", pos: fin ? [0.62, 0.5, 1.15] : [-3.1, 0, -13.6], h: 2.05, roll: 0.04 * Math.sin(t * 2.6) },
     face: { show: t >= HIT && t < T[1], tex: "face", pos: [0, 1.12, -3.95 + 0.14 * ease((t - HIT) / 0.12)], h: 0.92, roll: -0.09 * ease((t - HIT - 0.15) / 0.5) },
   };
 };
@@ -79,10 +79,10 @@ const build = (maps: Maps) => {
   const mark = (z: number, w: number, c: string) => { const o = flatY(sheet([0, 0.006, z], 13, w, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.45, depthWrite: false }))); o.layers.set(NOINK); o.renderOrder = 6; }; mark(-9.5, 0.22, "#2f5fae"); mark(1.8, 0.22, "#2f5fae");
   // --- boards, glass, dark seats, scoreboard, exit gate
   const wb = toon("#ffffff", painted("#d4dae2", 1024, 256, 1.4, (g) => { g.fillStyle = "#b3303a"; g.fillRect(0, 214, 1024, 42); g.fillStyle = "#e0b040"; g.fillRect(0, 0, 1024, 14); for (const [x, c, w] of [[40, "#2f5fae", "PERCY SAYS SKATE SAFE"], [560, "#3f7a74", "HOT CHOCOLATE"]] as const) { g.fillStyle = c; g.fillRect(x, 50, 440, 130); g.fillStyle = "#fff"; g.textAlign = "center"; g.font = "bold 34px Arial"; g.fillText(w, x + 220, 128); } }, 3, 1));
-  for (const s of [-1, 1]) { const o = sheet([s * 6.5, 0.55, -4], 24, 1.1, wb, -s * Math.PI / 2); o.receiveShadow = true; soft([s * 6.55, 1.13, -4], [0.14, 0.07, 24], 0.02, toon("#e0b040")); } sheet([0, 0.55, -16], 13, 1.1, wb); soft([0, 1.13, -16.02], [13, 0.07, 0.14], 0.02, toon("#e0b040"));
-  const seatT = painted("#1a2440", 1024, 512, 1, (g) => { for (let r = 0; r < 6; r++) for (let i = 0; i < 26; i++) { g.fillStyle = (i * 7 + r * 5) % 11 ? "#2c4478" : "#a8433f"; g.beginPath(); g.roundRect(i * 40 + 4, 22 + r * 84, 30, 46, 9); g.fill(); g.fillStyle = "rgba(5,8,18,.5)"; g.fillRect(i * 40, 74 + r * 84, 40, 14); } }, 2, 1); const seatM = toon("#ffffff", seatT); for (const s of [-1, 1]) { const o = sheet([s * 8.6, 2.6, -4], 26, 4.6, seatM, -s * Math.PI / 2); o.rotation.order = "YXZ"; o.rotation.x = -0.55; } const eb = sheet([0, 2.7, -18], 20, 4.6, seatM); eb.rotation.x = -0.4;
-  soft([0, 3.55, -15.75], [3.2, 1.5, 0.2], 0.05, dark); const ckM = glow("#ffffff", 1.1); ckM.map = tex(960, 440, (g) => { g.fillStyle = "#0a0d14"; g.fillRect(0, 0, 960, 440); g.textAlign = "center"; g.fillStyle = "#7fb0ff"; g.font = "bold 58px Arial"; g.fillText("CARDIFF ICE RINK", 480, 78); g.fillStyle = "#ff4a34"; g.font = "bold 240px Courier New"; g.fillText("01:00", 480, 300); g.fillStyle = "#ffb040"; g.font = "bold 50px Arial"; g.fillText("CLOSED", 480, 396); }); sheet([0, 3.55, -15.63], 3.0, 1.38, ckM);
-  soft([-1.4, 1.05, -15.9], [1.3, 2.2, 0.14], 0.03, pbr("#ffffff", 0.5, 0.1, painted("#33415a", 256, 256, 1.4))); const exM = glow("#ffffff", 1.1); exM.map = label(520, 170, "#0d5a34", "#eafff2", "EXIT", 126).map; sheet([-1.4, 2.42, -15.8], 0.9, 0.3, exM); const exH = halo("#38ff9a", 1, 1.9, 0.4); exH.position.set(-1.4, 2.4, -15.5); root.add(exH);
+  for (const s of [-1, 1]) { const L = s < 0 ? 16.4 : 24, z = s < 0 ? -7.8 : -4; sheet([s * 6.5, 0.55, z], L, 1.1, wb, -s * Math.PI / 2); soft([s * 6.55, 1.13, z], [0.14, 0.07, L], 0.02, toon("#e0b040")); } sheet([0, 0.55, 8], 13, 1.1, wb, Math.PI); soft([0, 1.13, 8.02], [13, 0.07, 0.14], 0.02, toon("#e0b040")); sheet([0, 0.55, -16], 13, 1.1, wb); soft([0, 1.13, -16.02], [13, 0.07, 0.14], 0.02, toon("#e0b040"));
+  const seatT = painted("#1a2440", 1024, 512, 1, (g) => { for (let r = 0; r < 6; r++) for (let i = 0; i < 26; i++) { g.fillStyle = (i * 7 + r * 5) % 11 ? "#2c4478" : "#a8433f"; g.beginPath(); g.roundRect(i * 40 + 4, 22 + r * 84, 30, 46, 9); g.fill(); g.fillStyle = "rgba(5,8,18,.5)"; g.fillRect(i * 40, 74 + r * 84, 40, 14); } }, 2, 1); const seatM = toon("#ffffff", seatT); for (const s of [-1, 1]) { const o = sheet([s * 8.6, 2.6, -4], 26, 4.6, seatM, -s * Math.PI / 2); o.rotation.order = "YXZ"; o.rotation.x = -0.55; } const eb = sheet([0, 2.7, -18], 20, 4.6, seatM); eb.rotation.x = -0.4; const fb = sheet([0, 2.9, 10], 20, 4.8, seatM, Math.PI); fb.rotation.order = "YXZ"; fb.rotation.x = -0.4; sheet([1.7, 3.3, 8.6], 2.6, 0.8, label(900, 280, "#a3222c", "#f3ecd8", "CARDIFF", 150, "ICE RINK SINCE 1986"), Math.PI); sheet([-2.2, 3.1, 8.6], 1.5, 0.75, label(520, 260, "#e0b040", "#1c1d26", "PERCY", 110, "SAYS HELLO"), Math.PI);
+  soft([0.3, 2.85, -15.75], [3.2, 1.5, 0.2], 0.05, dark); const ckM = glow("#ffffff", 1.1); ckM.map = tex(960, 440, (g) => { g.fillStyle = "#0a0d14"; g.fillRect(0, 0, 960, 440); g.textAlign = "center"; g.fillStyle = "#7fb0ff"; g.font = "bold 58px Arial"; g.fillText("CARDIFF ICE RINK", 480, 78); g.fillStyle = "#ff4a34"; g.font = "bold 240px Courier New"; g.fillText("01:00", 480, 300); g.fillStyle = "#ffb040"; g.font = "bold 50px Arial"; g.fillText("CLOSED", 480, 396); }); sheet([0.3, 2.85, -15.63], 3.0, 1.38, ckM);
+  soft([-3.1, 1.05, -15.9], [1.3, 2.2, 0.14], 0.03, pbr("#ffffff", 0.5, 0.1, painted("#33415a", 256, 256, 1.4))); const exM = glow("#ffffff", 1.1); exM.map = label(520, 170, "#0d5a34", "#eafff2", "EXIT", 126).map; sheet([-3.1, 2.42, -15.8], 0.9, 0.3, exM); const exH = halo("#38ff9a", 1, 1.9, 0.4); exH.position.set(-3.1, 2.4, -15.5); root.add(exH);
   // --- roof: beams and lamps, and the same roof upside down below the ice
   const roof = (m: number) => { const g = new THREE.Group(); root.add(g); g.scale.y = m; const bm = pbr("#ffffff", 0.45, 0.3, painted(m > 0 ? "#56637c" : "#46536e", 256, 256, 1.4)); for (const z of [-15, -11, BZ, -3, 1]) { soft([0, 3.97, z], [17, 0.12, 0.34], 0.02, bm, g); soft([0, 3.6, z], [17, 0.08, 0.22], 0.02, bm, g); for (let i = -6; i <= 6; i++) { const o = soft([i * 1.25, 3.78, z], [0.05, 0.44, 0.05], 0.01, bm, g); o.rotation.z = i % 2 ? 0.7 : -0.7; } } for (const x of [-3.2, 3.2]) soft([x, 4.15, -6], [0.14, 0.14, 20], 0.02, bm, g); const cap = sheet([0, 7.6, -5], 26, 30, toon("#ffffff", painted("#232d48", 512, 512, 1.5)), 0, g); cap.rotation.x = Math.PI / 2; (cap.material as THREE.Material).side = THREE.DoubleSide; return [[-2.6, -3], [2.6, -3], [-2.6, -11], [2.6, -11], [-2.6, 1], [2.6, 1]].map(([x, z], i) => { cyl([x, 3.42, z], 0.3, 0.24, dark, g, 0.12); const q = glow("#e8f2ff", 1.6), o = cyl([x, 3.29, z], 0.24, 0.03, q, g); o.castShadow = false; const h = halo("#bcd8ff", 1, 2.0, 0.45); h.position.set(x, 3.2, z); g.add(h); return { q, h, i }; }); }; const lampsU = [...roof(1), ...roof(-1)];
   // --- the ice machine: snow tank, wheel, key, lamps
@@ -100,21 +100,24 @@ const build = (maps: Maps) => {
   // --- red on the ice: a pink patch, a long line, drips off the beam; and skate cuts coming up behind
   const blob = (r: number, k: number) => { const s = new THREE.Shape(); for (let i = 0; i <= 28; i++) { const a = (i / 28) * Math.PI * 2, q = r * (0.8 + 0.2 * Math.sin(a * 3 + k) + 0.12 * Math.sin(a * 5 + 1)); if (i) s.lineTo(Math.cos(a) * q * 1.3, Math.sin(a) * q); else s.moveTo(Math.cos(a) * q * 1.3, Math.sin(a) * q); } return new THREE.ShapeGeometry(s); }; const over = (o: THREE.Mesh, k = 7) => { o.renderOrder = k; o.castShadow = false; return o; };
   const pink = [0.95, 0.6, 0.32].map((r, i) => over(flatY(add(blob(r, 1.3 + i), new THREE.MeshBasicMaterial({ color: ["#e88a9c", "#d04a60", "#96121f"][i], transparent: true, opacity: 0.62, depthWrite: false }), [0.05 * i, 0.008 + i * 0.002, -5.1])), 7 + i)); const line = over(flatY(sheet([0, 0.012, -8.2], 0.42, 11, flat(tex(128, 1024, (g) => { for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(${130 + (i % 4) * 12},10,22,.55)`; g.lineWidth = rnd(3, 12); const x = rnd(28, 100); g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= 1024; y += 64) g.lineTo(x + 7 * Math.sin(y * 0.01 + i), y); g.stroke(); } for (let i = 0; i < 50; i++) { g.fillStyle = "rgba(140,12,24,.8)"; g.beginPath(); g.arc(rnd(10, 118), rnd(0, 1024), rnd(2, 7), 0, 7); g.fill(); } })))));
+  const redG = halo("#ff1a2a", 1.2, 2.6, 0.8); redG.renderOrder = 1; root.add(redG);
   const drop = add(new THREE.SphereGeometry(0.03, 12, 10), pbr("#9a0f1c", 0.12, 0.1), [0.1, 3, BZ]); drop.scale.y = 1.8;
+  const smear = sheet([0, 3.8, BZ + 0.18], 0.8, 0.42, flat(tex(520, 240, (g) => { g.fillStyle = "rgba(150,14,24,.92)"; for (const [x, w, h] of [[60, 120, 40], [250, 170, 50], [130, 12, 150], [190, 9, 90], [290, 13, 200], [350, 10, 120], [400, 8, 70]]) { g.beginPath(); g.roundRect(x, 6, w, h, 6); g.fill(); } }))); smear.layers.set(NOINK);
   const cuts = Array.from({ length: 11 }, (_, i) => { const s = i % 2 ? 1 : -1, g = new THREE.Group(); root.add(g); for (const k of [-0.012, 0.012]) { const pts = Array.from({ length: 12 }, (_, j) => new THREE.Vector3(s * (0.1 + 0.3 * Math.pow(j / 11, 1.6)) + k, 0.014, 6.6 - i * 0.42 - 0.62 * (j / 11))); const o = add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.0085, 6), glow("#f4fbff", 1.05), [0, 0, 0], g); o.castShadow = false; o.renderOrder = 8; } return { g, i }; });
   const mist = Array.from({ length: 16 }, (_, i) => { const h = halo("#a8c8f0", 0.7, 2.4, 0.1); h.userData = { x: rnd(-6, 6), z: rnd(-15, 5), a: rnd(0, 6) }; root.add(h); void i; return h; });
   const light = <L extends THREE.Light>(l: L, p: V) => { l.position.set(...p); root.add(l); return l; };
-  const hemi = light(new THREE.HemisphereLight("#c4dcff", "#6a7a9a", 1.2), [0, 5, 0]), dl = light(new THREE.DirectionalLight("#d8e8ff", 1.1), [2, 8, 3]); dl.target.position.set(0, 0, -4); root.add(dl.target); const beamL = light(new THREE.PointLight("#ffe6b0", 6, 9, 1.2), [0, 1.0, -4.2]), exL = light(new THREE.PointLight("#38ff9a", 3, 5, 1.3), [-1.4, 2.2, -14.8]), upL = light(new THREE.PointLight("#ff5a48", 0, 6, 1.2), [0.6, 4.4, -5.2]), desk = light(new THREE.PointLight("#ffdca8", 4, 5, 1.3), [-5.0, 2.3, 3.2]), slabL = light(new THREE.PointLight("#ffffff", 3, 6, 1.2), [10.6, 2, 2]), kl = light(new THREE.PointLight("#fff0dc", 1.4, 4, 1.4), [0, 1.4, 0]);
+  const hemi = light(new THREE.HemisphereLight("#c4dcff", "#6a7a9a", 1.2), [0, 5, 0]), dl = light(new THREE.DirectionalLight("#d8e8ff", 1.1), [2, 8, 3]); dl.target.position.set(0, 0, -4); root.add(dl.target); const beamL = light(new THREE.PointLight("#ffe6b0", 6, 9, 1.2), [0, 1.0, -4.2]), exL = light(new THREE.PointLight("#38ff9a", 3, 5, 1.3), [-3.1, 2.2, -14.8]), upL = light(new THREE.PointLight("#ffd0b0", 0, 7, 1.2), [0.9, 5.0, -4.8]), desk = light(new THREE.PointLight("#ffdca8", 4, 5, 1.3), [-5.0, 2.3, 3.2]), slabL = light(new THREE.PointLight("#ffffff", 3, 6, 1.2), [10.6, 2, 2]), kl = light(new THREE.PointLight("#fff0dc", 1.4, 4, 1.4), [0, 1.4, 0]);
   return { root, update: (t: number) => {
     let i = 0; while (i + 1 < shots.length && t >= shots[i + 1].t) i++; const s = shots[i], u1 = i + 1 < shots.length ? shots[i + 1].t : 99, pos = s.a.map((v, k) => v + (s.b[k] - v) * clamp((t - s.t) / (u1 - s.t))), hook = t < T[1], fin = t >= LUNGE, off = t >= T[9] + 0.6;
+    { const hk = t < HIT, d = hk ? 1.1 * Math.sin(t * 1.5 - 0.4) : 0.8 * Math.sin(t * 0.9); redG.visible = hk || inR(t, [NOTH, T[7]]); redG.position.set(t < T[6] ? d : 0, hk ? -2.1 : -2.6, hk ? -5.5 : -6.0); redG.material.opacity = 0.7 + 0.2 * Math.sin(t * 5); }
     const u = ease((t - T[3]) / 2.2); pink.forEach((o, k) => { o.visible = t >= T[3] && t < T[4]; const z = Math.max(0.01, (0.35 + 0.65 * u) * (k ? ease((t - T[3] - 0.5 * k) / 1.4) : 1)); o.scale.set(z, z, 1); }); line.visible = t >= T[4] && t < T[5]; const v = (t * 0.9) % 1; drop.visible = inR(t, [UP, PENG]); drop.position.y = 3.9 - 3.9 * v * v;
     cuts.forEach(({ g, i: k }) => { g.visible = t >= SLOW + 0.1 + k * ((CUTS + 1.6 - SLOW) / 11) && t < T[12]; });
     key.rotation.z = t < T[9] ? -0.9 : -0.9 + 1.8 * ease((t - T[9] - 0.45) / 0.18); wh.rotation.z = 0.06 * Math.sin(t * 1.4); const hang = root.userData.hang as THREE.Group; hang.rotation.x = 0.14 * Math.sin(t * 3.1);
-    const fl = fin && t < LUNGE + 0.02 ? 0.2 : t > T[10] && t < T[11] && Math.sin(t * 33) > 0.86 ? 0.5 : 1, dim = (off ? 0.42 : t >= T[7] ? 0.72 : 1) * fl, bolt = (t >= HIT && t < HIT + 0.08) || (t >= LUNGE && t < LUNGE + 0.08) ? 1 : 0;
+    const fl = fin && t < LUNGE + 0.02 ? 0.2 : t > T[10] && t < T[11] && Math.sin(t * 33) > 0.86 ? 0.5 : 1, dim = (fin ? 0.95 : off ? 0.58 : t >= T[7] ? 0.72 : 1) * fl, bolt = (t >= HIT && t < HIT + 0.08) || (t >= LUNGE && t < LUNGE + 0.08) ? 1 : 0;
     lampsU.forEach(({ q, h, i: k }) => { const on = off ? (k % 6 === 2 ? 1 : 0.05) : k % 6 === 1 ? (Math.sin(t * 23) > 0.7 ? 0.3 : 1) : 1; q.color.set("#e8f2ff").multiplyScalar(0.06 + 1.55 * on * fl); h.material.opacity = 0.45 * on * fl; }); hl.forEach(({ q, h }) => { q.color.set("#fff2cc").multiplyScalar(off ? 0.12 : 1.6); h.material.opacity = off ? 0 : 0.5; });
     mist.forEach((h) => { const m = h.userData; h.position.set(m.x + 0.5 * Math.sin(t * 0.3 + m.a), 0.25 + 0.1 * Math.sin(t * 0.5 + m.a), m.z); });
-    const low = hook && t < HIT || inR(t, [NOTH, T[7]]); (ice.material as THREE.MeshStandardMaterial).opacity = low ? 0.3 : 0.55;
-    hemi.intensity = 1.15 * dim + 1.4 * bolt; dl.intensity = 1.05 * dim; beamL.intensity = off ? 0 : 5; exL.intensity = 3; upL.intensity = t >= UP && t < T[9] ? 2.2 : 0; desk.intensity = 4; slabL.intensity = 3; kl.position.set(pos[0] + 0.25, pos[1] + 0.3, pos[2]); kl.intensity = (hook && t >= HIT ? 0.8 : fin ? 2.4 : 1.5) * fl;
+    const low = hook && t < HIT || inR(t, [NOTH, T[7]]); (ice.material as THREE.MeshStandardMaterial).opacity = inR(t, [REFL, T[7]]) ? 0.1 : low ? 0.3 : 0.55;
+    hemi.intensity = (inR(t, [UP, T[9]], [T[10], SLOW]) ? 1.9 : 1.15) * dim + 1.4 * bolt; dl.intensity = 1.05 * dim; beamL.intensity = off ? 0 : 5; exL.intensity = 3; upL.intensity = inR(t, [UP, T[9]], [T[10], SLOW]) ? 7 : 0; desk.intensity = 4; slabL.intensity = 3; kl.position.set(pos[0] + 0.25, pos[1] + 0.3, pos[2]); kl.intensity = (hook && t >= HIT ? 0.8 : fin ? 3.2 : 1.5) * fl;
   } };
 };
 const cfg: Cfg = { dir: "ice1", names: ["face", "skate", "q_stand", "q_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: ICE_FRAMES, shots, cards, build, dim: /up|low|back|two|face/, hit: HIT, kick: LUNGE, bg: "#0c1730", grade: { sat: [0.98, 1.05, 1.04] }, sway: () => 0.003, dust: "#dcecff" };
