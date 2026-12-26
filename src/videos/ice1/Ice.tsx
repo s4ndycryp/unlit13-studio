@@ -9,7 +9,7 @@ const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const ICE_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
-const RED = 1.35, HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), HOME = c4(at(1, "everyone's")), SIZE = c4(at(2, "size")), COS = c4(at(2, "and")), EYES = E[3] + 0.35, ALL = c4(at(4, "all")), DIDNT = c4(at(4, "i")), INCH = c4(at(5, "the")), NOTH = c4(at(5, "nothing")), REFL = c4(at(6, "it's")), UP = E[7] + 0.15, PENG = c4(at(8, "the", 1)), NINES = c4(at(8, "and")), HEAR = c4(at(9, "so")), SLOW = c4(at(10, "slow")), BEH = c4(at(10, "behind")), CUTS = E[10] + 0.45, RUN = c4(at(11, "b")), LUNGE = c4(at(12, "two"));
+const RED = 1.35, HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), HOME = c4(at(1, "everyone's")), SIZE = c4(at(2, "size")), COS = c4(at(2, "and")), EYES = E[3] + 0.35, ALL = c4(at(4, "all")), DIDNT = c4(at(4, "i")), INCH = c4(at(5, "the")), NOTH = c4(at(5, "nothing")), REFL = c4(at(6, "it's")), UP = E[7] + 0.15, PENG = c4(at(8, "the", 1)), NINES = c4(at(8, "and")), HEAR = c4(at(9, "so")), SLOW = c4(at(10, "slow")), BEH = c4(at(10, "behind")), CUTS = E[10] + 0.45, RUN = c4(at(11, "b")), LUNGE = c4(at(12, "two")), SOLID = c4(at(5, "on", 1)), RIGHT = c4(at(8, "right")), GULP = E[8] + 0.35, DARK = E[9] + 0.3, DASH = E[11] - 0.1;
 // the machine points at -z: driver x 0 z 0 (face y 2.02), snow tank z -0.8 to -2.7, headlamps on the front; the beam he stands on is at y 4, z -7
 const BZ = -7, BY = 3.97, FY = 2.02;
 const shots = [
@@ -29,32 +29,37 @@ const shots = [
   S(DIDNT, [0.1, 2.08, -1.25], [0.05, 2.06, -0.98], [0, 1.99, 0], [0, 2.02, 0], 46, [0, FY, 0], 7),
   S(T[5], [0.6, 2.15, -1.5], [0.42, 2.1, -1.25], [0, 1.96, 0], [0, 1.97, 0], 48, [0, FY, 0], 6),
   S(INCH, [10.6, 1.0, 2.2], [10.35, 0.85, 1.75], [10, 0.42, 0], [10, 0.42, 0], 60, [10, 0.45, 0.4], 6),
+  S(SOLID, [2.6, 0.55, -4.4], [2.1, 0.4, -4.0], [0.2, 0.3, -2.2], [0.2, 0.3, -2.0], 50, [0.4, 0.3, -2.4], 5),
   S(NOTH, [0.8, 1.9, -3.2], [0.5, 1.6, -3.5], [0.15, -1.0, -5.4], [0, -1.1, -5.4], 48, [0, -1, -5], 5),
   S(T[6], [-0.7, 2.0, -3.0], [-0.4, 1.6, -3.4], [0, -2.0, -5.6], [0, -2.1, -5.6], 46, [0, -2.2, -5.6], 4),
   S(REFL, [-0.12, 1.3, -3.5], [-0.04, 0.95, -3.8], [0, -1.6, -5.3], [0, -1.85, -5.3], 46, [0, -1.7, -5.3], 2),
   S(T[7], [0.2, 2.35, -1.0], [0.1, 2.55, -0.85], [0, 2.0, 0], [0, 1.98, 0], 46, [0, FY, 0], 7),
   S(UP, [0.1, 2.0, -2.9], [0.06, 1.9, -3.3], [0, 3.4, -7], [0, 4.9, -7], 46, [0, 4.9, -7], 3),
   S(T[8], [0.9, 2.6, -3.9], [0.5, 3.2, -4.3], [0, 4.95, -7], [0, 5.0, -7], 50, [0, 5, -7], 4),
+  S(RIGHT, [0.9, 6.2, -9.0], [0.6, 5.9, -8.6], [0, 0.9, -1.6], [0, 0.9, -1.6], 54, [0, 1, -1.6], 2),
   S(PENG, [0.12, 5.45, -5.3], [0.06, 5.55, -5.6], [0, 5.62, -7], [0, 5.62, -7], 44, [0, 5.62, -7], 7),
   S(NINES, [0.35, 4.1, -5.5], [0.25, 4.15, -5.9], [0.02, 4.28, -7], [0.02, 4.3, -7], 38, [0, 4.3, -7], 7),
+  S(GULP, [0.12, 2.08, -1.2], [0.05, 2.06, -0.96], [0, 1.98, 0], [0, 2.0, 0], 46, [0, FY, 0], 7),
   S(T[9], [0.34, 1.86, -0.18], [0.3, 1.78, -0.32], [0.24, 1.5, -0.78], [0.24, 1.5, -0.78], 44, [0.24, 1.5, -0.78], 7),
   S(HEAR, [-0.35, 2.1, -1.3], [-0.18, 2.08, -1.05], [0, 1.98, 0], [0, 2.0, 0], 46, [0, FY, 0], 7),
+  S(DARK, [3.0, 2.7, 3.0], [3.5, 3.1, 3.5], [-0.3, 1.0, -2.6], [-0.3, 1.1, -2.6], 56, [0, 1, 0], 2),
   S(T[10], [0.25, 2.9, -4.0], [0.15, 3.0, -4.5], [0, 4.25, -7], [0, 4.3, -7], 50, [0, 4.1, -7], 4),
   S(SLOW, [1.0, 0.5, 2.2], [0.75, 0.4, 2.6], [0, 0.03, 4.6], [0, 0.03, 4.4], 48, [0, 0, 4], 6),
   S(BEH, [-0.45, 2.1, -1.35], [-0.3, 2.1, -1.2], [0.12, 1.95, 0.4], [0.14, 1.95, 0.4], 52, [0, FY, 0], 4),
   S(CUTS, [-0.8, 0.55, 1.7], [-0.4, 0.4, 1.9], [0.05, 0.05, 3.9], [0.05, 0.05, 3.6], 50, [0, 0, 3.4], 6),
   S(T[11], [0.1, 2.08, -1.25], [0.04, 2.06, -1.0], [0, 1.98, 0], [0, 2.0, 0], 46, [0, FY, 0], 7),
   S(RUN, [-2.6, 1.4, -5], [-2.8, 1.3, -6.4], [-3.1, 1.1, -13], [-3.1, 1.1, -13], 50, [-3.1, 1, -13], 3),
+  S(DASH, [-1.2, 0.5, -3.6], [-2.3, 0.45, -7.4], [-3.1, 1.2, -14], [-3.1, 1.2, -14], 58, [-3, 1, -12], 3),
   S(T[12], [-2.9, 1.35, -8.6], [-3.0, 1.3, -10.2], [-3.1, 1.2, -14], [-3.1, 1.25, -14], 48, [-3.1, 1.2, -14], 5),
-  S(LUNGE, [0.05, 2.15, -1.55], [0.03, 2.18, -1.42], [0.0, 2.12, 0.4], [0.0, 2.15, 0.4], 66, [0, 2.1, 0.1], 4),
+  S(LUNGE, [0.05, 2.15, -1.55], [0.03, 2.18, -1.42], [0.0, 2.34, 0.4], [0.0, 2.37, 0.4], 68, [0, 2.1, 0.1], 4),
 ];
 const inR = (t: number, ...r: number[][]) => r.some(([a, b]) => t >= a && t < b);
 const cards = (t: number): Record<string, Card> => {
   const fr = Math.floor(t * 30), br = 0.006 * Math.sin(t * 4), hum = t < T[9] + 0.6 ? 0.003 * Math.sin(t * 51) : 0, sh = t > T[9] ? 0.004 * Math.sin(t * 43) : 0, fin = t >= LUNGE, l = ease((t - LUNGE) / 0.15);
   const hook = t < HIT, below = hook || inR(t, [T[3], EYES], [NOTH, T[7]]), drift = hook ? 1.1 * Math.sin(t * 1.5 - 0.4) : t < T[6] ? 0.8 * Math.sin(t * 0.9) : 0.05 * Math.sin(t * 2);
   return {
-    me: { show: inR(t, [T[1], CLOCK], [HOME, T[2]], [EYES, T[4]], [DIDNT, INCH], [T[7], UP], [HEAR, T[10]], [BEH, CUTS], [T[11], RUN]) || fin, tex: t < T[3] ? (fr % 70 < 4 ? "g_blink" : "g_calm") : t < T[4] ? "g_side" : t < T[5] ? "g_stare" : t < T[6] ? (fr % 70 < 4 ? "g_blink" : "g_calm") : t < T[9] ? "g_look" : t < T[10] ? "g_side" : t < T[11] ? "g_sideL" : fin ? "g_sideL" : "g_stare", pos: [sh, 0.5 + br * 0.6 + hum, 0], h: 1.76 },
-    up: { show: inR(t, [UP, T[9]]), tex: "q_stand", pos: [0, BY, BZ], h: 2.1, roll: 0.02 * Math.sin(t * 1.4) },
+    me: { show: inR(t, [T[1], CLOCK], [HOME, T[2]], [EYES, T[4]], [DIDNT, INCH], [SOLID, NOTH], [T[7], UP], [RIGHT, PENG], [GULP, T[9]], [HEAR, T[10]], [BEH, CUTS], [T[11], RUN]) || fin, tex: t < T[3] ? (fr % 70 < 4 ? "g_blink" : "g_calm") : t < T[4] ? "g_side" : t < T[5] ? "g_stare" : t < T[6] ? (fr % 70 < 4 ? "g_blink" : "g_calm") : t >= GULP && t < T[9] ? "g_stare" : t < T[9] ? "g_look" : t < T[10] ? "g_side" : t < T[11] ? "g_sideL" : fin ? "g_sideL" : "g_stare", pos: [sh, 0.5 + br * 0.6 + hum, 0], h: 1.76 },
+    up: { show: inR(t, [UP, RIGHT], [PENG, GULP]), tex: "q_stand", pos: [0, BY, BZ], h: 2.1, roll: 0.02 * Math.sin(t * 1.4) },
     low: { show: below, tex: "q_stand", pos: hook || t < T[6] ? [drift, -0.35, hook ? -4.9 : -5.4] : [0, t < REFL ? -1.5 : -0.55, t < REFL ? -5.6 : -5.3], h: 2.1, roll: Math.PI + 0.02 * Math.sin(t * 1.4) },
     back: { show: inR(t, [BEH + 0.25, CUTS]) || fin, tex: fin ? "q_reach" : "q_stand", pos: fin ? [-0.52, 0.62 + 0.16 * l, 0.85 - 0.25 * l] : [0.1, 0.0, 3.6 - 0.8 * (t - BEH)], h: fin ? 2.05 : 2.1, roll: fin ? -0.05 * l : 0.05 * Math.sin(t * 2.2) },
     two: { show: t >= T[12] + 0.35, tex: "q_stand", pos: fin ? [0.62, 0.5, 1.15] : [-3.1, 0, -13.6], h: 2.05, roll: 0.04 * Math.sin(t * 2.6) },

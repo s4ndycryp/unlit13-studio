@@ -25,4 +25,5 @@ add(T[9] + .45, snd("click"), .9); add(OFF, snd("power", 0, .7, .3), .45); add(H
 add(T[10], snd("whooshslow"), .16); [blade(s, .3 + .05 * k) for k, s in enumerate(np.arange(SLOW + .1, T[11], (CUTS + 1.6 - SLOW) / 5.5))]; add(BEH + .25, snd("boom"), .45); beats(CUTS, T[11], .5, .55)     # GAP: skate cuts coming up behind
 add(T[11], snd("tick", 0, 7.5, .2), .2); add(RUN, snd("whoosh"), .15); add(T[12] + .35, snd("boom"), .4); ends(LUNGE - .02, snd("rise1"), .34)
 add(LUNGE, snd("slam"), .8); add(LUNGE, snd("icehit"), .6); add(LUNGE, thud(52, .9, 3), .8); add(LUNGE, snd("screech", 0, .8, .4), .36)
+for s, g in ((c4(nth(5, "on", 1)), .1), (c4(at_(8, "right")), .16), (END_[8] + .35, .1), (END_[9] + .3, .14), (END_[11] - .1, .14)): add(s, snd("whoosh"), g)
 exec(open("kit/snd_tail.py").read())
