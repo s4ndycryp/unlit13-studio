@@ -47,7 +47,7 @@ const cards = (t: number): Record<string, Card> => {
   return {
     me: { show: see, tex: t < CLOCK ? (Math.floor(t * 30) % 60 < 4 ? "g_blink" : "g_calm") : t < T[3] ? "g_look" : t < T[4] ? "g_side" : t < T[6] ? "g_stare" : t < SMILE ? "g_look" : t < T[9] ? "g_stare" : t < WALL ? "g_side" : t < T[11] ? "g_stare" : t < FIN ? "g_side" : fin ? "g_sideL" : "g_stare", pos: [MX + sh, -0.12 + br * 0.6, MZ], h: 1.74 },
     back: { show: bk, tex: t >= G7 ? "back1" : "back0", pos: [0, 0.352, 0], h: 1.5 },
-    sit: { show: front, tex: "k_stand", pos: [0, -0.02 + br * 0.4, 0], h: 1.86, roll: t >= G9 && t < T[10] ? 0.14 * ease((t - G9) / 1.2) : 0 },
+    sit: { show: front, tex: "k_stand", pos: [0, -0.02 + br * 0.4, 0], h: 1.86, roll: t >= G9 && t < T[10] ? 0.022 * ease((t - G9) / 1.2) : 0 },
     point: { show: inR(t, [T[10], WALL]), tex: "k_point", pos: [0.14, -0.02, 0], h: 1.86 },
     face: { show: inR(t, [HIT, T[1]], [SMILE, G8]), tex: t >= SMILE && t < SMILE + 0.25 ? "face" : "faceo", pos: [0, 1.1, -0.1 - 0.14 * (t < T[1] ? ease((t - HIT) / 0.1) : ease((t - SMILE - 0.25) / 0.12))], h: t < T[1] ? 0.82 : 0.66, roll: 0.07 * Math.sin(t * 9) * Math.exp(-(t < T[1] ? t - HIT : t - SMILE) * 2) },
     grab: { show: fin, tex: "k_reach", pos: [0.02, 0.0 - 0.3 * (1 - l), 0.0 - 0.42 * l], h: 1.84, roll: 0.03 * Math.sin(t * 6) * (1 - 0.5 * l) },
