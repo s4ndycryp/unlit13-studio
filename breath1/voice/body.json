@@ -1,0 +1,686 @@
+[
+{
+"text": "You're holding your breath behind the shower curtain. Something in here isn't.",
+"start": 0.05,
+"end": 3.546,
+"w": [
+[
+"you're",
+0.05
+],
+[
+"holding",
+0.25
+],
+[
+"your",
+0.51
+],
+[
+"breath",
+0.71
+],
+[
+"behind",
+0.91
+],
+[
+"the",
+1.25
+],
+[
+"shower",
+1.43
+],
+[
+"curtain",
+1.65
+],
+[
+"something",
+2.49
+],
+[
+"in",
+2.63
+],
+[
+"here",
+2.95
+],
+[
+"isn't",
+3.15
+]
+],
+"gaps": []
+},
+{
+"text": "It's one in the morning, in your own bathroom, and something just walked in.",
+"start": 4.477,
+"end": 8.336,
+"w": [
+[
+"it's",
+4.477
+],
+[
+"one",
+4.657
+],
+[
+"in",
+4.837
+],
+[
+"the",
+4.957
+],
+[
+"morning",
+5.077
+],
+[
+"in",
+5.437
+],
+[
+"your",
+5.817
+],
+[
+"own",
+5.917
+],
+[
+"bathroom",
+6.097
+],
+[
+"and",
+6.597
+],
+[
+"something",
+7.057
+],
+[
+"just",
+7.377
+],
+[
+"walked",
+7.637
+],
+[
+"in",
+7.937
+]
+],
+"gaps": []
+},
+{
+"text": "There's one rule. Only breathe when it breathes. It's listening for you.",
+"start": 8.88,
+"end": 13.144,
+"w": [
+[
+"there's",
+8.88
+],
+[
+"one",
+9.12
+],
+[
+"rule",
+9.3
+],
+[
+"only",
+10.1
+],
+[
+"breathe",
+10.4
+],
+[
+"when",
+10.78
+],
+[
+"it",
+11.04
+],
+[
+"breathes",
+11.18
+],
+[
+"it's",
+11.98
+],
+[
+"listening",
+12.14
+],
+[
+"for",
+12.46
+],
+[
+"you",
+12.74
+]
+],
+"gaps": []
+},
+{
+"text": "It breathes in. So you breathe in.",
+"start": 14.076,
+"end": 16.228,
+"w": [
+[
+"it",
+14.076
+],
+[
+"breathes",
+14.236
+],
+[
+"in",
+14.656
+],
+[
+"so",
+15.156
+],
+[
+"you",
+15.336
+],
+[
+"breathe",
+15.576
+],
+[
+"in",
+15.816
+]
+],
+"gaps": []
+},
+{
+"text": "It breathes out. So you breathe out.",
+"start": 17.315,
+"end": 19.569,
+"w": [
+[
+"it",
+17.315
+],
+[
+"breathes",
+17.475
+],
+[
+"out",
+17.915
+],
+[
+"so",
+18.615
+],
+[
+"you",
+18.655
+],
+[
+"breathe",
+18.815
+],
+[
+"out",
+19.035
+]
+],
+"gaps": []
+},
+{
+"text": "Then the gaps get longer. Ten seconds. Twenty.",
+"start": 20.967,
+"end": 24.198,
+"w": [
+[
+"then",
+20.967
+],
+[
+"the",
+21.127
+],
+[
+"gaps",
+21.307
+],
+[
+"get",
+21.587
+],
+[
+"longer",
+21.847
+],
+[
+"ten",
+22.587
+],
+[
+"seconds",
+22.787
+],
+[
+"twenty",
+23.647
+]
+],
+"gaps": []
+},
+{
+"text": "Your chest is burning.",
+"start": 25.441,
+"end": 26.735,
+"w": [
+[
+"your",
+25.441
+],
+[
+"chest",
+25.601
+],
+[
+"is",
+25.921
+],
+[
+"burning",
+26.201
+]
+],
+"gaps": []
+},
+{
+"text": "Then the breathing stops, and the door clicks shut.",
+"start": 27.667,
+"end": 30.309,
+"w": [
+[
+"then",
+27.667
+],
+[
+"the",
+27.807
+],
+[
+"breathing",
+27.967
+],
+[
+"stops",
+28.267
+],
+[
+"and",
+28.707
+],
+[
+"the",
+29.247
+],
+[
+"door",
+29.367
+],
+[
+"clicks",
+29.567
+],
+[
+"shut",
+29.807
+]
+],
+"gaps": []
+},
+{
+"text": "It's gone. So you finally breathe out.",
+"start": 32.328,
+"end": 34.777,
+"w": [
+[
+"it's",
+32.328
+],
+[
+"gone",
+32.548
+],
+[
+"so",
+33.068
+],
+[
+"you",
+33.268
+],
+[
+"finally",
+33.468
+],
+[
+"breathe",
+33.888
+],
+[
+"out",
+34.268
+]
+],
+"gaps": []
+},
+{
+"text": "But look at the shower curtain. It's still moving.",
+"start": 35.553,
+"end": 38.175,
+"w": [
+[
+"but",
+35.553
+],
+[
+"look",
+35.673
+],
+[
+"at",
+35.873
+],
+[
+"the",
+36.033
+],
+[
+"shower",
+36.153
+],
+[
+"curtain",
+36.433
+],
+[
+"it's",
+37.173
+],
+[
+"still",
+37.413
+],
+[
+"moving",
+37.593
+]
+],
+"gaps": []
+},
+{
+"text": "In, and out. In, and out.",
+"start": 40.038,
+"end": 42.849,
+"w": [
+[
+"in",
+40.038
+],
+[
+"and",
+40.338
+],
+[
+"out",
+40.858
+],
+[
+"in",
+41.598
+],
+[
+"and",
+41.838
+],
+[
+"out",
+42.318
+]
+],
+"gaps": []
+},
+{
+"text": "The window is locked, and the door is closed.",
+"start": 44.247,
+"end": 46.784,
+"w": [
+[
+"the",
+44.247
+],
+[
+"window",
+44.367
+],
+[
+"is",
+44.567
+],
+[
+"locked",
+44.827
+],
+[
+"and",
+45.187
+],
+[
+"the",
+45.627
+],
+[
+"door",
+45.727
+],
+[
+"is",
+45.967
+],
+[
+"closed",
+46.167
+]
+],
+"gaps": []
+},
+{
+"text": "So if nothing is out there, what is breathing on the back of your neck?",
+"start": 47.561,
+"end": 51.159,
+"w": [
+[
+"so",
+47.561
+],
+[
+"if",
+47.721
+],
+[
+"nothing",
+47.841
+],
+[
+"is",
+48.021
+],
+[
+"out",
+48.261
+],
+[
+"there",
+48.461
+],
+[
+"what",
+49.001
+],
+[
+"is",
+49.161
+],
+[
+"breathing",
+49.321
+],
+[
+"on",
+49.721
+],
+[
+"the",
+50.061
+],
+[
+"back",
+50.161
+],
+[
+"of",
+50.321
+],
+[
+"your",
+50.501
+],
+[
+"neck",
+50.661
+]
+],
+"gaps": []
+},
+{
+"text": "Hide, and hold your breath until it leaves. Scream, and waste the last one you've got.",
+"start": 53.644,
+"end": 58.737,
+"w": [
+[
+"hide",
+53.644
+],
+[
+"and",
+54.044
+],
+[
+"hold",
+54.484
+],
+[
+"your",
+54.704
+],
+[
+"breath",
+54.924
+],
+[
+"until",
+55.184
+],
+[
+"it",
+55.504
+],
+[
+"leaves",
+55.664
+],
+[
+"scream",
+56.664
+],
+[
+"and",
+56.764
+],
+[
+"waste",
+57.304
+],
+[
+"the",
+57.564
+],
+[
+"last",
+57.764
+],
+[
+"one",
+57.964
+],
+[
+"you've",
+58.224
+],
+[
+"got",
+58.464
+]
+],
+"gaps": []
+},
+{
+"text": "Choose now. It just breathed in.",
+"start": 59.358,
+"end": 61.35,
+"w": [
+[
+"choose",
+59.358
+],
+[
+"now",
+59.638
+],
+[
+"it",
+60.378
+],
+[
+"just",
+60.418
+],
+[
+"breathed",
+60.598
+],
+[
+"in",
+60.958
+]
+],
+"gaps": []
+}
+]

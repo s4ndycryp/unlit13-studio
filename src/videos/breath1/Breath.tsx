@@ -43,10 +43,10 @@ const shots = [
   S(T[12], [0.05, 1.5, 0.95], [0, 1.5, 0.75], [0, 1.4, -1], [0, 1.45, -1], 52, [0, 1.4, CZ], 2),
   S(UP - 0.05, [0, 1.5, 0.98], [0, 1.5, 0.9], [0, 1.35, -0.5], [0, 1.4, -0.5], 54, [0, 1.4, 0.3], 4),
   S(REV - 0.1, [0, 1.4, -0.25], [0, 1.45, -0.18], [0, 1.0, 1], [0, 1.72, 1], 52, HB, 4),
-  S(REV + 0.75, [0, 1.5, -0.12], [0, 1.52, 0.02], [0, 1.68, 1], [0, 1.68, 1], 46, HB, 6),
+  S(REV + 0.75, [0, 1.5, -0.12], [0, 1.52, 0.02], [0, 1.76, 1], [0, 1.76, 1], 46, HB, 6),
   S(T[13], [0.14, 1.45, -0.25], [0.05, 1.47, -0.15], [0, 1.7, 1], [0, 1.7, 1], 52, HB, 5),
   S(at(13, "until") - 0.05, [0, 1.58, 0.98], [0, 1.5, 0.88], [0, 1.2, -0.5], [0, 1.2, -0.5], 48, [0, 1.2, 0.35], 5),
-  S(SCREAM, [0, 1.5, -0.06], [0, 1.52, 0.1], [0, 1.66, 1], [0, 1.66, 1], 46, HB, 6),
+  S(SCREAM, [0, 1.5, -0.06], [0, 1.52, 0.1], [0, 1.75, 1], [0, 1.75, 1], 46, HB, 6),
   S(T[14], [0, 1.5, -0.3], [0, 1.52, -0.2], [0, 1.86, 1], [0, 1.86, 1], 56, HB, 5),
 ];
 // how far the curtain is pushed: + towards you (it breathes out), - away (it breathes in)
@@ -67,7 +67,8 @@ const cards = (t: number): Record<string, Card> => {
     sil: { show: b(0, HIT) || b(T[2], GONE + 0.9), tex: t < T[1] || b(at(2, "listening") - 0.35, T[3]) || b(at(5, "ten") - 0.05, T[6]) ? "s_listen" : "s_stand", pos: [0.02 * Math.sin(t * 0.8) + 1.5 * away, 0.0, -1.0 - 0.02 * inh], h: 2.05 * (1 + 0.012 * inh), roll: 0.012 * Math.sin(t * 1.1) },
     door: { show: b(at(1, "something") - 0.05, T[2]), tex: "s_stand", pos: [0.45, 0, DZ - 0.25 + 0.2 * ease((t - at(1, "walked")) / 0.7)], h: 1.95, roll: 0.05 * Math.sin(t * 3) },
     hold: { show: b(T[2], at(2, "only") - 0.05) || b(at(3, "so") - 0.05, T[4]) || b(at(4, "so") - 0.05, T[5]) || b(T[6], T[7]) || b(T[8], T[9]) || b(UP - 0.05, REV - 0.1) || b(at(13, "until") - 0.05, SCREAM), tex: "y_hold", pos: [0, 0.93 + (t > T[8] && t < T[9] ? -0.1 * ease((t - T[8] - 0.5) / 0.8) : 0) + 0.004 * Math.sin(t * 27) + 0.012 * inh, 0.35], h: 0.52 },
-    face: { show: over, tex: hit || t >= SUCK ? "b_open" : t < REV + 0.75 ? "b_shut" : t >= LUNGE ? "b_open" : "b_grin", pos: [tk, 2.74, 1.0 - 0.12 * come - 0.3 * lg], h: (1.27 + low) * (1 + 0.03 * lg), roll: Math.PI + 0.05 * Math.sin(t * 1.4) + (t >= T[14] ? 0.09 * ease((t - T[14]) / 0.5) : 0) },
+    face: { show: over, tex: hit || t >= SUCK ? "b_open" : t < REV + 0.75 ? "b_shut" : t >= LUNGE ? "b_open" : "b_grin", pos: [tk, 2.74, 1.0 - 0.12 * come - 0.3 * lg], h: (1.27 + low) * (1 + 0.03 * lg), roll: Math.PI + 0.05 * Math.sin(t * 1.4) + (t >= T[14] ? 0.03 * ease((t - T[14]) / 0.5) : 0) },
+    rail: { show: b(I2[0] - 0.05, I2[2] - 0.05), tex: "hang", pos: [0.1 + 0.01 * Math.sin(t * 3), 3.15 - 0.32 * ease((t - I2[0]) / 0.9) + 0.01 * Math.sin(t * 7), CZ + 0.12], h: 1.0, roll: Math.PI + 0.12 + 0.03 * Math.sin(t * 4) },
     h1: { show: b(UP + 0.1, REV - 0.1) || (over && !hit), tex: "hang", pos: [-0.42 + 0.01 * Math.sin(t * 2.2), (over ? 3.45 : 3.1) - 0.75 * ease((t - UP - 0.1) / 0.8) + 0.02 * Math.sin(t * 1.7), over ? 0.9 : 0.18], h: over ? 1.85 : 1.35, roll: Math.PI - 0.1 },
     h2: { show: b(UP + 0.4, REV - 0.1) || (over && !hit), tex: "hang", pos: [0.42 + 0.01 * Math.sin(t * 1.9), (over ? 3.45 : 3.1) - 0.7 * ease((t - UP - 0.4) / 0.8) + 0.02 * Math.sin(t * 1.5 + 1), over ? 0.9 : 0.18], h: over ? 1.85 : 1.35, roll: Math.PI + 0.1 },
   };

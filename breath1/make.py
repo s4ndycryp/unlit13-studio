@@ -31,7 +31,7 @@ add(SHUT - .5, snd("creak", 0, .55, .1), .4); add(SHUT, snd("click"), .8); add(S
 mine(at_(8, "finally") + .25, .3, False); add(at_(8, "finally"), snd("cloth", 0, .7, .3), .22)
 air(MOVE, 1.5, .1); air(E9 := END_[9] - .1, 1.2, .42); air(E9 + 1.1, .9, .4, False); beats(E9 + .2, T[10], .45, .55)                       # GAP: the curtain moves, and there it is again
 for a, i, k in ((nth(10, "in", 0), True, 0), (nth(10, "out", 0), False, 0), (nth(10, "in", 1), True, 1), (nth(10, "out", 1), False, 1)): air(a - .05, .8, .42 + .08 * k, i)
-add(T[11], snd("whoosh"), .1); add(at_(11, "locked"), snd("click"), .5); add(at_(11, "closed"), snd("click"), .55)
+add(nth(10, "in", 0) + .1, snd("bones", 0, .9, .3), .32); add(T[11], snd("whoosh"), .1); add(at_(11, "locked"), snd("click"), .5); add(at_(11, "closed"), snd("click"), .55)
 add(T[12], snd("whooshslow"), .15); add(UP, snd("subdrop", 0, 2.0, .9), .35); air(UP + .1, 1.3, .22, True, .8); [add(UP + q, snd("bones", 0, .9, .3), .35) for q in (.1, .5)]
 ends(REV + .3, snd("rise1"), .25); air(REV - .1, .85, .5, False, .8); add(REV + .1, snd("boom"), .5); add(REV + .75, snd("slam"), .7); add(REV + .75, snd("screech", 0, .9, .5), .34)   # GAP: it hangs behind you
 add(at_(13, "until"), snd("cloth", 0, .7, .3), .25); add(SCREAM, snd("whoosh"), .2); add(SCREAM + .02, snd("metal"), .35)
