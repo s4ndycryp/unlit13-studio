@@ -1,5 +1,5 @@
 """The Breathing (@hideorscream). Run from the repo root."""
-NAME, OUT, STAMP, Q, A, B = "breath1", "the_breathing.mp4", "YOUR BATHROOM\n1:00 AM", "HIDE OR SCREAM?", "HOLD YOUR BREATH", "SCREAM FOR HELP"
+NAME, OUT, STAMP, Q, A, B = "breath1", "the_breathing.mp4", "YOUR BATHROOM\n1:00 AM", "HIDE OR SCREAM?", "HIDE AND WAIT", "SCREAM FOR HELP"
 CARD = dict(sa="", sb="", cta="COMMENT HIDE OR SCREAM")
 exec(open("kit/snd_head.py").read())
 nth = lambda i, k, n: [a for w, a in L[i]["w"] if w == k][n]
@@ -20,7 +20,7 @@ def air(a, d, g, inhale=True, f0=1.0):  # its breath: slow, wet and far too big;
 def mine(a, g, inhale=True): n = int(.8 * SR); u = np.arange(n) / n; x = bp(rng.standard_normal(n), 1100, 4200); add(a, x / np.abs(x).max() * np.sin(np.pi * u ** (.8 if inhale else .4)), g)
 def beats(a, b, g0, g1, per=1.05): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, per)]
 hook(HIT); air(.35, 1.3, .32); air(1.75, 1.1, .3, False); air(HIT - .75, .7, .5)
-ends(T[1] + .1, snd("rev"), .22); add(T[1], snd("whooshslow"), .16); add(at_(1, "something") - .05, snd("creak", 0, 1.6, .5), .5); add(at_(1, "walked"), snd("wetsteps", 0, 1.3, .4), .45)
+ends(T[1] + .1, snd("rev"), .22); add(T[1], snd("whooshslow"), .16); add(at_(1, "and") - .05, snd("creak", 0, 1.6, .5), .5); add(at_(1, "walked"), snd("wetsteps", 0, 1.3, .4), .45)
 for s in np.arange(T[1] + .4, T[5], 1.11): add(s, snd("drip", 0, .3, .1), .2)
 for s in np.arange(T[5] + .1, STOP, 1.82): add(s, snd("drip", 0, .3, .1), .32)
 add(T[2], snd("whooshslow"), .14); add(at_(2, "only") - .1, snd("boom"), .4); air(T[2] - .2, 1.2, .16, False)

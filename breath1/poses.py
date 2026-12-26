@@ -30,13 +30,18 @@ def sil(mode):  # its shape through the wet curtain, 900x1900
     for q in A:
         s+=limb(q,46,c); X,Y=[float(v) for v in q.split()[-2:]]; u=1 if Y>600 else -1; s+=''.join(line(f"M {X+k*12} {Y} q {k*12} {u*60} {k*16} {u*130}",14,c) for k in (-1.5,-.5,.5,1.5))
     return s
+def flat(svg,c="#0a0a1c"):  # any drawing as a plain dark shape
+    return '<filter id="fl"><feColorMatrix values="0 0 0 0 0.04  0 0 0 0 0.04  0 0 0 0 0.11  0 0 0 1 0"/></filter><g filter="url(#fl)">'+svg+'</g>'
+def above():  # seen from the room: it hangs over you, arms down on both sides, 1000x1900
+    b=breather("shut"); L=''.join(f'<g transform="translate({500+m*330} 1500) rotate(180) scale({.62*m} .78) translate(-350 0)">{claw()}</g>' for m in (-1,1))
+    return flat(f'<g transform="translate(500 850) rotate(180) scale(.62) translate(-500 0)">{b}</g>'+L)
 def hang(): return claw().replace(PALE,LI).replace(PS,LS)
 def hands():  # both your hands up by your mouth, 1300x700
     g=hold(); i=g.index('<path d="M -240 480'); return g
 if __name__=="__main__":
     H='<g transform="translate(200 0)">'+pj(220,580,8,"",1.1)+pj(680,580,-8,"",1.1)
-    save("breath1",{**{f"b_{m}":(1000,1700,0,breather(m)) for m in ("shut","grin","open")},**{f"s_{m}":(900,1900,0,sil(m)) for m in ("stand","listen")},"hang":(700,1900,0,hang()),"y_hold":(1300,1000,0,hold().replace("#a8322f","#8fd0d8").replace("#3a0a14","#1c4a66").replace("#f0b9a0","#ffffff"))},1.3)
+    save("breath1",{**{f"b_{m}":(1000,1700,0,breather(m)) for m in ("shut","grin","open")},**{f"s_{m}":(900,1900,0,sil(m)) for m in ("stand","listen")},"above":(1000,1900,0,above()),"you":(900,1300,0,flat('<g transform="translate(100 60)">'+hero("calm",dict(skin="#111",shade="#111",hair="#111",hairlight="#111",iris="#111",lip="#111",coat="#111",coatS="#111",coatL="#111",hand="#111",legs="#111",shoe="#111"),"crop","hands")+"</g>")),"hang":(700,1900,0,hang()),"y_hold":(1300,1000,0,hold().replace("#a8322f","#8fd0d8").replace("#3a0a14","#1c4a66").replace("#f0b9a0","#ffffff"))},1.3)
     from PIL import Image
-    n=["b_shut","b_grin","b_open","s_stand","s_listen","hang","y_hold"]; W=Image.new("RGB",(7*330,560),"#4a5a78")
+    n=["b_shut","b_grin","b_open","s_stand","s_listen","above","you","hang","y_hold"]; W=Image.new("RGB",(9*330,560),"#4a5a78")
     for i,k in enumerate(n): im=Image.open(f"public/breath1/{k}.png"); im.thumbnail((320,550)); W.paste(im,(i*330,0),im)
     W.save("out/breath1/cards.png")

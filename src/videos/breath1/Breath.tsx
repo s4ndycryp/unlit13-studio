@@ -13,12 +13,12 @@ const HIT = E[0] + 0.1, IN1 = T[3] + 0.15, OUT1 = T[4] + 0.15, STOP = at(7, "sto
 const CZ = -0.45, DZ = -3.2, HB: V = [0, 1.9, 1.0], C: V = [0, 1.5, CZ];
 const I2 = [at(10, "in"), at(10, "out"), at(10, "in", 1), at(10, "out", 1)];
 const shots = [
-  S(0, [0.12, 1.5, 0.85], [0.03, 1.5, 0.62], [0, 1.42, -1], [0, 1.45, -1], 52, [0, 1.5, CZ], 3),
+  S(0, [0.1, 1.5, 0.8], [0.02, 1.55, 0.45], [0, 1.45, -1], [0, 1.6, -1], 52, [0, 1.5, CZ], 3),
   S(at(0, "something") - 0.05, [-0.12, 1.55, 0.45], [-0.04, 1.6, 0.3], [0.06, 1.62, -1], [0.05, 1.66, -1], 42, [0, 1.6, CZ], 4),
   S(HIT, [0, 1.5, -0.2], [0, 1.5, 0.0], [0, 1.6, 1], [0, 1.6, 1], 48, HB, 6),
   S(T[1], [0.1, 1.85, -0.4], [0.05, 1.7, -0.75], [0.05, 0.85, DZ], [0.05, 0.9, DZ], 64, [0, 1, -2.6], 1),
-  S(at(1, "your") - 0.05, [-0.15, 1.25, -1.6], [-0.4, 1.1, -1.8], [-1.15, 0.86, -2.35], [-1.15, 0.84, -2.35], 46, [-1.1, 0.9, -2.3], 6),
-  S(at(1, "something") - 0.05, [0.3, 1.3, -1.35], [0.35, 1.25, -1.85], [0.45, 1.15, DZ], [0.45, 1.15, DZ], 46, [0.45, 1.1, DZ], 4),
+  S(at(1, "at") - 0.05, [-0.15, 1.25, -1.6], [-0.4, 1.1, -1.8], [-1.15, 0.86, -2.35], [-1.15, 0.84, -2.35], 46, [-1.1, 0.9, -2.3], 6),
+  S(at(1, "and") - 0.05, [0.3, 1.3, -1.35], [0.35, 1.25, -1.85], [0.45, 1.15, DZ], [0.45, 1.15, DZ], 46, [0.45, 1.1, DZ], 4),
   S(T[2], [0.1, 1.55, 0.95], [0.05, 1.5, 0.8], [0, 1.25, -1], [0, 1.25, -1], 52, [0, 1.2, 0.35], 4),
   S(at(2, "only") - 0.05, [0, 1.55, 0.6], [0, 1.6, 0.42], [0, 1.55, -1], [0, 1.6, -1], 46, [0, 1.5, CZ], 4),
   S(at(2, "listening") - 0.35, [-0.15, 1.6, 0.35], [-0.08, 1.64, 0.2], [0.1, 1.68, -1], [0.1, 1.68, -1], 42, [0.1, 1.6, CZ], 5),
@@ -32,12 +32,12 @@ const shots = [
   S(T[6], [0.05, 1.56, 0.92], [0, 1.46, 0.72], [0, 1.22, -0.5], [0, 1.22, -0.5], 48, [0, 1.2, 0.35], 6),
   S(T[7], [-0.08, 1.55, 0.7], [0.0, 1.55, 0.55], [0, 1.5, -1], [0.1, 1.5, -1], 48, [0, 1.5, CZ], 3),
   S(at(7, "door") - 0.05, [0.2, 1.35, -1.5], [0.35, 1.2, -2.0], [0.45, 1.15, DZ], [0.6, 1.05, DZ], 46, [0.5, 1.1, DZ], 5),
-  S(E[7] + 0.05, [0, 1.52, 0.9], [0, 1.5, 0.7], [0, 1.4, -1], [0, 1.42, -1], 52, [0, 1.4, CZ], 2),
+  S(E[7] + 0.05, [-0.75, 1.75, -0.75], [-0.6, 1.6, -1.1], [0.35, 0.85, DZ], [0.4, 0.95, DZ], 60, [0.3, 1, DZ], 2),
   S(T[8], [0.06, 1.56, 1.0], [0, 1.52, 0.9], [0, 1.18, -0.5], [0, 1.12, -0.5], 50, [0, 1.2, 0.35], 5),
   S(T[9], [0.5, 1.35, 0.55], [0.42, 1.38, 0.35], [-0.15, 1.4, CZ], [-0.1, 1.4, CZ], 50, C, 4),
-  S(E[9] + 0.02, [-0.42, 1.0, 0.2], [-0.4, 1.15, 0.1], [0.05, 1.1, CZ], [0.05, 1.25, CZ], 46, C, 6),
+  S(E[9] - 0.35, [0.25, 1.25, -2.75], [0.1, 1.45, -2.15], [0, 1.2, CZ], [0, 1.5, CZ], 54, [0, 1.4, CZ], 2),
   S(I2[0] - 0.05, [0.3, 1.9, 0.2], [0.26, 1.9, 0.12], [0, 1.95, CZ], [0, 1.95, CZ], 46, [0, 1.95, CZ], 6),
-  S(I2[2] - 0.05, [-0.1, 1.45, 0.45], [-0.05, 1.45, 0.3], [0, 1.4, CZ], [0, 1.4, CZ], 44, C, 6),
+  S(I2[2] - 0.05, [-0.2, 1.5, -2.0], [-0.08, 1.62, -1.6], [0, 1.62, CZ], [0, 1.75, CZ], 50, [0, 1.6, CZ], 3),
   S(T[11], [-0.3, 1.5, -1.6], [-0.6, 1.6, -1.8], [-1.6, 1.75, -1.75], [-1.6, 1.75, -1.75], 42, [-1.55, 1.7, -1.75], 6),
   S(at(11, "door") - 0.2, [0.45, 1.15, -2.2], [0.6, 1.12, -2.5], [0.78, 1.08, DZ], [0.78, 1.08, DZ], 36, [0.8, 1.08, DZ], 7),
   S(T[12], [0.05, 1.5, 0.95], [0, 1.5, 0.75], [0, 1.4, -1], [0, 1.45, -1], 52, [0, 1.4, CZ], 2),
@@ -46,8 +46,8 @@ const shots = [
   S(REV + 0.75, [0, 1.5, -0.12], [0, 1.52, 0.02], [0, 1.76, 1], [0, 1.76, 1], 46, HB, 6),
   S(T[13], [0.14, 1.45, -0.25], [0.05, 1.47, -0.15], [0, 1.7, 1], [0, 1.7, 1], 52, HB, 5),
   S(at(13, "until") - 0.05, [0, 1.58, 0.98], [0, 1.5, 0.88], [0, 1.2, -0.5], [0, 1.2, -0.5], 48, [0, 1.2, 0.35], 5),
-  S(SCREAM, [0, 1.5, -0.06], [0, 1.52, 0.1], [0, 1.75, 1], [0, 1.75, 1], 46, HB, 6),
-  S(T[14], [0, 1.5, -0.3], [0, 1.52, -0.2], [0, 1.86, 1], [0, 1.86, 1], 56, HB, 5),
+  S(SCREAM, [0, 1.5, -0.06], [0, 1.52, 0.1], [0, 1.98, 1], [0, 1.98, 1], 50, HB, 6),
+  S(T[14], [0, 1.5, -0.3], [0, 1.52, -0.2], [0, 2.06, 1], [0, 2.06, 1], 58, HB, 5),
 ];
 // how far the curtain is pushed: + towards you (it breathes out), - away (it breathes in)
 const puffAt = (t: number) => {
@@ -64,10 +64,12 @@ const cards = (t: number): Record<string, Card> => {
   const b = (a: number, z: number) => t >= a && t < z, tk = 0.005 * Math.sin(t * 23), away = ease((t - GONE) / 0.9), lg = ease((t - LUNGE) / 0.2), hit = b(HIT, T[1]);
   const over = hit || t >= REV - 0.12, inh = puffAt(t), come = hit ? 1 : ease((t - REV - 0.75) / 0.25), low = hit ? 0.2 : 0.42 * (1 - ease((t - REV + 0.1) / 0.55)) * -1 + 0.12 * come + (t >= T[14] ? 0.1 * ease((t - T[14]) / 1) : 0);
   return {
-    sil: { show: b(0, HIT) || b(T[2], GONE + 0.9), tex: t < T[1] || b(at(2, "listening") - 0.35, T[3]) || b(at(5, "ten") - 0.05, T[6]) ? "s_listen" : "s_stand", pos: [0.02 * Math.sin(t * 0.8) + 1.5 * away, 0.0, -1.0 - 0.02 * inh], h: 2.05 * (1 + 0.012 * inh), roll: 0.012 * Math.sin(t * 1.1) },
-    door: { show: b(at(1, "something") - 0.05, T[2]), tex: "s_stand", pos: [0.45, 0, DZ - 0.25 + 0.2 * ease((t - at(1, "walked")) / 0.7)], h: 1.95, roll: 0.05 * Math.sin(t * 3) },
+    sil: { show: b(0, HIT) || b(T[2], GONE + 0.9), tex: t < T[1] || b(at(2, "listening") - 0.35, T[3]) || b(at(5, "ten") - 0.05, T[6]) ? "s_listen" : "s_stand", pos: [0.02 * Math.sin(t * 0.8) + 1.5 * away, 0.0, t < HIT ? -2.1 + 1.45 * ease(t / 1.9) : -1.0 - 0.02 * inh], h: 2.05 * (1 + 0.012 * inh), roll: 0.012 * Math.sin(t * 1.1) },
+    door: { show: b(at(1, "and") - 0.05, T[2]), tex: "s_stand", pos: [0.45, 0, DZ - 0.25 + 0.2 * ease((t - at(1, "walked")) / 0.7)], h: 1.95, roll: 0.05 * Math.sin(t * 3) },
     hold: { show: b(T[2], at(2, "only") - 0.05) || b(at(3, "so") - 0.05, T[4]) || b(at(4, "so") - 0.05, T[5]) || b(T[6], T[7]) || b(T[8], T[9]) || b(UP - 0.05, REV - 0.1) || b(at(13, "until") - 0.05, SCREAM), tex: "y_hold", pos: [0, 0.93 + (t > T[8] && t < T[9] ? -0.1 * ease((t - T[8] - 0.5) / 0.8) : 0) + 0.004 * Math.sin(t * 27) + 0.012 * inh, 0.35], h: 0.52 },
     face: { show: over, tex: hit || t >= SUCK ? "b_open" : t < REV + 0.75 ? "b_shut" : t >= LUNGE ? "b_open" : "b_grin", pos: [tk, 2.74, 1.0 - 0.12 * come - 0.3 * lg], h: (1.27 + low) * (1 + 0.03 * lg), roll: Math.PI + 0.05 * Math.sin(t * 1.4) + (t >= T[14] ? 0.03 * ease((t - T[14]) / 0.5) : 0) },
+    me: { show: b(E[9] - 0.35, I2[0] - 0.05) || b(I2[2] - 0.05, T[11]), tex: "you", pos: [0.01 * Math.sin(t * 2), 0.12, CZ + 0.5], h: 1.62 },
+    above: { show: b(E[9] - 0.35, I2[0] - 0.05) || b(I2[2] - 0.05, T[11]), tex: "above", pos: [0.02 * Math.sin(t * 1.3), 1.02 - 0.12 * ease((t - E[9] + 0.35) / 2) + 0.015 * Math.sin(t * 2.4), CZ + 0.62], h: 1.75, roll: 0.04 * Math.sin(t * 1.6) },
     rail: { show: b(I2[0] - 0.05, I2[2] - 0.05), tex: "hang", pos: [0.1 + 0.01 * Math.sin(t * 3), 3.15 - 0.32 * ease((t - I2[0]) / 0.9) + 0.01 * Math.sin(t * 7), CZ + 0.12], h: 1.0, roll: Math.PI + 0.12 + 0.03 * Math.sin(t * 4) },
     h1: { show: b(UP + 0.1, REV - 0.1) || (over && !hit), tex: "hang", pos: [-0.42 + 0.01 * Math.sin(t * 2.2), (over ? 3.45 : 3.1) - 0.75 * ease((t - UP - 0.1) / 0.8) + 0.02 * Math.sin(t * 1.7), over ? 0.9 : 0.18], h: over ? 1.85 : 1.35, roll: Math.PI - 0.1 },
     h2: { show: b(UP + 0.4, REV - 0.1) || (over && !hit), tex: "hang", pos: [0.42 + 0.01 * Math.sin(t * 1.9), (over ? 3.45 : 3.1) - 0.7 * ease((t - UP - 0.4) / 0.8) + 0.02 * Math.sin(t * 1.5 + 1), over ? 0.9 : 0.18], h: over ? 1.85 : 1.35, roll: Math.PI + 0.1 },
@@ -98,17 +100,21 @@ const build = (maps: Maps) => {
   // --- the curtain
   const ct = tex(1536, 1024, (g) => { for (let x = 0; x < 1536; x += 2) { const w = (x / 1536 - 0.5) * 2.9, f = Math.sin(w * 24 + 0.9), sh = 0.5 + 0.5 * f, hi = Math.max(0, Math.sin(w * 24 + 2.1)) ** 6; g.fillStyle = `rgba(${26 + 60 * sh + 120 * hi},${62 + 84 * sh + 90 * hi},${78 + 84 * sh + 80 * hi},${0.9 - 0.42 * sh + 0.1 * hi})`; g.fillRect(x, 0, 2, 1024); } for (let i = 0; i < 18; i++) for (let j = 0; j < 13; j++) { g.fillStyle = "rgba(226,246,248,.6)"; g.beginPath(); g.ellipse(42 + i * 86, 70 + j * 78 + (i % 2) * 39, 11, 16, 0, 0, 7); g.fill(); } for (let i = 0; i < 200; i++) { g.fillStyle = "rgba(225,250,255,.5)"; g.beginPath(); g.ellipse(rnd(0, 1536), rnd(60, 1024), 2, rnd(3, 9), 0, 0, 7); g.fill(); } g.fillStyle = "rgba(200,232,238,.85)"; g.fillRect(0, 0, 1536, 30); });
   const cg = new THREE.PlaneGeometry(2.9, 1.95, 130, 44), cm = new THREE.MeshToonMaterial({ color: "#ffffff", map: ct, gradientMap: (toon("#fff") as THREE.MeshToonMaterial).gradientMap, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false }), cur = add(cg, cm, [0, 1.22, CZ]); cur.castShadow = false; cur.renderOrder = 4; cur.layers.set(NOINK); const rest = (cg.attributes.position.array as Float32Array).slice();
+  const pit = sheet([0, 2.592, 0.98], 1.7, 0.9, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, map: tex(256, 160, (g) => { const q = g.createRadialGradient(128, 80, 8, 128, 80, 78); q.addColorStop(0, "rgba(6,3,14,1)"); q.addColorStop(0.72, "rgba(8,4,18,.96)"); q.addColorStop(1, "rgba(8,4,18,0)"); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = q; g.fillRect(0, 0, 256, 160); }) })); pit.rotation.x = Math.PI / 2; pit.layers.set(NOINK);
   // --- light: a buzzing tube over the basin, a soft one over the bath
   const tube = soft([-0.3, 2.56, -1.9], [1.1, 0.06, 0.12], 0.02, glow("#fff6dc", 1.4)); const tm = tube.material as THREE.MeshBasicMaterial, th = halo("#fff2d0", 1, 2.6, 0.35); th.position.set(-0.3, 2.5, -1.8); root.add(th);
   const hemi = light(new THREE.HemisphereLight("#fff0d8", "#5a4a78", 0.9), [0, 6, 0]), room = light(new THREE.PointLight("#fff0cc", 11, 6, 1.1), [-0.2, 2.3, -1.9]), bath = light(new THREE.PointLight("#bfe0ff", 2.4, 3.2, 1.2), [0.3, 2.1, 0.5]), low = light(new THREE.PointLight("#ffb0c8", 0, 2.4, 1.1), [0, 1.0, 0.2]);
+  const back = light(new THREE.PointLight("#fff0c8", 0, 4, 1.0), [0, 1.7, 1.15]);
   return { root, update: (t: number) => {
     const p = puffAt(t), P = cg.attributes.position, dark = t >= SHUT, fl = Math.sin(t * 39) * Math.sin(t * 5.3) > 0.72 ? 0.5 : 1, deep = t >= REV - 0.12 || (t >= HIT && t < T[1]);
     for (let i = 0; i < P.count; i++) { const x = rest[i * 3], y = rest[i * 3 + 1], h = (0.975 - y) / 1.95, g = Math.exp(-((x * x) / 0.16 + (y - 0.3) ** 2 / 0.14)), all = 0.45 * h * (0.6 + 0.4 * Math.sin(x * 2 + t)), mouth = t < STOP ? g : 0.55 * g + 0.6 * all; P.setZ(i, 0.06 * Math.sin(x * 24 + 0.5 * Math.sin(y * 3)) * (1 - 0.6 * g * Math.min(1, Math.abs(p))) + 0.02 * Math.sin(x * 51) + p * (0.24 * mouth + 0.1 * all)); }
     P.needsUpdate = true; cg.computeVertexNormals(); rings.forEach((o, i) => { o.rotation.z = 0.15 * p * Math.sin(i); });
+    pit.visible = t >= UP || (t >= HIT && t < T[1]);
+    const outv = (t >= E[9] - 0.35 && t < I2[0] - 0.05) || (t >= I2[2] - 0.05 && t < T[11]); back.intensity = outv ? 9 : 0;
     tm.color.set("#fff6dc").multiplyScalar(dark ? 0.35 : 1.3 * fl); room.intensity = dark ? 3.4 : 6.2 * fl; th.visible = !dark; hemi.intensity = deep ? 0.38 : dark ? 0.42 : 0.5; bath.intensity = deep ? 1.5 : 1.7; low.intensity = deep ? 0.9 : 0; cm.opacity = 0.97;
-    const op = t < at(1, "something") ? 0.06 : t < T[2] + 0.4 ? 1.15 * ease((t - at(1, "something")) / 1.1) : t < SHUT ? 0.75 * (1 - ease((t - SHUT + 0.45) / 0.45)) : 0; door.rotation.y = op;
+    const op = t < at(1, "and") ? 0.06 : t < T[2] + 0.4 ? 1.15 * ease((t - at(1, "and")) / 0.8) : t < SHUT ? 0.75 * (1 - ease((t - SHUT + 0.45) / 0.45)) : 0; door.rotation.y = op;
     const d = (t * (t < T[5] ? 0.9 : 0.55)) % 1; drop.visible = t < SHUT; drop.position.y = 1.0 - (d > 0.6 ? 0.12 * ((d - 0.6) / 0.4) ** 2 * 1 : 0); drop.scale.setScalar(Math.min(1, d * 2)); duck.position.y = 0.2 + 0.008 * Math.sin(t * 2.4); duck.rotation.z = 0.06 * Math.sin(t * 2);
   } };
 };
-const cfg: Cfg = { dir: "breath1", names: ["b_shut", "b_grin", "b_open", "s_stand", "s_listen", "hang", "y_hold"], frames: BREATH_FRAMES, shots, cards, build, dim: /none/, hit: HIT, kick: LUNGE, bg: "#0c0a16", grade: { sat: [0.98, 1.02, 1.0] }, sway: (t) => (t >= T[6] && t < T[7] ? 0.012 : 0.003), dust: "#fff6e0" };
+const cfg: Cfg = { dir: "breath1", names: ["b_shut", "b_grin", "b_open", "s_stand", "s_listen", "above", "you", "hang", "y_hold"], frames: BREATH_FRAMES, shots, cards, build, dim: /none/, hit: HIT, kick: LUNGE, bg: "#0c0a16", grade: { sat: [0.98, 1.02, 1.0] }, sway: (t) => (t >= T[6] && t < T[7] ? 0.012 : 0.003), dust: "#fff6e0" };
 export const BreathShort: React.FC = () => <CardShort cfg={cfg} />;

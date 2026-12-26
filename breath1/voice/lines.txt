@@ -1,5 +1,5 @@
-0.6 | You're holding your breath behind the shower curtain. Something in here isn't.
-0.35 | It's one in the morning, in your own bathroom, and something just walked in.
+0.6 | You're holding your breath. Something in here isn't.
+0.35 | You're behind the shower curtain, at one in the morning, and it just walked in.
 0.6 | There's one rule. Only breathe when it breathes. It's listening for you.
 0.7 | It breathes in. So you breathe in.
 0.9 | It breathes out. So you breathe out.
