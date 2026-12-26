@@ -42,7 +42,8 @@ def man(mode):
 def headset(front=True):
     return line("M 250 190 C 236 -14 464 -14 450 190",17,"#20222c")+line("M 256 170 C 250 12 450 12 444 170",4,"#8a90a4")+"".join(p(f"M {x-16} 176 Q {x} 158 {x+16} 176 V 232 Q {x} 250 {x-16} 232 Z","#2a2d3a",6) for x in (248,452))+line("M 250 240 Q 256 282 306 268",7,"#20222c")+e(312,266,13,9,"#2a2d3a",4)+e(248,202,7,7,"#5aff8a",0)
 if __name__=="__main__":
-    dv=hero("blink",DV,"short","down"); T="M 230 380 H 470 V 760 H 230 Z"
-    dv+=clip("dsh",T,soft("M 270 430 Q 350 390 430 440 Q 470 560 420 690 Q 340 740 280 680 Q 230 560 270 430 Z",RED,.92)+splat(350,560,110,130,3,20))
+    dv=hero("blink",DV,"short","down"); T="M 226 330 H 474 V 760 H 226 Z"
+    dv+=clip("dsh",T,soft("M 280 370 Q 350 340 424 372 Q 476 540 424 690 Q 340 740 276 680 Q 226 540 280 370 Z",RED,.78)+splat(350,560,110,130,3,20))
     save("drive1",{"k_stand":(700,1540,-60,man("stand")),"k_reach":(760,1540,-60,'<g transform="translate(30 0)">'+man("reach")+"</g>"),"face":(720,740,-20,burger(360,350,1.05,"shut","f")),"faceo":(720,820,-20,burger(360,350,1.05,"open","f")),"driver":(700,1200,-60,dv),
-      **{n:(700,1200,-60,hero(m,ME,"short","down")+headset()) for n,m in (("g_look","look"),("g_blink","blink"),("g_side","side"),("g_stare","shock"),("g_sideL","shockL"),("g_calm","calm"))}},1.3)
+      **{n:(700,1200,-60,hero(m,ME,"short","down")+headset()) for n,m in (("g_look","look"),("g_blink","blink"),("g_side","side"),("g_stare","shock"),("g_sideL","shockL"),("g_calm","calm"))},
+      **{n:(700,1200,-60,hero(m,ME,"short","down")) for n,m in (("n_side","side"),("n_stare","shock"))},"n_sideL":(700,1200,-60,'<g transform="translate(700 0) scale(-1 1)">'+hero("shockL",ME,"short","down")+"</g>")},1.3)
