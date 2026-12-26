@@ -51,7 +51,7 @@ def man(mode):
         for m in (-1,1): s+=arm(m,f"M {350+m*150} 570 Q {350+m*300} 560 {350+m*280} 330",350+m*278,300,180+m*8)
         s+=gun(632,250,24)
     elif mode=="point":
-        s+=arm(-1,"M 200 570 Q 110 720 144 870",144,890,0)+limb("M 500 570 Q 640 640 760 540",100,W)+ink(600,600,1.2)+p("M 730 500 Q 800 470 840 500 L 836 560 Q 790 596 740 580 Z",RED,7)+limb("M 826 508 L 930 470",36,RED)
+        s+=arm(-1,"M 200 570 Q 110 720 144 870",144,890,0)+limb("M 500 570 Q 660 610 760 450",100,W)+ink(600,600,1.2)+p("M 712 400 Q 780 356 826 384 L 838 446 Q 800 490 736 484 Z",RED,7)+limb("M 818 402 L 916 338",36,RED)
     else:
         for m in (-1,1): s+=arm(m,f"M {350+m*150} 570 Q {350+m*240} 720 {350+m*206} 870",350+m*206,890,0)
     return s+p("M 300 440 H 400 V 530 H 300 Z",W,6)+skull(350,250,.66,"open" if mode=="reach" else "shut","m",{"reach":"SAM"}.get(mode,""))
@@ -71,6 +71,6 @@ def money():
         s+=f'<g transform="translate({300+x} {190+i*8}) rotate({a})">'+p("M -230 -110 H 230 V 110 H -230 Z","#8ab59a",8)+p("M -206 -88 H 206 V 88 H -206 Z","#b9dcc0",4)+e(0,0,62,66,"#5f8f78",5)+"".join(f'<text x="{q}" y="24" font-family="Georgia,serif" font-weight="900" font-size="66" text-anchor="middle" fill="#2f5a48">50</text>' for q in (-140,140))+'</g>'
     return s+soft("M 90 230 Q 300 180 520 240 V 320 H 90 Z",RED,.9)+splat(300,210,190,90,7,24)+"".join(line(f"M {x} 300 v {h}",12,RED) for x,h in ((180,50),(300,76),(410,40)))
 if __name__=="__main__":
-    save("tat1",{"k_stand":(700,1600,-120,man("stand")),"k_reach":(860,1600,-120,'<g transform="translate(80 0)">'+man("reach")+'</g>'),"k_point":(980,1600,-120,man("point")),"face":(720,900,-60,skull(360,350,1.0,"shut","f")),"faceo":(720,960,-60,skull(360,350,1.0,"open","f")),
+    save("tat1",{"k_stand":(700,1600,-120,man("stand")),"k_reach":(860,1600,-120,'<g transform="translate(80 0)">'+man("reach")+'</g>'),"k_point":(980,1600,-120,'<g transform="translate(980 0) scale(-1 1)">'+man("point")+"</g>"),"face":(720,900,-60,skull(360,350,1.0,"shut","f")),"faceo":(720,960,-60,skull(360,350,1.0,"open","f")),
       "back0":(900,1420,-320,back(10)),"back1":(900,1420,-320,back(11)),"money":(600,420,0,money()),
       **{n:(700,1200,-60,hero(m,ME,"bob","down")) for n,m in (("g_look","look"),("g_blink","blink"),("g_side","side"),("g_stare","shock"),("g_sideL","shockL"),("g_calm","calm"))}},1.3)
