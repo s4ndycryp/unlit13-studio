@@ -9,7 +9,7 @@ const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const WASH_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
-const HIT = E[0] + 0.1, IN = c4(at(1, "it's")), ONE = c4(at(1, "one")), OUTS = c4(at(2, "and")), TOWEL = c4(at(4, "blood")), POL = c4(at(4, "police")), GLOW = c4(at(4, "and")), POSTER = c4(at(5, "when")), OFF = c4(at(6, "lights")) + 0.15, LIT = E[6] + 0.15, FROM = c4(at(7, "from")), NINE = c4(at(7, "machine")), CHAIR = c4(at(8, "then", 1)), BEHIND = c4(at(9, "right")), TURN = E[9] + 0.3, TAP = c4(at(10, "something")), NAME = c4(at(11, "it's", 1)), BACK = c4(at(12, "b")), GONE = c4(at(13, "and")), LUNGE = c4(at(13, "there"));
+const HIT = E[0] + 0.1, IN = c4(at(1, "it's")), ONE = c4(at(1, "one")), OUTS = c4(at(2, "and")), TOWEL = c4(at(4, "blood")), POL = c4(at(4, "police")), GLOW = c4(at(4, "and")), POSTER = c4(at(5, "when")), OFF = c4(at(6, "lights")) + 0.15, LIT = E[6] + 0.15, FROM = c4(at(7, "from")), NINE = c4(at(7, "machine")), CHAIR = c4(at(8, "then", 1)), BEHIND = c4(at(9, "right")), TURN = E[9] + 0.3, TAP = c4(at(10, "something")), NAME = c4(at(11, "it's", 1)), LOOK = E[8] + 0.45, SEE = E[10] + 0.45, BACK = c4(at(12, "b")), GONE = c4(at(13, "and")), LUNGE = c4(at(13, "there"));
 // machines along the back wall (fronts at z -1.6, number nine at x 0); I sit at x 0.25 z 1.3; the street window is behind me at z 3.4; back room through the strips at x -2.3
 const MX = 0.2, MZ = 1.3, FZ = -1.6, WY = 0.62;
 const shots = [
@@ -27,7 +27,7 @@ const shots = [
   S(POL, [MX - 0.06, 1.44, MZ - 1.12], [MX - 0.05, 1.42, MZ - 1.0], [MX - 0.05, 1.37, MZ], [MX - 0.05, 1.37, MZ], 46, [MX, 1.4, MZ - 0.25], 8),
   S(GLOW, [1.4, 1.62, 0.85], [1.48, 1.5, 0.66], [1.62, 0.87, 0.08], [1.62, 0.87, 0.08], 40, [1.62, 0.88, 0.1], 6),
   S(T[5], [1.2, 1.5, 0.15], [1.45, 1.46, -0.1], [2.3, 1.35, -0.55], [2.3, 1.35, -0.55], 44, [2.2, 1.35, -0.5], 6),
-  S(POSTER, [0.85, 1.7, 0.95], [1.15, 1.68, 0.88], [2.36, 1.66, 0.75], [2.36, 1.66, 0.75], 46, [2.36, 1.66, 0.75], 6),
+  S(POSTER, [0.85, 1.7, 0.95], [1.15, 1.68, 0.88], [2.36, 1.5, 0.75], [2.36, 1.52, 0.75], 50, [2.36, 1.66, 0.75], 6),
   S(T[6], [0.2, 1.9, -0.6], [0.2, 1.85, -0.3], [0.15, 1.5, 3.4], [0.15, 1.5, 3.4], 56, [0.2, 1.4, 1.5], 3),
   S(c4(at(6, "and")), [MX - 0.1, 1.42, MZ - 1.12], [MX - 0.08, 1.4, MZ - 1.0], [MX - 0.06, 1.33, MZ], [MX - 0.06, 1.31, MZ], 48, [MX, 1.4, MZ - 0.25], 8),
   S(LIT, [0.55, 1.95, -0.7], [0.62, 1.75, -0.35], [0.95, 0.35, 2.4], [0.95, 0.3, 2.2], 58, [0.9, 0, 1.8], 2),
@@ -35,10 +35,13 @@ const shots = [
   S(NINE, [0.62, 1.05, 1.0], [0.42, 0.95, 0.55], [0.05, 0.25, -1.4], [0, 0.4, -1.5], 50, [0, 0.1, -1], 4),
   S(T[8], [0.0, 1.5, 0.95], [-0.3, 1.4, 0.8], [-2.1, 0.55, 0.05], [-2.1, 0.6, 0.05], 54, [-2.0, 0.4, 0.2], 4),
   S(CHAIR, [-0.75, 1.25, 0.2], [-0.5, 1.1, 0.5], [0.3, 0.35, 1.6], [0.3, 0.35, 1.65], 52, [0.2, 0.3, 1.5], 4),
-  S(BEHIND, [1.05, 0.95, 2.95], [0.9, 0.75, 2.8], [0.2, 0.22, 1.9], [0.2, 0.2, 1.95], 50, [0.2, 0.05, 1.95], 6),
+  S(LOOK, [0.1, 1.5, 0.42], [0.04, 1.5, 0.3], [MX, 1.44, MZ], [MX, 1.45, MZ], 46, [MX, 1.45, MZ], 6),
+  S(c4(T[9]), [1.05, 0.95, 2.95], [0.9, 0.75, 2.8], [0.2, 0.22, 1.9], [0.2, 0.2, 1.95], 50, [0.2, 0.05, 1.95], 6),
   S(TURN, [0.02, 1.5, 0.3], [0.06, 1.52, 0.5], [MX, 1.46, MZ], [MX, 1.48, MZ], 46, [MX, 1.48, MZ], 6),
   S(T[10], [0.3, 0.95, -0.1], [0.2, 0.85, -0.45], [0, WY, FZ], [0, WY, FZ], 48, [0, WY, FZ], 6),
   S(TAP, [0.08, 0.74, -0.85], [0.03, 0.67, -0.98], [0, WY, FZ], [0, WY, FZ], 42, [0, WY, FZ], 8),
+  S(SEE, [0.04, 1.56, 0.2], [0.08, 1.56, 0.36], [MX, 1.53, MZ], [MX, 1.54, MZ], 38, [MX, 1.5, MZ], 6),
+  S(c4(T[11]), [-0.08, 0.7, -0.92], [-0.03, 0.67, -1.02], [0, WY, FZ], [0, WY, FZ], 40, [0, WY, FZ], 8),
   S(NAME, [0.05, 0.66, -1.05], [0.02, 0.64, -1.14], [0.02, WY + 0.02, FZ], [0.02, WY + 0.02, FZ], 34, [0, WY, FZ], 8),
   S(E[11] + 0.45, [0.02, 1.3, 0.45], [0.05, 1.2, 0.65], [MX - 0.1, 1.09, MZ], [MX - 0.12, 1.05, MZ], 40, [MX, 1.1, MZ], 7),
   S(T[12], [0.05, 1.5, 0.28], [0.1, 1.5, 0.42], [MX, 1.45, MZ], [MX, 1.47, MZ], 46, [MX, 1.48, MZ], 6),
@@ -50,9 +53,9 @@ const on = (t: number, a: number, b = 99) => t >= T[a] && t < (b > 13 ? 1e9 : T[
 const JUMP = [0.55, 1.15, 1.8, 2.5];
 const cards = (t: number): Record<string, Card> => {
   const fr = Math.floor(t * 30), br = 0.006 * Math.sin(t * 4), sh = t > T[9] ? 0.003 * Math.sin(t * 43) : 0, out = t >= T[1] && t < T[5] && !(t >= T[2] && t < OUTS), fin = t >= GONE;
-  const me = (t >= IN && t < ONE) || (t >= T[4] && t < TOWEL) || (t >= TURN && t < T[10]) || (t >= E[11] + 0.45 && t < BACK) || fin;
+  const me = (t >= IN && t < ONE) || (t >= T[4] && t < TOWEL) || (t >= LOOK && t < c4(T[9])) || (t >= SEE && t < c4(T[11])) || (t >= TURN && t < T[10]) || (t >= E[11] + 0.45 && t < BACK) || fin;
   return {
-    me: { show: me, tex: t < T[4] ? (fr % 80 < 4 ? "g_blink" : t < IN + 0.9 ? "g_look" : "g_side") : t < T[9] ? "g_calm" : t < T[10] ? "g_sideL" : fin && t > LUNGE - 0.5 ? "g_sideL" : "g_stare", pos: [MX + sh + (fin ? 0.17 : 0), br * 0.6, MZ], h: 1.74 },
+    me: { show: me, tex: t < T[4] ? (fr % 80 < 4 ? "g_blink" : t < IN + 0.9 ? "g_look" : "g_side") : t < LOOK ? "g_calm" : t < T[9] ? "g_side" : t < T[10] ? "g_sideL" : t < T[11] ? "g_side" : fin && t > LUNGE - 0.5 ? "g_sideL" : "g_stare", pos: [MX + sh + (fin ? 0.17 : 0), br * 0.6, MZ], h: 1.74 },
     him: { show: out || (t >= T[2] && t < OUTS) || fin, tex: fin ? (t >= LUNGE ? "c_reach" : "c_front") : "c_plain", pos: fin ? [MX - 0.36, 0.02 + 0.05 * ease((t - LUNGE) / 0.15), MZ + 0.72 - 0.36 * ease((t - LUNGE) / 0.15)] : out ? [-0.55, -0.1, 4.25] : [0.12, 0, -0.95], h: 2.08, roll: 0.012 * Math.sin(t * 1.1) },
     face: { show: t >= HIT && t < T[1], tex: "face", pos: [0, 1.14, -0.8 + 0.14 * ease((t - HIT) / 0.12)], h: 1.05, roll: -0.09 * ease((t - HIT - 0.15) / 0.5) },
     bag: { show: t >= T[1] && t < OUTS, tex: "bag", pos: t < T[2] ? [0.5, 0.0, -1.2] : [0.55, 0.0, -1.1], h: 0.6 },
@@ -120,7 +123,7 @@ const build = (maps: Maps) => {
     strips.forEach((q) => { q.g.rotation.x = (t >= BACK && t < T[13] ? (q.i - 4) * 0.045 * ease((t - BACK) / 1.2) : 0) + (0.03 + (t >= BACK && t < T[13] ? 0.13 * Math.exp(-(t - BACK) * 0.6) : 0) + (t >= T[8] && t < CHAIR ? 0.09 : 0)) * Math.sin(t * 2.3 + q.i * 0.5); });
     const outside = t >= T[1] && t < T[5] && !(t >= T[2] && t < OUTS); lipE.visible = outside; lipE.position.set(-0.31, 1.5 + 0.004 * Math.sin(t * 3), 4.2); lipE.material.opacity = 0.55 + 0.4 * Math.max(0, Math.sin(t * 2.1)); cig.visible = t >= T[5]; const sx = outside ? -0.31 : -0.62, sy = outside ? 1.54 : 0.86, sz = outside ? 4.18 : 3.27; smoke.forEach((h) => { const u = (t * 0.28 + h.userData.i / 14) % 1; h.visible = outside || t >= T[5]; h.position.set(sx + 0.05 * Math.sin(u * 9 + h.userData.i) * (0.3 + u), sy + 0.6 * u, sz); h.scale.setScalar(0.05 + 0.2 * u); h.material.opacity = 0.26 * (1 - u); });
     led.visible = Math.sin(t * 5) > -0.3; const bolt = (t >= HIT && t < HIT + 0.08) || (t >= LUNGE && t < LUNGE + 0.08) ? 1 : 0;
-    hemi.intensity = 1.4 * (0.12 + 0.88 * dim) * fl + 1.5 * bolt; dl.intensity = 1.0 * dim * fl; top.intensity = 7 * dim * fl; pinkL.intensity = dimT ? 0.8 : 3; street.intensity = dimT ? 4 : 9; redL.intensity = red * (dimT ? 0.25 : hook || t >= T[3] ? 3.2 : 0); blue.intensity = dimT ? (t < T[5] ? 0.7 : 1.5) : 0; blue.position.set(t < T[5] ? 1.5 : c[0] * 0.4 + s.l[0] * 0.6, 0.7 + (t < T[5] ? 0.7 : 0), t < T[5] ? 0.1 : c[2] * 0.4 + s.l[2] * 0.6); key.position.set(c[0] + 0.3, c[1] + 0.35, c[2]); key.intensity = (fin ? 3 : hook && t >= HIT ? 1.1 : 1.6) * (dimT ? (t >= TURN ? 0.7 : 0.12) : 1) * fl;
+    hemi.intensity = 1.4 * (0.12 + 0.88 * dim) * fl + 1.5 * bolt; dl.intensity = 1.0 * dim * fl; top.intensity = 7 * dim * fl; pinkL.intensity = dimT ? 0.8 : 3; street.intensity = dimT ? 4 : 9; redL.intensity = red * (dimT ? 0.25 : hook || t >= T[3] ? 3.2 : 0); blue.intensity = dimT ? (t < T[5] ? 0.7 : 1.5) : 0; blue.position.set(t < T[5] ? 1.5 : c[0] * 0.4 + s.l[0] * 0.6, 0.7 + (t < T[5] ? 0.7 : 0), t < T[5] ? 0.1 : c[2] * 0.4 + s.l[2] * 0.6); key.position.set(c[0] + 0.3, c[1] + 0.35, c[2]); key.intensity = (fin ? 3 : hook && t >= HIT ? 1.1 : 1.6) * (dimT ? (t >= TURN || (t >= LOOK && t < c4(T[9])) ? 0.7 : t >= T[6] && t < LIT ? 0.95 : 0.12) : 1) * fl;
   } };
 };
 const cfg: Cfg = { dir: "wash1", names: ["face", "bag", "spray0", "spray1", "c_plain", "c_front", "c_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: WASH_FRAMES, shots, cards, build, dim: /him|face|bag/, hit: HIT, kick: LUNGE, bg: "#0d1220", grade: { sat: [0.98, 1.05, 1.04] }, sway: () => 0.003, dust: "#ffe9c4" };
