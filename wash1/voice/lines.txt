@@ -1,13 +1,13 @@
 0.35 | What do you do when a stranger's washing turns the water red?
 0.3 | I work nights in a launderette in Bradford. It's twenty past two in the morning. One customer.
 0.4 | He puts a bag in machine nine, and goes out for a cigarette.
-1.2 | Then the water goes red.
+1.2 | Then the water goes red. And it isn't dye.
 0.4 | This is real. Blood can still show after it's washed away. Police spray luminol, and it glows blue.
 0.8 | They left a bottle here last week, when the other night worker went missing.
-1.2 | So I spray the floor.
+1.2 | So I turn the lights off, and spray the floor.
 1.5 | Boot prints. From the front door, to machine nine.
 1.3 | Then to the back room. Then to my chair.
-1.2 | They stop right behind it.
+1.2 | They stop right behind it. And they don't leave.
 1.3 | The drum slows down. Something taps the glass.
 1.3 | It's a work badge. It's got my name on it.
 0.4 | A, open the machine. B, leave through the back.

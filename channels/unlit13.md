@@ -3,7 +3,7 @@ FORMAT: first person "I", someone alone at work or in a strange place; one impos
 SLOTS: 3 videos a day, 10:00, 14:00 and 18:30 UK (user, 26 Dec; see AUTOPOST.md SLOTS). TikTok @unlit13 + YouTube @unlit13-stories: `python3 scripts/zpost.py <mp4> <POSTING> <date> <10:00|14:00|18:30>`
 BUFFER: tomorrow's 3 + 1 spare. IDEAS: IDEAS.txt, top undone line first (this chat only).
 ALSO THIS CHAT'S JOB: the dashboard (both channels) and the Sunday stats, including the @unlit13 vs @hideorscream comparison from 2 Jan.
-ALREADY SCHEDULED: 26 Dec 18:30 rain (TT 6b2ea6f28f44963d3470afff, YT 6b2ea6f78f44963d3470b00e). Fill the earliest empty slot.
+ALREADY SCHEDULED: 26 Dec 18:30 rain (TT 6b2ea6f28f44963d3470afff, YT 6b2ea6f78f44963d3470b00e). 27 Dec 18:30 camera six (TT 6b2f0a2ba241588a8598259c, YT 6b2f0a2dac4009a175f8ba88). Next: launderette (project wash1). Fill the earliest empty slot.
 CHECK ON 26 DEC: the aquarium video went out on 25 Dec 21:00 (TT 6b2e9e78157c7a2eda916095, YT 6b2e9e7d4947d978eb93e99f).
 NOT YOURS: Buffer, YouTube at 12:00/16:00/20:30, @hideorscream, channels/hideorscream.md.
 STORIES FROM 25 DEC (user): KILLERS. I witness a killer in a strange place, then he knows I saw. Gore by stains, handprints, drips and drag marks only (see dash/notes.csv, Killer stories). No plant or magic-object stories unless the user asks.
