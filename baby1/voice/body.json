@@ -1,0 +1,730 @@
+[
+{
+"text": "The baby monitor just whispered, mummy's coming. You don't have a baby.",
+"start": 0.05,
+"end": 3.726,
+"w": [
+[
+"the",
+0.05
+],
+[
+"baby",
+0.17
+],
+[
+"monitor",
+0.45
+],
+[
+"just",
+0.71
+],
+[
+"whispered",
+1.07
+],
+[
+"mummy's",
+1.87
+],
+[
+"coming",
+2.15
+],
+[
+"you",
+2.75
+],
+[
+"don't",
+2.81
+],
+[
+"have",
+2.99
+],
+[
+"a",
+3.13
+],
+[
+"baby",
+3.25
+]
+],
+"gaps": []
+},
+{
+"text": "It's two in the morning. You found that monitor in a cupboard, and you never plugged it in.",
+"start": 4.567,
+"end": 8.999,
+"w": [
+[
+"it's",
+4.567
+],
+[
+"two",
+4.787
+],
+[
+"in",
+5.007
+],
+[
+"the",
+5.127
+],
+[
+"morning",
+5.227
+],
+[
+"you",
+5.907
+],
+[
+"found",
+6.007
+],
+[
+"that",
+6.267
+],
+[
+"monitor",
+6.507
+],
+[
+"in",
+6.887
+],
+[
+"a",
+7.107
+],
+[
+"cupboard",
+7.247
+],
+[
+"and",
+7.647
+],
+[
+"you",
+7.907
+],
+[
+"never",
+8.027
+],
+[
+"plugged",
+8.247
+],
+[
+"it",
+8.547
+],
+[
+"in",
+8.727
+]
+],
+"gaps": []
+},
+{
+"text": "There's one rule. Don't answer her. She finds you by your voice.",
+"start": 9.489,
+"end": 13.937,
+"w": [
+[
+"there's",
+9.489
+],
+[
+"one",
+9.769
+],
+[
+"rule",
+10.029
+],
+[
+"don't",
+11.049
+],
+[
+"answer",
+11.409
+],
+[
+"her",
+11.769
+],
+[
+"she",
+12.289
+],
+[
+"finds",
+12.409
+],
+[
+"you",
+12.709
+],
+[
+"by",
+12.989
+],
+[
+"your",
+13.189
+],
+[
+"voice",
+13.389
+]
+],
+"gaps": []
+},
+{
+"text": "One green bar lights up. She's downstairs.",
+"start": 14.638,
+"end": 17.381,
+"w": [
+[
+"one",
+14.638
+],
+[
+"green",
+14.858
+],
+[
+"bar",
+15.118
+],
+[
+"lights",
+15.458
+],
+[
+"up",
+15.798
+],
+[
+"she's",
+16.378
+],
+[
+"downstairs",
+16.598
+]
+],
+"gaps": []
+},
+{
+"text": "Two bars. She's on the stairs, and she's humming.",
+"start": 18.641,
+"end": 21.351,
+"w": [
+[
+"two",
+18.641
+],
+[
+"bars",
+18.821
+],
+[
+"she's",
+19.701
+],
+[
+"on",
+19.761
+],
+[
+"the",
+19.881
+],
+[
+"stairs",
+20.001
+],
+[
+"and",
+20.341
+],
+[
+"she's",
+20.761
+],
+[
+"humming",
+20.981
+]
+],
+"gaps": []
+},
+{
+"text": "Three bars. She's right outside your bedroom door.",
+"start": 22.611,
+"end": 25.528,
+"w": [
+[
+"three",
+22.611
+],
+[
+"bars",
+22.871
+],
+[
+"she's",
+23.651
+],
+[
+"right",
+23.851
+],
+[
+"outside",
+24.091
+],
+[
+"your",
+24.491
+],
+[
+"bedroom",
+24.731
+],
+[
+"door",
+25.011
+]
+],
+"gaps": []
+},
+{
+"text": "Then the humming stops.",
+"start": 27.208,
+"end": 28.293,
+"w": [
+[
+"then",
+27.208
+],
+[
+"the",
+27.388
+],
+[
+"humming",
+27.508
+],
+[
+"stops",
+27.708
+]
+],
+"gaps": []
+},
+{
+"text": "But the door never opens.",
+"start": 29.414,
+"end": 30.909,
+"w": [
+[
+"but",
+29.414
+],
+[
+"the",
+29.514
+],
+[
+"door",
+29.654
+],
+[
+"never",
+29.894
+],
+[
+"opens",
+30.114
+]
+],
+"gaps": []
+},
+{
+"text": "So you switch the monitor off, and you pull out the batteries.",
+"start": 32.589,
+"end": 35.444,
+"w": [
+[
+"so",
+32.589
+],
+[
+"you",
+32.789
+],
+[
+"switch",
+32.849
+],
+[
+"the",
+33.129
+],
+[
+"monitor",
+33.329
+],
+[
+"off",
+33.609
+],
+[
+"and",
+33.909
+],
+[
+"you",
+34.229
+],
+[
+"pull",
+34.329
+],
+[
+"out",
+34.489
+],
+[
+"the",
+34.649
+],
+[
+"batteries",
+34.789
+]
+],
+"gaps": []
+},
+{
+"text": "And you can still hear her breathing.",
+"start": 36.005,
+"end": 37.686,
+"w": [
+[
+"and",
+36.005
+],
+[
+"you",
+36.125
+],
+[
+"can",
+36.205
+],
+[
+"still",
+36.365
+],
+[
+"hear",
+36.685
+],
+[
+"her",
+36.925
+],
+[
+"breathing",
+37.125
+]
+],
+"gaps": []
+},
+{
+"text": "Baby monitors always come in pairs. One for the mother, and one for the baby.",
+"start": 39.366,
+"end": 43.995,
+"w": [
+[
+"baby",
+39.366
+],
+[
+"monitors",
+39.666
+],
+[
+"always",
+40.106
+],
+[
+"come",
+40.726
+],
+[
+"in",
+41.026
+],
+[
+"pairs",
+41.186
+],
+[
+"one",
+41.846
+],
+[
+"for",
+42.066
+],
+[
+"the",
+42.246
+],
+[
+"mother",
+42.366
+],
+[
+"and",
+42.606
+],
+[
+"one",
+43.066
+],
+[
+"for",
+43.246
+],
+[
+"the",
+43.466
+],
+[
+"baby",
+43.566
+]
+],
+"gaps": []
+},
+{
+"text": "The other one is switched on. It's under your bed.",
+"start": 44.555,
+"end": 47.367,
+"w": [
+[
+"the",
+44.555
+],
+[
+"other",
+44.695
+],
+[
+"one",
+44.855
+],
+[
+"is",
+45.135
+],
+[
+"switched",
+45.475
+],
+[
+"on",
+45.775
+],
+[
+"it's",
+46.435
+],
+[
+"under",
+46.655
+],
+[
+"your",
+46.835
+],
+[
+"bed",
+46.995
+]
+],
+"gaps": []
+},
+{
+"text": "So where has she been whispering from, all this time?",
+"start": 48.347,
+"end": 51.276,
+"w": [
+[
+"so",
+48.347
+],
+[
+"where",
+48.587
+],
+[
+"has",
+48.887
+],
+[
+"she",
+49.127
+],
+[
+"been",
+49.267
+],
+[
+"whispering",
+49.447
+],
+[
+"from",
+49.807
+],
+[
+"all",
+50.207
+],
+[
+"this",
+50.607
+],
+[
+"time",
+50.827
+]
+],
+"gaps": []
+},
+{
+"text": "Hide, and she'll stay down there with you. Scream, and she'll climb up to hold you.",
+"start": 53.517,
+"end": 58.256,
+"w": [
+[
+"hide",
+53.517
+],
+[
+"and",
+54.297
+],
+[
+"she'll",
+54.337
+],
+[
+"stay",
+54.537
+],
+[
+"down",
+54.777
+],
+[
+"there",
+55.057
+],
+[
+"with",
+55.257
+],
+[
+"you",
+55.457
+],
+[
+"scream",
+56.197
+],
+[
+"and",
+56.837
+],
+[
+"she'll",
+56.857
+],
+[
+"climb",
+57.117
+],
+[
+"up",
+57.337
+],
+[
+"to",
+57.497
+],
+[
+"hold",
+57.677
+],
+[
+"you",
+57.917
+]
+],
+"gaps": []
+},
+{
+"text": "Choose now. Something is rocking your bed.",
+"start": 58.816,
+"end": 61.35,
+"w": [
+[
+"choose",
+58.816
+],
+[
+"now",
+59.096
+],
+[
+"something",
+59.856
+],
+[
+"is",
+60.096
+],
+[
+"rocking",
+60.356
+],
+[
+"your",
+60.676
+],
+[
+"bed",
+60.956
+]
+],
+"gaps": []
+}
+]

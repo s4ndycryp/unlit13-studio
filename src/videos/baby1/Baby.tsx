@@ -1,7 +1,7 @@
 // "The Baby Monitor": your bed, a white door, and what is under the bed (@hideorscream, 27 Dec). Shared engine: ../kit/Stage
 import React from "react";
 import * as THREE from "three";
-import { CardShort, Card, Cfg, S, V, ease, halo, painted, pbr, rnd, tex, toon, glow, Maps } from "../kit/Stage";
+import { CardShort, Card, Cfg, S, V, NOINK, ease, halo, painted, pbr, rnd, tex, toon, glow, Maps } from "../kit/Stage";
 import { mk, planks, words } from "../kit/build";
 import lines from "./lines.json";
 
@@ -34,7 +34,7 @@ const shots = [
   S(T[8], [0.06, 1.42, 1.6], [0.0, 1.36, 1.4], [0, 1.24, 0.45], [0, 1.2, 0.45], 44, [0, 1.25, 0.45], 6),
   S(at(8, "pull") - 0.05, [0.06, 1.5, 1.45], [0.02, 1.46, 1.32], [0, 1.02, 0.4], [0, 1.02, 0.4], 42, [0, 1.0, 0.72], 7),
   S(T[9], [0.5, 1.7, 1.8], [0.3, 1.55, 1.3], [0, 0.8, -1.2], [0, 0.8, -1.2], 54, [0, 0.8, -0.5], 2),
-  S(at(9, "breathing") - 0.05, [1.7, 0.75, 1.2], [1.45, 0.55, 0.85], [0.5, 0.4, 0.0], [0.45, 0.32, 0.0], 44, [0.7, 0.35, 0.1], 5),
+  S(at(9, "breathing") - 0.05, [1.6, 0.6, 1.0], [1.45, 0.42, 0.8], [0.55, 0.3, 0.05], [0.6, 0.2, 0.08], 42, [0.7, 0.15, 0.1], 5),
   S(T[10], [0.06, 1.5, 1.75], [0.0, 1.42, 1.55], [0, 1.14, 0.5], [0, 1.15, 0.5], 44, [0, 1.15, 0.5], 6),
   S(at(10, "mother") - 0.25, [-0.06, 1.24, 1.22], [-0.08, 1.2, 1.14], [-0.08, 1.12, 0.5], [-0.09, 1.11, 0.5], 40, [0, 1.12, 0.5], 7),
   S(at(10, "baby", 1) - 0.25, [0.08, 1.22, 1.16], [0.09, 1.18, 1.05], [0.09, 1.1, 0.5], [0.09, 1.09, 0.5], 38, [0, 1.12, 0.5], 7),
@@ -92,6 +92,8 @@ const build = (maps: Maps) => {
   // --- under the bed: the other monitor, dust, a lost slipper
   const m2h = halo("#58ff7a", 1, 0.7, 0.32); m2h.position.set(0.4, 0.2, 0.3); root.add(m2h);
   soft([0.55, 0.04, 0.75], [0.12, 0.07, 0.26], 0.03, toon("#e58fa8")).rotation.y = 0.5; for (let i = 0; i < 16; i++) ball([rnd(-0.6, 0.65), 0.012, rnd(-0.4, 1.3)], rnd(0.01, 0.03), toon("#8a7a80"));
+  // her hand, flat on the boards, sliding out from under the bed
+  const nails = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.42), new THREE.MeshLambertMaterial({ map: maps.grip, alphaTest: 0.5, emissive: new THREE.Color(0.12, 0.12, 0.13) })); nails.rotation.set(-Math.PI / 2, 0, -Math.PI / 2 + 0.12); nails.layers.set(NOINK); root.add(nails); const nsh = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.46), new THREE.MeshBasicMaterial({ map: maps.grip, color: "#000", transparent: true, opacity: 0.5, depthWrite: false })); nsh.rotation.copy(nails.rotation); nsh.layers.set(NOINK); root.add(nsh);
   // --- light
   const hemi = light(new THREE.HemisphereLight("#ffd0c8", "#3a2048", 0.62), [0, 5, 0]), lamp = light(new THREE.PointLight("#ffbf80", 7, 6, 1.2), [1.5, 1.4, -2.4]), moon = light(new THREE.PointLight("#9fc8ff", 5, 5, 1.2), [-1.9, 1.7, -1.4]), near = light(new THREE.PointLight("#ffd8c0", 2.2, 2.4, 1.2), [0.35, 1.7, 1.6]), door = light(new THREE.PointLight("#ffcf80", 1.6, 2, 1.3), [DX, 0.12, DZ + 0.4]), ul = light(new THREE.PointLight("#d4ffd8", 0, 1.8, 1.1), [0.75, 0.2, 0.28]);
   return { root, update: (t: number) => {
@@ -99,7 +101,8 @@ const build = (maps: Maps) => {
     lamp.intensity = dark ? 0 : 7 * (0.94 + 0.06 * Math.sin(t * 13)); lh.visible = !dark; hemi.intensity = dark ? 0.5 : 0.62; moon.intensity = dark ? 7.5 : 5; near.intensity = t >= SCREAM ? 2.8 : 2.0;
     const lit = b(T[3], GONE) || t < 0; gap.visible = gh.visible = lit; door.intensity = lit ? (hum ? 2.4 : 1.6) : 0;
     feet.forEach((o) => { const k = ease((t - FEET - (o.userData.s > 0 ? 0 : 0.3)) / 0.35); o.visible = t >= FEET && t < GONE; o.position.x = DX + o.userData.s * 0.12 + 0.5 * (1 - k); });
-    const uv = b(HIT, T[1]) || b(T[11] - 0.1, SCREAM), on = Math.sin(t * 37) > 0.9 ? 0.55 : 1; m2h.visible = uv && !(b(HIT, T[1]) || t >= REV); ul.intensity = uv ? (b(HIT, T[1]) || t >= REV ? 1.5 : 0.9) * on : b(at(9, "breathing") - 0.1, T[10]) ? 0.6 : 0;
+    const uv = b(HIT, T[1]) || b(T[11] - 0.1, SCREAM), on = Math.sin(t * 37) > 0.9 ? 0.55 : 1; m2h.visible = uv && !(b(HIT, T[1]) || t >= REV); ul.intensity = uv ? (b(HIT, T[1]) || t >= REV ? 1.5 : 0.9) * on : b(at(9, "breathing") - 0.1, T[10]) ? 0.7 : 0;
+    nails.visible = nsh.visible = b(BREATH - 0.6, T[10]); { const k = ease((t - BREATH + 0.1) / 1.4); nails.position.set(0.36 + 0.36 * k, 0.045 + 0.006 * Math.sin(t * 6), 0.2); nsh.position.set(nails.position.x - 0.02, 0.012, 0.225); }
     // the mattress lifts with something's breathing; at the end the whole bed rocks like a cradle
     const br = b(BREATH - 1, T[10]) ? 0.012 * Math.sin((t - BREATH) * 3.2) : 0; bed.position.y = br; bed.rotation.z = t >= ROCK ? 0.045 * Math.sin((t - ROCK) * 5.2) : 0;
   } };
