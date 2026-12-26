@@ -2,14 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "allow": [
-      "mcp__Buffer__upload_asset",
-      "mcp__Buffer__list_assets",
-      "mcp__Buffer__get_post",
-      "mcp__Buffer__create_post",
-      "mcp__b3cd9e54-0641-499d-9fd6-53e049dd0def__upload_asset",
-      "mcp__b3cd9e54-0641-499d-9fd6-53e049dd0def__list_assets",
-      "mcp__b3cd9e54-0641-499d-9fd6-53e049dd0def__get_post",
-      "mcp__b3cd9e54-0641-499d-9fd6-53e049dd0def__create_post",
+      "mcp__Buffer",
+      "mcp__b3cd9e54-0641-499d-9fd6-53e049dd0def",
       "Bash(python3 scripts/zpost.py *)"
     ]
   }
