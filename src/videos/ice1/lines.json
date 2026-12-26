@@ -1,0 +1,654 @@
+[
+{
+"text": "What do you do when there's something red under the ice, and it's moving?",
+"start": 0.05,
+"end": 3.486,
+"w": [
+[
+"what",
+0.05
+],
+[
+"do",
+0.23
+],
+[
+"you",
+0.37
+],
+[
+"do",
+0.49
+],
+[
+"when",
+0.69
+],
+[
+"there's",
+0.89
+],
+[
+"something",
+1.09
+],
+[
+"red",
+1.35
+],
+[
+"under",
+1.69
+],
+[
+"the",
+1.97
+],
+[
+"ice",
+2.13
+],
+[
+"and",
+2.41
+],
+[
+"it's",
+2.85
+],
+[
+"moving",
+3.01
+]
+],
+"gaps": []
+},
+{
+"text": "I drive the ice machine at a rink in Cardiff. It's one in the morning. Everyone's gone home.",
+"start": 4.22,
+"end": 8.736,
+"w": [
+[
+"i",
+4.22
+],
+[
+"drive",
+4.34
+],
+[
+"the",
+4.5
+],
+[
+"ice",
+4.68
+],
+[
+"machine",
+4.86
+],
+[
+"at",
+5.22
+],
+[
+"a",
+5.42
+],
+[
+"rink",
+5.52
+],
+[
+"in",
+5.7
+],
+[
+"cardiff",
+6.12
+],
+[
+"it's",
+6.68
+],
+[
+"one",
+6.74
+],
+[
+"in",
+6.88
+],
+[
+"the",
+7.0
+],
+[
+"morning",
+7.08
+],
+[
+"everyone's",
+7.74
+],
+[
+"gone",
+8.16
+],
+[
+"home",
+8.28
+]
+],
+"gaps": []
+},
+{
+"text": "One pair of hire skates never came back. Size nine.",
+"start": 9.365,
+"end": 12.565,
+"w": [
+[
+"one",
+9.365
+],
+[
+"pair",
+9.585
+],
+[
+"of",
+9.805
+],
+[
+"hire",
+9.985
+],
+[
+"skates",
+10.225
+],
+[
+"never",
+10.665
+],
+[
+"came",
+10.865
+],
+[
+"back",
+11.165
+],
+[
+"size",
+11.765
+],
+[
+"nine",
+11.925
+]
+],
+"gaps": []
+},
+{
+"text": "On my second lap, the ice turns pink.",
+"start": 13.404,
+"end": 15.591,
+"w": [
+[
+"on",
+13.404
+],
+[
+"my",
+13.524
+],
+[
+"second",
+13.704
+],
+[
+"lap",
+13.964
+],
+[
+"the",
+14.564
+],
+[
+"ice",
+14.584
+],
+[
+"turns",
+14.764
+],
+[
+"pink",
+15.064
+]
+],
+"gaps": []
+},
+{
+"text": "On my third, there's a long red line. I didn't make it.",
+"start": 18.318,
+"end": 21.767,
+"w": [
+[
+"on",
+18.318
+],
+[
+"my",
+18.458
+],
+[
+"third",
+18.638
+],
+[
+"there's",
+19.398
+],
+[
+"a",
+19.578
+],
+[
+"long",
+19.718
+],
+[
+"red",
+19.898
+],
+[
+"line",
+20.158
+],
+[
+"i",
+20.918
+],
+[
+"didn't",
+20.998
+],
+[
+"make",
+21.258
+],
+[
+"it",
+21.458
+]
+],
+"gaps": []
+},
+{
+"text": "This is real. The ice on a rink is only about an inch thick, on solid concrete. Nothing can be under there.",
+"start": 24.284,
+"end": 31.002,
+"w": [
+[
+"this",
+24.284
+],
+[
+"is",
+24.564
+],
+[
+"real",
+25.024
+],
+[
+"the",
+25.684
+],
+[
+"ice",
+25.764
+],
+[
+"on",
+25.984
+],
+[
+"a",
+26.164
+],
+[
+"rink",
+26.264
+],
+[
+"is",
+26.484
+],
+[
+"only",
+26.704
+],
+[
+"about",
+26.904
+],
+[
+"an",
+27.184
+],
+[
+"inch",
+27.404
+],
+[
+"thick",
+27.704
+],
+[
+"on",
+28.064
+],
+[
+"solid",
+28.484
+],
+[
+"concrete",
+28.844
+],
+[
+"nothing",
+29.844
+],
+[
+"can",
+29.984
+],
+[
+"be",
+30.264
+],
+[
+"under",
+30.424
+],
+[
+"there",
+30.624
+]
+],
+"gaps": []
+},
+{
+"text": "So it isn't under the ice. It's a reflection.",
+"start": 31.841,
+"end": 34.397,
+"w": [
+[
+"so",
+31.841
+],
+[
+"it",
+32.021
+],
+[
+"isn't",
+32.121
+],
+[
+"under",
+32.341
+],
+[
+"the",
+32.561
+],
+[
+"ice",
+32.721
+],
+[
+"it's",
+33.381
+],
+[
+"a",
+33.601
+],
+[
+"reflection",
+33.681
+]
+],
+"gaps": []
+},
+{
+"text": "I look up.",
+"start": 36.705,
+"end": 37.319,
+"w": [
+[
+"i",
+36.705
+],
+[
+"look",
+36.845
+],
+[
+"up",
+36.985
+]
+],
+"gaps": []
+},
+{
+"text": "He's standing on the beams, right above me. And he's wearing size nines.",
+"start": 40.255,
+"end": 44.474,
+"w": [
+[
+"he's",
+40.255
+],
+[
+"standing",
+40.515
+],
+[
+"on",
+40.695
+],
+[
+"the",
+40.955
+],
+[
+"beams",
+41.095
+],
+[
+"right",
+41.475
+],
+[
+"above",
+42.015
+],
+[
+"me",
+42.295
+],
+[
+"and",
+42.575
+],
+[
+"he's",
+42.875
+],
+[
+"wearing",
+43.035
+],
+[
+"size",
+43.355
+],
+[
+"nines",
+43.735
+]
+],
+"gaps": []
+},
+{
+"text": "I turn the engine off.",
+"start": 47.201,
+"end": 48.38,
+"w": [
+[
+"i",
+47.201
+],
+[
+"turn",
+47.321
+],
+[
+"the",
+47.521
+],
+[
+"engine",
+47.681
+],
+[
+"off",
+47.921
+]
+],
+"gaps": []
+},
+{
+"text": "And I hear blades. Behind me.",
+"start": 50.268,
+"end": 52.042,
+"w": [
+[
+"and",
+50.268
+],
+[
+"i",
+50.388
+],
+[
+"hear",
+50.488
+],
+[
+"blades",
+50.668
+],
+[
+"behind",
+51.108
+],
+[
+"me",
+51.708
+]
+],
+"gaps": []
+},
+{
+"text": "A, stay in the machine. B, run across the ice.",
+"start": 55.189,
+"end": 58.531,
+"w": [
+[
+"a",
+55.189
+],
+[
+"stay",
+55.929
+],
+[
+"in",
+55.929
+],
+[
+"the",
+56.069
+],
+[
+"machine",
+56.169
+],
+[
+"b",
+57.089
+],
+[
+"run",
+57.489
+],
+[
+"across",
+57.629
+],
+[
+"the",
+57.909
+],
+[
+"ice",
+58.129
+]
+],
+"gaps": []
+},
+{
+"text": "Choose quickly. There are two of them.",
+"start": 59.37,
+"end": 61.35,
+"w": [
+[
+"choose",
+59.37
+],
+[
+"quickly",
+59.65
+],
+[
+"there",
+60.43
+],
+[
+"are",
+60.59
+],
+[
+"two",
+60.67
+],
+[
+"of",
+60.89
+],
+[
+"them",
+61.05
+]
+],
+"gaps": []
+}
+]

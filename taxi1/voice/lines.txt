@@ -1,14 +1,14 @@
 0.35 | What do you do when your passenger is dripping wet, and it isn't raining?
 0.3 | I drive a taxi in Glasgow. It's ten to four in the morning. He gets in without a word.
-0.4 | He's got a long black bag on his knees. It's dripping too.
+0.4 | He's got a long black bag on his knees, and he won't let go of it. It's dripping too.
 1.3 | I look in the mirror. It isn't water.
 0.4 | This is real. A black cab locks its back doors while it's moving. So he can't get out, not until I stop.
-1.1 | So I ask him where he's going.
+1.1 | So I ask him where he's going, like he's any other fare.
 1.4 | He says the street. Then the number.
 1.3 | That's my house.
-0.6 | He says, is she home?
+0.6 | He says, is she home? I never told him I was married.
 1.4 | Then the dripping stops.
-1.2 | I look in the mirror again. The back seat's empty.
-1.4 | But the meter's still running. And the seat belt light is on, for the seat beside me.
+1.2 | I look in the mirror again. The back seat's empty. And the doors are still locked.
+1.4 | The meter is still running. And the glass behind my head is open.
 0.4 | A, keep driving. B, brake as hard as you can.
 0 | Choose quickly. The bag is open.
