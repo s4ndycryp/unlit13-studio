@@ -1,0 +1,690 @@
+[
+{
+"text": "Hide, your own voice shouts from upstairs. You haven't said a word.",
+"start": 0.05,
+"end": 3.911,
+"w": [
+[
+"hide",
+0.05
+],
+[
+"your",
+0.77
+],
+[
+"own",
+0.89
+],
+[
+"voice",
+1.15
+],
+[
+"shouts",
+1.41
+],
+[
+"from",
+1.73
+],
+[
+"upstairs",
+2.01
+],
+[
+"you",
+2.87
+],
+[
+"haven't",
+2.97
+],
+[
+"said",
+3.23
+],
+[
+"a",
+3.39
+],
+[
+"word",
+3.51
+]
+],
+"gaps": []
+},
+{
+"text": "It's midnight. You're in the hall, at the bottom of the stairs, and you live alone.",
+"start": 4.623,
+"end": 9.026,
+"w": [
+[
+"it's",
+4.623
+],
+[
+"midnight",
+4.843
+],
+[
+"you're",
+5.623
+],
+[
+"in",
+5.843
+],
+[
+"the",
+5.963
+],
+[
+"hall",
+6.103
+],
+[
+"at",
+6.383
+],
+[
+"the",
+6.583
+],
+[
+"bottom",
+6.703
+],
+[
+"of",
+6.923
+],
+[
+"the",
+7.123
+],
+[
+"stairs",
+7.223
+],
+[
+"and",
+7.603
+],
+[
+"you",
+8.143
+],
+[
+"live",
+8.263
+],
+[
+"alone",
+8.423
+]
+],
+"gaps": []
+},
+{
+"text": "There's one rule. Never answer yourself. It only wants your voice.",
+"start": 9.442,
+"end": 14.128,
+"w": [
+[
+"there's",
+9.442
+],
+[
+"one",
+9.702
+],
+[
+"rule",
+9.962
+],
+[
+"never",
+11.042
+],
+[
+"answer",
+11.262
+],
+[
+"yourself",
+11.742
+],
+[
+"it",
+12.602
+],
+[
+"only",
+12.702
+],
+[
+"wants",
+12.962
+],
+[
+"your",
+13.322
+],
+[
+"voice",
+13.582
+]
+],
+"gaps": []
+},
+{
+"text": "Then a stair creaks. And another. And another.",
+"start": 14.84,
+"end": 17.573,
+"w": [
+[
+"then",
+14.84
+],
+[
+"a",
+14.98
+],
+[
+"stair",
+15.1
+],
+[
+"creaks",
+15.38
+],
+[
+"and",
+16.1
+],
+[
+"another",
+16.24
+],
+[
+"and",
+16.94
+],
+[
+"another",
+17.08
+]
+],
+"gaps": []
+},
+{
+"text": "It's walking down to you, and it's counting the stairs in your voice.",
+"start": 18.641,
+"end": 22.339,
+"w": [
+[
+"it's",
+18.641
+],
+[
+"walking",
+18.841
+],
+[
+"down",
+19.121
+],
+[
+"to",
+19.521
+],
+[
+"you",
+19.781
+],
+[
+"and",
+20.061
+],
+[
+"it's",
+20.341
+],
+[
+"counting",
+20.541
+],
+[
+"the",
+20.821
+],
+[
+"stairs",
+21.081
+],
+[
+"in",
+21.441
+],
+[
+"your",
+21.641
+],
+[
+"voice",
+21.801
+]
+],
+"gaps": []
+},
+{
+"text": "There are thirteen stairs. It just said nine.",
+"start": 23.051,
+"end": 25.82,
+"w": [
+[
+"there",
+23.051
+],
+[
+"are",
+23.171
+],
+[
+"thirteen",
+23.311
+],
+[
+"stairs",
+23.771
+],
+[
+"it",
+24.611
+],
+[
+"just",
+24.771
+],
+[
+"said",
+24.971
+],
+[
+"nine",
+25.231
+]
+],
+"gaps": []
+},
+{
+"text": "Ten. Eleven. Twelve.",
+"start": 27.007,
+"end": 28.818,
+"w": [
+[
+"ten",
+27.007
+],
+[
+"eleven",
+27.607
+],
+[
+"twelve",
+28.207
+]
+],
+"gaps": []
+},
+{
+"text": "And then it stops.",
+"start": 29.53,
+"end": 30.581,
+"w": [
+[
+"and",
+29.53
+],
+[
+"then",
+29.69
+],
+[
+"it",
+29.79
+],
+[
+"stops",
+29.93
+]
+],
+"gaps": []
+},
+{
+"text": "You look up, and there's nobody on the stairs.",
+"start": 32.243,
+"end": 34.542,
+"w": [
+[
+"you",
+32.243
+],
+[
+"look",
+32.363
+],
+[
+"up",
+32.563
+],
+[
+"and",
+32.823
+],
+[
+"there's",
+33.103
+],
+[
+"nobody",
+33.343
+],
+[
+"on",
+33.563
+],
+[
+"the",
+33.843
+],
+[
+"stairs",
+33.983
+]
+],
+"gaps": []
+},
+{
+"text": "So you back away, until your shoulders touch the big hall mirror.",
+"start": 35.61,
+"end": 39.293,
+"w": [
+[
+"so",
+35.61
+],
+[
+"you",
+35.77
+],
+[
+"back",
+35.91
+],
+[
+"away",
+36.13
+],
+[
+"until",
+36.55
+],
+[
+"your",
+37.19
+],
+[
+"shoulders",
+37.41
+],
+[
+"touch",
+37.83
+],
+[
+"the",
+38.13
+],
+[
+"big",
+38.39
+],
+[
+"hall",
+38.57
+],
+[
+"mirror",
+38.83
+]
+],
+"gaps": []
+},
+{
+"text": "And right behind you, your own voice whispers, thirteen.",
+"start": 39.887,
+"end": 43.311,
+"w": [
+[
+"and",
+39.887
+],
+[
+"right",
+40.007
+],
+[
+"behind",
+40.207
+],
+[
+"you",
+40.567
+],
+[
+"your",
+41.067
+],
+[
+"own",
+41.227
+],
+[
+"voice",
+41.447
+],
+[
+"whispers",
+41.767
+],
+[
+"thirteen",
+42.527
+]
+],
+"gaps": []
+},
+{
+"text": "You turn around. Your mouth is shut.",
+"start": 44.736,
+"end": 47.109,
+"w": [
+[
+"you",
+44.736
+],
+[
+"turn",
+44.856
+],
+[
+"around",
+45.096
+],
+[
+"your",
+45.976
+],
+[
+"mouth",
+46.096
+],
+[
+"is",
+46.436
+],
+[
+"shut",
+46.636
+]
+],
+"gaps": []
+},
+{
+"text": "So why is your reflection still talking?",
+"start": 47.94,
+"end": 50.599,
+"w": [
+[
+"so",
+47.94
+],
+[
+"why",
+48.5
+],
+[
+"is",
+48.7
+],
+[
+"your",
+48.9
+],
+[
+"reflection",
+49.08
+],
+[
+"still",
+49.6
+],
+[
+"talking",
+49.96
+]
+],
+"gaps": []
+},
+{
+"text": "Hide, and it walks out with your face. Scream, and it keeps your voice.",
+"start": 52.499,
+"end": 57.389,
+"w": [
+[
+"hide",
+52.499
+],
+[
+"and",
+53.319
+],
+[
+"it",
+53.319
+],
+[
+"walks",
+53.419
+],
+[
+"out",
+53.719
+],
+[
+"with",
+54.019
+],
+[
+"your",
+54.219
+],
+[
+"face",
+54.399
+],
+[
+"scream",
+55.239
+],
+[
+"and",
+56.179
+],
+[
+"it",
+56.219
+],
+[
+"keeps",
+56.339
+],
+[
+"your",
+56.559
+],
+[
+"voice",
+56.799
+]
+],
+"gaps": []
+},
+{
+"text": "Choose now. Its hand just came through the glass.",
+"start": 57.864,
+"end": 61.35,
+"w": [
+[
+"choose",
+57.864
+],
+[
+"now",
+58.264
+],
+[
+"its",
+59.284
+],
+[
+"hand",
+59.444
+],
+[
+"just",
+59.764
+],
+[
+"came",
+60.004
+],
+[
+"through",
+60.364
+],
+[
+"the",
+60.664
+],
+[
+"glass",
+60.844
+]
+],
+"gaps": []
+}
+]
