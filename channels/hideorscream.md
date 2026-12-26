@@ -6,7 +6,7 @@ SLOTS: 3 videos a day (user, 26 Dec; see AUTOPOST.md SLOTS). TikTok 10:00, 14:00
 - YouTube (shared channel): `python3 scripts/zpost.py <mp4> <POSTING> <date> <12:00|16:00|20:30> youtube`. ALWAYS with the word youtube: without it the video also lands on @unlit13.
 STOCK: tomorrow's 3 + 1 spare.
 POSTING PERMISSION (user, 25 Dec, "just automatically allow it"): never ask before posting or scheduling here. .claude/settings.json allows the Buffer tools and scripts/zpost.py; run zpost.py as its own command, starting with python3, so the rule matches.
-ALREADY SCHEDULED: 26 Dec lighthouse, TikTok 18:30 (Buffer 6b2ece1c20526577bb7befbd), YouTube 20:30 (6b2eb38b0848fc6519627f84). Dog: TikTok 10:00 (Buffer 6b2f11e520526577bb92cbaf), YouTube 12:00 (6b2f09a7e2af3c0b09299589). MUST DELETE before 27 Dec 21:00: the dog's old cut, Buffer 6b2f03769150bd720a740c36, or it posts twice (delete_post waits for the user's tap).
+ALREADY SCHEDULED: 26 Dec lighthouse, TikTok 18:30 (Buffer 6b2ece1c20526577bb7befbd), YouTube 20:30 (6b2eb38b0848fc6519627f84). Dog: TikTok 10:00 (Buffer 6b2f11e520526577bb92cbaf), YouTube 12:00 (6b2f09a7e2af3c0b09299589). The old cut was deleted from Buffer 26 Dec.
 NOT YOURS: @unlit13's TikTok, YouTube at 10:00/14:00/18:30, IDEAS.txt, the dashboard, the Sunday stats, channels/unlit13.md.
 
 ## IDEAS (top = next; move to DONE with date and post ids)
