@@ -60,7 +60,7 @@ def status():
     good = {("tiktok", h) for h in ("10:00", "14:00", "18:30")} | {("youtube", h) for h in ("10:00", "14:00", "18:30", "12:00", "16:00", "20:30")}
     for (d, pl, h), r in sorted(T.items(), key=str):
         if d >= now.date() and (pl, h) not in good: print(f"  WRONG TIME {d} {pl} {h}  " + "; ".join(" ".join(x) for x in r))
-    print("  @hideorscream TikTok is in Buffer (same videos, 2 hours before their YouTube time): one list_posts call.")
+    print("  @hideorscream TikTok is posted by hand by the user (26 Dec): send them mp4, cover, caption.")
 if __name__ == "__main__":
     c = sys.argv[1:] or [""]
     if c[0] not in ("voice", "finish", "cover", "status"): sys.exit(__doc__)
