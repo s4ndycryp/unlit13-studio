@@ -1,0 +1,634 @@
+[
+{
+"text": "What if your next customer was already dead?",
+"start": 0.05,
+"end": 2.395,
+"w": [
+[
+"what",
+0.05
+],
+[
+"if",
+0.19
+],
+[
+"your",
+0.33
+],
+[
+"next",
+0.47
+],
+[
+"customer",
+0.77
+],
+[
+"was",
+1.23
+],
+[
+"already",
+1.59
+],
+[
+"dead",
+1.93
+]
+],
+"gaps": []
+},
+{
+"text": "I work nights at a burger place outside Derby. It's half past one. I'm the only one on.",
+"start": 3.155,
+"end": 8.055,
+"w": [
+[
+"i",
+3.155
+],
+[
+"work",
+3.275
+],
+[
+"nights",
+3.415
+],
+[
+"at",
+3.715
+],
+[
+"a",
+3.875
+],
+[
+"burger",
+3.995
+],
+[
+"place",
+4.275
+],
+[
+"outside",
+4.615
+],
+[
+"derby",
+5.055
+],
+[
+"it's",
+5.915
+],
+[
+"half",
+6.055
+],
+[
+"past",
+6.175
+],
+[
+"one",
+6.375
+],
+[
+"i'm",
+7.075
+],
+[
+"the",
+7.215
+],
+[
+"only",
+7.295
+],
+[
+"one",
+7.475
+],
+[
+"on",
+7.715
+]
+],
+"gaps": []
+},
+{
+"text": "My headset beeps. A man orders one burger. He sounds really close.",
+"start": 8.707,
+"end": 12.727,
+"w": [
+[
+"my",
+8.707
+],
+[
+"headset",
+8.847
+],
+[
+"beeps",
+9.207
+],
+[
+"a",
+10.147
+],
+[
+"man",
+10.147
+],
+[
+"orders",
+10.247
+],
+[
+"one",
+10.547
+],
+[
+"burger",
+10.847
+],
+[
+"he",
+11.667
+],
+[
+"sounds",
+11.687
+],
+[
+"really",
+11.887
+],
+[
+"close",
+12.207
+]
+],
+"gaps": []
+},
+{
+"text": "But the driver isn't talking. His eyes are shut, and his shirt's red.",
+"start": 13.596,
+"end": 17.451,
+"w": [
+[
+"but",
+13.596
+],
+[
+"the",
+13.696
+],
+[
+"driver",
+13.796
+],
+[
+"isn't",
+14.116
+],
+[
+"talking",
+14.436
+],
+[
+"his",
+15.236
+],
+[
+"eyes",
+15.356
+],
+[
+"are",
+15.596
+],
+[
+"shut",
+15.796
+],
+[
+"and",
+16.096
+],
+[
+"his",
+16.476
+],
+[
+"shirt's",
+16.616
+],
+[
+"red",
+17.076
+]
+],
+"gaps": []
+},
+{
+"text": "This is real. These headsets only work close to the building. So whoever's talking is right outside.",
+"start": 19.839,
+"end": 25.556,
+"w": [
+[
+"this",
+19.839
+],
+[
+"is",
+19.999
+],
+[
+"real",
+20.139
+],
+[
+"these",
+20.839
+],
+[
+"headsets",
+21.019
+],
+[
+"only",
+21.439
+],
+[
+"work",
+21.799
+],
+[
+"close",
+22.099
+],
+[
+"to",
+22.339
+],
+[
+"the",
+22.559
+],
+[
+"building",
+22.659
+],
+[
+"so",
+23.299
+],
+[
+"whoever's",
+23.519
+],
+[
+"talking",
+23.959
+],
+[
+"is",
+24.299
+],
+[
+"right",
+24.559
+],
+[
+"outside",
+24.779
+]
+],
+"gaps": []
+},
+{
+"text": "He says, and a drink. For my friend.",
+"start": 26.425,
+"end": 28.686,
+"w": [
+[
+"he",
+26.425
+],
+[
+"says",
+26.525
+],
+[
+"and",
+27.165
+],
+[
+"a",
+27.225
+],
+[
+"drink",
+27.345
+],
+[
+"for",
+27.605
+],
+[
+"my",
+28.065
+],
+[
+"friend",
+28.225
+]
+],
+"gaps": []
+},
+{
+"text": "I look at the back seat. There's nobody there.",
+"start": 31.074,
+"end": 33.421,
+"w": [
+[
+"i",
+31.074
+],
+[
+"look",
+31.191
+],
+[
+"at",
+31.31
+],
+[
+"the",
+31.444
+],
+[
+"back",
+31.546
+],
+[
+"seat",
+31.94
+],
+[
+"there's",
+32.408
+],
+[
+"nobody",
+32.642
+],
+[
+"there",
+32.844
+]
+],
+"gaps": []
+},
+{
+"text": "So I check the staff lockers. One uniform's gone.",
+"start": 35.809,
+"end": 38.625,
+"w": [
+[
+"so",
+35.809
+],
+[
+"i",
+35.949
+],
+[
+"check",
+36.069
+],
+[
+"the",
+36.269
+],
+[
+"staff",
+36.429
+],
+[
+"lockers",
+36.689
+],
+[
+"one",
+37.529
+],
+[
+"uniform's",
+37.649
+],
+[
+"gone",
+38.289
+]
+],
+"gaps": []
+},
+{
+"text": "Then he says, you've dropped a cup.",
+"start": 40.796,
+"end": 42.533,
+"w": [
+[
+"then",
+40.796
+],
+[
+"he",
+40.956
+],
+[
+"says",
+41.076
+],
+[
+"you've",
+41.656
+],
+[
+"dropped",
+41.856
+],
+[
+"a",
+42.096
+],
+[
+"cup",
+42.236
+]
+],
+"gaps": []
+},
+{
+"text": "I look down. I have.",
+"start": 45.138,
+"end": 46.648,
+"w": [
+[
+"i",
+45.138
+],
+[
+"look",
+45.258
+],
+[
+"down",
+45.378
+],
+[
+"i",
+46.078
+],
+[
+"have",
+46.198
+]
+],
+"gaps": []
+},
+{
+"text": "And his voice isn't in my headset any more. It's behind me.",
+"start": 49.253,
+"end": 52.518,
+"w": [
+[
+"and",
+49.253
+],
+[
+"his",
+49.371
+],
+[
+"voice",
+49.489
+],
+[
+"isn't",
+49.782
+],
+[
+"in",
+50.171
+],
+[
+"my",
+50.315
+],
+[
+"headset",
+50.504
+],
+[
+"any",
+50.868
+],
+[
+"more",
+51.193
+],
+[
+"it's",
+51.704
+],
+[
+"behind",
+51.901
+],
+[
+"me",
+52.177
+]
+],
+"gaps": []
+},
+{
+"text": "A, turn round. B, climb out of the window.",
+"start": 55.34,
+"end": 58.534,
+"w": [
+[
+"a",
+55.34
+],
+[
+"turn",
+56.04
+],
+[
+"round",
+56.04
+],
+[
+"b",
+56.82
+],
+[
+"climb",
+57.42
+],
+[
+"out",
+57.48
+],
+[
+"of",
+57.74
+],
+[
+"the",
+57.9
+],
+[
+"window",
+58.0
+]
+],
+"gaps": []
+},
+{
+"text": "Choose quickly. Your order's ready.",
+"start": 59.402,
+"end": 61.35,
+"w": [
+[
+"choose",
+59.402
+],
+[
+"quickly",
+59.662
+],
+[
+"your",
+60.422
+],
+[
+"order's",
+60.542
+],
+[
+"ready",
+60.942
+]
+],
+"gaps": []
+}
+]
