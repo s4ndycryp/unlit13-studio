@@ -9,12 +9,13 @@ const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const TAXI_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
-const HOOD = 1.25, HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), GETS = c4(at(1, "he")), DRIP = c4(at(2, "it's")), ISNT = c4(at(3, "it")), LOCK = c4(at(4, "a")), MOVING = c4(at(4, "while")), CANT = c4(at(4, "so")), STOP = c4(at(4, "not")), MINE = E[7] + 0.35, SHE = c4(at(8, "is")), NEVER = c4(at(8, "i")), GRIP = c4(at(2, "and")), DOORS = c4(at(10, "and")), GRIN = E[8] + 0.35, EMPTY = c4(at(10, "the", 1)), SEAT = E[10] + 0.4, GLASS = c4(at(11, "and")), FING = E[11] + 0.35, BRAKE = c4(at(12, "b")), BAGO = c4(at(13, "the")), LUNGE = c4(at(13, "open"));
+const HOOD = 1.25, HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), GETS = c4(at(1, "he")), DRIP = c4(at(2, "it's")), ISNT = c4(at(3, "it")), LOCK = c4(at(4, "a")), MOVING = c4(at(4, "while")), CANT = c4(at(4, "so")), STOP = c4(at(4, "not")), MINE = E[7] + 0.35, SHE = c4(at(8, "is")), NEVER = c4(at(8, "i")), GRIP = c4(at(2, "and")), DOORS = c4(at(10, "and")), GRIN = E[8] + 0.35, EMPTY = c4(at(10, "the", 1)), SEAT = E[10] + 0.4, GLASS = c4(at(11, "and")), FING = E[11] + 0.35, BRAKE = c4(at(12, "b")), BAGO = c4(at(13, "the")), LUNGE = c4(at(13, "open")), DRY = c4(at(0, "and")), EYE1 = E[3] + 0.75, LIKE = c4(at(5, "like")), EYE2 = E[5] + 0.45, EYE3 = E[9] + 1.0, HARD = E[12] - 0.25;
 // the cab points at -z: windscreen z -1, driver x 0.38 z 0, glass partition z 0.5, back seat z 1.6 (his face y 1.08, the bag label y 0.34)
 const MX = 0.36, MZ = 0, PZ = 1.42, FY = 1.08;
 const shots = [
   S(0, [0.3, 0.62, 0.7], [0.18, 0.5, 0.82], [0, 0.2, 1.45], [0, 0.17, 1.45], 46, [0, 0.2, 1.45], 6),
   S(HOOD, [0.1, 1.05, 0.15], [0.04, 1.08, 0.4], [0, 0.78, PZ], [0, 0.86, PZ], 54, [0, 0.9, PZ], 5),
+  S(DRY, [0.12, 1.4, 0.3], [0.06, 1.38, -0.1], [0.1, 1.3, -2], [0.1, 1.45, -2], 46, [0, 1.3, -6], 2),
   S(HIT, [0.03, 1.2, 0.35], [0, 1.18, 0.2], [0, 1.16, 1.2], [0, 1.17, 1.2], 46, [0, 1.16, 1.1], 7),
   S(T[1], [0.1, 1.42, 0.55], [0.06, 1.36, 0.3], [0, 1.05, -2], [0, 1.05, -2], 60, [0, 1, -1.2], 2),
   S(CLOCK, [-0.1, 1.02, -0.38], [-0.08, 0.98, -0.5], [-0.08, 0.83, -0.86], [-0.08, 0.83, -0.86], 40, [-0.08, 0.83, -0.86], 6),
@@ -24,12 +25,15 @@ const shots = [
   S(DRIP, [0.38, 0.3, 0.92], [0.28, 0.24, 1.0], [0, 0.08, 1.45], [0, 0.08, 1.45], 46, [0, 0.05, 1.4], 7),
   S(T[3], [0, 1.24, -0.8], [0, 1.24, -0.76], [0, 1.235, -0.35], [0, 1.235, -0.35], 40, [0, 1.1, PZ], 3),
   S(ISNT, [0.12, 0.26, 0.98], [0.05, 0.2, 1.08], [0, 0.12, 1.45], [0, 0.09, 1.45], 38, [0, 0.1, 1.42], 8),
+  S(EYE1, [-0.22, 1.0, 0.62], [-0.1, 1.04, 0.82], [0, FY, PZ], [0, FY + 0.02, PZ], 44, [0, FY, PZ], 6),
   S(T[4], [0.2, 1.3, -0.72], [0.28, 1.28, -0.62], [MX, 1.24, MZ], [MX, 1.25, MZ], 48, [MX, 1.25, MZ], 6),
   S(LOCK, [-0.2, 1.02, 1.0], [-0.38, 0.92, 1.08], [-0.84, 0.78, 1.2], [-0.84, 0.78, 1.2], 44, [-0.84, 0.78, 1.2], 6),
   S(MOVING, [0.3, 1.16, -0.4], [0.34, 1.1, -0.5], [0.36, 0.86, -0.88], [0.36, 0.86, -0.88], 42, [0.36, 0.86, -0.88], 6),
   S(CANT, [0.4, 1.15, 0.2], [0.25, 1.1, 0.35], [0, 0.78, PZ], [-0.05, 0.8, PZ], 56, [0, 0.9, PZ], 4),
   S(STOP, [0.05, 1.32, 0.35], [0.0, 1.26, 0.0], [0, 1.1, -3], [0, 1.12, -3], 52, [0, 1.1, -5], 2),
   S(T[5], [0.0, 1.3, -0.82], [0.08, 1.28, -0.74], [0.29, 1.18, 0.2], [0.3, 1.18, 0.2], 56, [MX, 1.2, MZ], 3),
+  S(LIKE, [0, 1.24, -0.8], [0, 1.24, -0.74], [0, 1.235, -0.35], [0, 1.235, -0.35], 38, [0, 1.1, PZ], 3),
+  S(EYE2, [0.24, 1.2, 0.6], [0.1, 1.14, 0.86], [0, FY, PZ], [0, FY + 0.02, PZ], 42, [0, FY, PZ], 6),
   S(T[6], [0.12, 0.62, 0.95], [0.03, 0.44, 1.12], [0, 0.34, PZ], [0, 0.33, PZ], 44, [0, 0.34, PZ], 7),
   S(T[7], [-0.28, 1.22, -0.32], [-0.42, 1.18, -0.46], [-0.55, 1.11, -0.9], [-0.55, 1.11, -0.9], 40, [-0.55, 1.12, -0.88], 7),
   S(MINE, [0.24, 1.28, -0.66], [0.32, 1.28, -0.5], [MX, 1.24, MZ], [MX, 1.27, MZ], 46, [MX, 1.25, MZ], 7),
@@ -38,6 +42,7 @@ const shots = [
   S(NEVER, [0.24, 1.28, -0.7], [0.32, 1.28, -0.56], [MX, 1.24, MZ], [MX, 1.25, MZ], 46, [MX, 1.25, MZ], 7),
   S(GRIN, [0.0, 1.24, -0.72], [0, 1.238, -0.6], [0, 1.235, -0.35], [0, 1.235, -0.35], 38, [0, FY, PZ], 3),
   S(T[9], [-0.3, 0.3, 0.95], [-0.2, 0.22, 1.05], [0, 0.1, 1.45], [0, 0.08, 1.45], 44, [0, 0.05, 1.42], 7),
+  S(EYE3, [-0.2, 1.02, 0.6], [-0.06, 1.06, 0.84], [0, FY, PZ], [0, FY + 0.02, PZ], 42, [0, FY, PZ], 6),
   S(T[10], [0.3, 1.3, -0.68], [0.33, 1.29, -0.56], [MX, 1.25, MZ], [MX, 1.26, MZ], 46, [MX, 1.25, MZ], 7),
   S(EMPTY, [0, 1.24, -0.8], [0, 1.24, -0.72], [0, 1.235, -0.35], [0, 1.235, -0.35], 40, [0, 0.9, 1.7], 3),
   S(DOORS, [-0.3, 1.0, 1.0], [-0.44, 0.9, 1.1], [-0.84, 0.79, 1.2], [-0.84, 0.79, 1.2], 44, [-0.84, 0.79, 1.2], 6),
@@ -47,6 +52,7 @@ const shots = [
   S(FING, [0.3, 1.34, -0.32], [0.22, 1.29, -0.1], [0.24, 1.27, 0.5], [0.2, 1.26, 0.5], 46, [0.15, 1.26, 0.48], 5),
   S(T[12], [0.26, 1.3, -0.7], [0.32, 1.29, -0.56], [MX, 1.24, MZ], [MX, 1.26, MZ], 46, [MX, 1.25, MZ], 6),
   S(BRAKE, [0.2, 0.55, -0.3], [0.3, 0.42, -0.42], [0.42, 0.16, -0.86], [0.42, 0.15, -0.86], 48, [0.42, 0.16, -0.86], 6),
+  S(HARD, [0.32, 1.18, -0.3], [0.35, 1.08, -0.5], [0.36, 0.86, -0.88], [0.36, 0.86, -0.88], 42, [0.36, 0.86, -0.88], 6),
   S(T[13], [-0.05, 1.42, 0.5], [0.0, 1.36, 0.25], [0.02, 1.08, -2], [0.02, 1.08, -2], 58, [0, 1, -1.2], 2),
   S(BAGO, [0.1, 1.15, 0.75], [0.04, 0.95, 0.95], [0, 0.58, 1.75], [0, 0.55, 1.75], 50, [0, 0.55, 1.75], 6),
   S(LUNGE, [0.1, 1.3, -0.8], [0.13, 1.32, -0.72], [0.2, 1.3, 0.1], [0.2, 1.33, 0.1], 68, [0.25, 1.3, 0.1], 4),
@@ -54,11 +60,11 @@ const shots = [
 const inR = (t: number, ...r: number[][]) => r.some(([a, b]) => t >= a && t < b);
 const cards = (t: number): Record<string, Card> => {
   const fr = Math.floor(t * 30), br = 0.006 * Math.sin(t * 4), jolt = 0.004 * Math.sin(t * 23) * Math.sin(t * 3.1), sh = t > T[9] ? 0.003 * Math.sin(t * 43) : 0, fin = t >= LUNGE;
-  const me = inR(t, [T[4], LOCK], [T[5], T[6]], [MINE, T[8]], [NEVER, GRIN], [T[10], EMPTY], [GLASS, FING], [T[12], BRAKE]) || fin, l = ease((t - LUNGE) / 0.15);
+  const me = inR(t, [T[4], LOCK], [T[5], LIKE], [MINE, T[8]], [NEVER, GRIN], [T[10], EMPTY], [GLASS, FING], [T[12], BRAKE]) || fin, l = ease((t - LUNGE) / 0.15);
   const open = t >= T[8];
   return {
     me: { show: me, tex: t < T[5] ? (fr % 70 < 4 ? "g_blink" : "g_calm") : t < T[6] ? "g_side" : t < T[8] ? "g_stare" : t < T[9] ? "g_sideL" : t < T[11] ? "g_side" : t < T[12] ? "g_stare" : "g_sideL", pos: [MX + sh, -0.25 + br * 0.6 + jolt, MZ], h: 1.74 },
-    him: { show: t < HIT || (t >= GETS && t < EMPTY && !inR(t, [LOCK, MOVING], [T[7], T[8]], [T[10], EMPTY], [NEVER, GRIN])), tex: open ? "p_face" : "p_hid", pos: [0, -0.25 + jolt, PZ], h: 1.75, roll: 0.008 * Math.sin(t * 1.3) },
+    him: { show: t < DRY || (t >= GETS && t < EMPTY && !inR(t, [LOCK, MOVING], [T[7], T[8]], [T[10], EMPTY], [NEVER, GRIN])), tex: open ? "p_face" : "p_hid", pos: [0, -0.25 + jolt, PZ], h: 1.75, roll: 0.008 * Math.sin(t * 1.3) },
     lean: { show: fin, tex: "p_lean", pos: [0.06 - 0.1 * (1 - l), 0.42 - 0.14 * (1 - l), 0.42 - 0.12 * l], h: 1.32, roll: 0.06 * (1 - l) },
     face: { show: t >= HIT && t < T[1], tex: "face", pos: [0, 0.8, 1.12 - 0.14 * ease((t - HIT) / 0.12)], h: 0.7, roll: 0.09 * ease((t - HIT - 0.15) / 0.5) },
     bago: { show: t >= SEAT && t < T[11] ? false : t >= BAGO && t < LUNGE, tex: "bago", pos: [0, 0.34, 1.72], h: 0.46 },
@@ -119,7 +125,7 @@ const build = (maps: Maps) => {
   const mod = (a: number, b: number) => ((a % b) + b) % b;
   return { root, update: (t: number) => {
     let i = 0; while (i + 1 < shots.length && t >= shots[i + 1].t) i++; const s = shots[i], c = s.a, u0 = s.t, u1 = i + 1 < shots.length ? shots[i + 1].t : 99, pos = c.map((v, k) => v + (s.b[k] - v) * clamp((t - u0) / (u1 - u0))), hook = t < T[1], fin = t >= LUNGE, D = t * 9;
-    const im = inR(t, [T[3], ISNT], [GRIN, T[9]], [EMPTY, DOORS]); mir.visible = im; fresh.rotation.z = 0.18 * Math.sin(t * 2.6); part.visible = inR(t, [T[5], T[6]], [T[10], EMPTY], [GLASS, T[12]], [T[12], BRAKE]) || fin || inR(t, [T[4], LOCK], [MINE, T[8]]); slide.position.x = t >= GLASS ? 0.48 - 0.62 * ease((t - GLASS - 0.1) / 0.7) : 0.48; paw.visible = t >= GLASS + 0.6;
+    const im = inR(t, [T[3], ISNT], [LIKE, EYE2], [GRIN, T[9]], [EMPTY, DOORS]); mir.visible = im; fresh.rotation.z = 0.18 * Math.sin(t * 2.6); part.visible = inR(t, [T[5], LIKE], [T[10], EMPTY], [GLASS, T[12]], [T[12], BRAKE]) || fin || inR(t, [T[4], LOCK], [MINE, T[8]]); slide.position.x = t >= GLASS ? 0.48 - 0.62 * ease((t - GLASS - 0.1) / 0.7) : 0.48; paw.visible = t >= GLASS + 0.6;
     fingers.forEach((g, k) => { g.visible = t >= FING + 0.45 + k * 0.16 && t < T[12]; g.position.x = 0.13 + 0.03 * (1 - ease((t - FING - 0.45 - k * 0.16) / 0.12)); });
     fm.forEach(({ m, s: q }) => { m.offset.x = q * (D / 12) % 1; }); dash.forEach(({ o, i: k }) => { o.position.z = mod(k * 4 + D, 48) - 36; }); lamps.forEach(({ g, i: k }) => { g.position.z = mod(k * 5 + D, 50) - 38; });
     const lp = Math.pow(Math.max(0, Math.sin(D * 0.628)), 3), dz = 1.2 - 2.4 * mod(D / 10, 1); sweep.position.set(1.4 * Math.sign(Math.sin(D * 0.314)), 1.75, -dz); sweep.intensity = 3.2 * lp;
@@ -129,9 +135,9 @@ const build = (maps: Maps) => {
     { const g = sp.g, mph = 30 + 1.4 * Math.sin(t * 1.7); g.fillStyle = "#0b1018"; g.fillRect(0, 0, 640, 320); g.strokeStyle = "#dfe8f0"; g.lineWidth = 8; g.beginPath(); g.arc(320, 268, 214, Math.PI, 0); g.stroke(); g.textAlign = "center"; g.font = "bold 36px Arial"; for (let k = 0; k <= 6; k++) { const a = Math.PI + (k / 6) * Math.PI, x = Math.cos(a), y = Math.sin(a); g.beginPath(); g.moveTo(320 + x * 212, 268 + y * 212); g.lineTo(320 + x * 184, 268 + y * 184); g.stroke(); g.fillStyle = "#dfe8f0"; g.fillText(String(k * 10), 320 + x * 152, 280 + y * 152); } const a = Math.PI + (mph / 60) * Math.PI; g.strokeStyle = "#ff4a3a"; g.lineWidth = 12; g.beginPath(); g.moveTo(320, 268); g.lineTo(320 + Math.cos(a) * 190, 268 + Math.sin(a) * 190); g.stroke(); g.fillStyle = "#ff4a3a"; g.beginPath(); g.arc(320, 268, 20, 0, 7); g.fill(); g.fillStyle = "#58d8c0"; g.font = "bold 30px Arial"; g.fillText("MPH", 320, 206); sp.m.needsUpdate = true; }
     { const g = mt.g; g.fillStyle = "#12060a"; g.fillRect(0, 0, 480, 280); g.fillStyle = "#ff9a3a"; g.textAlign = "left"; g.font = "bold 36px Arial"; g.fillText("FARE", 30, 54); g.fillText(Math.sin(t * 9) > 0 ? "HIRED" : "", 320, 54); g.fillStyle = "#ff4030"; g.textAlign = "right"; g.font = "bold 128px Courier New"; const f = t < T[11] ? 13.4 + Math.floor(t / 6) * 0.2 : 15.4 + Math.floor((t - T[11]) / 0.16) * 0.2; g.fillText("\u00a3" + f.toFixed(2).padStart(5, " "), 460, 186); g.fillStyle = "#ff9a3a"; g.textAlign = "left"; g.font = "bold 32px Arial"; g.fillText("PASSENGERS  1", 30, 252); mt.m.needsUpdate = true; }
     { const g = ck.g; g.fillStyle = "#07110f"; g.fillRect(0, 0, 320, 160); g.fillStyle = "#58ffd8"; g.textAlign = "center"; g.font = "bold 108px Courier New"; g.fillText(Math.sin(t * 6.3) > -0.4 ? "3:50" : "3 50", 160, 114); ck.m.needsUpdate = true; }
-    wheel.rotation.z = 0.05 * Math.sin(t * 1.3); lockH.material.opacity = 0.25 + 0.12 * Math.sin(t * 5); wheel.visible = !inR(t, [T[4], LOCK], [T[5], T[6]], [MINE, T[8]], [NEVER, GRIN], [T[10], EMPTY], [GLASS, T[12]], [T[12], BRAKE], [MOVING, CANT]) && !fin;
+    wheel.rotation.z = 0.05 * Math.sin(t * 1.3); lockH.material.opacity = 0.25 + 0.12 * Math.sin(t * 5); wheel.visible = !inR(t, [T[4], LOCK], [T[5], T[6]], [MINE, T[8]], [NEVER, GRIN], [T[10], EMPTY], [GLASS, T[12]], [T[12], BRAKE], [MOVING, CANT], [HARD, T[13]], [LIKE, EYE2]) && !fin;
     const bolt = (t >= HIT && t < HIT + 0.08) || (t >= LUNGE && t < LUNGE + 0.08) ? 1 : 0, fl = fin && t < LUNGE + 0.02 ? 0.2 : 1, dk = t >= T[9] && !fin ? 0.72 : 1;
-    hemi.intensity = 0.95 * fl * dk + 1.4 * bolt; cabin.intensity = (hook ? 3.2 : 2.6) * dk * fl * (t >= T[10] && t < T[12] && Math.sin(t * 31) > 0.9 ? 0.4 : 1); key.position.set(pos[0] + 0.12, pos[1] + 0.18, pos[2] - 0.02); key.intensity = (hook && t >= HIT ? 0.55 : fin ? 1.3 : 0.75) * fl; lockL.intensity = 0.9; dashL.intensity = 0.9;
+    hemi.intensity = 0.95 * fl * dk + 1.4 * bolt; cabin.intensity = (hook ? 3.2 : 2.6) * dk * fl * (t >= T[10] && t < T[12] && Math.sin(t * 31) > 0.9 ? 0.4 : 1); key.position.set(pos[0] + 0.12, pos[1] + 0.18, pos[2] - 0.02); key.intensity = (hook && t >= HIT ? 0.55 : fin ? 1.3 : inR(t, [ISNT, EYE1], [BRAKE, HARD]) ? 1.9 : 0.75) * fl; lockL.intensity = 0.9; dashL.intensity = 0.9;
   } };
 };
 const cfg: Cfg = { dir: "taxi1", names: ["face", "bago", "p_hid", "p_face", "p_lean", ...["blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: TAXI_FRAMES, shots, cards, build, dim: /him|face|lean/, hit: HIT, kick: LUNGE, bg: "#0b1020", grade: { sat: [0.98, 1.05, 1.04] }, sway: () => 0.004, dust: "#ffe0b0" };

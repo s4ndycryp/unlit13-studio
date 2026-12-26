@@ -26,4 +26,6 @@ add(T[11], snd("click"), .5); add(GLASS + .1, snd("creak", 0, .9, .3), .4); add(
 add(T[12], snd("tick", 0, 7.5, .2), .2); add(BRAKE, snd("whoosh"), .15); add(BRAKE + .1, snd("metal", 0, .5, .3), .15)
 add(T[13], snd("whooshslow"), .14); add(BAGO, snd("cloth", 0, .7, .3), .45); ends(LUNGE - .02, snd("rise1"), .34)
 add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, thud(52, .9, 3), .8); add(LUNGE, snd("screech", 0, .8, .4), .36)
+for s, g in ((c4(at_(0, "and")), .12), (END_[3] + .75, .14), (c4(at_(5, "like")), .1), (END_[5] + .45, .12), (END_[9] + 1.0, .16), (END_[12] - .25, .12)): add(s, snd("whoosh"), g)
+add(END_[9] + 1.0, snd("boom"), .45)
 exec(open("kit/snd_tail.py").read())
