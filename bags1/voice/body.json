@@ -1,0 +1,627 @@
+[
+{
+"text": "Six of you went to sleep. There are seven sleeping bags.",
+"start": 0.05,
+"end": 3.071,
+"w": [
+[
+"six",
+0.05
+],
+[
+"of",
+0.33
+],
+[
+"you",
+0.51
+],
+[
+"went",
+0.63
+],
+[
+"to",
+0.79
+],
+[
+"sleep",
+0.97
+],
+[
+"there",
+1.53
+],
+[
+"are",
+1.59
+],
+[
+"seven",
+1.73
+],
+[
+"sleeping",
+1.97
+],
+[
+"bags",
+2.33
+]
+],
+"gaps": []
+},
+{
+"text": "It's three in the morning. You're up in the attic, and everyone is snoring.",
+"start": 4.304,
+"end": 7.884,
+"w": [
+[
+"it's",
+4.304
+],
+[
+"three",
+4.524
+],
+[
+"in",
+4.744
+],
+[
+"the",
+4.864
+],
+[
+"morning",
+4.964
+],
+[
+"you're",
+5.684
+],
+[
+"up",
+5.764
+],
+[
+"in",
+5.864
+],
+[
+"the",
+5.984
+],
+[
+"attic",
+6.104
+],
+[
+"and",
+6.404
+],
+[
+"everyone",
+6.744
+],
+[
+"is",
+7.024
+],
+[
+"snoring",
+7.264
+]
+],
+"gaps": []
+},
+{
+"text": "There's one rule. Don't sit up. It takes whoever sits up.",
+"start": 8.603,
+"end": 11.902,
+"w": [
+[
+"there's",
+8.603
+],
+[
+"one",
+8.843
+],
+[
+"rule",
+9.003
+],
+[
+"don't",
+9.643
+],
+[
+"sit",
+9.903
+],
+[
+"up",
+10.063
+],
+[
+"it",
+10.563
+],
+[
+"takes",
+10.623
+],
+[
+"whoever",
+10.863
+],
+[
+"sits",
+11.143
+],
+[
+"up",
+11.523
+]
+],
+"gaps": []
+},
+{
+"text": "Then a zip opens, by the window.",
+"start": 12.928,
+"end": 14.898,
+"w": [
+[
+"then",
+12.928
+],
+[
+"a",
+13.068
+],
+[
+"zip",
+13.188
+],
+[
+"opens",
+13.348
+],
+[
+"by",
+13.888
+],
+[
+"the",
+14.268
+],
+[
+"window",
+14.408
+]
+],
+"gaps": []
+},
+{
+"text": "Your best friend sits up.",
+"start": 17.772,
+"end": 19.092,
+"w": [
+[
+"your",
+17.772
+],
+[
+"best",
+17.912
+],
+[
+"friend",
+18.072
+],
+[
+"sits",
+18.352
+],
+[
+"up",
+18.672
+]
+],
+"gaps": []
+},
+{
+"text": "And the bag is empty.",
+"start": 21.967,
+"end": 23.285,
+"w": [
+[
+"and",
+21.967
+],
+[
+"the",
+22.127
+],
+[
+"bag",
+22.267
+],
+[
+"is",
+22.567
+],
+[
+"empty",
+22.767
+]
+],
+"gaps": []
+},
+{
+"text": "Then the next zip. And the next.",
+"start": 24.312,
+"end": 28.662,
+"w": [
+[
+"then",
+24.312
+],
+[
+"the",
+24.692
+],
+[
+"next",
+25.112
+],
+[
+"zip",
+25.412
+],
+[
+"and",
+27.149
+],
+[
+"the",
+27.729
+],
+[
+"next",
+28.109
+]
+],
+"gaps": [
+[
+25.74,
+27.178
+]
+]
+},
+{
+"text": "It's coming down the row, to you.",
+"start": 31.332,
+"end": 33.061,
+"w": [
+[
+"it's",
+31.332
+],
+[
+"coming",
+31.532
+],
+[
+"down",
+31.732
+],
+[
+"the",
+31.952
+],
+[
+"row",
+32.112
+],
+[
+"to",
+32.332
+],
+[
+"you",
+32.732
+]
+],
+"gaps": []
+},
+{
+"text": "Then all the snoring stops.",
+"start": 34.087,
+"end": 35.754,
+"w": [
+[
+"then",
+34.087
+],
+[
+"all",
+34.227
+],
+[
+"the",
+34.467
+],
+[
+"snoring",
+34.647
+],
+[
+"stops",
+35.087
+]
+],
+"gaps": []
+},
+{
+"text": "You grab your torch, and you count the bags again.",
+"start": 38.629,
+"end": 41.342,
+"w": [
+[
+"you",
+38.629
+],
+[
+"grab",
+38.749
+],
+[
+"your",
+38.969
+],
+[
+"torch",
+39.149
+],
+[
+"and",
+39.509
+],
+[
+"you",
+40.009
+],
+[
+"count",
+40.149
+],
+[
+"the",
+40.389
+],
+[
+"bags",
+40.549
+],
+[
+"again",
+40.809
+]
+],
+"gaps": []
+},
+{
+"text": "One of them has your name on it.",
+"start": 42.163,
+"end": 44.003,
+"w": [
+[
+"one",
+42.163
+],
+[
+"of",
+42.323
+],
+[
+"them",
+42.443
+],
+[
+"has",
+42.643
+],
+[
+"your",
+43.023
+],
+[
+"name",
+43.243
+],
+[
+"on",
+43.463
+],
+[
+"it",
+43.683
+]
+],
+"gaps": []
+},
+{
+"text": "It's empty.",
+"start": 45.851,
+"end": 46.56,
+"w": [
+[
+"it's",
+45.851
+],
+[
+"empty",
+46.071
+]
+],
+"gaps": []
+},
+{
+"text": "So if that's your sleeping bag, whose bag are you in?",
+"start": 47.792,
+"end": 50.485,
+"w": [
+[
+"so",
+47.792
+],
+[
+"if",
+47.972
+],
+[
+"that's",
+48.092
+],
+[
+"your",
+48.372
+],
+[
+"sleeping",
+48.472
+],
+[
+"bag",
+48.832
+],
+[
+"whose",
+49.472
+],
+[
+"bag",
+49.632
+],
+[
+"are",
+49.892
+],
+[
+"you",
+50.052
+],
+[
+"in",
+50.172
+]
+],
+"gaps": []
+},
+{
+"text": "Hide, and zip yourself in with it. Scream, and it knows you're awake.",
+"start": 53.77,
+"end": 58.046,
+"w": [
+[
+"hide",
+53.77
+],
+[
+"and",
+54.17
+],
+[
+"zip",
+54.61
+],
+[
+"yourself",
+54.85
+],
+[
+"in",
+55.19
+],
+[
+"with",
+55.41
+],
+[
+"it",
+55.55
+],
+[
+"scream",
+56.15
+],
+[
+"and",
+56.27
+],
+[
+"it",
+56.81
+],
+[
+"knows",
+56.91
+],
+[
+"you're",
+57.19
+],
+[
+"awake",
+57.51
+]
+],
+"gaps": []
+},
+{
+"text": "Choose now. It just took hold of your foot.",
+"start": 58.868,
+"end": 61.35,
+"w": [
+[
+"choose",
+58.868
+],
+[
+"now",
+59.128
+],
+[
+"it",
+59.768
+],
+[
+"just",
+59.928
+],
+[
+"took",
+60.068
+],
+[
+"hold",
+60.268
+],
+[
+"of",
+60.548
+],
+[
+"your",
+60.688
+],
+[
+"foot",
+60.828
+]
+],
+"gaps": []
+}
+]

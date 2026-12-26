@@ -5,6 +5,7 @@ import { PlantShort, PLANT_FRAMES } from "./videos/plant1/Plant";
 import { RainShort, RAIN_FRAMES } from "./videos/rain1/Rain";
 import { LightShort, LIGHT_FRAMES } from "./videos/light1/Light";
 import { CountShort, COUNT_FRAMES } from "./videos/count1/Count";
+import { BagsShort, BAGS_FRAMES } from "./videos/bags1/Bags";
 import { DogShort, DOG_FRAMES } from "./videos/dog1/Dog";
 import { SnowShort, SNOW_FRAMES } from "./videos/snow1/Snow";
 import { AquaShort, AQUA_FRAMES } from "./videos/aqua1/Aqua";
@@ -104,5 +105,6 @@ export const Root: React.FC = () => (<>
   <Composition id="Wax1" component={WaxShort} durationInFrames={WAX_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Light1" component={LightShort} durationInFrames={LIGHT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Count1" component={CountShort} durationInFrames={COUNT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Bags1" component={BagsShort} durationInFrames={BAGS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Dog1" component={DogShort} durationInFrames={DOG_FRAMES} fps={30} width={1080} height={1920} />
 </>);

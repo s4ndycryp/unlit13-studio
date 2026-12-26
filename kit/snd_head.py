@@ -14,6 +14,8 @@ def add(at, x, g):
 # every sound here was listened to one by one (24 Dec). Recipe from Creepy Dilemmas: research/creepy_sound/RECIPE.md
 _K, _H = "sfxlib/kit/sounds/", "sfxlib/horror/"
 SND = dict(washer=_H+"washer.flac", spray=_H+"spray.flac", bush=_H+"leaves_bush.flac", pom=_H+"leaves_pom.flac", wind=_H+"wind2.flac", snowstep=_H+"snowstep.flac", icecrack=_H+"icecrack.flac", icehit=_H+"icehit.flac", drip=_H+"drip.flac", drop1=_H+"drop1.flac", bubbles=_H+"bubbles.flac", splash=_H+"splash.flac", tapglass=_H+"tapglass.flac", squish=_H+"squish.flac", bones=_H+"bones.flac",
+  zip=_H+"zip.flac",   # two slow zip pulls: 0-2.2 s and 2.3-5.4 s
+  snore=_H+"snore.flac",   # made by us: three snores with the breath out between them
   jingle=_H+"jingle.flac",   # real keys: works as a collar tag
   scratchwood=_H+"scratchwood.flac",   # real fingernails on hard wood
   metal=_K+"cinematic-hits/cinematic-metal-massive.wav", slam=_K+"cinematic-hits/cinematic-slam-massive.wav", boom=_K+"booms-and-bass/boom-hit-strong.wav", subdrop=_K+"booms-and-bass/bass-sub-drop-long.wav",

@@ -1,0 +1,15 @@
+0.6 | Six of you went to sleep. There are seven sleeping bags.
+0.35 | It's three in the morning. You're up in the attic, and everyone is snoring.
+0.5 | There's one rule. Don't sit up. Something in here takes whoever sits up.
+1.2 | Then a zip opens, slowly, all the way down, by the window.
+1.4 | Your best friend sits up to look.
+0.5 | And now that bag is empty.
+1.2 | Then the next zip. [0.6] And the next.
+0.5 | It's coming down the row, one bag at a time, straight to you.
+1.4 | Then, all at once, the snoring stops.
+0.4 | So you grab your torch, keep your head down, and count the bags again.
+0.8 | One of them, the green one, has your name on it.
+0.7 | It's empty. It's been empty all night.
+1.6 | So if that's your sleeping bag, whose bag are you in?
+0.4 | Hide, and zip yourself in with it. Scream, and it knows you're awake.
+0 | Choose now. It just took hold of your foot.
