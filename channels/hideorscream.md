@@ -6,7 +6,7 @@ SLOTS: 3 videos a day (user, 26 Dec; see AUTOPOST.md SLOTS). TikTok 10:00, 14:00
 - YouTube (shared channel): `python3 scripts/zpost.py <mp4> <POSTING> <date> <12:00|16:00|20:30> youtube`. ALWAYS with the word youtube: without it the video also lands on @unlit13.
 STOCK: tomorrow's 3 + 1 spare.
 POSTING PERMISSION (user, 25 Dec, "just automatically allow it"): never ask before posting or scheduling here. .claude/settings.json allows the Buffer tools and scripts/zpost.py; run zpost.py as its own command, starting with python3, so the rule matches.
-ALREADY SCHEDULED: 26 Dec lighthouse, TikTok 18:30 (Buffer 6b2ece1c20526577bb7befbd), YouTube 20:30 (6b2eb38b0848fc6519627f84). The dog video (Buffer 6b2f03769150bd720a740c36, YT 6b2f02d1ae5428db1233f042) moves to the earliest empty slot once its re-cut is in.
+ALREADY SCHEDULED: 26 Dec lighthouse, TikTok 18:30 (Buffer 6b2ece1c20526577bb7befbd), YouTube 20:30 (6b2eb38b0848fc6519627f84). Dog: TikTok 10:00 (Buffer 6b2f11e520526577bb92cbaf), YouTube 12:00 (6b2f09a7e2af3c0b09299589). MUST DELETE before 27 Dec 21:00: the dog's old cut, Buffer 6b2f03769150bd720a740c36, or it posts twice (delete_post waits for the user's tap).
 NOT YOURS: @unlit13's TikTok, YouTube at 10:00/14:00/18:30, IDEAS.txt, the dashboard, the Sunday stats, channels/unlit13.md.
 
 ## IDEAS (top = next; move to DONE with date and post ids)
@@ -16,5 +16,5 @@ The Voice Upstairs | HOOK: "Hide, your own voice shouts from upstairs. You haven
 The Breathing | HOOK: "You're holding your breath in the wardrobe. Something in here isn't." | RULE: breathe only when it breathes | CLOCK: the gap between breaths gets longer | STOPS: its breathing | PLANT: the row of coats; one has hands | NOTE: the Countdown already used hands among wardrobe coats, so give this one a new place and plant
 
 ## DONE
-27 Dec 21:00 scheduled (TikTok via Buffer 6b2f03769150bd720a740c36, YT 6b2f02d1ae5428db1233f042) | The Dog at the Door | HOOK: "Your dog is scratching to come in. Your dog is asleep on your feet." | RULE: don't say its name | CLOCK: the scratches climb the door, higher than a dog | STOPS: the scratching | PLANT: the sleeping dog; its collar is on the wrong side of the door
+26 Dec 10:00/12:00 scheduled (TikTok via Buffer 6b2f11e520526577bb92cbaf, YT 6b2f09a7e2af3c0b09299589) | The Dog at the Door | HOOK: "Your dog is scratching to come in. Your dog is asleep on your feet." | RULE: don't say its name | CLOCK: the scratches climb the door, higher than a dog | STOPS: the scratching | PLANT: the sleeping dog; its collar is on the wrong side of the door
 25 Dec 22:43, posted at once because the user asked (TikTok via Buffer 6b2ef1b473b72b98a4dd3cf2, YT 6b2ef095175f793b0efbf30e) | The Countdown in the Kitchen | HOOK: "You live alone. Someone in your kitchen is counting down from twenty." | RULE: it only looks where it hears you | CLOCK: the count, said nowhere, seen on screen | STOPS: the counting, at three | PLANT: the wardrobe door you found open; two and one come from inside it, behind you
