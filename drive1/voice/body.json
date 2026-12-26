@@ -41,564 +41,652 @@
 },
 {
 "text": "I work nights at a burger place outside Derby. It's half past one. I'm the only one on.",
-"start": 3.155,
-"end": 8.055,
+"start": 2.864,
+"end": 7.951,
 "w": [
 [
 "i",
-3.155
+2.864
 ],
 [
 "work",
-3.275
+2.984
 ],
 [
 "nights",
-3.415
+3.204
 ],
 [
 "at",
-3.715
+3.564
 ],
 [
 "a",
-3.875
+3.764
 ],
 [
 "burger",
-3.995
+3.864
 ],
 [
 "place",
-4.275
+4.104
 ],
 [
 "outside",
-4.615
+4.464
 ],
 [
 "derby",
-5.055
+4.904
 ],
 [
 "it's",
-5.915
+5.764
 ],
 [
 "half",
-6.055
+5.904
 ],
 [
 "past",
-6.175
+6.044
 ],
 [
 "one",
-6.375
+6.244
 ],
 [
 "i'm",
-7.075
+6.924
 ],
 [
 "the",
-7.215
+7.024
 ],
 [
 "only",
-7.295
+7.124
 ],
 [
 "one",
-7.475
+7.344
 ],
 [
 "on",
-7.715
+7.584
 ]
 ],
 "gaps": []
 },
 {
-"text": "My headset beeps. A man orders one burger. He sounds really close.",
-"start": 8.707,
-"end": 12.727,
+"text": "My headset beeps. A man orders one burger. He sounds really close. Too close.",
+"start": 8.353,
+"end": 13.392,
 "w": [
 [
 "my",
-8.707
+8.353
 ],
 [
 "headset",
-8.847
+8.493
 ],
 [
 "beeps",
-9.207
+8.853
 ],
 [
 "a",
-10.147
+9.753
 ],
 [
 "man",
-10.147
+9.753
 ],
 [
 "orders",
-10.247
+9.873
 ],
 [
 "one",
-10.547
+10.153
 ],
 [
 "burger",
-10.847
+10.473
 ],
 [
 "he",
-11.667
+11.253
 ],
 [
 "sounds",
-11.687
+11.293
 ],
 [
 "really",
-11.887
+11.513
 ],
 [
 "close",
-12.207
+11.913
+],
+[
+"too",
+12.733
+],
+[
+"close",
+12.853
 ]
 ],
 "gaps": []
 },
 {
 "text": "But the driver isn't talking. His eyes are shut, and his shirt's red.",
-"start": 13.596,
-"end": 17.451,
+"start": 13.928,
+"end": 17.784,
 "w": [
 [
 "but",
-13.596
+13.928
 ],
 [
 "the",
-13.696
+14.028
 ],
 [
 "driver",
-13.796
+14.128
 ],
 [
 "isn't",
-14.116
+14.448
 ],
 [
 "talking",
-14.436
+14.768
 ],
 [
 "his",
-15.236
+15.568
 ],
 [
 "eyes",
-15.356
+15.688
 ],
 [
 "are",
-15.596
+15.928
 ],
 [
 "shut",
-15.796
+16.128
 ],
 [
 "and",
-16.096
+16.428
 ],
 [
 "his",
-16.476
+16.808
 ],
 [
 "shirt's",
-16.616
+16.948
 ],
 [
 "red",
-17.076
+17.408
 ]
 ],
 "gaps": []
 },
 {
 "text": "This is real. These headsets only work close to the building. So whoever's talking is right outside.",
-"start": 19.839,
-"end": 25.556,
+"start": 19.257,
+"end": 25.655,
 "w": [
 [
 "this",
-19.839
+19.257
 ],
 [
 "is",
-19.999
+19.537
 ],
 [
 "real",
-20.139
+19.857
 ],
 [
 "these",
-20.839
+20.657
 ],
 [
 "headsets",
-21.019
+20.797
 ],
 [
 "only",
-21.439
+21.217
 ],
 [
 "work",
-21.799
+21.677
 ],
 [
 "close",
-22.099
+22.017
 ],
 [
 "to",
-22.339
+22.297
 ],
 [
 "the",
-22.559
+22.537
 ],
 [
 "building",
-22.659
+22.637
 ],
 [
 "so",
-23.299
+23.297
 ],
 [
 "whoever's",
-23.519
+23.577
 ],
 [
 "talking",
-23.959
+24.057
 ],
 [
 "is",
-24.299
+24.397
 ],
 [
 "right",
-24.559
+24.637
 ],
 [
 "outside",
-24.779
+24.877
 ]
 ],
 "gaps": []
 },
 {
-"text": "He says, and a drink. For my friend.",
-"start": 26.425,
-"end": 28.686,
+"text": "He says, and a drink. For my friend. The one in the car.",
+"start": 26.191,
+"end": 30.119,
 "w": [
 [
 "he",
-26.425
+26.191
 ],
 [
 "says",
-26.525
+26.291
 ],
 [
 "and",
-27.165
+26.891
 ],
 [
 "a",
-27.225
+27.231
 ],
 [
 "drink",
-27.345
+27.411
 ],
 [
 "for",
-27.605
+27.711
 ],
 [
 "my",
-28.065
+28.171
 ],
 [
 "friend",
-28.225
+28.431
+],
+[
+"the",
+29.191
+],
+[
+"one",
+29.291
+],
+[
+"in",
+29.431
+],
+[
+"the",
+29.571
+],
+[
+"car",
+29.711
 ]
 ],
 "gaps": []
 },
 {
-"text": "I look at the back seat. There's nobody there.",
-"start": 31.074,
-"end": 33.421,
+"text": "I look on the back seat. There's nobody there. Just a wet handprint on the window.",
+"start": 31.593,
+"end": 36.253,
 "w": [
 [
 "i",
-31.074
+31.593
 ],
 [
 "look",
-31.191
+31.733
 ],
 [
-"at",
-31.31
+"on",
+31.913
 ],
 [
 "the",
-31.444
+32.113
 ],
 [
 "back",
-31.546
+32.253
 ],
 [
 "seat",
-31.94
+32.433
 ],
 [
 "there's",
-32.408
+33.113
 ],
 [
 "nobody",
-32.642
+33.373
 ],
 [
 "there",
-32.844
+33.633
+],
+[
+"just",
+34.493
+],
+[
+"a",
+34.613
+],
+[
+"wet",
+34.793
+],
+[
+"handprint",
+34.953
+],
+[
+"on",
+35.453
+],
+[
+"the",
+35.673
+],
+[
+"window",
+35.793
 ]
 ],
 "gaps": []
 },
 {
 "text": "So I check the staff lockers. One uniform's gone.",
-"start": 35.809,
-"end": 38.625,
+"start": 37.726,
+"end": 40.594,
 "w": [
 [
 "so",
-35.809
+37.726
 ],
 [
 "i",
-35.949
+37.866
 ],
 [
 "check",
-36.069
+37.966
 ],
 [
 "the",
-36.269
+38.146
 ],
 [
 "staff",
-36.429
+38.306
 ],
 [
 "lockers",
-36.689
+38.606
 ],
 [
 "one",
-37.529
+39.466
 ],
 [
 "uniform's",
-37.649
+39.566
 ],
 [
 "gone",
-38.289
+40.226
 ]
 ],
 "gaps": []
 },
 {
-"text": "Then he says, you've dropped a cup.",
-"start": 40.796,
-"end": 42.533,
+"text": "Then he says, you've dropped a cup. By your left foot.",
+"start": 41.934,
+"end": 44.786,
 "w": [
 [
 "then",
-40.796
+41.934
 ],
 [
 "he",
-40.956
+42.074
 ],
 [
 "says",
-41.076
+42.214
 ],
 [
 "you've",
-41.656
+42.834
 ],
 [
 "dropped",
-41.856
+43.074
 ],
 [
 "a",
-42.096
+43.274
 ],
 [
 "cup",
-42.236
+43.434
+],
+[
+"by",
+43.694
+],
+[
+"your",
+44.034
+],
+[
+"left",
+44.174
+],
+[
+"foot",
+44.274
 ]
 ],
 "gaps": []
 },
 {
-"text": "I look down. I have.",
-"start": 45.138,
-"end": 46.648,
+"text": "I look down. I have. And it's still rolling.",
+"start": 46.394,
+"end": 49.06,
 "w": [
 [
 "i",
-45.138
+46.394
 ],
 [
 "look",
-45.258
+46.514
 ],
 [
 "down",
-45.378
+46.614
 ],
 [
 "i",
-46.078
+47.314
 ],
 [
 "have",
-46.198
+47.394
+],
+[
+"and",
+48.034
+],
+[
+"it's",
+48.094
+],
+[
+"still",
+48.254
+],
+[
+"rolling",
+48.414
 ]
 ],
 "gaps": []
 },
 {
 "text": "And his voice isn't in my headset any more. It's behind me.",
-"start": 49.253,
-"end": 52.518,
+"start": 50.667,
+"end": 53.931,
 "w": [
 [
 "and",
-49.253
+50.667
 ],
 [
 "his",
-49.371
+50.785
 ],
 [
 "voice",
-49.489
+50.903
 ],
 [
 "isn't",
-49.782
+51.195
 ],
 [
 "in",
-50.171
+51.585
 ],
 [
 "my",
-50.315
+51.729
 ],
 [
 "headset",
-50.504
+51.918
 ],
 [
 "any",
-50.868
+52.282
 ],
 [
 "more",
-51.193
+52.606
 ],
 [
 "it's",
-51.704
+53.118
 ],
 [
 "behind",
-51.901
+53.314
 ],
 [
 "me",
-52.177
+53.591
 ]
 ],
 "gaps": []
 },
 {
 "text": "A, turn round. B, climb out of the window.",
-"start": 55.34,
-"end": 58.534,
+"start": 55.673,
+"end": 58.867,
 "w": [
 [
 "a",
-55.34
+55.673
 ],
 [
 "turn",
-56.04
+56.373
 ],
 [
 "round",
-56.04
+56.373
 ],
 [
 "b",
-56.82
+57.153
 ],
 [
 "climb",
-57.42
+57.753
 ],
 [
 "out",
-57.48
+57.813
 ],
 [
 "of",
-57.74
+58.073
 ],
 [
 "the",
-57.9
+58.233
 ],
 [
 "window",
-58.0
+58.333
 ]
 ],
 "gaps": []
