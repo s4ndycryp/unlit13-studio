@@ -1,0 +1,650 @@
+[
+{
+"text": "Seven knocks. They came from inside your house.",
+"start": 0.05,
+"end": 3.369,
+"w": [
+[
+"seven",
+0.05
+],
+[
+"knocks",
+0.465
+],
+[
+"they",
+1.018
+],
+[
+"came",
+1.364
+],
+[
+"from",
+1.71
+],
+[
+"inside",
+2.055
+],
+[
+"your",
+2.54
+],
+[
+"house",
+2.885
+]
+]
+},
+{
+"text": "It's eleven at night. You live at number fourteen, and you locked every door.",
+"start": 3.969,
+"end": 9.408,
+"w": [
+[
+"it's",
+3.969
+],
+[
+"eleven",
+4.318
+],
+[
+"at",
+4.806
+],
+[
+"night",
+5.015
+],
+[
+"you",
+5.503
+],
+[
+"live",
+5.782
+],
+[
+"at",
+6.131
+],
+[
+"number",
+6.34
+],
+[
+"fourteen",
+6.828
+],
+[
+"and",
+7.525
+],
+[
+"you",
+7.804
+],
+[
+"locked",
+8.083
+],
+[
+"every",
+8.571
+],
+[
+"door",
+8.989
+]
+]
+},
+{
+"text": "Everyone on this street knows the rule. Never open on the last knock.",
+"start": 9.758,
+"end": 14.631,
+"w": [
+[
+"everyone",
+9.758
+],
+[
+"on",
+10.384
+],
+[
+"this",
+10.593
+],
+[
+"street",
+10.941
+],
+[
+"knows",
+11.428
+],
+[
+"the",
+11.846
+],
+[
+"rule",
+12.125
+],
+[
+"never",
+12.542
+],
+[
+"open",
+12.96
+],
+[
+"on",
+13.308
+],
+[
+"the",
+13.517
+],
+[
+"last",
+13.795
+],
+[
+"knock",
+14.143
+]
+]
+},
+{
+"text": "He starts again. One. Two. Three.",
+"start": 15.131,
+"end": 17.461,
+"w": [
+[
+"he",
+15.131
+],
+[
+"starts",
+15.336
+],
+[
+"again",
+15.816
+],
+[
+"one",
+16.296
+],
+[
+"two",
+16.639
+],
+[
+"three",
+16.982
+]
+]
+},
+{
+"text": "You check the door camera. The street is empty.",
+"start": 18.361,
+"end": 21.681,
+"w": [
+[
+"you",
+18.361
+],
+[
+"check",
+18.638
+],
+[
+"the",
+19.053
+],
+[
+"door",
+19.33
+],
+[
+"camera",
+19.675
+],
+[
+"the",
+20.229
+],
+[
+"street",
+20.505
+],
+[
+"is",
+20.989
+],
+[
+"empty",
+21.197
+]
+]
+},
+{
+"text": "Four. Five. Six.",
+"start": 22.381,
+"end": 23.511,
+"w": [
+[
+"four",
+22.381
+],
+[
+"five",
+22.78
+],
+[
+"six",
+23.179
+]
+]
+},
+{
+"text": "So you turn the camera around.",
+"start": 24.011,
+"end": 26.13,
+"w": [
+[
+"so",
+24.011
+],
+[
+"you",
+24.216
+],
+[
+"turn",
+24.489
+],
+[
+"the",
+24.831
+],
+[
+"camera",
+25.104
+],
+[
+"around",
+25.583
+]
+]
+},
+{
+"text": "He's standing in your hall.",
+"start": 27.53,
+"end": 29.437,
+"w": [
+[
+"he's",
+27.53
+],
+[
+"standing",
+27.87
+],
+[
+"in",
+28.483
+],
+[
+"your",
+28.687
+],
+[
+"hall",
+29.028
+]
+]
+},
+{
+"text": "He hasn't got a face. He's got an old front door.",
+"start": 30.437,
+"end": 33.897,
+"w": [
+[
+"he",
+30.437
+],
+[
+"hasn't",
+30.644
+],
+[
+"got",
+31.129
+],
+[
+"a",
+31.406
+],
+[
+"face",
+31.544
+],
+[
+"he's",
+31.959
+],
+[
+"got",
+32.305
+],
+[
+"an",
+32.582
+],
+[
+"old",
+32.79
+],
+[
+"front",
+33.067
+],
+[
+"door",
+33.482
+]
+]
+},
+{
+"text": "A keyhole for an eye. A letterbox for a mouth. And a number. Twelve.",
+"start": 34.397,
+"end": 39.2,
+"w": [
+[
+"a",
+34.397
+],
+[
+"keyhole",
+34.536
+],
+[
+"for",
+35.093
+],
+[
+"an",
+35.372
+],
+[
+"eye",
+35.58
+],
+[
+"a",
+35.928
+],
+[
+"letterbox",
+36.068
+],
+[
+"for",
+36.764
+],
+[
+"a",
+37.042
+],
+[
+"mouth",
+37.181
+],
+[
+"and",
+37.669
+],
+[
+"a",
+37.947
+],
+[
+"number",
+38.086
+],
+[
+"twelve",
+38.643
+]
+]
+},
+{
+"text": "Number twelve is next door.",
+"start": 39.9,
+"end": 41.807,
+"w": [
+[
+"number",
+39.9
+],
+[
+"twelve",
+40.377
+],
+[
+"is",
+40.853
+],
+[
+"next",
+41.058
+],
+[
+"door",
+41.398
+]
+]
+},
+{
+"text": "You look out of the window. Their front door is gone. There's only bricks.",
+"start": 42.307,
+"end": 47.533,
+"w": [
+[
+"you",
+42.307
+],
+[
+"look",
+42.585
+],
+[
+"out",
+42.934
+],
+[
+"of",
+43.213
+],
+[
+"the",
+43.422
+],
+[
+"window",
+43.7
+],
+[
+"their",
+44.258
+],
+[
+"front",
+44.676
+],
+[
+"door",
+45.094
+],
+[
+"is",
+45.442
+],
+[
+"gone",
+45.652
+],
+[
+"there's",
+46.07
+],
+[
+"only",
+46.627
+],
+[
+"bricks",
+46.976
+]
+]
+},
+{
+"text": "So whose door does he want now?",
+"start": 48.733,
+"end": 50.922,
+"w": [
+[
+"so",
+48.733
+],
+[
+"whose",
+48.938
+],
+[
+"door",
+49.349
+],
+[
+"does",
+49.691
+],
+[
+"he",
+50.033
+],
+[
+"want",
+50.238
+],
+[
+"now",
+50.58
+]
+]
+},
+{
+"text": "Hide, and he still has one knock left. Scream, and something opens.",
+"start": 52.122,
+"end": 56.854,
+"w": [
+[
+"hide",
+52.122
+],
+[
+"and",
+52.54
+],
+[
+"he",
+52.818
+],
+[
+"still",
+53.027
+],
+[
+"has",
+53.445
+],
+[
+"one",
+53.723
+],
+[
+"knock",
+54.001
+],
+[
+"left",
+54.419
+],
+[
+"scream",
+54.836
+],
+[
+"and",
+55.393
+],
+[
+"something",
+55.671
+],
+[
+"opens",
+56.367
+]
+]
+},
+{
+"text": "Choose now.",
+"start": 57.254,
+"end": 58.031,
+"w": [
+[
+"choose",
+57.254
+],
+[
+"now",
+57.708
+]
+]
+},
+{
+"text": "Tomorrow, he knocks six times.",
+"start": 59.231,
+"end": 61.35,
+"w": [
+[
+"tomorrow",
+59.231
+],
+[
+"he",
+59.915
+],
+[
+"knocks",
+60.12
+],
+[
+"six",
+60.598
+],
+[
+"times",
+60.872
+]
+]
+}
+]

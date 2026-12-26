@@ -1,0 +1,16 @@
+0.6 | Seven knocks. They came from inside your house.
+0.35 | It's eleven at night. You live at number fourteen, and you locked every door.
+0.5 | Everyone on this street knows the rule. Never open on the last knock.
+0.9 | He starts again. One. Two. Three.
+0.7 | You check the door camera. The street is empty.
+0.5 | Four. Five. Six.
+1.4 | So you turn the camera around.
+1.0 | He's standing in your hall.
+0.5 | He hasn't got a face. He's got an old front door.
+0.7 | A keyhole for an eye. A letterbox for a mouth. And a number. Twelve.
+0.5 | Number twelve is next door.
+1.2 | You look out of the window. Their front door is gone. There's only bricks.
+1.2 | So whose door does he want now?
+0.4 | Hide, and he still has one knock left. Scream, and something opens.
+1.2 | Choose now.
+0 | Tomorrow, he knocks six times.
