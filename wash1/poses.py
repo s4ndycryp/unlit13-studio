@@ -5,6 +5,7 @@ _hero=hero
 def hero(*a,**k): return _hero(*a,**k).replace("#f3ede3","#d6d2c8")
 ME=dict(skin="#d9a888",shade="#94604f",iris="#4f7f63",lip="#ab625f",hair="#c79a4a",hairlight="#f0d38a",coat="#6b4b93",coatS="#33214f",coatL="#a88bd0",legs="#3a4152",shoe="#e0dccf",hand="#cf9d7d")
 TAG=p("M 390 440 h 72 v 44 h -72 Z","#f0ead8",4)+f'<text x="426" y="472" font-family="Arial" font-weight="900" font-size="28" text-anchor="middle" fill="#7a1a2a">LEE</text>'
+TORN=p("M 390 440 l 18 6 l 16 -8 l 20 8 l 18 -4 l -4 44 l -20 -6 l -16 8 l -18 -8 l -14 4 Z","#33214f",3)+line("M 390 440 l -8 -14 M 462 442 l 10 -12 M 458 484 l 12 10 M 394 484 l -10 12 M 424 446 l 4 -16",3,"#cbb8e6")+e(396,446,5,5,"#c9ccd2",2)
 RED,DR="#8e0f18","#5a0810"; CO,COS,COL="#3d4a45","#141c1d","#7f938a"; PC,PCS="#e4dfd2","#8f8a86"; G,GS="#c7c2b2","#7a766c"
 def splat(cx,cy,w,h,seed,n=12):
     r=random.Random(seed); s=""
@@ -52,4 +53,4 @@ def spray(on):  # my hand on the trigger of the police bottle
     return s
 if __name__=="__main__":
     save("wash1",{**{f"c_{m}":(760,1500,-60,man(m)) for m in ("plain","front","talk","reach")},"face":(700,640,0,pillow(350,330,1.2,"front")),"bag":(500,580,0,bag()),"spray0":(620,800,0,spray(False)),"spray1":(620,800,0,spray(True)),
-      **{n:(700,1200,-60,hero(m,ME,"short",ps,TAG if ps=="down" else "")) for n,m,ps in (("g_look","look","down"),("g_blink","blink","down"),("g_side","side","down"),("g_shock","shock","hands"),("g_stare","shock","down"),("g_sideL","shockL","down"),("g_calm","calm","down"))}},1.3)
+      **{n:(700,1200,-60,hero(m,ME,"short",ps,("" if ps!="down" else TORN if n in("g_stare","g_sideL") else TAG))) for n,m,ps in (("g_look","look","down"),("g_blink","blink","down"),("g_side","side","down"),("g_shock","shock","hands"),("g_stare","shock","down"),("g_sideL","shockL","down"),("g_calm","calm","down"))}},1.3)
