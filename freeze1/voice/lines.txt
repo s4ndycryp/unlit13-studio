@@ -1,11 +1,11 @@
 0.35 | What do you do when somebody knocks from inside a lorry full of frozen meat?
 0.3 | I guard a lorry park near Dover. It's three in the morning. One lorry's still running, and there's no driver.
-0.4 | His glove's on the step. It's still warm.
+0.4 | The driver's glove is on the step. It's still warm inside.
 1.0 | The freezer should be minus eighteen. The number's going up.
 1.0 | Then I hear three knocks. From the inside.
 0.4 | This is real. Walk-in freezers have a handle on the inside, so nobody gets locked in. He could've walked out by now.
-1.1 | So I knock back. Three times.
-1.2 | Something knocks four.
+1.1 | So I knock back. Three times. And it goes quiet.
+1.2 | Then it knocks four. Right where my hand is.
 1.1 | And the ice under the door is melting. It's red.
 1.0 | I ring the driver's phone. I can hear it ringing in there.
 1.3 | Then somebody picks it up. And he's breathing.

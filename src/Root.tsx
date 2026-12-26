@@ -1,3 +1,4 @@
+import { FreezeShort, FREEZE_FRAMES } from "./videos/freeze1/Freeze";
 import { GhostShort, GHOST_FRAMES } from "./videos/ghost1/Ghost";
 import { DarkShort, DARK_FRAMES } from "./videos/dark1/Dark";
 import { IceShort, ICE_FRAMES } from "./videos/ice1/Ice";
@@ -107,6 +108,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Aqua1" component={AquaShort} durationInFrames={AQUA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Rain1" component={RainShort} durationInFrames={RAIN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Wash1" component={WashShort} durationInFrames={WASH_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Freeze1" component={FreezeShort} durationInFrames={FREEZE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Ghost1" component={GhostShort} durationInFrames={GHOST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Dark1" component={DarkShort} durationInFrames={DARK_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Ice1" component={IceShort} durationInFrames={ICE_FRAMES} fps={30} width={1080} height={1920} />

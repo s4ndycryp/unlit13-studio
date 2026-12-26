@@ -4,10 +4,10 @@
 1.1 | Tonight, it's left a red line on the belt.
 0.4 | This is real. Every bag gets a ten digit number, so a machine can follow it anywhere. So I type it in.
 1.1 | It says the owner never got off the plane.
-1.0 | So who keeps putting it back?
+1.0 | So who keeps putting it back? I'm the only one with a key.
 1.1 | I check the camera. It's a man in a pilot's hat. Every night, at two.
 1.2 | It's two now. And the belt starts on its own.
 1.2 | There's a second suitcase on it. It's open. It's empty.
-1.2 | And the tag has my name on it.
+1.2 | And the tag has my name on it. The ink's still wet.
 0.4 | A, open the first case. B, send them both back round.
 0 | Choose quickly. The belt has stopped.
