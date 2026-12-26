@@ -1,0 +1,13 @@
+0.35 | What do you do when a customer's photos show a killer, and the last one shows you?
+0.3 | I develop old film in a shop in Leeds. It's nearly midnight. Somebody left one roll. Twelve photos. No name.
+0.4 | Photo one is a house at night. Photo two is the same house, but closer.
+1.1 | In photo six, he's inside. And the bed is red.
+0.4 | This is real. Black and white photo paper can't see red light. So I work in the dark, with one red bulb.
+1.0 | Photo nine is my street.
+1.0 | Photo ten is my shop.
+1.1 | Photo eleven is this door, and it's open. I look round. It's shut. I locked it myself.
+1.2 | Photo twelve comes up slowly. It's me, in here, last night.
+1.2 | He took it from inside the cupboard.
+1.3 | And I can hear it opening.
+0.4 | A, keep the red light on. B, run for the door.
+0 | Choose quickly. The bulb is dying.
