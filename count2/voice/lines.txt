@@ -1,0 +1,18 @@
+0.6 | Something in your wardrobe just whispered, one.
+0.35 | You only climbed in to hide from the thing that counts.
+0.5 | Now a cold hand closes over your mouth.
+0.9 | It isn't hurting you. It's keeping you quiet.
+0.6 | Because the thing that counts is right outside the door. Listening.
+1.4 | It sniffs, all the way down the gap.
+0.5 | It can't see you. And it can't take you, while you're silent.
+1.5 | So you don't even breathe.
+0.8 | And slowly, it backs out of the room.
+0.5 | The hand lets go. Her name's Mara. She's hiding from it too.
+0.7 | There's a key around her neck. It opens your front door.
+0.9 | You whisper, how long have you been in here?
+0.6 | Mara looks terrified. You should never have spoken.
+1.2 | In the kitchen, it starts counting again, from twenty.
+1.9 | But this time, it's counting in your voice.
+0.4 | Hide, and never make another sound. Scream, and it learns that too.
+1.2 | Choose now.
+0 | Tomorrow, you find out what it wants your voice for.
