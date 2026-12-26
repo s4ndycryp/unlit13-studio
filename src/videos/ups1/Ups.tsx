@@ -48,13 +48,13 @@ const shots = [
   S(T[14], [0, 1.52, 0.75], [0, 1.5, 0.95], [0, 1.58, MZ], [0, 1.56, MZ], 48, ME, 4),
 ];
 const cards = (t: number): Record<string, Card> => {
-  const b = (a: number, z: number) => t >= a && t < z, lg = ease((t - LUNGE) / 0.2), sh = b(HIT, T[1]) || b(at(2, "wants") - 0.35, T[3]);
+  const b = (a: number, z: number) => t >= a && t < z, lg = ease((t - LUNGE) / 0.2), sh = b(0.7, at(0, "you") - 0.05) || b(HIT, T[1]) || b(at(2, "wants") - 0.35, T[3]);
   const talk = Math.sin(t * 17) + 0.6 * Math.sin(t * 29) > 0;
   const mt = t < REV ? "me_shut" : t < REV + 0.75 ? (talk ? "me_talk" : "me_shut") : t < SCREAM ? (talk ? "me_grin" : "me_talk") : t < T[14] ? "me_open" : t < LUNGE ? (talk ? "me_grin" : "me_open") : "me_open";
   const lean = t < REV ? 0 : 0.1 * ease((t - REV - 0.7) / 0.4) + (t >= T[14] ? 0.12 * ease((t - T[14]) / 1.2) : 0);
   return {
     me: { show: true, tex: mt, pos: [0.008 * Math.sin(t * 1.3), 0.05 + 0.004 * Math.sin(t * 2.2) - 0.06 * lg, MZ + 0.42 - lean - 0.3 * lg], h: 1.72 + 0.12 * lg, roll: t < REV + 0.7 ? 0 : 0.07 * Math.sin((t - REV) * 1.7) },
-    shade: { show: sh, tex: "shade", pos: [0, t < T[1] ? 2.47 : 2.47 - 0.9 * (1 - ease((t - at(2, "wants") + 0.2) / 0.8)), -4.9], h: 1.5, roll: 0.04 * Math.sin(t * 2) },
+    shade: { show: sh, tex: "shade", pos: [0, t < HIT ? 2.47 - 1.1 * (1 - ease((t - 0.7) / 1.5)) : t < T[1] ? 2.47 : 2.47 - 0.9 * (1 - ease((t - at(2, "wants") + 0.2) / 0.8)), -4.9], h: 1.5, roll: 0.04 * Math.sin(t * 2) },
     reach: { show: t >= HAND, tex: "reach", pos: [0.2 - 0.04 * ease((t - HAND) / 0.6), 0.82 + 0.2 * ease((t - HAND) / 0.7) + 0.008 * Math.sin(t * 13), MZ - 0.02 - 0.62 * ease((t - HAND) / 0.7) - 0.12 * lg], h: 0.5, roll: 0.16 + 0.05 * Math.sin(t * 6) },
   };
 };
