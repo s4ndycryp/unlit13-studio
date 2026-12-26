@@ -6,7 +6,7 @@ HOOD, HIT, CLOCK, GETS, GRIP, DRIP, ISNT, LOCK, MOVING, CANT, STOP, MINE, SHE, N
 gate = np.ones(N)
 for a, b, v in ((END_[0], T[1] - .1, .03), (END_[3], T[4], .5), (END_[7], T[8], .3), (END_[9], T[10], .06), (END_[10], T[11], .2), (LUNGE - .3, LUNGE, .04)): gate[(t > a) & (t < b)] = v
 gate = np.convolve(gate, np.ones(1920) / 1920, "same")
-road = curve((0, .8), (T[1] - .1, .8), (T[1], 1.2), (T[2], .7), (T[4], .8), (T[7], .5), (T[9], .4), (T[12], .9), (BT, 1.1))
+road = curve((0, .8), (T[1] - .1, .8), (T[1], .55), (T[2], .55), (T[4], .8), (T[7], .5), (T[9], .4), (T[12], .9), (BT, 1.1))
 fear = curve((0, .7), (T[1], .3), (T[3], .8), (T[4], .5), (T[6], .8), (T[8], 1.2), (T[11], 1.1), (BT, 1.6))
 under += (bed("wind", .020) * road + bed("washer", .012) * road + bed("dread", .03) * fear) * gate
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
