@@ -1,5 +1,5 @@
-# SEVEN KNOCKS: the first continuing story on @hideorscream (user, 26 Dec: "let's start doing continuing stories")
-One episode a day, 18:30 TikTok (user posts it), 20:30 YouTube, 28 Dec to 3 Jan. The other two videos a day stay single stories.
+# SEVEN KNOCKS: the SECOND continuing story on @hideorscream, after The Countdown (user, 26 Dec: "let's start doing continuing stories")
+One episode a day, 18:30 TikTok (user posts it), 20:30 YouTube, 1 to 7 Jan. The other two videos a day stay single stories.
 WHY IT PULLS PEOPLE BACK: every night he knocks one time fewer. Seven, six, five... Everyone wants to know what happens at zero.
 
 RULES FOR EVERY EPISODE
@@ -22,4 +22,4 @@ THE SEVEN NIGHTS (you live at number 14)
 2 | HOOK "Nell's mum is begging you to open up." | Her real voice, through his letterbox. Nell takes a key from round her neck: it was in her own front door that night. It fits the keyhole in his face. | CLIFF: he kneels down so that you can reach.
 1 | HOOK "One knock left. You're holding his key." | You turn it. His face swings open: the hall of number 12 is inside him, lights on, and everybody there is alive. You pull them out one by one. Then one knock, from inside. | END: the street is quiet. Your own front door is gone, only bricks. Far down the road he walks away with a new door for a face. Number 14. Someone at number 16 hears seven knocks. (Opens season two if this one works.)
 
-DOES IT WORK? Judge on 4 Jan: followers gained and views per episode against the single stories of the same days. If episode 3 has under half the views of episode 1, finish it early in one video.
+DOES IT WORK? Judge on 8 Jan: followers gained and views per episode against the single stories of the same days. If episode 3 has under half the views of episode 1, finish it early in one video.
