@@ -42,7 +42,7 @@ const shots = [
   S(T[10], [0.3, 1.05, 0.15], [0.36, 0.85, -0.05], [0.18, 0.22, -1.1], [0.32, 0.2, -1.0], 46, [0.25, 0.25, -1.0], 6),
   S(at(10, "name") - 0.04, [0.4, 0.78, -0.1], [0.39, 0.66, -0.26], [0.36, 0.13, -0.88], [0.36, 0.12, -0.87], 34, [0.36, 0.2, -0.95], 7),
   S(T[11], [-0.1, 1.45, -0.45], [-0.12, 1.15, -0.65], [-0.05, 0.12, -1.15], [-0.05, 0.12, -1.15], 46, bag(4, 0.12), 6),
-  S(at(11, "been") - 0.04, [-0.15, 0.72, -0.35], [-0.25, 0.62, -0.5], [-0.5, 0.14, -1.1], [-0.55, 0.14, -1.1], 42, [-0.6, 0.12, -1.1], 6),
+  S(at(11, "been") - 0.04, [-0.5, 0.55, 0.62], [-0.46, 0.47, 0.3], [-0.42, 0.34, -0.3], [-0.41, 0.36, -0.3], 38, [-0.42, 0.35, -0.2], 7),
   S(T[12], [0.15, 1.3, 1.3], [0.1, 1.2, 1.0], [0, 0.35, -1.0], [0, 0.35, -1.0], 50, bag(4), 4),
   S(at(12, "whose") - 0.04, [0.05, 1.25, 1.35], [0.02, 1.0, 1.1], [0, 0.3, 0.45], [0, 0.2, 0.45], 46, bag(6), 6),
   S(REV, [X0, 0.22, 1.05], [X0, 0.16, 0.75], [X0, -0.02, -1], [X0, 0.0, -1], 50, [X0, 0, -0.9], 5),
@@ -63,7 +63,7 @@ const cards = (t: number): Record<string, Card> => {
     grab: { show: b(GRAB - 0.3, T[5]), tex: "clawg", pos: [-0.02 - 0.12 * ease((t - GRAB + 0.3) / 0.3), -1.55 + 0.72 * ease((t - GRAB + 0.3) / 0.3) - 1.1 * drop, BZ[0] + 0.45], h: 2.0, roll: 0.16 },
     creep: { show: b(at(0, "there"), HIT) || b(at(2, "something") - 0.04, T[3]) || b(at(7, "one") - 0.04, at(7, "straight") - 0.02) || b(SCREAM, at(13, "knows") - 0.04), tex: "claw", pos: b(at(7, "one") - 0.04, at(7, "straight")) ? [-0.38, -0.62 + 0.22 * ease((t - at(7, "one")) / 0.8), -2.12] : t < HIT ? [0.1, -0.62 + 0.46 * ease((t - at(0, "there") - 0.1) / 0.9), 0.32] : t < T[4] ? [0.42, -0.75 + 0.66 * ease((t - at(2, "takes") + 0.35) / 0.7), -0.52] : [-0.1, -1.2 + 0.85 * ease((t - SCREAM) / 0.45), -0.75], h: t < HIT ? 0.85 : t < T[4] ? 0.8 : 1.5, roll: (t < HIT ? 0.1 : -0.16) + 0.05 * Math.sin(t * 3) },
     pinch: { show: b(at(3, "all") - 0.05, T[4]) || b(T[6], GAP3), tex: "zhand", pos: (() => { const i = t < T[4] ? 0 : t < ZIP3 ? 1 : 2, k = prog(i, t); return [zx(k) + 0.1, -0.14, BZ[i] + 0.36] as V; })(), h: 0.884, roll: 0.02 * Math.sin(t * 17) },
-    sleeper: { show: b(at(1, "everyone") - 0.04, T[2]) || b(WAKE - 0.02, T[9]), tex: t < T[2] ? "l_blink" : t < WAKE + 0.32 ? "l_blink" : "l_shock", pos: [-0.4, 0.12 + (t < STOP ? 0.008 * Math.sin(t * 2.6) : 0), -0.2], h: 0.42 },
+    sleeper: { show: b(at(1, "everyone") - 0.04, T[2]) || b(WAKE - 0.02, T[9]) || b(at(11, "been") - 0.04, T[12]), tex: t < T[2] ? "l_blink" : t < WAKE + 0.32 ? "l_blink" : "l_shock", pos: [-0.4, 0.12 + (t < STOP ? 0.008 * Math.sin(t * 2.6) : 0), -0.2], h: 0.42 },
     hold: { show: b(at(2, "don't") - 0.05, at(2, "something") - 0.04) || b(at(7, "straight") - 0.02, T[8]) || b(at(9, "keep") - 0.04, at(9, "count") - 0.3) || b(at(13, "zip") - 0.04, SCREAM), tex: "y_hold", pos: [0, (t > T[13] ? 0.3 + 0.14 * ease((t - at(13, "zip")) / 0.8) : 0.3) - 0.06 + 0.004 * Math.sin(t * 27), 0.62], h: 0.52 },
     torch: { show: b(T[9], at(9, "keep") - 0.04) || b(T[12], at(12, "whose") - 0.04), tex: "y_torch", pos: [0.16 + 0.01 * Math.sin(t * 2), (t < T[10] ? 0.42 - 0.5 * (1 - ease((t - T[9]) / 0.35)) : 0.32) + tk, 0.55], h: 0.62, roll: 0.12 },
   };
@@ -132,7 +132,7 @@ const build = (maps: Maps) => {
     bulbs.forEach((x) => { const k = lit(x.z) * (0.88 + 0.12 * Math.sin(t * 3 + x.z * 9)); x.m.color.copy(x.c).multiplyScalar(0.12 + 0.88 * k); x.h.visible = k > 0.05; });
     const dark = t >= STOP, wide = b(SCREAM, T[14]); warm.forEach((l, i) => { l.intensity = 4.5 * lit([0.2, -1.8, -3.8][i]); }); hemi.intensity = dark ? 0.75 : 0.85; moon.intensity = dark ? 17 : 13;
     // torch: follows the count, then the tag, then your own bag
-    const on = t >= TORCH, sweep = ease((t - at(9, "count") + 0.3) / (T[10] - at(9, "count") + 0.2)), tz = t < at(9, "count") - 0.3 ? -1.8 : t < T[10] ? -4.1 + 3.0 * sweep : t < at(12, "whose") - 0.04 ? BZ[4] : t < T[13] ? 0.45 : t < SCREAM ? -1.0 : -3.4;
+    const on = t >= TORCH, sweep = ease((t - at(9, "count") + 0.3) / (T[10] - at(9, "count") + 0.2)), tz = t < at(9, "count") - 0.3 ? -1.8 : t < T[10] ? -4.1 + 3.0 * sweep : t < at(11, "been") - 0.04 ? BZ[4] : t < T[12] ? 0.1 : t < at(12, "whose") - 0.04 ? BZ[4] : t < T[13] ? 0.45 : t < SCREAM ? -1.0 : -3.4;
     torch.position.set(0.05, 0.95, tz + 0.35); torch.intensity = on ? (wide ? 7 : 5.5) * (0.94 + 0.06 * Math.sin(t * 41)) : 0; const held = on && t < at(9, "keep") - 0.04 || b(T[12], at(12, "whose") - 0.04); lens.visible = lens2.visible = held; const ly = t < T[10] ? 0.94 : 0.84; lens.position.set(0.09, ly, 0.58); lens2.position.set(0.09, ly, 0.585); near.intensity = t < STOP ? 1.0 : 1.5;
     tl.intensity = b(HIT, T[1]) ? 2.2 : b(REV, REV + 0.28) ? 0.5 : t >= at(13, "knows") - 0.05 ? 1.9 * (Math.sin(t * 47) > 0.92 ? 0.3 : 1) : 1.8; tr.intensity = t >= T[14] ? 2.2 : 1.2;
     bags.forEach((o, i) => {
@@ -141,7 +141,7 @@ const build = (maps: Maps) => {
       o.zipm.position.y = top + 0.022; o.pull.position.x = zx(p); o.zipm.visible = !gone; o.teeth.position.x = (zx(p) + 0.55) / 2; o.teeth.scale.x = Math.max(0.02, (0.55 - zx(p)) / 0.98);
       o.slit.visible = p > 0.02; o.slit.scale.set(Math.max(0.05, p), 1, gone || i === 4 ? 0.95 : 0.4); o.slit.position.set(-0.4 * (1 - p), top + 0.02, 0); o.hd.visible = !(gone || up); o.hd.position.y = 0.17 + br * 0.12;
     });
-    const hide = (i: number, v: boolean) => { bags[i].hd.visible = bags[i].hd.visible && !v; bags[i].pil.visible = !v; }; hide(5, b(at(1, "everyone") - 0.04, T[2])); hide(5, b(WAKE - 0.02, T[9]));
+    const hide = (i: number, v: boolean) => { bags[i].hd.visible = bags[i].hd.visible && !v; bags[i].pil.visible = !v; }; hide(5, b(at(1, "everyone") - 0.04, T[2])); hide(5, b(WAKE - 0.02, T[9]) || b(at(11, "been") - 0.04, T[12]));
     tag.visible = t >= T[10] - 0.6; tagm.color.setScalar(0.95);
     // the arm slides back down the row to you, then out again when you scream
     const av = b(GAP3, T[8]) || wide, k = wide ? 0.35 + 0.65 * ease((t - SCREAM) / 0.9) : t < T[7] ? 1 - 0.12 * ease((t - GAP3) / 1.2) : 0.88 - 0.5 * ease((t - T[7]) / Math.max(0.6, at(7, "one") - T[7])); arm.g.visible = av; if (av) { const q = Math.max(0.05, k); arm.o.geometry.setDrawRange(0, Math.floor((arm.n * q) / 72) * 72); const p = arm.c.getPointAt(q), d = arm.c.getTangentAt(q); arm.h.position.copy(p); arm.h.rotation.y = Math.atan2(-d.x, -d.z) + 0.12 * Math.sin(t * 7); arm.h.position.y += 0.01 * Math.sin(t * 13); }
