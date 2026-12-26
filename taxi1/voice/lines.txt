@@ -2,7 +2,7 @@
 0.3 | I drive a taxi in Glasgow. It's ten to four in the morning. He gets in without a word.
 0.4 | He's got a long black bag on his knees. It's dripping too.
 1.3 | I look in the mirror. It isn't water.
-0.4 | This is real. Most black cabs lock their back doors when they're moving. He can't get out. [0.5] And neither can I.
+0.4 | This is real. A black cab locks its back doors while it's moving. So he can't get out, not until I stop.
 1.1 | So I ask him where he's going.
 1.4 | He says the street. Then the number.
 1.3 | That's my house.
