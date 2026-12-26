@@ -1,5 +1,5 @@
 {
-"as_of": "2026-12-26T12:23:09Z",
+"as_of": "2026-12-26T18:47:16Z",
 "posts": [
 {
 "date": "2026-12-28",
@@ -92,6 +92,50 @@
 {
 "date": "2026-12-26",
 "platform": "YouTube",
+"title": "Seven Sleeping Bags | Horror Story",
+"status": "posted",
+"views": 0,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2fee5acb89f3889f113fb7-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "YouTube",
+"title": "The Last Customer at the Launderette | Horror Story",
+"status": "posted",
+"views": 2,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2fee5acb89f3889f113fb6-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "YouTube",
+"title": "The Dog at the Door | Horror Story",
+"status": "posted",
+"views": 0,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2fb79ce75193f6571be2b9-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "YouTube",
+"title": "The Man on Camera Six Waved at Me | Horror Story",
+"status": "posted",
+"views": 3,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2fb79ce75193f6571be2b8-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "YouTube",
 "title": "The Lighthouse That Signals Back | Horror Story",
 "status": "scheduled",
 "views": null,
@@ -99,39 +143,6 @@
 "completion_pct": null,
 "length_s": null,
 "post_id": "6b2eb38b0848fc6519627f84-youtube"
-},
-{
-"date": "2026-12-26",
-"platform": "YouTube",
-"title": "What If It Never Stopped Raining? | Horror Story",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2ea6f78f44963d3470b00e-youtube"
-},
-{
-"date": "2026-12-26",
-"platform": "YouTube",
-"title": "Seven Sleeping Bags | Horror Story",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2f28ccd59533b8f43c5a76-youtube"
-},
-{
-"date": "2026-12-26",
-"platform": "YouTube",
-"title": "The Last Customer at the Launderette | Horror Story",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2f1dc8bdfa3a315a3054d1-youtube"
 },
 {
 "date": "2026-12-26",
@@ -147,31 +158,31 @@
 {
 "date": "2026-12-26",
 "platform": "TikTok",
-"title": "Storytelling video: what do you do when something knocks, and your str",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2ea6f28f44963d3470afff-tiktok"
+"title": "Storytelling video: what do you do when a stranger's washing turns the",
+"status": "posted",
+"views": 57,
+"likes": 5,
+"completion_pct": 9.2,
+"length_s": 62,
+"post_id": "6b2febffb611962758787383-tiktok"
 },
 {
 "date": "2026-12-26",
 "platform": "TikTok",
-"title": "Storytelling video: what do you do when a stranger's washing turns the",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2f1dc5bdfa3a315a3054b9-tiktok"
+"title": "Storytelling video: what do you do when you watch a man on camera six,",
+"status": "posted",
+"views": 85,
+"likes": 6,
+"completion_pct": 11.8,
+"length_s": 62,
+"post_id": "6b2fb5444f2f8e9eb47a7c2a-tiktok"
 },
 {
 "date": "2026-12-25",
 "platform": "YouTube",
 "title": "The Countdown in the Kitchen | Horror Story",
 "status": "posted",
-"views": 4,
+"views": 8,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -182,7 +193,7 @@
 "platform": "YouTube",
 "title": "The Night Shift at the Aquarium | Horror Story",
 "status": "posted",
-"views": 9,
+"views": 10,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -193,7 +204,7 @@
 "platform": "YouTube",
 "title": "The Snowman That Moves When You Blink | Horror Story",
 "status": "posted",
-"views": 13,
+"views": 14,
 "likes": 1,
 "completion_pct": 0,
 "length_s": 63,
@@ -226,9 +237,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: what do you do when the handprints are on YOUR sid",
 "status": "posted",
-"views": 55,
+"views": 58,
 "likes": 4,
-"completion_pct": 9.0,
+"completion_pct": 11.4,
 "length_s": 63,
 "post_id": "6b2ee9fea0ee101cffe4ab7c-tiktok"
 },
@@ -237,9 +248,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: what do you do when the snowman moves every time y",
 "status": "posted",
-"views": 56,
+"views": 59,
 "likes": 5,
-"completion_pct": 4.2,
+"completion_pct": 5.3,
 "length_s": 63,
 "post_id": "6b2ee9fea0ee101cffe4ab7b-tiktok"
 },
@@ -248,7 +259,7 @@
 "platform": "YouTube",
 "title": "The Night Bus That Knows Your Stop | Horror Story",
 "status": "posted",
-"views": 19,
+"views": 17,
 "likes": 1,
 "completion_pct": 0,
 "length_s": 63,
@@ -270,9 +281,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: I never pressed the bell on the night bus. So why ",
 "status": "posted",
-"views": 86,
+"views": 87,
 "likes": 7,
-"completion_pct": 8.7,
+"completion_pct": 8.6,
 "length_s": 62,
 "post_id": "6b2dbb4b2ab28035e97254e9-tiktok"
 },
@@ -622,7 +633,7 @@
 "platform": "TikTok",
 "title": "Storytelling video: the man next door has been staring through my wind",
 "status": "posted",
-"views": 98,
+"views": 101,
 "likes": 8,
 "completion_pct": 1.0,
 "length_s": 62,
@@ -1306,10 +1317,10 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 5551,
+"current": 5703,
 "target": 100000,
 "window": "30 days",
-"pct": 5.55
+"pct": 5.7
 },
 {
 "id": "yt-s",
@@ -1324,7 +1335,7 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 531,
+"current": 540,
 "target": 10000000,
 "window": "90 days",
 "pct": 0.01
@@ -1342,7 +1353,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 531,
+"current": 540,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.02
@@ -1351,7 +1362,7 @@
 "id": "yte-u",
 "program": "YouTube early tier (fan funding)",
 "metric": "Uploads, last 90 days",
-"current": 31,
+"current": 35,
 "target": 3,
 "window": "90 days",
 "pct": 100
@@ -1397,8 +1408,14 @@
 {
 "week_start": "2026-12-14",
 "platform": "TikTok",
-"views": 1219,
+"views": 1222,
 "posts": 13
+},
+{
+"week_start": "2026-12-21",
+"platform": "YouTube",
+"views": 113,
+"posts": 17
 },
 {
 "week_start": "2026-12-21",
@@ -1408,15 +1425,9 @@
 },
 {
 "week_start": "2026-12-21",
-"platform": "YouTube",
-"views": 104,
-"posts": 13
-},
-{
-"week_start": "2026-12-21",
 "platform": "TikTok",
-"views": 762,
-"posts": 11
+"views": 911,
+"posts": 13
 }
 ],
 "history": [
@@ -1532,13 +1543,13 @@
 "date": "2026-12-26",
 "platform": "TikTok",
 "followers": 17,
-"views_total": 5551
+"views_total": 5703
 },
 {
 "date": "2026-12-26",
 "platform": "YouTube",
 "followers": 2,
-"views_total": 531
+"views_total": 540
 }
 ],
 "backlog": [

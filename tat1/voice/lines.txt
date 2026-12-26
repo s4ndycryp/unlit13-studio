@@ -1,0 +1,13 @@
+0.35 | What do you do when a customer has eleven names on his back, and he wants the last one crossed out?
+0.3 | I run a tattoo shop in Newcastle. It's nearly midnight. He pays before he even sits down.
+0.4 | The money's wet. And it comes off red on my fingers.
+1.1 | Ten of the names already have a line through them.
+0.4 | This is real. Tattoo ink sits in the second layer of your skin, so it never washes off. He wants to keep them forever.
+1.0 | I know the last name. She's on the news right now.
+1.1 | She went missing this morning.
+1.0 | So I cross it out, slowly. My hand won't stay still.
+1.2 | Then he says, one more. A new one.
+1.1 | I ask him how it's spelled.
+1.3 | He points at the licence on my wall. It's my name.
+0.4 | A, finish the tattoo. B, spell it wrong.
+0 | Choose quickly. The needle has stopped.
