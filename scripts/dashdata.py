@@ -21,6 +21,10 @@ for p in S:
     for x in p["platforms"]:
         posts.append({"date": p["scheduledFor"][:10], "platform": x["platform"].capitalize().replace("Youtube", "YouTube").replace("Tiktok", "TikTok"),
             "title": title_of(p), "status": "scheduled", "views": None, "likes": None, "completion_pct": None, "length_s": None, "post_id": p["_id"] + "-" + x["platform"]})
+# @hideorscream's TikTok is not in Zernio: its rows live in dash/hideorscream.csv (numbers from Buffer list_posts includeMetrics, or from the user). Own platform name, so they never count towards @unlit13's meters.
+if os.path.exists(D + "/hideorscream.csv"):
+    for h in csv.DictReader(open(D + "/hideorscream.csv")):
+        posts.append({"date": h["date"], "platform": "TikTok Hide or Scream", "title": h["title"], "status": "posted", "views": int(h["views"]), "likes": int(h["likes"]), "completion_pct": None, "length_s": 62, "post_id": h["post_id"] + "-tiktok-hos"})
 posts.sort(key=lambda r: (r["date"], r["platform"]), reverse=True)
 # ---------- plan: ramp slots, filled by scheduled days then the idea queue ----------
 sched = sorted({p["scheduledFor"][:10] for p in S})

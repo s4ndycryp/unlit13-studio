@@ -1,6 +1,94 @@
 {
-"as_of": "2026-12-25T18:18:55Z",
+"as_of": "2026-12-26T12:23:09Z",
 "posts": [
+{
+"date": "2026-12-28",
+"platform": "YouTube",
+"title": "There Are Nine Dummies. Tonight I Counted Ten | Horror Story",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f5627637a53198c4b94a5-youtube"
+},
+{
+"date": "2026-12-28",
+"platform": "TikTok",
+"title": "Storytelling video: what do you do when one of the dummies on your gho",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f5625ad18879f637d8e5a-tiktok"
+},
+{
+"date": "2026-12-27",
+"platform": "YouTube",
+"title": "The Last Photo on the Roll Was Me | Horror Story",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f4e6582a7d52cf472b4e8-youtube"
+},
+{
+"date": "2026-12-27",
+"platform": "YouTube",
+"title": "Something Red Was Moving Under the Ice | Horror Story",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f3e60442bdacae214b331-youtube"
+},
+{
+"date": "2026-12-27",
+"platform": "YouTube",
+"title": "The Last Passenger Knew My Address | Horror Story",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f3c5565274f325cea5dde-youtube"
+},
+{
+"date": "2026-12-27",
+"platform": "TikTok",
+"title": "Storytelling video: what do you do when a customer's photos show a kil",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f4e6182a7d52cf472b4cd-tiktok"
+},
+{
+"date": "2026-12-27",
+"platform": "TikTok",
+"title": "Storytelling video: what do you do when there's something red under th",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f3e5d516726c658b65497-tiktok"
+},
+{
+"date": "2026-12-27",
+"platform": "TikTok",
+"title": "Storytelling video: what do you do when your passenger is dripping wet",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f3c528694eebd8a899c1d-tiktok"
+},
 {
 "date": "2026-12-26",
 "platform": "YouTube",
@@ -25,14 +113,36 @@
 },
 {
 "date": "2026-12-26",
-"platform": "TikTok",
-"title": "Storytelling video: what do you do when a light flashes at you from un",
+"platform": "YouTube",
+"title": "Seven Sleeping Bags | Horror Story",
 "status": "scheduled",
 "views": null,
 "likes": null,
 "completion_pct": null,
 "length_s": null,
-"post_id": "6b2eb385d8f5679b88830286-tiktok"
+"post_id": "6b2f28ccd59533b8f43c5a76-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "YouTube",
+"title": "The Last Customer at the Launderette | Horror Story",
+"status": "scheduled",
+"views": null,
+"likes": null,
+"completion_pct": null,
+"length_s": null,
+"post_id": "6b2f1dc8bdfa3a315a3054d1-youtube"
+},
+{
+"date": "2026-12-26",
+"platform": "TikTok Hide or Scream",
+"title": "The Dog at the Door (Buffer)",
+"status": "posted",
+"views": 0,
+"likes": 0,
+"completion_pct": null,
+"length_s": 62,
+"post_id": "6b2f11e520526577bb92cbaf-tiktok-hos"
 },
 {
 "date": "2026-12-26",
@@ -46,45 +156,100 @@
 "post_id": "6b2ea6f28f44963d3470afff-tiktok"
 },
 {
-"date": "2026-12-25",
-"platform": "YouTube",
-"title": "The Night Shift at the Aquarium | Horror Story",
+"date": "2026-12-26",
+"platform": "TikTok",
+"title": "Storytelling video: what do you do when a stranger's washing turns the",
 "status": "scheduled",
 "views": null,
 "likes": null,
 "completion_pct": null,
 "length_s": null,
-"post_id": "6b2e9e7d4947d978eb93e99f-youtube"
+"post_id": "6b2f1dc5bdfa3a315a3054b9-tiktok"
+},
+{
+"date": "2026-12-25",
+"platform": "YouTube",
+"title": "The Countdown in the Kitchen | Horror Story",
+"status": "posted",
+"views": 4,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2ef1ca4c926b0c6e5a4980-youtube"
+},
+{
+"date": "2026-12-25",
+"platform": "YouTube",
+"title": "The Night Shift at the Aquarium | Horror Story",
+"status": "posted",
+"views": 9,
+"likes": 0,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2ef1ca4c926b0c6e5a497f-youtube"
+},
+{
+"date": "2026-12-25",
+"platform": "YouTube",
+"title": "The Snowman That Moves When You Blink | Horror Story",
+"status": "posted",
+"views": 13,
+"likes": 1,
+"completion_pct": 0,
+"length_s": 63,
+"post_id": "6b2ef1ca4c926b0c6e5a497e-youtube"
+},
+{
+"date": "2026-12-25",
+"platform": "TikTok Hide or Scream",
+"title": "The Countdown in the Kitchen (by hand)",
+"status": "posted",
+"views": 320,
+"likes": 7,
+"completion_pct": null,
+"length_s": 62,
+"post_id": "6b2f6879c9fc7d1b2a611ead-tiktok-hos"
+},
+{
+"date": "2026-12-25",
+"platform": "TikTok Hide or Scream",
+"title": "The Countdown in the Kitchen (Buffer)",
+"status": "posted",
+"views": 0,
+"likes": 0,
+"completion_pct": null,
+"length_s": 62,
+"post_id": "6b2ef1b473b72b98a4dd3cf2-tiktok-hos"
 },
 {
 "date": "2026-12-25",
 "platform": "TikTok",
 "title": "Storytelling video: what do you do when the handprints are on YOUR sid",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2e9e78157c7a2eda916095-tiktok"
+"status": "posted",
+"views": 55,
+"likes": 4,
+"completion_pct": 9.0,
+"length_s": 63,
+"post_id": "6b2ee9fea0ee101cffe4ab7c-tiktok"
 },
 {
 "date": "2026-12-25",
 "platform": "TikTok",
 "title": "Storytelling video: what do you do when the snowman moves every time y",
-"status": "scheduled",
-"views": null,
-"likes": null,
-"completion_pct": null,
-"length_s": null,
-"post_id": "6b2e8ab500732e531935fb03-tiktok"
+"status": "posted",
+"views": 56,
+"likes": 5,
+"completion_pct": 4.2,
+"length_s": 63,
+"post_id": "6b2ee9fea0ee101cffe4ab7b-tiktok"
 },
 {
 "date": "2026-12-24",
 "platform": "YouTube",
 "title": "The Night Bus That Knows Your Stop | Horror Story",
 "status": "posted",
-"views": 5,
-"likes": 0,
+"views": 19,
+"likes": 1,
 "completion_pct": 0,
 "length_s": 63,
 "post_id": "6b2dbc397583506311ffd472-youtube"
@@ -94,7 +259,7 @@
 "platform": "YouTube",
 "title": "What If Your Mirror Showed 3 Seconds Ahead? | Horror Story",
 "status": "posted",
-"views": 2,
+"views": 3,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -105,9 +270,9 @@
 "platform": "TikTok",
 "title": "Storytelling video: I never pressed the bell on the night bus. So why ",
 "status": "posted",
-"views": 84,
+"views": 86,
 "likes": 7,
-"completion_pct": 8.9,
+"completion_pct": 8.7,
 "length_s": 62,
 "post_id": "6b2dbb4b2ab28035e97254e9-tiktok"
 },
@@ -127,7 +292,7 @@
 "platform": "YouTube",
 "title": "It Can Hear You Dial 999 | Horror Story",
 "status": "posted",
-"views": 26,
+"views": 30,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 63,
@@ -523,7 +688,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. Your bedroom door is open. Behind it, a staircase going down.",
 "status": "posted",
-"views": 46,
+"views": 48,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 75,
@@ -567,7 +732,7 @@
 "platform": "YouTube",
 "title": "3:00 AM. Your phone lights up. The caller ID says\u2026 you. You answer, an",
 "status": "posted",
-"views": 77,
+"views": 81,
 "likes": 1,
 "completion_pct": 0,
 "length_s": 66,
@@ -589,7 +754,7 @@
 "platform": "YouTube",
 "title": "If Your Mom Knocks Tonight, DON'T Open The Door \ud83d\ude28",
 "status": "posted",
-"views": 60,
+"views": 64,
 "likes": 0,
 "completion_pct": 0,
 "length_s": 67,
@@ -600,7 +765,7 @@
 "platform": "TikTok",
 "title": "3AM. My phone rang. The caller ID said\u2026 me. \ud83d\udcf1\ud83d\ude36 Which one would you tru",
 "status": "posted",
-"views": 100,
+"views": 102,
 "likes": 9,
 "completion_pct": 1.8,
 "length_s": 65,
@@ -622,7 +787,7 @@
 "platform": "TikTok",
 "title": "What if everyone in the room couldn't stop farting? \ud83e\udd22\ud83d\udca8 Hold your breat",
 "status": "posted",
-"views": 329,
+"views": 330,
 "likes": 20,
 "completion_pct": 2.2,
 "length_s": 76,
@@ -745,7 +910,7 @@
 "status": "posted",
 "views": 507,
 "likes": 62,
-"completion_pct": 3.3,
+"completion_pct": 3.2,
 "length_s": 58,
 "post_id": "6b1f224d3eabd95d45a21a70-tiktok"
 },
@@ -785,7 +950,7 @@
 ],
 "plan": [
 {
-"date": "2026-12-25",
+"date": "2026-12-26",
 "week": 2,
 "slot_uk": "12:30",
 "title": "DONE (scheduled 15 Dec 20:00 both; TT 6b208bb1fabab0d367d5000b, YT 6b208bb462c8d4dac32e7de5)",
@@ -794,14 +959,14 @@
 "ab": "hide underground / drive to the coast"
 },
 {
-"date": "2026-12-25",
+"date": "2026-12-26",
 "week": 2,
 "slot_uk": "18:30",
 "title": "",
 "state": "scheduled"
 },
 {
-"date": "2026-12-26",
+"date": "2026-12-27",
 "week": 2,
 "slot_uk": "12:30",
 "title": "2026-12-17",
@@ -810,25 +975,25 @@
 "ab": "call police / close the curtains"
 },
 {
-"date": "2026-12-26",
+"date": "2026-12-27",
 "week": 2,
 "slot_uk": "18:30",
 "title": "",
 "state": "scheduled"
 },
 {
-"date": "2026-12-27",
-"week": 2,
-"slot_uk": "12:30",
+"date": "2026-12-28",
+"week": 3,
+"slot_uk": "08:30",
 "title": "2026-12-18",
 "state": "to make",
 "hook": "You wake up. Every person on Earth is gone. Except the one who just texted you.",
 "ab": "search the city / answer the text"
 },
 {
-"date": "2026-12-27",
-"week": 2,
-"slot_uk": "18:30",
+"date": "2026-12-28",
+"week": 3,
+"slot_uk": "13:30",
 "title": "DONE: scheduled 19 Dec 21:00 both platforms (TT 6b253a15341193aaaf7dcf17, YT 6b253a02a7a8852bd0199869), 62.6 s",
 "state": "to make",
 "hook": "You've taken this train 1,000 times. Tonight it stops at a station that closed in 1934.",
@@ -837,25 +1002,25 @@
 {
 "date": "2026-12-28",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "19:00",
 "title": "DONE: scheduled 19 Dec 18:30 both platforms (TT 6b247ac0aebfefcfcc44752d, YT 6b247aab0bbc2e1d9d593260)",
 "state": "to make",
 "hook": "Right now you are moving at 1,000 mph. If Earth stopped, you wouldn't.",
 "ab": "hold on / jump"
 },
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "08:30",
 "title": "DONE: scheduled 20 Dec 18:30 both platforms (TT 6b2697cbab296fcc6b3c652d, YT 6b2697ce4ac3dbd439d68959), 61.0 s",
 "state": "to make",
 "hook": "You have one new voicemail. Sent: tomorrow. It's your voice, screaming.",
 "ab": "delete it / listen to the end"
 },
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "week": 3,
-"slot_uk": "19:00",
+"slot_uk": "13:30",
 "title": "DONE 20 Dec 21:00 (TT 6b27e7fb1840acaac2b7a7bd, YT 6b27e7ff506759a643929db3)",
 "state": "to make",
 "hook": "Imagine hearing what your best friend thinks about you. Every. Single. Word.",
@@ -864,25 +1029,25 @@
 {
 "date": "2026-12-29",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "19:00",
 "title": "The Elevator Button You Must Never Press",
 "state": "to make",
 "hook": "Your building has no floor 0. So why is there a button for it?",
 "ab": "press it / take the stairs | DONE: 21 Dec 18:30 TT 6b28099a9155dc41f198746a YT 6b2809a1b89b65b9567015a7"
 },
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "08:30",
 "title": "What If Gravity Flipped for 10 Seconds?",
 "state": "to make",
 "hook": "If gravity flips, in 10 seconds you're higher than the Eiffel Tower.",
 "ab": "grab the ceiling / grab a tree | DONE: 21 Dec 21:00 TT 6b2814c1bdd1f909676d920c YT 6b2814c5c1d5be6e2c01102b"
 },
 {
-"date": "2026-12-29",
+"date": "2026-12-30",
 "week": 3,
-"slot_uk": "19:00",
+"slot_uk": "13:30",
 "title": "The Thing Wearing the Delivery Driver",
 "state": "to make",
 "hook": "You didn't order anything. It knows your name anyway.",
@@ -891,25 +1056,25 @@
 {
 "date": "2026-12-30",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "19:00",
 "title": "What If a Second Moon Appeared?",
 "state": "to make",
 "hook": "Look up. Count the moons. If it's two, it's already too late.",
 "ab": "run inland / take a photo | DONE 22 Dec 21:00 TT 6b293c14b355fc06aae9933a YT 6b293c18244070833737b9ea"
 },
 {
-"date": "2026-12-30",
+"date": "2026-12-31",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "08:30",
 "title": "What If You Woke Up 1,000 Years Later?",
 "state": "to make",
 "hook": "You open your eyes in the year 3026. And there's a statue of YOU.",
 "ab": "find out why / go back to sleep | DONE 2026-12-23 18:30 TT 6b2a8cfb529c17d2516b7b8d YT 6b2a8d026774daeec687a55a"
 },
 {
-"date": "2026-12-30",
+"date": "2026-12-31",
 "week": 3,
-"slot_uk": "19:00",
+"slot_uk": "13:30",
 "title": "The Game Your Shadow Wants to Play",
 "state": "to make",
 "hook": "Your shadow just waved. You didn't.",
@@ -918,41 +1083,158 @@
 {
 "date": "2026-12-31",
 "week": 3,
-"slot_uk": "08:30",
+"slot_uk": "19:00",
 "title": "What If the Oceans Disappeared Overnight?",
 "state": "to make",
 "hook": "You wake up and the sea is gone. Your beach is now a cliff 4 km high.",
 "ab": "climb down / stay on the cliff | DONE 23 Dec 21:00 TT 6b2bce621bf94ca6d0352781 YT 6b2bce6535bd55027dc98044"
 },
 {
-"date": "2026-12-31",
+"date": "2027-01-01",
 "week": 3,
-"slot_uk": "13:30",
+"slot_uk": "08:30",
 "title": "DONE (scheduled 24 Dec 21:00 both; TT 6b2d7404ff3ab6780702cf9b, YT 6b2d7409ba7d2def9b9404a7)",
 "state": "to make",
 "hook": "Your reflection just screamed. You haven't yet.",
 "ab": "look away / keep watching"
 },
 {
-"date": "2026-12-31",
+"date": "2027-01-01",
+"week": 3,
+"slot_uk": "13:30",
+"title": "DONE: scheduled 26 Dec 10:00 both platforms (TT 6b2f0a2ba241588a8598259c, YT 6b2f0a2dac4009a175f8ba88), 62.3 s",
+"state": "to make",
+"hook": "What do you do when you watch a man kill someone, and then he waves at you?",
+"ab": "KILL THE LIGHTS / RUN FOR THE STAIRS"
+},
+{
+"date": "2027-01-01",
 "week": 3,
 "slot_uk": "19:00",
-"title": "What If Every Plant Woke Up at Night?",
+"title": "DONE: scheduled 26 Dec 14:00 both platforms (TT 6b2f1dc5bdfa3a315a3054b9, YT 6b2f1dc8bdfa3a315a3054d1), 62.3 s",
 "state": "to make",
-"hook": "My houseplant was on the shelf when I went to sleep. It's on my pillow.",
-"ab": "don't move / cut it"
+"hook": "What do you do when a stranger's washing turns the water red?",
+"ab": "OPEN THE MACHINE / LEAVE THROUGH THE BACK (script: wash1/voice/lines.txt, for 28 Dec 18:30)"
 },
 {
-"date": "2027-01-01",
+"date": "2027-01-02",
 "week": 3,
 "slot_uk": "08:30",
-"title": "The Wax Figure That Breathes",
+"title": "DONE: scheduled 27 Dec 10:00 both platforms (TT 6b2f3c528694eebd8a899c1d, YT 6b2f3c5565274f325cea5dde), 62.3 s",
 "state": "to make",
-"hook": "The museum has 40 wax figures. Tonight I counted 41.",
-"ab": "touch it / turn the lights off"
+"hook": "What do you do when your taxi passenger is dripping, and it isn't raining?",
+"ab": "KEEP DRIVING / BRAKE HARD"
 },
 {
-"date": "2027-01-01",
+"date": "2027-01-02",
+"week": 3,
+"slot_uk": "13:30",
+"title": "DONE: scheduled 27 Dec 14:00 both platforms (TT 6b2f3e5d516726c658b65497, YT 6b2f3e60442bdacae214b331), 62.3 s",
+"state": "to make",
+"hook": "What do you do when there's something red under the ice, and it's moving?",
+"ab": "TURN OFF THE MACHINE / DRIVE AT HIM"
+},
+{
+"date": "2027-01-02",
+"week": 3,
+"slot_uk": "19:00",
+"title": "DONE: scheduled 27 Dec 18:30 both platforms (TT 6b2f4e6182a7d52cf472b4cd, YT 6b2f4e6582a7d52cf472b4e8), 62.3 s",
+"state": "to make",
+"hook": "What do you do when a customer's photos show a killer, and the last one shows you?",
+"ab": "WATCH THE LAST PHOTO / OPEN THE DOOR"
+},
+{
+"date": "2027-01-03",
+"week": 3,
+"slot_uk": "08:30",
+"title": "The Freezer Lorry",
+"state": "to make",
+"hook": "What do you do when somebody knocks from inside a lorry full of meat?",
+"ab": "OPEN IT / DRIVE AWAY"
+},
+{
+"date": "2027-01-03",
+"week": 3,
+"slot_uk": "13:30",
+"title": "DONE: scheduled 28 Dec 10:00 both platforms (TT 6b2f5625ad18879f637d8e5a, YT 6b2f5627637a53198c4b94a5), 62.3 s",
+"state": "to make",
+"hook": "What do you do when one dummy on your ghost train is bleeding?",
+"ab": "SWITCH ON THE LIGHTS / RIDE IT TO THE END"
+},
+{
+"date": "2027-01-03",
+"week": 3,
+"slot_uk": "19:00",
+"title": "The Lost Suitcase",
+"state": "to make",
+"hook": "What do you do when a lost suitcase starts to leak?",
+"ab": "OPEN THE CASE / SEND IT ROUND AGAIN"
+},
+{
+"date": "2027-01-04",
+"week": 3,
+"slot_uk": "08:30",
+"title": "The Tattoo Shop",
+"state": "to make",
+"hook": "What do you do when a customer wants eleven names crossed out, and the twelfth is yours?",
+"ab": "FINISH THE TATTOO / SPELL IT WRONG"
+},
+{
+"date": "2027-01-04",
+"week": 3,
+"slot_uk": "13:30",
+"title": "The Drive-Through Window",
+"state": "to make",
+"hook": "What do you do when a car pulls up to your drive-through, and the driver is already dead?",
+"ab": "TAKE THE ORDER / LOCK THE WINDOW"
+},
+{
+"date": "2027-01-04",
+"week": 3,
+"slot_uk": "19:00",
+"title": "The Escape Room",
+"state": "to make",
+"hook": "What do you do when the actor in your escape room isn't on the staff list?",
+"ab": "OPEN EVERY DOOR / CUT THE LIGHTS"
+},
+{
+"date": "2027-01-05",
+"week": 3,
+"slot_uk": "08:30",
+"title": "The Car Wash",
+"state": "to make",
+"hook": "What do you do when a car goes into your car wash with four people, and comes out with three?",
+"ab": "STOP THE BRUSHES / LET IT FINISH"
+},
+{
+"date": "2027-01-05",
+"week": 3,
+"slot_uk": "13:30",
+"title": "The Allotment Scarecrow",
+"state": "to make",
+"hook": "What do you do when the scarecrow is wearing your missing neighbour's coat?",
+"ab": "LIFT THE HAT / RUN TO THE GATE"
+},
+{
+"date": "2027-01-05",
+"week": 3,
+"slot_uk": "19:00",
+"title": "The Wedding Photo Booth",
+"state": "to make",
+"hook": "What do you do when a stranger is behind the bride in every photo, holding something red?",
+"ab": "PULL THE CURTAIN / TAKE ONE MORE PHOTO"
+},
+{
+"date": "2027-01-06",
+"week": 3,
+"slot_uk": "08:30",
+"title": "The Lift Engineer",
+"state": "to make",
+"hook": "What do you do when you're fixing a lift, and something starts dripping from the roof of it?",
+"ab": "OPEN THE HATCH / GET OUT HERE"
+},
+{
+"date": "2027-01-06",
 "week": 3,
 "slot_uk": "13:30",
 "title": "DONE (scheduled 24 Dec 22:30 both; TT 6b2d8ee6e865ec45e0903fd8, YT 6b2d8eebe865ec45e0903fea)",
@@ -961,111 +1243,6 @@
 "ab": "get off / ride to the end"
 },
 {
-"date": "2027-01-01",
-"week": 3,
-"slot_uk": "19:00",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-02",
-"week": 3,
-"slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-02",
-"week": 3,
-"slot_uk": "13:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-02",
-"week": 3,
-"slot_uk": "19:00",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-03",
-"week": 3,
-"slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-03",
-"week": 3,
-"slot_uk": "13:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-03",
-"week": 3,
-"slot_uk": "19:00",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-04",
-"week": 3,
-"slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-04",
-"week": 3,
-"slot_uk": "13:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-04",
-"week": 3,
-"slot_uk": "19:00",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-05",
-"week": 3,
-"slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-05",
-"week": 3,
-"slot_uk": "13:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-05",
-"week": 3,
-"slot_uk": "19:00",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-06",
-"week": 3,
-"slot_uk": "08:30",
-"title": "",
-"state": "needs an idea"
-},
-{
-"date": "2027-01-06",
-"week": 3,
-"slot_uk": "13:30",
-"title": "",
-"state": "needs an idea"
-},
-{
 "date": "2027-01-06",
 "week": 3,
 "slot_uk": "19:00",
@@ -1088,6 +1265,27 @@
 },
 {
 "date": "2027-01-07",
+"week": 3,
+"slot_uk": "19:00",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-08",
+"week": 3,
+"slot_uk": "08:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-08",
+"week": 3,
+"slot_uk": "13:30",
+"title": "",
+"state": "needs an idea"
+},
+{
+"date": "2027-01-08",
 "week": 3,
 "slot_uk": "19:00",
 "title": "",
@@ -1108,10 +1306,10 @@
 "id": "tt-v",
 "program": "TikTok Creator Rewards",
 "metric": "Views, last 30 days",
-"current": 5435,
+"current": 5551,
 "target": 100000,
 "window": "30 days",
-"pct": 5.43
+"pct": 5.55
 },
 {
 "id": "yt-s",
@@ -1126,10 +1324,10 @@
 "id": "yt-v",
 "program": "YouTube Partner Program",
 "metric": "Shorts views, last 90 days",
-"current": 476,
+"current": 531,
 "target": 10000000,
 "window": "90 days",
-"pct": 0.0
+"pct": 0.01
 },
 {
 "id": "yte-s",
@@ -1144,7 +1342,7 @@
 "id": "yte-v",
 "program": "YouTube early tier (fan funding)",
 "metric": "Shorts views, last 90 days",
-"current": 476,
+"current": 531,
 "target": 3000000,
 "window": "90 days",
 "pct": 0.02
@@ -1153,7 +1351,7 @@
 "id": "yte-u",
 "program": "YouTube early tier (fan funding)",
 "metric": "Uploads, last 90 days",
-"current": 28,
+"current": 31,
 "target": 3,
 "window": "90 days",
 "pct": 100
@@ -1181,19 +1379,19 @@
 {
 "week_start": "2026-12-07",
 "platform": "YouTube",
-"views": 158,
+"views": 162,
 "posts": 3
 },
 {
 "week_start": "2026-12-07",
 "platform": "TikTok",
-"views": 1424,
+"views": 1427,
 "posts": 7
 },
 {
 "week_start": "2026-12-14",
 "platform": "YouTube",
-"views": 245,
+"views": 251,
 "posts": 14
 },
 {
@@ -1204,15 +1402,21 @@
 },
 {
 "week_start": "2026-12-21",
+"platform": "TikTok Hide or Scream",
+"views": 320,
+"posts": 3
+},
+{
+"week_start": "2026-12-21",
 "platform": "YouTube",
-"views": 59,
-"posts": 10
+"views": 104,
+"posts": 13
 },
 {
 "week_start": "2026-12-21",
 "platform": "TikTok",
-"views": 649,
-"posts": 9
+"views": 762,
+"posts": 11
 }
 ],
 "history": [
@@ -1315,14 +1519,26 @@
 {
 "date": "2026-12-25",
 "platform": "TikTok",
-"followers": 17,
-"views_total": 5435
+"followers": "17",
+"views_total": "5435"
 },
 {
 "date": "2026-12-25",
 "platform": "YouTube",
+"followers": "2",
+"views_total": "476"
+},
+{
+"date": "2026-12-26",
+"platform": "TikTok",
+"followers": 17,
+"views_total": 5551
+},
+{
+"date": "2026-12-26",
+"platform": "YouTube",
 "followers": 2,
-"views_total": 476
+"views_total": 531
 }
 ],
 "backlog": [
@@ -1510,6 +1726,10 @@
 {
 "topic": "Pauses + hook",
 "note": "25 Dec: every video now opens on a question over a rising metal string, then a glitch hit; 3-5 silent gaps of 1.2-2.5 s before each scare. Rules: research/creepy_tension/RULES.md and research/creepy_hooks/RECIPE.md."
+},
+{
+"topic": "Killer stories",
+"note": "25 Dec, user (@unlit13 chat): drop the plant story; make stories about killers (what would you do if you saw a killer kill someone). More gore but not too gory: inside TikTok and YouTube guidelines. So: the kill happens off screen or in shadow, blood shows as stains, prints, drips and drag marks; no wounds, no body parts, no weapon going in; invented killers only, never real cases."
 }
 ]
 }
