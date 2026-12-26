@@ -36,7 +36,8 @@ def noise(d, w, k): u = np.arange(int(d * SR)) / SR; return np.convolve(rng.stan
 def thud(f, d, k): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (f - f * .4 * u / d) * u) * np.exp(-u * k) * np.minimum(1, u * 300)
 def hook(hit):
     """Opening sound modelled on Creepy Dilemmas (research/creepy_hooks), made from our own library: bass hit under the first word, a metal string rising under the question, then the voice stops and a glitch + slam + bass drop lands on the cut."""
-    add(0, thud(58, 1.0, 3.2), .8); add(0, snd("boom"), .7); add(0, snd("metal"), .45)
+    global HOOK_HIT; HOOK_HIT = hit   # snd_tail lifts everything up to here (user, 26 Dec: louder start)
+    add(0, thud(58, 1.0, 3.2), .9); add(0, snd("boom"), .8); add(0, snd("slam", 0, .9, .5), .8); add(0, snd("metal"), .5); add(0, snd("screech", 0, .45, .3), .4)
     r = snd("screech", 0, 1.5, .7)[::-1]; ends(hit, r * np.linspace(0, 1, len(r)) ** 1.6, .5); ends(hit, snd("rise2"), .4)
     g = snd("metal", 0, .42, .05); m = np.arange(len(g)) / SR; g = np.round(g * 7) / 7 * (np.sin(2 * np.pi * 23 * m) > -.2); g += .5 * np.sign(np.sin(2 * np.pi * (900 - 1500 * m) * m)) * (np.sin(2 * np.pi * 31 * m) > .5) * np.exp(-m * 9)   # digital stutter
     add(hit, g / np.abs(g).max(), .55); add(hit, snd("slam"), .85); add(hit, snd("subdrop", 0, 1.6, .9), .6); add(hit + .02, snd("screech", 0, .6, .3), .34)

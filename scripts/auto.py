@@ -43,6 +43,8 @@ def finish(p, comp, mp4, *o):
     s = os.path.getsize(mp4) / 1048576
     if s > 100: bad.append(f"{s:.0f} MB, over Buffer's 100")
     print(f"{mp4}: {d:.1f} s, {s:.0f} MB, {lufs} LUFS, peak {pk}. " + ("PROBLEMS: " + ", ".join(bad) if bad else "All checks passed."))
+    print(run(p + "_hookloud", "python3", "scripts/hookloud.py", mp4).strip())
+    if lines[0]["end"] > 2.8: print(f"SLOW HOOK: the first line ends at {lines[0]['end']:.1f} s; the slam must land by 2.9 s (AUTOPOST.md, HOOK 2)")
     print(run(p + "_swipe", "python3", "scripts/swipe.py", mp4).strip()); print(f"LOOK ONCE at out/swipe_{os.path.basename(mp4)[:-4]}.jpg, then fix with --redo, or run cover.")
 def cover(*a): print(run("cover", "python3", "scripts/thumb.py", *a).strip()[-300:]); print("LOOK ONCE at " + a[3][:-4] + "_cover.jpg")
 def status():

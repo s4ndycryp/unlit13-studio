@@ -1,4 +1,5 @@
 # CHANNEL: @hideorscream, "Hide or Scream | Horror Stories" (this file + AUTOPOST.md are all a new chat needs)
+SERIES (user, 26 Dec evening): the 18:30 TikTok / 20:30 YouTube slot is SEVEN KNOCKS from 28 Dec to 3 Jan, one episode a night: channels/SERIES_seven_knocks.md. It wins over 'different villain and room each time' for that slot only. Anything already planned there moves to the next free slot.
 FORMAT, every night: second person "you", at home, something is in the house and you are hiding. One rule on screen by 10 s, one clock, last card always HIDE or SCREAM? (the story makes both bad). Different villain and room each time.
 BIO: Something is behind the door. 🚪 / Hide or scream? / New animated horror every night 🩸. Picture: brand/avatar_b.png.
 SLOTS: 3 videos a day (user, 26 Dec; see AUTOPOST.md SLOTS). TikTok 10:00, 14:00, 18:30 UK; the same video on YouTube 2 hours later: 12:00, 16:00, 20:30.
