@@ -1,0 +1,654 @@
+[
+{
+"text": "What do you do when somebody knocks from inside a lorry full of frozen meat?",
+"start": 0.05,
+"end": 4.096,
+"w": [
+[
+"what",
+0.05
+],
+[
+"do",
+0.19
+],
+[
+"you",
+0.33
+],
+[
+"do",
+0.43
+],
+[
+"when",
+0.65
+],
+[
+"somebody",
+0.87
+],
+[
+"knocks",
+1.29
+],
+[
+"from",
+1.65
+],
+[
+"inside",
+1.89
+],
+[
+"a",
+2.29
+],
+[
+"lorry",
+2.49
+],
+[
+"full",
+2.73
+],
+[
+"of",
+2.99
+],
+[
+"frozen",
+3.15
+],
+[
+"meat",
+3.43
+]
+],
+"gaps": []
+},
+{
+"text": "I guard a lorry park near Dover. It's three in the morning. One lorry's still running, and there's no driver.",
+"start": 4.817,
+"end": 10.328,
+"w": [
+[
+"i",
+4.817
+],
+[
+"guard",
+4.94
+],
+[
+"a",
+5.375
+],
+[
+"lorry",
+5.454
+],
+[
+"park",
+5.684
+],
+[
+"near",
+5.957
+],
+[
+"dover",
+6.304
+],
+[
+"it's",
+6.992
+],
+[
+"three",
+7.146
+],
+[
+"in",
+7.323
+],
+[
+"the",
+7.415
+],
+[
+"morning",
+7.54
+],
+[
+"one",
+8.148
+],
+[
+"lorry's",
+8.269
+],
+[
+"still",
+8.638
+],
+[
+"running",
+8.793
+],
+[
+"and",
+9.164
+],
+[
+"there's",
+9.428
+],
+[
+"no",
+9.611
+],
+[
+"driver",
+9.746
+]
+],
+"gaps": []
+},
+{
+"text": "His glove's on the step. It's still warm.",
+"start": 10.945,
+"end": 13.011,
+"w": [
+[
+"his",
+10.945
+],
+[
+"glove's",
+11.085
+],
+[
+"on",
+11.305
+],
+[
+"the",
+11.525
+],
+[
+"step",
+11.625
+],
+[
+"it's",
+12.185
+],
+[
+"still",
+12.345
+],
+[
+"warm",
+12.505
+]
+],
+"gaps": []
+},
+{
+"text": "The freezer should be minus eighteen. The number's going up.",
+"start": 13.834,
+"end": 17.025,
+"w": [
+[
+"the",
+13.834
+],
+[
+"freezer",
+13.954
+],
+[
+"should",
+14.194
+],
+[
+"be",
+14.454
+],
+[
+"minus",
+14.614
+],
+[
+"eighteen",
+14.914
+],
+[
+"the",
+15.874
+],
+[
+"number's",
+15.974
+],
+[
+"going",
+16.334
+],
+[
+"up",
+16.574
+]
+],
+"gaps": []
+},
+{
+"text": "Then I hear three knocks. From the inside.",
+"start": 19.083,
+"end": 21.989,
+"w": [
+[
+"then",
+19.083
+],
+[
+"i",
+19.343
+],
+[
+"hear",
+19.643
+],
+[
+"three",
+19.883
+],
+[
+"knocks",
+20.243
+],
+[
+"from",
+20.623
+],
+[
+"the",
+21.123
+],
+[
+"inside",
+21.283
+]
+],
+"gaps": []
+},
+{
+"text": "This is real. Walk-in freezers have a handle on the inside, so nobody gets locked in. He could've walked out by now.",
+"start": 24.048,
+"end": 30.498,
+"w": [
+[
+"this",
+24.048
+],
+[
+"is",
+24.194
+],
+[
+"real",
+24.356
+],
+[
+"walkin",
+25.169
+],
+[
+"freezers",
+25.401
+],
+[
+"have",
+25.799
+],
+[
+"a",
+25.985
+],
+[
+"handle",
+26.106
+],
+[
+"on",
+26.34
+],
+[
+"the",
+26.574
+],
+[
+"inside",
+26.721
+],
+[
+"so",
+27.523
+],
+[
+"nobody",
+27.714
+],
+[
+"gets",
+28.029
+],
+[
+"locked",
+28.284
+],
+[
+"in",
+28.693
+],
+[
+"he",
+29.16
+],
+[
+"could've",
+29.229
+],
+[
+"walked",
+29.398
+],
+[
+"out",
+29.656
+],
+[
+"by",
+29.895
+],
+[
+"now",
+30.118
+]
+],
+"gaps": []
+},
+{
+"text": "So I knock back. Three times.",
+"start": 31.322,
+"end": 33.3,
+"w": [
+[
+"so",
+31.322
+],
+[
+"i",
+31.502
+],
+[
+"knock",
+31.602
+],
+[
+"back",
+31.782
+],
+[
+"three",
+32.162
+],
+[
+"times",
+32.542
+]
+],
+"gaps": []
+},
+{
+"text": "Something knocks four.",
+"start": 35.563,
+"end": 36.845,
+"w": [
+[
+"something",
+35.563
+],
+[
+"knocks",
+35.983
+],
+[
+"four",
+36.263
+]
+],
+"gaps": []
+},
+{
+"text": "And the ice under the door is melting. It's red.",
+"start": 39.314,
+"end": 41.899,
+"w": [
+[
+"and",
+39.314
+],
+[
+"the",
+39.434
+],
+[
+"ice",
+39.534
+],
+[
+"under",
+39.774
+],
+[
+"the",
+40.034
+],
+[
+"door",
+40.194
+],
+[
+"is",
+40.414
+],
+[
+"melting",
+40.574
+],
+[
+"it's",
+41.314
+],
+[
+"red",
+41.514
+]
+],
+"gaps": []
+},
+{
+"text": "I ring the driver's phone. I can hear it ringing in there.",
+"start": 44.163,
+"end": 47.347,
+"w": [
+[
+"i",
+44.163
+],
+[
+"ring",
+44.283
+],
+[
+"the",
+44.443
+],
+[
+"driver's",
+44.663
+],
+[
+"phone",
+45.163
+],
+[
+"i",
+45.843
+],
+[
+"can",
+45.923
+],
+[
+"hear",
+46.063
+],
+[
+"it",
+46.243
+],
+[
+"ringing",
+46.423
+],
+[
+"in",
+46.643
+],
+[
+"there",
+46.963
+]
+],
+"gaps": []
+},
+{
+"text": "Then somebody picks it up. And he's breathing.",
+"start": 49.405,
+"end": 51.817,
+"w": [
+[
+"then",
+49.405
+],
+[
+"somebody",
+49.625
+],
+[
+"picks",
+50.045
+],
+[
+"it",
+50.325
+],
+[
+"up",
+50.525
+],
+[
+"and",
+50.745
+],
+[
+"he's",
+50.985
+],
+[
+"breathing",
+51.205
+]
+],
+"gaps": []
+},
+{
+"text": "A, open the doors. B, lock them and drive.",
+"start": 54.493,
+"end": 58.199,
+"w": [
+[
+"a",
+54.493
+],
+[
+"open",
+55.353
+],
+[
+"the",
+55.353
+],
+[
+"doors",
+55.553
+],
+[
+"b",
+55.813
+],
+[
+"lock",
+56.973
+],
+[
+"them",
+56.973
+],
+[
+"and",
+57.273
+],
+[
+"drive",
+57.633
+]
+],
+"gaps": []
+},
+{
+"text": "Choose quickly. The handle is turning.",
+"start": 59.022,
+"end": 61.35,
+"w": [
+[
+"choose",
+59.022
+],
+[
+"quickly",
+59.302
+],
+[
+"the",
+60.082
+],
+[
+"handle",
+60.202
+],
+[
+"is",
+60.482
+],
+[
+"turning",
+60.682
+]
+],
+"gaps": []
+}
+]
