@@ -1,6 +1,6 @@
-0.35 | What do you do when a customer has eleven names on his back, and he wants the last one crossed out?
+0.35 | What if your customer's tattoo was a kill list?
 0.3 | I run a tattoo shop in Newcastle. It's nearly midnight. He pays before he even sits down.
-0.4 | The money's wet. And it comes off red on my fingers.
+0.4 | He's got eleven names down his back. He wants the last one crossed out. And his money's wet. It comes off red.
 1.1 | Ten of the names already have a line through them. They look fresh.
 0.4 | This is real. Tattoo ink sits in the second layer of your skin, so it never washes off. He wants to keep them forever.
 1.0 | I know the last name. She's on the news right now.

@@ -1,4 +1,4 @@
-0.25 | What do you do when something starts dripping from the roof of the lift?
+0.25 | What's dripping from the roof of your lift?
 0.3 | I fix lifts. It's midnight, and I came alone.
 1.2 | So whose tool bag is that?
 0.4 | I press stop. It keeps going down.
