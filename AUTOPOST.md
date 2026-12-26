@@ -17,14 +17,17 @@ POSTING (Zernio, free plan): key is a network secret on zernio.com; never write 
 - Check: GET /api/v1/posts/<id> after the slot; if failed, POST /api/v1/posts/<id>/retry once, then tell the user.
 - No GitHub hosting needed any more (unlit13-videos is only a backup).
 
-SLOTS (user, 15 Dec: "2 videos posting a night"; replaces the old 3-a-day ramp):
-- 2 a night in total: 18:30 (@unlit13 chat) and 21:00 (@hideorscream chat), both also on YouTube.
-- 20 Dec, user: "Keep two a night" even when the buffer is empty. Each chat fills its own slot every night.
-- Each chat keeps 2 nights ahead (2 videos).
+SLOTS (user, 26 Dec: "post at least 3 times a day on each channel. 1 at 10 AM, 1 at 2 PM and 1 at 6:30PM"; replaces two a night):
+- Each TikTok posts 3 DIFFERENT videos a day, UK time: 10:00, 14:00, 18:30. That is 3 a day per chat, 6 in all. Never the same video on both TikToks.
+- YouTube is one shared channel: the @unlit13 videos go up at 10:00, 14:00, 18:30; the @hideorscream videos at 12:00, 16:00, 20:30, so two never land together.
+- STOCK: each evening the whole of tomorrow (3 videos) must be finished and scheduled, plus 1 spare. A finished video always takes the next empty slot.
+- Quality first: if a video isn't good in time, leave that slot empty and say so. Never post a broken, rushed or repeated one.
+- IDEAS: when a list has fewer than 6 left, write 6 new ones in the same format (new villain and place each time).
+- CHEAP: work the 3 as a batch: write 3 scripts at once, voice them at once, render one after another. Reuse sets, props and sounds between them; new villain, new hook, new twist each time.
 
 DAILY RUN:
 1. Post: every BUFFER.txt line dated today -> schedule on both platforms at its slot (above), then remove it from BUFFER.txt.
-2. Make: while the buffer holds less than 2 days of slots, make the next IDEAS.txt idea (top line) and add it to BUFFER.txt.
+2. Make: until tomorrow's 3 slots and 1 spare are filled, make the next IDEAS.txt idea (top line) and add it to BUFFER.txt.
 3. Dashboard: python3 scripts/dashdata.py, then refresh the dashboard (see DASHBOARD below).
 4. Report to the user in a few lines: what was scheduled (titles + times), what was made, any failure. Send mp4 + cover only for new videos.
 
@@ -93,7 +96,7 @@ CAPTION ZONE: captions sit at 74-82% of the frame height. Keep faces, signs and 
 
 POSTING (user, 25 Dec): offered a hand-posted TikTok for tonight's aquarium as part of a hand-posted vs automatic test; the user said "Keep it automatic". Post both platforms through zpost.py and don't ask again.
 
-SECOND TIKTOK @hideorscream (live 25 Dec; name Hide or Scream, picture brand/avatar_b.png): a week's test beside @unlit13. SPLIT: 18:30 video = @unlit13 TikTok + YouTube (zpost.py); 21:00 video = @hideorscream TikTok (Buffer) + YouTube (zpost.py ... 21:00 youtube). Never the same video on both TikToks. First post: lighthouse, 26 Dec 21:00, Buffer post 6b2ece1c20526577bb7befbd. Compare views and 2-second retention from 2 Jan.
+SECOND TIKTOK @hideorscream (live 25 Dec; name Hide or Scream, picture brand/avatar_b.png): a week's test beside @unlit13. SPLIT: times in SLOTS above; own videos = @unlit13 TikTok + YouTube (zpost.py); its videos = @hideorscream TikTok (Buffer) + YouTube (zpost.py ... 21:00 youtube). Never the same video on both TikToks. First post: lighthouse, 26 Dec 21:00, Buffer post 6b2ece1c20526577bb7befbd. Compare views and 2-second retention from 2 Jan.
 BUFFER STEPS (connector tools mcp__Buffer__*, no API key): 1) upload_asset(organizationId 6b2ecc4783bf5bf96a63802c, file {name, exact size}), max 100 MB; 2) curl -sS --fail-with-body -X PUT --data-binary @file "<upload.url>" -> status ready; 3) create_post(channelId 6b2ecc7101be4a856cf9c523, schedulingType automatic, mode customScheduled, dueAt, text = TIKTOK CAPTION, assets [{video:{id,metadata:{thumbnailOffset:<cover ms from thumb.py>}}}], metadata {tiktok:{isAiGenerated:false}}); 4) next day get_post: status must be sent. Free plan: 10 scheduled posts at a time. Never write upload URLs to files.
 
 COMPETITORS (vidIQ, 25 Dec): @cursed.cells 249K followers/49 videos, @sana.animations 177K/52, @nightmarespin 150K/39, @317amstoriess 148K/73, @fableloop 84K, @signalost0 78K. Each has ONE repeatable format named in the brand and bio (a daily spin, 3:17 AM, a wheel that saves or hunts). Studied 25 Dec: research/TOP_ACCOUNTS.md.

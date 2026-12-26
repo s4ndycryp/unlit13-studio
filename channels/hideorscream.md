@@ -1,13 +1,13 @@
 # CHANNEL: @hideorscream, "Hide or Scream | Horror Stories" (this file + AUTOPOST.md are all a new chat needs)
 FORMAT, every night: second person "you", at home, something is in the house and you are hiding. One rule on screen by 10 s, one clock, last card always HIDE or SCREAM? (the story makes both bad). Different villain and room each time.
 BIO: Something is behind the door. 🚪 / Hide or scream? / New animated horror every night 🩸. Picture: brand/avatar_b.png.
-SLOT: 1 video a night, 21:00 UK.
+SLOTS: 3 videos a day (user, 26 Dec; see AUTOPOST.md SLOTS). TikTok 10:00, 14:00, 18:30 UK; the same video on YouTube 2 hours later: 12:00, 16:00, 20:30.
 - TikTok: Buffer connector, steps in AUTOPOST.md (BUFFER STEPS). The tools may have a long id instead of "Buffer" in their name here: search for upload_asset / create_post.
-- YouTube (shared channel): `python3 scripts/zpost.py <mp4> <POSTING> <date> 21:00 youtube`. ALWAYS with the word youtube: without it the video also lands on @unlit13.
-BUFFER: 2 nights ahead.
+- YouTube (shared channel): `python3 scripts/zpost.py <mp4> <POSTING> <date> <12:00|16:00|20:30> youtube`. ALWAYS with the word youtube: without it the video also lands on @unlit13.
+STOCK: tomorrow's 3 + 1 spare.
 POSTING PERMISSION (user, 25 Dec, "just automatically allow it"): never ask before posting or scheduling here. .claude/settings.json allows the Buffer tools and scripts/zpost.py; run zpost.py as its own command, starting with python3, so the rule matches.
-ALREADY SCHEDULED: 26 Dec 21:00 lighthouse (Buffer 6b2ece1c20526577bb7befbd, YT 6b2eb38b0848fc6519627f84). On 27 Dec check get_post says sent. 27 Dec 21:00 dog at the door (ids in DONE). First empty slot: 28 Dec 21:00. CHECK on 26 Dec: Countdown (Buffer 6b2ef1b473b72b98a4dd3cf2) had 0 TikTok views after 31 min; tell the user its views. A TikTok cannot be deleted from here, only in the app.
-NOT YOURS: 18:30, IDEAS.txt, the dashboard, the Sunday stats, channels/unlit13.md.
+ALREADY SCHEDULED: 26 Dec lighthouse, TikTok 18:30 (Buffer 6b2ece1c20526577bb7befbd), YouTube 20:30 (6b2eb38b0848fc6519627f84). The dog video (Buffer 6b2f03769150bd720a740c36, YT 6b2f02d1ae5428db1233f042) moves to the earliest empty slot once its re-cut is in.
+NOT YOURS: @unlit13's TikTok, YouTube at 10:00/14:00/18:30, IDEAS.txt, the dashboard, the Sunday stats, channels/unlit13.md.
 
 ## IDEAS (top = next; move to DONE with date and post ids)
 Seven Sleeping Bags | HOOK: "Six of you went to sleep. There are seven sleeping bags." | RULE: whoever sits up first gets counted | CLOCK: bags unzip one by one | STOPS: the snoring | PLANT: the torch; its light shows your own bag is empty
