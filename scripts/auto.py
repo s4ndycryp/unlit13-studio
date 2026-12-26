@@ -1,5 +1,5 @@
 """One command for every step that needs no thinking (user, 26 Dec: python scripts do the work, few tokens, high quality). Prints a short report only.
-  python3 scripts/auto.py voice  <proj> [seeds, default 1,2]            narrator takes + best-take pick + word timings
+  python3 scripts/auto.py voice  <proj> [seeds, default 1,2] [short]    (short = 30 s video) narrator takes + best-take pick + word timings
   python3 scripts/auto.py finish <proj> <Comp> <final.mp4> [--redo 11-19,42-47]   render (only the seconds in --redo if given), sound, captions, all checks, one picture to look at
   python3 scripts/auto.py cover  <proj> <second> "TOP|RED" <final.mp4> [brightness] [px up]   thumbnail; once per final
   python3 scripts/auto.py status                                        what is scheduled, failed or empty, today and tomorrow
@@ -15,9 +15,10 @@ def run(name, *a):
 def probe(f):
     d = json.loads(sp.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", f], capture_output=True, text=True).stdout)
     v = next(s for s in d["streams"] if s["codec_type"] == "video"); return v["width"], v["height"], float(d["format"]["duration"]), any(s["codec_type"] == "audio" for s in d["streams"])
-def voice(p, seeds="1,2"):
+def voice(p, *o):
+    seeds = next((x for x in o if x != "short"), "1,2"); end = ["28.5"] if "short" in o else []  # short = the 30 s test
     n = len([l for l in open(f"{p}/voice/lines.txt") if l.strip()]); run(p + "_takes", CB, "scripts/chatter_direct.py", *[f"{p}:{s}" for s in seeds.split(",")])
-    print("\n".join(run(p + "_fit", TTS, *(["scripts/voice_new.py", p])).strip().splitlines()[-n - 3:])[-1500:])
+    print("\n".join(run(p + "_fit", TTS, *(["scripts/voice_new.py", p, *end])).strip().splitlines()[-n - 3:])[-1500:])
 def finish(p, comp, mp4, *o):
     lines = json.load(open(f"src/videos/{p}/lines.json")); src = max(glob.glob(f"src/videos/{p}/*") + glob.glob(f"public/{p}/*"), key=os.path.getmtime)
     m = re.search(r'_FRAMES\s*=\s*(\d+)', "".join(open(f).read() for f in glob.glob(f"src/videos/{p}/*.tsx"))); N = int(m[1]) if m else round(max(l["end"] for l in lines) * 30 + 27)
@@ -33,7 +34,7 @@ def finish(p, comp, mp4, *o):
     if len(glob.glob(f"out/{p}/c[0-9]*.mp4")) * 150 < N or not os.path.exists(f"out/{p}/render.mp4"): run(p + "_render", "bash", "kit/render.sh", p, comp, N, 4)
     run(p + "_make", TTS, f"{p}/make.py"); w, h, d, au = probe(mp4); bad = []
     if (w, h) != (1440, 2560): bad.append(f"size {w}x{h}")
-    if not 61 <= d <= 63.1: bad.append(f"length {d:.1f}")
+    if not (61 <= d <= 63.1 or 28 <= d <= 32): bad.append(f"length {d:.1f}")
     if not au: bad.append("no sound")
     e = sp.run(["ffmpeg", "-hide_banner", "-i", mp4, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr.split("Summary")[-1]
     lufs, pk = float(re.search(r"I:\s+(-?[\d.]+)", e)[1]), float(re.search(r"Peak:\s+(-?[\d.]+)", e)[1])
