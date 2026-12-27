@@ -1,0 +1,418 @@
+[
+{
+"text": "The hand over your mouth isn't yours.",
+"start": 0.05,
+"end": 2.097,
+"w": [
+[
+"the",
+0.05
+],
+[
+"hand",
+0.17
+],
+[
+"over",
+0.41
+],
+[
+"your",
+0.71
+],
+[
+"mouth",
+0.89
+],
+[
+"isn't",
+1.13
+],
+[
+"yours",
+1.55
+]
+],
+"gaps": []
+},
+{
+"text": "You hid in the wardrobe from a thing that hunts by sound.",
+"start": 2.644,
+"end": 5.999,
+"w": [
+[
+"you",
+2.644
+],
+[
+"hid",
+2.824
+],
+[
+"in",
+3.044
+],
+[
+"the",
+3.224
+],
+[
+"wardrobe",
+3.324
+],
+[
+"from",
+3.804
+],
+[
+"a",
+4.264
+],
+[
+"thing",
+4.424
+],
+[
+"that",
+4.584
+],
+[
+"hunts",
+4.804
+],
+[
+"by",
+5.084
+],
+[
+"sound",
+5.364
+]
+],
+"gaps": []
+},
+{
+"text": "But somebody was already in here. Her name's Mara.",
+"start": 6.312,
+"end": 9.236,
+"w": [
+[
+"but",
+6.312
+],
+[
+"somebody",
+6.412
+],
+[
+"was",
+6.832
+],
+[
+"already",
+7.032
+],
+[
+"in",
+7.432
+],
+[
+"here",
+7.732
+],
+[
+"her",
+8.252
+],
+[
+"name's",
+8.352
+],
+[
+"mara",
+8.732
+]
+],
+"gaps": []
+},
+{
+"text": "She has one rule. Never speak. It steals your voice.",
+"start": 9.549,
+"end": 13.009,
+"w": [
+[
+"she",
+9.549
+],
+[
+"has",
+9.689
+],
+[
+"one",
+9.829
+],
+[
+"rule",
+10.069
+],
+[
+"never",
+10.769
+],
+[
+"speak",
+10.889
+],
+[
+"it",
+11.689
+],
+[
+"steals",
+11.789
+],
+[
+"your",
+12.149
+],
+[
+"voice",
+12.469
+]
+],
+"gaps": []
+},
+{
+"text": "So you both stay silent, and it sniffs right past the door.",
+"start": 13.399,
+"end": 16.864,
+"w": [
+[
+"so",
+13.399
+],
+[
+"you",
+13.599
+],
+[
+"both",
+13.759
+],
+[
+"stay",
+13.939
+],
+[
+"silent",
+14.299
+],
+[
+"and",
+14.819
+],
+[
+"it",
+15.279
+],
+[
+"sniffs",
+15.379
+],
+[
+"right",
+15.739
+],
+[
+"past",
+15.999
+],
+[
+"the",
+16.219
+],
+[
+"door",
+16.419
+]
+],
+"gaps": []
+},
+{
+"text": "But there's a key round her neck. It's your front door key.",
+"start": 17.333,
+"end": 20.435,
+"w": [
+[
+"but",
+17.333
+],
+[
+"there's",
+17.453
+],
+[
+"a",
+17.653
+],
+[
+"key",
+17.793
+],
+[
+"round",
+18.013
+],
+[
+"her",
+18.293
+],
+[
+"neck",
+18.473
+],
+[
+"it's",
+19.113
+],
+[
+"your",
+19.273
+],
+[
+"front",
+19.413
+],
+[
+"door",
+19.673
+],
+[
+"key",
+19.933
+]
+],
+"gaps": []
+},
+{
+"text": "So you whisper, how long have you been in here?",
+"start": 20.904,
+"end": 23.048,
+"w": [
+[
+"so",
+20.904
+],
+[
+"you",
+21.064
+],
+[
+"whisper",
+21.184
+],
+[
+"how",
+21.724
+],
+[
+"long",
+21.924
+],
+[
+"have",
+22.104
+],
+[
+"you",
+22.244
+],
+[
+"been",
+22.364
+],
+[
+"in",
+22.524
+],
+[
+"here",
+22.684
+]
+],
+"gaps": []
+},
+{
+"text": "Mara doesn't answer. But outside, something does. In your voice.",
+"start": 23.673,
+"end": 27.589,
+"w": [
+[
+"mara",
+23.673
+],
+[
+"doesn't",
+23.933
+],
+[
+"answer",
+24.253
+],
+[
+"but",
+24.913
+],
+[
+"outside",
+24.953
+],
+[
+"something",
+25.933
+],
+[
+"does",
+26.073
+],
+[
+"in",
+26.493
+],
+[
+"your",
+26.953
+],
+[
+"voice",
+27.133
+]
+],
+"gaps": []
+},
+{
+"text": "Stay hidden? Or scream?",
+"start": 29.308,
+"end": 31.0,
+"w": [
+[
+"stay",
+29.308
+],
+[
+"hidden",
+29.608
+],
+[
+"or",
+29.928
+],
+[
+"scream",
+30.388
+]
+],
+"gaps": []
+}
+]

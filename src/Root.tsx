@@ -23,6 +23,7 @@ import { Count2Short, COUNT2_FRAMES } from "./videos/count2/Count2";
 import { Count2bShort, COUNT2B_FRAMES } from "./videos/count2b/Count2b";
 import { Count3Short, COUNT3_FRAMES } from "./videos/count3/Count3";
 import { Count3bShort, COUNT3B_FRAMES } from "./videos/count3b/Count3b";
+import { Silbon1Short, SILBON1_FRAMES } from "./videos/silbon1/Silbon1";
 import { Breath2Short, BREATH2_FRAMES } from "./videos/breath2/Breath2";
 import { BreathShort, BREATH_FRAMES } from "./videos/breath1/Breath";
 import { Advent2Short, ADVENT2_FRAMES } from "./videos/advent2/Advent2";
@@ -147,6 +148,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Count2b" component={Count2bShort} durationInFrames={COUNT2B_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Count3" component={Count3Short} durationInFrames={COUNT3_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Count3b" component={Count3bShort} durationInFrames={COUNT3B_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Silbon1" component={Silbon1Short} durationInFrames={SILBON1_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Advent2" component={Advent2Short} durationInFrames={ADVENT2_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Advent1" component={AdventShort} durationInFrames={ADVENT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Breath2" component={Breath2Short} durationInFrames={BREATH2_FRAMES} fps={30} width={1080} height={1920} />
