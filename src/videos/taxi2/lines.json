@@ -1,0 +1,322 @@
+[
+{
+"text": "I slammed the brakes. Nobody hit the glass.",
+"start": 0.05,
+"end": 2.548,
+"w": [
+[
+"i",
+0.05
+],
+[
+"slammed",
+0.17
+],
+[
+"the",
+0.41
+],
+[
+"brakes",
+0.61
+],
+[
+"nobody",
+1.39
+],
+[
+"hit",
+1.61
+],
+[
+"the",
+1.91
+],
+[
+"glass",
+2.07
+]
+],
+"gaps": []
+},
+{
+"text": "You chose B. The back seat's still empty.",
+"start": 3.094,
+"end": 5.839,
+"w": [
+[
+"you",
+3.094
+],
+[
+"chose",
+3.334
+],
+[
+"b",
+3.674
+],
+[
+"the",
+4.394
+],
+[
+"back",
+4.474
+],
+[
+"seat's",
+4.714
+],
+[
+"still",
+5.154
+],
+[
+"empty",
+5.314
+]
+],
+"gaps": []
+},
+{
+"text": "But his bag burst open. It's full of house keys.",
+"start": 6.495,
+"end": 9.249,
+"w": [
+[
+"but",
+6.495
+],
+[
+"his",
+6.595
+],
+[
+"bag",
+6.715
+],
+[
+"burst",
+6.955
+],
+[
+"open",
+7.315
+],
+[
+"it's",
+8.035
+],
+[
+"full",
+8.215
+],
+[
+"of",
+8.375
+],
+[
+"house",
+8.575
+],
+[
+"keys",
+8.715
+]
+],
+"gaps": []
+},
+{
+"text": "And one of them is mine.",
+"start": 11.872,
+"end": 13.639,
+"w": [
+[
+"and",
+11.872
+],
+[
+"one",
+12.052
+],
+[
+"of",
+12.312
+],
+[
+"them",
+12.472
+],
+[
+"is",
+12.712
+],
+[
+"mine",
+13.072
+]
+],
+"gaps": []
+},
+{
+"text": "Then my phone rings. It's my wife.",
+"start": 14.514,
+"end": 16.718,
+"w": [
+[
+"then",
+14.514
+],
+[
+"my",
+14.714
+],
+[
+"phone",
+14.914
+],
+[
+"rings",
+15.174
+],
+[
+"it's",
+15.854
+],
+[
+"my",
+16.094
+],
+[
+"wife",
+16.254
+]
+],
+"gaps": []
+},
+{
+"text": "She says, you're home. But who's that on your roof?",
+"start": 17.374,
+"end": 20.29,
+"w": [
+[
+"she",
+17.374
+],
+[
+"says",
+17.534
+],
+[
+"you're",
+18.114
+],
+[
+"home",
+18.454
+],
+[
+"but",
+19.054
+],
+[
+"who's",
+19.134
+],
+[
+"that",
+19.374
+],
+[
+"on",
+19.514
+],
+[
+"your",
+19.654
+],
+[
+"roof",
+19.854
+]
+],
+"gaps": []
+},
+{
+"text": "A, drive off fast. B, get out and run.",
+"start": 22.913,
+"end": 25.845,
+"w": [
+[
+"a",
+22.913
+],
+[
+"drive",
+23.393
+],
+[
+"off",
+23.533
+],
+[
+"fast",
+23.773
+],
+[
+"b",
+24.093
+],
+[
+"get",
+24.913
+],
+[
+"out",
+25.033
+],
+[
+"and",
+25.233
+],
+[
+"run",
+25.433
+]
+],
+"gaps": []
+},
+{
+"text": "Choose. He's knocking on the glass.",
+"start": 26.501,
+"end": 28.5,
+"w": [
+[
+"choose",
+26.501
+],
+[
+"he's",
+26.921
+],
+[
+"knocking",
+27.401
+],
+[
+"on",
+27.661
+],
+[
+"the",
+27.861
+],
+[
+"glass",
+27.981
+]
+],
+"gaps": []
+}
+]
