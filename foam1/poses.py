@@ -16,9 +16,10 @@ def brush(cx,cy,k,mode,u=""):
     return f'<g transform="translate({cx} {cy}) scale({k}) translate(-350 -330)">{s}</g>'
 trim=line("M 350 540 V 1140",12,"#6a4a08")+"".join(e(350,y,14,14,"#c9d2de",4) for y in (620,740,860,980))+p("M 392 640 h 110 v 60 h -110 Z","#1f66c8",5)+'<text x="447" y="683" font-family="Arial" font-weight="900" font-size="34" text-anchor="middle" fill="#fff">WASH</text>'
 def foam(w,h,seed,red=0):
-    r=random.Random(seed); s=""
-    for _ in range(90):
-        x,y=r.uniform(20,w-20),h-abs(r.gauss(0,.42))*h; q=r.uniform(24,62); s+=e(round(x),round(max(y,30)),round(q),round(q*.92),"#f6c0c4" if r.random()<red else "#eef6ff",4)+e(round(x-q*.3),round(max(y,30)-q*.3),round(q*.3),round(q*.24),"#ffffff",0,'opacity=".9"')
+    r=random.Random(seed); top=lambda x: 70+(h-120)*abs((x-w/2)/(w/2))**2.4; B1,B2,B3=("#e8707a","#c8303c","#ffd0d0") if red else ("#eef6ff","#b8d4ea","#ffffff"); s="M 10 %d "%h+" ".join(f"L {x} {top(x)+30:.0f}" for x in range(20,w-10,30))+f" L {w-10} {h} Z"
+    s=f'<path d="{s}" fill="{B1}"/>'; pts=[(x,top(x)+r.uniform(18,40),r.uniform(30,50)) for x in range(30,w-20,44)]+[(x:=r.uniform(40,w-40),r.uniform(top(x)+60,h-20),r.uniform(26,58)) for _ in range(80)]
+    for x,y,q in sorted(pts,key=lambda v:v[1]):
+        c=B2 if r.random()<.25 else B1; s+=e(round(x),round(min(y,h-q)),round(q),round(q*.92),c,4)+soft(f"M {x-q*.2:.0f} {min(y,h-q)+q*.8:.0f} Q {x+q*.9:.0f} {min(y,h-q)+q*.7:.0f} {x+q*.8:.0f} {min(y,h-q)-q*.3:.0f} Q {x+q*.4:.0f} {min(y,h-q)+q*.4:.0f} {x-q*.2:.0f} {min(y,h-q)+q*.8:.0f} Z",B2,.8)+e(round(x-q*.32),round(min(y,h-q)-q*.34),round(q*.28),round(q*.2),B3,0,'opacity=".95"')
     return s
 def prints(): 
     s=""

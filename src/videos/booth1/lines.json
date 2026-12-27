@@ -41,228 +41,244 @@
 },
 {
 "text": "I run the photo booth. Nobody here knows him.",
-"start": 3.233,
-"end": 5.967,
+"start": 3.083,
+"end": 5.817,
 "w": [
 [
 "i",
-3.233
+3.083
 ],
 [
 "run",
-3.353
+3.203
 ],
 [
 "the",
-3.493
+3.343
 ],
 [
 "photo",
-3.673
+3.523
 ],
 [
 "booth",
-4.013
+3.863
 ],
 [
 "nobody",
-4.753
+4.603
 ],
 [
 "here",
-4.933
+4.783
 ],
 [
 "knows",
-5.293
+5.143
 ],
 [
 "him",
-5.553
+5.403
 ]
 ],
 "gaps": []
 },
 {
-"text": "First strip, he's at the back.",
-"start": 6.723,
-"end": 8.024,
+"text": "First strip, he's at the back, holding flowers.",
+"start": 6.394,
+"end": 9.163,
 "w": [
 [
 "first",
-6.723
+6.394
 ],
 [
 "strip",
-6.983
+6.694
 ],
 [
 "he's",
-7.263
+7.054
 ],
 [
 "at",
-7.483
+7.394
 ],
 [
 "the",
-7.583
+7.534
 ],
 [
 "back",
-7.663
+7.674
+],
+[
+"holding",
+8.134
+],
+[
+"flowers",
+8.474
 ]
 ],
 "gaps": []
 },
 {
-"text": "Second strip, he's right beside her.",
-"start": 11.049,
-"end": 13.072,
+"text": "Second strip, he's right beside her. No flowers.",
+"start": 11.469,
+"end": 14.51,
 "w": [
 [
 "second",
-11.049
+11.469
 ],
 [
 "strip",
-11.429
+11.849
 ],
 [
 "he's",
-11.809
+12.569
 ],
 [
 "right",
-12.169
+12.669
 ],
 [
 "beside",
-12.369
+12.809
 ],
 [
 "her",
-12.729
+13.189
+],
+[
+"no",
+13.689
+],
+[
+"flowers",
+13.849
 ]
 ],
 "gaps": []
 },
 {
 "text": "And his white gloves are red now.",
-"start": 14.081,
-"end": 15.619,
+"start": 15.279,
+"end": 16.817,
 "w": [
 [
 "and",
-14.081
+15.279
 ],
 [
 "his",
-14.181
+15.379
 ],
 [
 "white",
-14.301
+15.499
 ],
 [
 "gloves",
-14.541
+15.739
 ],
 [
 "are",
-14.821
+16.019
 ],
 [
 "red",
-15.001
+16.199
 ],
 [
 "now",
-15.181
+16.379
 ]
 ],
 "gaps": []
 },
 {
 "text": "Last strip. No bride. He's looking at me.",
-"start": 16.375,
-"end": 19.027,
+"start": 17.393,
+"end": 20.045,
 "w": [
 [
 "last",
-16.375
+17.393
 ],
 [
 "strip",
-16.575
+17.593
 ],
 [
 "no",
-17.115
+18.133
 ],
 [
 "bride",
-17.315
+18.333
 ],
 [
 "he's",
-18.115
+19.133
 ],
 [
 "looking",
-18.315
+19.333
 ],
 [
 "at",
-18.495
+19.513
 ],
 [
 "me",
-18.675
+19.693
 ]
 ],
 "gaps": []
 },
 {
 "text": "A, pull the curtain. B, take one more photo.",
-"start": 22.557,
-"end": 25.551,
+"start": 22.736,
+"end": 25.731,
 "w": [
 [
 "a",
-22.557
+22.736
 ],
 [
 "pull",
-23.057
+23.236
 ],
 [
 "the",
-23.097
+23.276
 ],
 [
 "curtain",
-23.257
+23.436
 ],
 [
 "b",
-24.177
+24.356
 ],
 [
 "take",
-24.337
+24.516
 ],
 [
 "one",
-24.517
+24.696
 ],
 [
 "more",
-24.777
+24.956
 ],
 [
 "photo",
-24.957
+25.136
 ]
 ],
 "gaps": []
