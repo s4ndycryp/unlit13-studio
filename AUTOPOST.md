@@ -133,6 +133,7 @@ LENGTH 30 (user, 27 Dec: "Make all new ones 30s"; both channels; wins over every
 WEEK OF 21-27 DEC (stats check): no "What If" in YouTube titles; plain titles that name the odd thing did better (see the medians in the 27 Dec report). TikTok finish rate rose with the killer stories and new hooks, so keep both and change only the length this coming week.
 
 GROWTH RULES (27 Dec, from research the user asked for; wins over older lines about slots, stock and hashtags):
+- Before every script, read FIRST SIX SECONDS (the section after this one) and run scripts/retain.py.
 - 2 videos a day per channel, 14:00 and 18:30 UK TikTok. Buffer's study of 11.4M posts: more posts a week raise the chance of one breaking out, but the usual views per post stay flat; nothing found that says 3 a day beats 2, and the user wants less usage. A weak video is worse than an empty slot.
 - Automatic posting is not what holds views back: Zernio's 55.9M-post study (they sell posting) finds about 11% fewer views for accounts under 1,000 followers, not zero. Our own best post since 11 Dec (Last Passenger, 225 views in 5 hours) went out automatically.
 - Hashtags: up to 5, all about the story or horror storytelling (Buffer, 9.5M posts: about +18% reach at 5). Vary them.
