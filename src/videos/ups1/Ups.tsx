@@ -21,7 +21,7 @@ const shots = [
   S(HIT, [0, 3.2, -3.4], [0, 3.3, -3.75], [0, 3.72, -4.9], [0, 3.74, -4.9], 46, [0, 3.6, -4.9], 6),
   S(T[1], [0.35, 1.7, 2.3], [0.2, 1.6, 1.8], [0, 1.6, -3], [0, 1.6, -3], 60, [0, 1.4, -2], 1),
   S(at(1, "you're") - 0.05, [-0.3, 0.5, 0.6], [-0.15, 0.6, 0.2], [0, 1.0, -2.4], [0, 1.2, -2.6], 50, st(12), 3),
-  S(at(1, "alone") - 0.65, [-0.35, 1.5, 0.75], [-0.1, 1.3, 0.55], [1.25, 1.1, -0.35], [1.22, 0.6, -0.35], 54, [1.2, 1, -0.35], 6),
+  S(at(1, "alone") - 0.65, [-0.2, 1.4, 0.7], [0.45, 0.62, 0.05], [1.25, 1.15, -0.35], [1.2, 0.1, -0.35], 54, [1.2, 1, -0.35], 6),
   S(T[2], [0.4, 1.55, 0.1], [0.3, 1.5, 0.3], [0, 1.3, MZ], [0, 1.3, MZ], 56, [0, 1.3, MZ], 2),
   S(at(2, "never") - 0.05, [0.12, 1.46, 1.35], [0.05, 1.46, 1.5], [0, 1.42, MZ], [0, 1.43, MZ], 40, ME, 6),
   S(at(2, "wants") - 0.35, [0.1, 1.9, -1.6], [0.05, 2.2, -2.1], [0, 3.4, -4.9], [0, 3.55, -4.9], 44, [0, 3.4, -4.9], 4),
@@ -55,6 +55,8 @@ const cards = (t: number): Record<string, Card> => {
   return {
     me: { show: true, tex: mt, pos: [0.008 * Math.sin(t * 1.3), 0.05 + 0.004 * Math.sin(t * 2.2) - 0.06 * lg, MZ + 0.42 - lean - 0.3 * lg], h: 1.72 + 0.12 * lg, roll: t < REV + 0.7 ? 0 : 0.07 * Math.sin((t - REV) * 1.7) },
     shade: { show: sh, tex: "shade", pos: [0, t < HIT ? 2.47 - 1.1 * (1 - ease((t - 0.7) / 1.5)) : t < T[1] ? 2.47 : 2.47 - 0.9 * (1 - ease((t - at(2, "wants") + 0.2) / 0.8)), -4.9], h: 1.5, roll: 0.04 * Math.sin(t * 2) },
+    coat: { show: t < T[2], tex: "coat", pos: [1.34, 0.66, -0.35], h: 0.96, roll: 0.015 * Math.sin(t * 1.4) },
+    shoes: { show: t < T[2], tex: "shoes", pos: [1.18, 0.0, -0.33], h: 0.33 },
     reach: { show: t >= HAND, tex: "reach", pos: [0.2 - 0.04 * ease((t - HAND) / 0.6), 0.82 + 0.2 * ease((t - HAND) / 0.7) + 0.008 * Math.sin(t * 13), MZ - 0.02 - 0.62 * ease((t - HAND) / 0.7) - 0.12 * lg], h: 0.5, roll: 0.16 + 0.05 * Math.sin(t * 6) },
   };
 };
@@ -74,7 +76,7 @@ const build = (maps: Maps) => {
   box([0, N * RISE - 0.05, -5.0], [3.2, 0.1, 1.1], wood); for (const s of [-1, 1]) { box([s * 1.1, 3.9, -5.4], [1.1, 3, 0.1], paper); soft([s * 0.55, 3.4, -5.33], [0.12, 1.95, 0.12], 0.02, wood); } box([0, 4.75, -5.4], [1.2, 1.0, 0.1], paper); soft([0, 4.36, -5.33], [1.24, 0.12, 0.12], 0.02, wood); box([0, 3.4, -5.6], [1.1, 2.0, 0.05], new THREE.MeshBasicMaterial({ color: "#05040c", fog: false })); const th = halo("#5a78c8", 1, 2.2, 0.35); th.position.set(0, 3.5, -5.2); root.add(th);
   for (const [s, y, z, c] of [[-1, 2.3, -1.6, "#c98a5a"], [-1, 2.9, -2.7, "#7a9a8a"], [1, 2.4, -2.0, "#a86a5a"], [1, 3.1, -3.1, "#c9a25a"]] as const) { soft([s * 1.51, y, z], [0.04, 0.6, 0.48], 0.01, brass); sheet([s * 1.485, y, z], 0.4, 0.52, toon("#ffffff", painted(c, 128, 160, 1.8, (g) => { g.fillStyle = "rgba(30,16,30,.85)"; g.beginPath(); g.ellipse(64, 62, 24, 30, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(64, 150, 50, 52, 0, 0, 7); g.fill(); })), -s * Math.PI / 2); }
   // --- one coat, one pair of shoes: you live alone
-  soft([1.48, 1.62, -0.35], [0.05, 0.12, 0.8], 0.01, wood); for (const z of [-0.65, -0.35, -0.05]) cyl([1.42, 1.6, z], 0.012, 0.1, brass).rotation.z = Math.PI / 2; const coat = add(new THREE.LatheGeometry([[0.02, 0.72], [0.1, 0.7], [0.17, 0.6], [0.2, 0.3], [0.24, 0]].map(([x, y]) => new THREE.Vector2(x, y)), 20), toon("#ffffff", painted("#3f5f8a", 256, 256, 1.6, (g) => { for (let i = 0; i < 9; i++) { g.fillStyle = "rgba(8,10,30,.35)"; g.fillRect(i * 30, 0, 8, 256); } })), [1.36, 0.88, -0.35]); coat.scale.x = 0.55; for (const z of [-0.45, -0.28]) { soft([1.25, 0.05, z], [0.27, 0.09, 0.1], 0.035, toon("#c8503a")); soft([1.34, 0.1, z], [0.1, 0.1, 0.095], 0.03, toon("#c8503a")); soft([1.24, 0.012, z], [0.29, 0.024, 0.11], 0.01, toon("#efe6d0")); }
+  soft([1.48, 1.62, -0.35], [0.05, 0.12, 0.8], 0.01, wood); for (const z of [-0.65, -0.35, -0.05]) cyl([1.42, 1.6, z], 0.012, 0.1, brass).rotation.z = Math.PI / 2; 
   const tb = soft([-1.32, 0.72, 0.5], [0.34, 0.05, 0.8], 0.015, wood); void tb; for (const z of [0.2, 0.8]) for (const x of [-1.44, -1.2]) cyl([x, 0.35, z], 0.022, 0.7, wood); cyl([-1.32, 0.84, 0.35], 0.055, 0.2, toon("#c8503a"), root, 0.04); for (let i = 0; i < 6; i++) cyl([-1.32 + 0.05 * Math.cos(i), 1.05, 0.35 + 0.05 * Math.sin(i)], 0.007, 0.3, toon("#4f7a45")).rotation.z = 0.25 * Math.cos(i); for (let i = 0; i < 6; i++) ball([-1.32 + 0.1 * Math.cos(i), 1.2 + 0.02 * (i % 3), 0.35 + 0.1 * Math.sin(i)], 0.036, toon("#f0d9b0"));
   // --- the mirror wall behind you: a hole in the wall, the "reflection" lives behind it
   const mw = new THREE.Shape(); mw.moveTo(-1.6, 0); mw.lineTo(1.6, 0); mw.lineTo(1.6, 5.2); mw.lineTo(-1.6, 5.2); mw.lineTo(-1.6, 0); const arch = (w: number, y0: number, y1: number) => { const h = new THREE.Path(); h.moveTo(-w, y0); h.lineTo(w, y0); h.lineTo(w, y1); h.quadraticCurveTo(w, y1 + 0.32, 0, y1 + 0.36); h.quadraticCurveTo(-w, y1 + 0.32, -w, y1); h.lineTo(-w, y0); return h; }; mw.holes.push(arch(0.52, 0.42, 1.72)); const wg = new THREE.ShapeGeometry(mw, 24); wg.rotateY(Math.PI); { const uv = wg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 2.4, uv.getY(i) / 2.4); } const wm = paper.clone() as THREE.MeshToonMaterial; add(wg, wm, [0, 0, MZ]).castShadow = false; soft([0, 0.2, MZ - 0.03], [3.1, 0.4, 0.06], 0.01, dark);
@@ -98,5 +100,5 @@ const build = (maps: Maps) => {
     cracks.visible = t >= HAND; cracks.scale.setScalar(0.4 + 0.75 * ease((t - HAND) / 0.18));
   } };
 };
-const cfg: Cfg = { dir: "ups1", names: ["me_shut", "me_talk", "me_grin", "me_open", "shade", "reach"], frames: UPS_FRAMES, shots, cards, build, dim: /none/, hit: HIT, kick: HAND, bg: "#081014", grade: { sat: [1.04, 1.08, 1.06] }, sway: () => 0.003, dust: "#d8ecff" };
+const cfg: Cfg = { dir: "ups1", names: ["me_shut", "me_talk", "me_grin", "me_open", "shade", "reach", "coat", "shoes"], frames: UPS_FRAMES, shots, cards, build, dim: /none/, hit: HIT, kick: HAND, bg: "#081014", grade: { sat: [1.04, 1.08, 1.06] }, sway: () => 0.003, dust: "#d8ecff" };
 export const UpsShort: React.FC = () => <CardShort cfg={cfg} />;
