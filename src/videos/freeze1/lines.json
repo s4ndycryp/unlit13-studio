@@ -1,8 +1,8 @@
 [
 {
-"text": "Somebody's knocking, from inside a lorry full of frozen meat.",
+"text": "Somebody's knocking from inside a frozen meat lorry.",
 "start": 0.05,
-"end": 3.565,
+"end": 2.725,
 "w": [
 [
 "somebody's",
@@ -10,7 +10,7 @@
 ],
 [
 "knocking",
-0.59
+0.67
 ],
 [
 "from",
@@ -18,403 +18,395 @@
 ],
 [
 "inside",
-1.35
+1.19
 ],
 [
 "a",
-1.77
-],
-[
-"lorry",
-1.99
-],
-[
-"full",
-2.23
-],
-[
-"of",
-2.51
+1.55
 ],
 [
 "frozen",
-2.71
+1.75
 ],
 [
 "meat",
-3.03
+2.01
+],
+[
+"lorry",
+2.31
 ]
 ],
 "gaps": []
 },
 {
 "text": "I guard this lorry park at night, and the driver's missing. So I think he's locked in.",
-"start": 4.219,
-"end": 8.497,
+"start": 3.419,
+"end": 7.698,
 "w": [
 [
 "i",
-4.219
+3.419
 ],
 [
 "guard",
-4.359
+3.559
 ],
 [
 "this",
-4.599
+3.799
 ],
 [
 "lorry",
-4.819
+4.019
 ],
 [
 "park",
-5.079
+4.279
 ],
 [
 "at",
-5.399
+4.599
 ],
 [
 "night",
-5.579
+4.779
 ],
 [
 "and",
-5.879
+5.079
 ],
 [
 "the",
-6.199
+5.399
 ],
 [
 "driver's",
-6.299
+5.499
 ],
 [
 "missing",
-6.759
+5.959
 ],
 [
 "so",
-7.259
+6.459
 ],
 [
 "i",
-7.419
+6.619
 ],
 [
 "think",
-7.539
+6.739
 ],
 [
 "he's",
-7.659
+6.859
 ],
 [
 "locked",
-7.899
+7.099
 ],
 [
 "in",
-8.099
+7.299
 ]
 ],
 "gaps": []
 },
 {
 "text": "But these doors open from the inside. He could just walk out.",
-"start": 8.77,
-"end": 12.714,
+"start": 7.987,
+"end": 11.932,
 "w": [
 [
 "but",
-8.77
+7.987
 ],
 [
 "these",
-8.89
+8.107
 ],
 [
 "doors",
-9.19
+8.407
 ],
 [
 "open",
-9.49
+8.707
 ],
 [
 "from",
-9.97
+9.187
 ],
 [
 "the",
-10.21
+9.427
 ],
 [
 "inside",
-10.39
+9.607
 ],
 [
 "he",
-11.21
+10.427
 ],
 [
 "could",
-11.29
+10.507
 ],
 [
 "just",
-11.43
+10.647
 ],
 [
 "walk",
-11.71
+10.927
 ],
 [
 "out",
-12.19
+11.407
 ]
 ],
 "gaps": []
 },
 {
 "text": "So I ring the driver's phone. It rings in there, and somebody picks up.",
-"start": 13.041,
-"end": 16.922,
+"start": 12.279,
+"end": 16.16,
 "w": [
 [
 "so",
-13.041
+12.279
 ],
 [
 "i",
-13.201
+12.439
 ],
 [
 "ring",
-13.321
+12.559
 ],
 [
 "the",
-13.501
+12.739
 ],
 [
 "driver's",
-13.701
+12.939
 ],
 [
 "phone",
-14.161
+13.399
 ],
 [
 "it",
-14.641
+13.879
 ],
 [
 "rings",
-14.841
+14.079
 ],
 [
 "in",
-15.121
+14.359
 ],
 [
 "there",
-15.361
+14.599
 ],
 [
 "and",
-15.701
+14.939
 ],
 [
 "somebody",
-16.001
+15.239
 ],
 [
 "picks",
-16.301
+15.539
 ],
 [
 "up",
-16.581
+15.819
 ]
 ],
 "gaps": []
 },
 {
 "text": "He only breathes. And the ice under the door is melting red.",
-"start": 17.249,
-"end": 20.573,
+"start": 16.507,
+"end": 19.831,
 "w": [
 [
 "he",
-17.249
+16.507
 ],
 [
 "only",
-17.369
+16.627
 ],
 [
 "breathes",
-17.589
+16.847
 ],
 [
 "and",
-18.469
+17.727
 ],
 [
 "the",
-18.569
+17.827
 ],
 [
 "ice",
-18.649
+17.907
 ],
 [
 "under",
-18.849
+18.107
 ],
 [
 "the",
-19.089
+18.347
 ],
 [
 "door",
-19.249
+18.507
 ],
 [
 "is",
-19.509
+18.767
 ],
 [
 "melting",
-19.709
+18.967
 ],
 [
 "red",
-20.049
+19.307
 ]
 ],
 "gaps": []
 },
 {
 "text": "So the driver's in there. But he isn't the one knocking.",
-"start": 20.9,
-"end": 23.618,
+"start": 20.178,
+"end": 22.896,
 "w": [
 [
 "so",
-20.9
+20.178
 ],
 [
 "the",
-21.04
+20.318
 ],
 [
 "driver's",
-21.18
+20.458
 ],
 [
 "in",
-21.7
+20.978
 ],
 [
 "there",
-21.8
+21.078
 ],
 [
 "but",
-22.28
+21.558
 ],
 [
 "he",
-22.42
+21.698
 ],
 [
 "isn't",
-22.52
+21.798
 ],
 [
 "the",
-22.78
+22.058
 ],
 [
 "one",
-22.84
+22.118
 ],
 [
 "knocking",
-23.0
+22.278
 ]
 ],
 "gaps": []
 },
 {
 "text": "A, open the doors. B, lock them and run.",
-"start": 25.253,
-"end": 28.515,
+"start": 24.632,
+"end": 27.895,
 "w": [
 [
 "a",
-25.253
+24.632
 ],
 [
 "open",
-26.113
+25.492
 ],
 [
 "the",
-26.113
+25.492
 ],
 [
 "doors",
-26.273
+25.652
 ],
 [
 "b",
-26.553
+26.452
 ],
 [
 "lock",
-27.693
+27.072
 ],
 [
 "them",
-27.693
+27.072
 ],
 [
 "and",
-27.913
+27.292
 ],
 [
 "run",
-28.093
+27.472
 ]
 ],
 "gaps": []
 },
 {
 "text": "Choose. The handle's turning.",
-"start": 28.842,
-"end": 30.6,
+"start": 28.242,
+"end": 30.0,
 "w": [
 [
 "choose",
-28.842
+28.242
 ],
 [
 "the",
-29.242
+28.642
 ],
 [
 "handle's",
-29.682
+29.082
 ],
 [
 "turning",
-30.042
+29.442
 ]
 ],
 "gaps": []

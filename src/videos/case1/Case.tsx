@@ -117,6 +117,6 @@ const build = (maps: Maps) => {
 const T2 = nl.map((l) => l.start), E2 = nl.map((l) => l.end), n = (i: number, k: string, q = 0) => (((nl as any)[i].w.filter((x: any) => x[0] === k)[q]?.[1] ?? T2[i]) as number) - 0.04;
 const H2 = E2[0] + 0.05, PLAY: [number, number, number?][] = [[0, LEAK], [n(0, "suitcase"), 0], [n(0, "nobody's"), DAYS], [H2, HIT], [T2[1], T[1]], [n(1, "airport"), NOB], [n(1, "every"), T[2]], [n(1, "case"), WANT],
   [T2[2], KEY], [n(2, "so"), G6], [n(2, "cameras"), T[7]], [T2[3], PILOT], [n(3, "every"), EVERY], [n(3, "he"), T[3]], [T2[4], NUM], [n(4, "she"), T[5]], [T2[5], T[8]], [n(5, "and"), GO], [n(5, "second"), T[9]], [n(5, "an"), EMPTY],
-  [E2[5] + 0.1, G9], [E2[5] + 0.85, BACK], [T2[6], T[10]], [n(6, "name"), INK], [T2[7], KEY], [n(7, "b"), T[1]], [T2[8], G10], [n(8, "he's"), HALT], [n(8, "here"), LUNGE]];
+  [E2[5] + 0.1, G9], [E2[5] + 0.85, BACK], [T2[6], T[10]], [n(6, "name"), INK], [T2[7], KEY], [n(7, "b"), T[1]], [T2[8], G10], [n(8, "pilot's"), HALT], [n(8, "here"), LUNGE]];
 const cfg: Cfg = { dir: "case1", names: ["face", "k_stand", "k_reach", ...["blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: CASE_FRAMES, shots, cards, build, dim: /him|face|grab/, play: PLAY, hit: H2, kick: n(8, "here"), rim: ["#6b3510", "#1b3d78"], bg: "#0e1620", grade: { ky: [0, 0.09, 0.26, 0.56, 0.83, 0.95, 1], sat: [1.0, 1.14, 1.12] }, sway: () => 0.003, dust: "#e4f2ff" };
 export const CaseShort: React.FC = () => <CardShort cfg={cfg} />;

@@ -6,4 +6,4 @@
 0.3 | Now it's two again, and he's sent a second case. An empty one.
 1.5 | And the tag's got my name on it.
 0.3 | A, grab my key and run. B, hide behind the bags.
-0 | Choose. He's already here.
+0 | Choose. The pilot's already here.

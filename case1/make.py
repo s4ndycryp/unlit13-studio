@@ -9,7 +9,7 @@ for a, b, v in ((END_[0] - .05, HIT, .03), (HUSH, T[6], .3), (LUNGE - .22, LUNGE
 gate = np.convolve(gate, np.ones(1920) / 1920, "same")
 fear = curve((0, .8), (T[1], .5), (T[3], .8), (T[5], 1.1), (T[6], 1.2), (BT, 1.6))
 GO = w(5, "and")
-belt = curve((0, .9), (w(1, "every") - .05, .3), (w(1, "every"), 1), (T[2], .5), (GO - .02, .0), (GO + .3, .9), (HUSH, .6), (T[7], .7), (w(8, "he's") - .02, .8), (w(8, "he's") + .1, 0), (BT, 0))     # the belt
+belt = curve((0, .9), (w(1, "every") - .05, .3), (w(1, "every"), 1), (T[2], .5), (GO - .02, .0), (GO + .3, .9), (HUSH, .6), (T[7], .7), (w(8, "pilot's") - .02, .8), (w(8, "pilot's") + .1, 0), (BT, 0))     # the belt
 under += (bed("fluoro", .007) + bed("washer", .026) * belt + bed("dread", .03) * fear) * gate
 def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, 1.05)]
 def drip_(a, b, gap, g): [add(s, snd("drop1", 2, .5, .2), g) for s in np.arange(a, b, gap)]
@@ -23,6 +23,6 @@ add(T[5], snd("tick", 0, .8, .2), .5); add(GO, snd("power", 0, .7, .3), .5); [be
 beats(HUSH, T[6], .5, .6); add(HUSH + .85, snd("whooshslow"), .15)      # the one silence: the empty case is waiting for somebody
 add(T[6], snd("cloth", 0, .4, .2), .3); add(w(6, "name"), snd("boom"), .6); add(w(6, "name"), snd("screech", 0, .8, .5), .15)
 add(T[7], snd("tick", 0, 5.0, .2), .2); add(T[7] + .1, snd("jingle", 0, .7, .2), .45); add(w(7, "b"), snd("whoosh"), .15); add(w(7, "hide"), snd("cloth", 0, .8, .3), .35)
-add(w(8, "he's"), snd("slam"), .35); add(w(8, "he's"), snd("power", 0, .5, .3), .4)
+add(w(8, "pilot's"), snd("slam"), .35); add(w(8, "pilot's"), snd("power", 0, .5, .3), .4)
 ends(LUNGE - .02, snd("rise1"), .34); add(LUNGE, snd("slam"), .8); add(LUNGE, snd("breath", 0, .9, .3), .6); add(LUNGE, thud(52, .9, 3), .8); add(LUNGE, snd("screech", 0, .8, .4), .36)
 exec(open("kit/snd_tail.py").read())
