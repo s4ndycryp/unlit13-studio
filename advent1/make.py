@@ -23,6 +23,6 @@ add(T[6], snd("whoosh"), .1); ends(D29 + .05, snd("rev"), .15); paper(D29 + .05,
 add(T[7], snd("whooshslow"), .14); add(INS + .35, snd("hitglass"), .5); rustle(INS + .4, .8, .3)
 rustle(REV - .05, .9, .7); add(REV, snd("bones", 0, .9, .3), .5); ends(GRIN, snd("rise1"), .22); add(GRIN, snd("slam"), .75); add(GRIN, snd("screech", 0, .9, .5), .34)   # GAP: the branches part
 add(at_(8, "watching") - .05, snd("hitglass"), .3); add(SCREAM, snd("whoosh"), .2); add(SCREAM + .02, snd("metal"), .32)
-add(CLIMB, snd("bones", 0, .9, .3), .42); rustle(CLIMB, 1.0, .5); add(BT - 3.0, snd("tick", 0, 2.4, .1), .16); ends(LUNGE - .1, snd("rise2"), .3)
+add(CLIMB - .55, snd("bones", 0, .5, .2), .3); rustle(CLIMB, .8, .12); add(BT - 3.0, snd("tick", 0, 2.4, .1), .16); ends(LUNGE - .1, snd("rise2"), .14)
 add(LUNGE, snd("slam"), .8); add(LUNGE, snd("metal"), .55); add(LUNGE, snd("screech", 0, .8, .4), .36)
 exec(open("kit/snd_tail.py").read())
