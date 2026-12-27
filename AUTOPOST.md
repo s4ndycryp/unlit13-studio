@@ -141,3 +141,14 @@ GROWTH RULES (27 Dec, from research the user asked for; wins over older lines ab
 - LENGTH stays 30 s (user). Honest note: brand-account data shows longer videos (60-90 s) getting more views, so the 5 January check decides.
 - Never: bought views, comment bots, fake votes, the same video on both TikToks.
 - USAGE: the chat's length is the cost. .claude/settings.json compacts chats at 200,000 tokens. One batch a day, about 25 calls a video, no messages between chats unless something is broken.
+
+FIRST SIX SECONDS (27 Dec, from our own retention curves, 28 @unlit13 videos since 14 Dec; adds to HOOK 2, both channels):
+- The loss: 49% are left at 2 s, 33% at 4 s, 23% at 6 s, 16% at 10 s, then it's nearly flat to the end. So the first 6 seconds decide the watch time; polish those before anything else.
+- WHAT HELD (Last Passenger 49% at 4 s, Man on Camera Six 47%): a concrete situation you can picture at once, a person or thing that is plainly WRONG in the picture, and a second shot that adds a NEW fact (it isn't raining; he waves at you).
+- WHAT LOST THEM (20-27% at 4 s): one big face held still, or a puzzling abstract line, and then a wide place shot or a time-and-place title card at 3-5 s. Two of the worst drops from 4 to 6 s came right there. So: no place card or establishing shot before 7 s. Place and time go in the picture (a sign, a clock) or in half a line later.
+- BEAT PLAN: 0-2 s the impossible thing, already moving, words on screen. 2-4 s a new shot and a second fact that makes it worse. 4-6 s the RULE or the choice, so there's a reason to stay ("quiet means close"). 6-8 s the first time the rule is tested.
+- ENDING: cut on the twist, no summing up. Where it fits, let the last picture lead back into the first one, so a second watch makes sense.
+- COMMENTS AND SHARES are our weakest numbers: 6 comments and 3 shares from 2,442 views. TikTok says finishing, sharing and commenting all feed its score. End on a choice people can argue about, where both answers look wrong, or something small to spot; never beg, never fake it.
+- CAPTIONS: first line = a second hook that adds something the video doesn't say (never the same words as the opening line), under 90 characters; then one easy question; then up to 5 fitting hashtags. For a legend, its name and country in plain words, because people search for it.
+- HONEST LIMIT: on @unlit13, views don't follow watch time yet (rank correlation about 0.2; everything sits between 49 and 225). Better watch time is necessary, not a promise. TikTok's own page doesn't describe fixed test stages, so don't quote "200-view jail" as fact.
+- LEARN: before writing, run `python3 scripts/retain.py`. If a video beats the average at 4 s by 10 points, reuse its opening SHAPE (not its story); if it falls 10 below, name the reason here in one line. Judge 5 or more videos, never one.
