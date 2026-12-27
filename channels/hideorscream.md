@@ -8,7 +8,7 @@ SLOTS: 3 videos a day (user, 26 Dec; see AUTOPOST.md SLOTS). TikTok 10:00, 14:00
 - YouTube (shared channel): `python3 scripts/zpost.py <mp4> <POSTING> <date> <12:00|16:00|20:30> youtube`. ALWAYS with the word youtube: without it the video also lands on @unlit13.
 STOCK: tomorrow's 3 + 1 spare.
 POSTING PERMISSION (user, 25 Dec, "just automatically allow it"): never ask before posting or scheduling here. .claude/settings.json allows the Buffer tools and scripts/zpost.py; run zpost.py as its own command, starting with python3, so the rule matches.
-ALREADY SCHEDULED (TikTok by hand, YouTube through Zernio): 27 Dec Baby Monitor 10:00/12:00 (6b3028bc16c81d1d4ac9999e), Voice Upstairs 14:00/16:00 (6b302ba321efdf4809580c5f), The Breathing 18:30/20:30 (6b304147028f67c01bb9f6b7). All of 26 Dec is out. First empty slot: 28 Dec 10:00 (28 Dec 18:30/20:30 is The Countdown episode 2, countdown_2.mp4, YT 6b304f36b46ff990d3057124).
+ALREADY SCHEDULED (TikTok by hand, YouTube through Zernio): 27 Dec Baby Monitor 10:00/12:00 (6b3028bc16c81d1d4ac9999e), Voice Upstairs 14:00/16:00 (6b302ba321efdf4809580c5f), The Breathing 18:30/20:30 (6b304147028f67c01bb9f6b7). All of 26 Dec is out. First empty slot: 28 Dec 10:00 (28 Dec 18:30/20:30 is The Countdown episode 2, countdown_2.mp4, YT 6b304f36b46ff990d3057124). 1 Jan 18:30/20:30 is Seven Knocks night one (seven_knocks_7.mp4, YT 6b305a84256c3a95299ce776; send the user the TikTok files the evening before). Countdown episode 3 = count3, being made.
 NOT YOURS: @unlit13's TikTok, YouTube at 10:00/14:00/18:30, IDEAS.txt, the dashboard, the Sunday stats, channels/unlit13.md.
 
 ## IDEAS (top = next; move to DONE with date and post ids)
