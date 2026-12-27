@@ -1,8 +1,8 @@
-0.5 | Your advent calendar just opened by itself.
-0.3 | Door twenty-six. It's a tiny picture of your living room.
+0.4 | Your advent calendar just opened by itself.
+0.3 | Door twenty-six. That's your living room.
+0.6 | Never close a door it opened.
 0.4 | Twenty-seven. That's you, hiding behind the sofa.
 0.5 | Twenty-eight. Something is standing by the tree.
-0.4 | Never close a door it opened.
 1.6 | So you look at the tree. Nobody's there.
 0.9 | Then the last door opens. It's your face, right now.
 1.3 | And the picture was taken from inside the tree.

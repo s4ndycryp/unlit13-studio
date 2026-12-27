@@ -36,333 +36,317 @@
 "gaps": []
 },
 {
-"text": "Door twenty-six. It's a tiny picture of your living room.",
-"start": 3.17,
-"end": 6.511,
+"text": "Door twenty-six. That's your living room.",
+"start": 3.131,
+"end": 5.596,
 "w": [
 [
 "door",
-3.17
+3.131
 ],
 [
 "twentysix",
-3.35
-],
-[
-"it's",
-4.61
-],
-[
-"a",
-4.69
-],
-[
-"tiny",
-4.83
-],
-[
-"picture",
-5.03
-],
-[
-"of",
-5.41
-],
-[
-"your",
-5.67
-],
-[
-"living",
-5.81
-],
-[
-"room",
-6.07
-]
-],
-"gaps": []
-},
-{
-"text": "Twenty-seven. That's you, hiding behind the sofa.",
-"start": 6.749,
-"end": 10.078,
-"w": [
-[
-"twentyseven",
-7.609
+3.331
 ],
 [
 "that's",
-8.494
+4.591
 ],
 [
-"you",
-8.798
+"your",
+4.811
 ],
 [
-"hiding",
-8.901
+"living",
+4.931
 ],
 [
-"behind",
-9.181
-],
-[
-"the",
-9.449
-],
-[
-"sofa",
-9.582
-]
-],
-"gaps": []
-},
-{
-"text": "Twenty-eight. Something is standing by the tree.",
-"start": 10.395,
-"end": 13.123,
-"w": [
-[
-"twentyeight",
-10.395
-],
-[
-"something",
-11.415
-],
-[
-"is",
-11.615
-],
-[
-"standing",
-11.855
-],
-[
-"by",
-12.175
-],
-[
-"the",
-12.575
-],
-[
-"tree",
-12.735
+"room",
+5.131
 ]
 ],
 "gaps": []
 },
 {
 "text": "Never close a door it opened.",
-"start": 13.519,
-"end": 15.524,
+"start": 5.863,
+"end": 7.868,
 "w": [
 [
 "never",
-13.519
+5.863
 ],
 [
 "close",
-13.839
+6.183
 ],
 [
 "a",
-14.099
+6.443
 ],
 [
 "door",
-14.339
+6.683
 ],
 [
 "it",
-14.879
+7.223
 ],
 [
 "opened",
-14.959
+7.303
+]
+],
+"gaps": []
+},
+{
+"text": "Twenty-seven. That's you, hiding behind the sofa.",
+"start": 8.404,
+"end": 11.733,
+"w": [
+[
+"twentyseven",
+9.264
+],
+[
+"that's",
+10.149
+],
+[
+"you",
+10.453
+],
+[
+"hiding",
+10.556
+],
+[
+"behind",
+10.836
+],
+[
+"the",
+11.104
+],
+[
+"sofa",
+11.237
+]
+],
+"gaps": []
+},
+{
+"text": "Twenty-eight. Something is standing by the tree.",
+"start": 12.09,
+"end": 14.817,
+"w": [
+[
+"twentyeight",
+12.09
+],
+[
+"something",
+13.11
+],
+[
+"is",
+13.31
+],
+[
+"standing",
+13.55
+],
+[
+"by",
+13.87
+],
+[
+"the",
+14.27
+],
+[
+"tree",
+14.43
 ]
 ],
 "gaps": []
 },
 {
 "text": "So you look at the tree. Nobody's there.",
-"start": 15.841,
-"end": 17.89,
+"start": 15.264,
+"end": 17.312,
 "w": [
 [
 "so",
-15.841
+15.264
 ],
 [
 "you",
-16.041
+15.464
 ],
 [
 "look",
-16.181
+15.604
 ],
 [
 "at",
-16.341
+15.764
 ],
 [
 "the",
-16.481
+15.904
 ],
 [
 "tree",
-16.601
+16.024
 ],
 [
 "nobody's",
-17.201
+16.624
 ],
 [
 "there",
-17.561
+16.984
 ]
 ],
 "gaps": []
 },
 {
 "text": "Then the last door opens. It's your face, right now.",
-"start": 19.158,
-"end": 22.6,
+"start": 18.74,
+"end": 22.182,
 "w": [
 [
 "then",
-19.158
+18.74
 ],
 [
 "the",
-19.318
+18.9
 ],
 [
 "last",
-19.458
+19.04
 ],
 [
 "door",
-19.638
+19.22
 ],
 [
 "opens",
-19.898
+19.48
 ],
 [
 "it's",
-20.738
+20.32
 ],
 [
 "your",
-20.998
+20.58
 ],
 [
 "face",
-21.218
+20.8
 ],
 [
 "right",
-21.598
+21.18
 ],
 [
 "now",
-22.058
+21.64
 ]
 ],
 "gaps": []
 },
 {
 "text": "And the picture was taken from inside the tree.",
-"start": 23.314,
-"end": 25.852,
+"start": 22.985,
+"end": 25.523,
 "w": [
 [
 "and",
-23.314
+22.985
 ],
 [
 "the",
-23.434
+23.105
 ],
 [
 "picture",
-23.534
+23.205
 ],
 [
 "was",
-23.794
+23.465
 ],
 [
 "taken",
-24.014
+23.685
 ],
 [
 "from",
-24.394
+24.065
 ],
 [
 "inside",
-24.794
+24.465
 ],
 [
 "the",
-25.214
+24.885
 ],
 [
 "tree",
-25.434
+25.105
 ]
 ],
 "gaps": []
 },
 {
 "text": "Hide, and it keeps watching. Scream, and it climbs out.",
-"start": 26.883,
-"end": 30.6,
+"start": 26.683,
+"end": 30.4,
 "w": [
 [
 "hide",
-26.883
+26.683
 ],
 [
 "and",
-27.663
+27.463
 ],
 [
 "it",
-27.683
+27.483
 ],
 [
 "keeps",
-27.783
+27.583
 ],
 [
 "watching",
-27.963
+27.763
 ],
 [
 "scream",
-28.943
+28.743
 ],
 [
 "and",
-29.683
+29.483
 ],
 [
 "it",
-29.703
+29.503
 ],
 [
 "climbs",
-29.843
+29.643
 ],
 [
 "out",
-30.083
+29.883
 ]
 ],
 "gaps": []

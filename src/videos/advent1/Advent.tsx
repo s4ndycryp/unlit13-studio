@@ -17,13 +17,13 @@ const shots = [
   S(CUT2, [0.02, 1.28, 0.86], [0.01, 1.28, 0.62], [0.01, 1.28, 0.3], [0.01, 1.28, 0.3], 46, D, 5),
   S(HIT, [TX, 1.25, 0.25], [TX, 1.22, 0.02], [TX, 1.14, TZ], [TX, 1.12, TZ], 52, [TX, 1.3, -1.5], 5),
   S(HEND, [0.05, 1.26, 1.25], [0.02, 1.25, 1.0], [0.01, 1.2, 0.3], [0.01, 1.22, 0.3], 48, D, 5),
-  S(ROOM, [0.55, 1.75, 1.35], [0.4, 1.62, 1.1], [-0.05, 1.05, -2], [-0.02, 1.05, -2], 60, EYE, 1),
-  S(T[2], [-0.05, 1.27, 1.2], [0.0, 1.26, 0.98], [0.01, 1.2, 0.3], [0.01, 1.22, 0.3], 48, D, 5),
-  S(at(2, "hiding") - 0.05, [0.2, 1.3, -1.75], [0.12, 1.25, -1.35], [0, 0.9, 0.5], [0, 0.92, 0.5], 46, ME, 4),
-  S(T[3], [0.06, 1.27, 1.25], [0.03, 1.26, 1.05], [0.01, 1.2, 0.3], [0.01, 1.22, 0.3], 48, D, 5),
-  S(at(3, "something") - 0.05, [0.08, 1.3, 0.8], [0.09, 1.32, 0.58], [0.06, 1.28, 0.3], [0.075, 1.34, 0.3], 44, D, 5),
-  S(T[4], [0, 1.3, 1.5], [0, 1.36, 1.1], [0, 1.31, 0.3], [0, 1.31, 0.3], 50, D, 5),
-  S(at(4, "it") - 0.1, [0.12, 1.12, 1.15], [0.08, 1.1, 0.95], [0.04, 1.0, 0.3], [0.05, 1.0, 0.3], 42, D, 5),
+  S(ROOM, [0.04, 1.27, 0.86], [0.03, 1.29, 0.66], [0.04, 1.26, 0.3], [0.06, 1.28, 0.3], 46, D, 5),
+  S(T[2], [0, 1.3, 1.5], [0, 1.36, 1.1], [0, 1.31, 0.3], [0, 1.31, 0.3], 50, D, 5),
+  S(at(2, "it") - 0.1, [0.0, 1.12, 1.2], [-0.03, 1.1, 1.0], [-0.1, 1.0, 0.3], [-0.08, 1.0, 0.3], 42, D, 5),
+  S(T[3], [-0.05, 1.27, 1.2], [0.0, 1.26, 0.98], [0.01, 1.2, 0.3], [0.01, 1.22, 0.3], 48, D, 5),
+  S(at(3, "hiding") - 0.05, [0.2, 1.3, -1.75], [0.12, 1.25, -1.35], [0, 0.9, 0.5], [0, 0.92, 0.5], 46, ME, 4),
+  S(T[4], [0.06, 1.27, 1.25], [0.03, 1.26, 1.05], [0.01, 1.2, 0.3], [0.01, 1.22, 0.3], 48, D, 5),
+  S(at(4, "something") - 0.05, [0.08, 1.3, 0.8], [0.09, 1.32, 0.58], [0.06, 1.28, 0.3], [0.075, 1.34, 0.3], 44, D, 5),
   S(T[5], [0, 1.12, 1.1], [0, 1.34, 1.0], [0.02, 0.98, -1], [TX * 0.8, 1.16, -2], 54, EYE, 2),
   S(at(5, "nobody's") - 0.05, [-0.3, 1.35, 0.1], [-0.12, 1.34, -0.3], [TX, 1.1, TZ], [TX, 1.12, TZ], 56, EYE, 4),
   S(E[5] + 0.12, [TX, 1.36, -0.5], [TX, 1.34, -0.95], EYE, EYE, 44, EYE, 7),
@@ -41,18 +41,18 @@ const shots = [
 ];
 const cards = (t: number): Record<string, Card> => {
   const b = (a: number, z: number) => t >= a && t < z, sh = Math.sin(t * 31), open = (n: number, a: number) => `d${n}_${t < a + 0.12 ? 0 : t < a + 0.24 ? 1 : 2}`;
-  const hook = b(HIT, HEND), back = b(at(2, "hiding") - 0.05, T[3]) || b(NOW, T[7]) || b(SCREAM, CLIMB), out = hook || (t >= REV && !back), cl = ease((t - CLIMB) / 0.9), lg = ease((t - LUNGE) / 0.22), up = hook ? 1 : ease((t - REV) / 0.5);
-  const dc = t < CUT1 || b(CUT2, HIT) || b(HEND, ROOM) || b(T[2], at(2, "hiding") - 0.05) || b(T[3], T[4]) || b(D29, NOW), cal = b(CUT1, CUT2) || b(T[4], T[5]) || b(T[6], D29);
+  const hook = b(HIT, HEND), back = b(at(3, "hiding") - 0.05, T[4]) || b(NOW, T[7]) || b(SCREAM, CLIMB), out = hook || (t >= REV && !back), cl = ease((t - CLIMB) / 0.9), lg = ease((t - LUNGE) / 0.22), up = hook ? 1 : ease((t - REV) / 0.5);
+  const dc = t < CUT1 || b(CUT2, HIT) || b(HEND, T[2]) || b(T[3], at(3, "hiding") - 0.05) || b(T[4], T[5]) || b(D29, NOW), cal = b(CUT1, CUT2) || b(T[2], T[3]) || b(T[6], D29);
   const bl = t >= BLINK && t < BLINK + 0.85 ? (t < BLINK + 0.1 || t > BLINK + 0.75 ? "t_half" : "t_eyes") : b(INS + 0.35, REV) ? (t < INS + 0.45 ? "t_half" : "t_eyes") : "t_tree";
   const fz = hook ? -1.45 + 0.35 * ease((t - HIT) / 0.3) : TZ + 0.35 * up + 0.75 * cl + 0.45 * lg, fh = hook ? 1.25 : 1.05 + 0.15 * up + 0.12 * cl;
   return {
     tree: { show: !back && !dc, tex: bl, pos: [TX, 0, TZ], h: 2.25, roll: 0.006 * Math.sin(t * 1.7) + (t > REV - 0.1 ? 0.02 * Math.sin(t * 24) * (1 - cl) : 0) },
-    door: { show: dc, tex: t < CUT1 ? "reach" : t < HIT ? "eye" : t < T[2] ? open(26, HEND + 0.05) : t < T[3] ? open(27, T[2] + 0.08) : t < T[4] ? open(28, T[3] + 0.08) : open(29, D29 + 0.05), pos: [0.004 * sh, 0.63 + 0.003 * Math.sin(t * 19), 0.3], h: 1.056, roll: 0.012 * Math.sin(t * 2.3) },
-    cal: { show: cal, tex: t < CUT2 ? "cal1" : b(T[4], at(4, "it") - 0.1) ? "back" : "cal3", pos: [0.003 * sh + (t < CUT2 ? 0.012 * Math.sin(t * 47) : 0), 0.85, 0.3], h: 0.8, roll: 0.01 * Math.sin(t * 2.1) + (t < CUT2 ? 0.03 * Math.sin(t * 38) : 0) },
-    hold: { show: b(ROOM, T[2]) || b(T[5], at(5, "nobody's") - 0.05) || b(T[7], INS) || t >= CLIMB, tex: "y_hold", pos: [t >= CLIMB ? TX : 0, (t < T[2] ? 0.86 : t < E[5] ? 0.7 : 0.66) + 0.003 * Math.sin(t * 27), 0.35], h: 0.5 },
-    me: { show: back, tex: t < T[3] ? "you_look" : "you", pos: [0.004 * sh, -0.3 + (t < T[3] ? -0.05 * Math.sin(t * 2) : 0) + (t >= SCREAM ? 0.1 * ease((t - SCREAM) / 0.3) : 0), 0.6], h: 1.62 },
+    door: { show: dc, tex: t < CUT1 ? "reach" : t < HIT ? "eye" : t < T[3] ? open(26, HEND + 0.05) : t < T[4] ? open(27, T[3] + 0.08) : t < T[5] ? open(28, T[4] + 0.08) : open(29, D29 + 0.05), pos: [0.004 * sh, 0.63 + 0.003 * Math.sin(t * 19), 0.3], h: 1.056, roll: 0.012 * Math.sin(t * 2.3) },
+    cal: { show: cal, tex: b(T[2], at(2, "it") - 0.1) ? "back" : t < T[3] ? "cal1" : "cal3", pos: [0.003 * sh + (t < CUT2 ? 0.012 * Math.sin(t * 47) : 0), 0.85, 0.3], h: 0.8, roll: 0.01 * Math.sin(t * 2.1) + (t < CUT2 ? 0.03 * Math.sin(t * 38) : 0) },
+    hold: { show: b(T[5], at(5, "nobody's") - 0.05) || b(T[7], INS) || t >= CLIMB, tex: "y_hold", pos: [t >= CLIMB ? TX : 0, (t < E[5] ? 0.7 : 0.66) + 0.003 * Math.sin(t * 27), 0.35], h: 0.5 },
+    me: { show: back, tex: t < T[4] ? "you_look" : "you", pos: [0.004 * sh, -0.3 + (t < T[4] ? -0.05 * Math.sin(t * 2) : 0) + (t >= SCREAM ? 0.1 * ease((t - SCREAM) / 0.3) : 0), 0.6], h: 1.62 },
     sofa: { show: back, tex: "sofa", pos: [0, 0, 0.35], h: 0.82 },
-fr: { show: back, tex: "fr", pos: t < T[3] ? [0.07, 0.52, -0.3] : [0.06, 0.71, 0], h: t < T[3] ? 1.06 : 0.66, roll: 0.012 * Math.sin(t * 1.5) },
+fr: { show: back, tex: "fr", pos: t < T[4] ? [0.07, 0.52, -0.3] : [0.06, 0.71, 0], h: t < T[4] ? 1.06 : 0.66, roll: 0.012 * Math.sin(t * 1.5) },
     face: { show: out, tex: hook || t >= LUNGE - 0.05 ? "e_open" : t < GRIN ? "e_shut" : "e_grin", pos: [TX + 0.006 * Math.sin(t * 21), 1.32 - 0.618 * fh - 0.12 * cl, fz], h: fh * (1 + 0.12 * lg), roll: 0.045 * Math.sin(t * 1.6) },
     p1: { show: out, tex: "pawr", pos: [TX - 0.24 - 0.07 * up + 0.05 * cl + 0.01 * Math.sin(t * 2.2), hook ? 0.1 : -0.35 + 0.5 * up - 0.1 * cl, fz + 0.12 + 0.35 * cl], h: 1.35, roll: 0.16 - 0.12 * up + 0.03 * Math.sin(t * 2.7) },
     p2: { show: out, tex: "paw", pos: [TX + 0.24 + 0.07 * up - 0.05 * cl + 0.01 * Math.sin(t * 1.9), hook ? 0.16 : -0.35 + 0.46 * up - 0.06 * cl, fz + 0.12 + 0.35 * cl], h: 1.35, roll: -0.16 + 0.12 * up + 0.03 * Math.sin(t * 2.4 + 1) },
@@ -81,7 +81,7 @@ const build = () => {
   const bulbs = Array.from({ length: 19 }, (_, i) => { const x = -1.95 + i * 0.217, y = 2.36 - 0.1 * Math.abs(Math.sin(i * 0.78)), c = ["#ffd27a", "#ff7a6a", "#8fd0ff", "#ff9fc0"][i % 4], o = ball([x, y, -2.8], 0.026, glow(c, 1.3)), h = halo(c, 1, 0.26, 0.5); o.castShadow = false; h.position.set(x, y, -2.78); root.add(h); return { o, h }; });
   const hemi = light(new THREE.HemisphereLight("#ffe6cc", "#4a3a68", 0.6), [0, 6, 0]), lamp = light(new THREE.PointLight("#ffc080", 5, 5, 1.1), [1.4, 1.3, -2.1]), treeL = light(new THREE.PointLight("#ffd9a0", 4, 4, 1.1), [TX, 1.5, -1.1]), me = light(new THREE.PointLight("#cfe0ff", 2.4, 3, 1.2), [0.2, 1.7, 1.1]), front = light(new THREE.PointLight("#bfe6c8", 0, 4, 1.1), [0, 1.4, -0.9]);
   return { root, update: (t: number) => {
-    const inn = t < HIT, dark = (t >= HIT && t < HEND) || t >= REV - 0.05, off = t >= BLINK - 0.1 && t < E[5] + 1.6 && Math.sin(t * 33) > 0.2, rev = (t >= at(2, "hiding") - 0.05 && t < T[3]) || (t >= NOW && t < T[7]) || (t >= SCREAM && t < CLIMB);
+    const inn = t < HIT, dark = (t >= HIT && t < HEND) || t >= REV - 0.05, off = t >= BLINK - 0.1 && t < E[5] + 1.6 && Math.sin(t * 33) > 0.2, rev = (t >= at(3, "hiding") - 0.05 && t < T[4]) || (t >= NOW && t < T[7]) || (t >= SCREAM && t < CLIMB);
     hemi.intensity = dark ? 0.42 : 0.62; lamp.intensity = dark ? 1.4 : 4.6; treeL.intensity = dark ? 3.2 : off ? 2 : 3.6; me.intensity = inn ? 2.8 : 2.4; front.position.set(0, 1.4, t >= CLIMB ? 0.75 : -0.9); front.intensity = rev ? 5.5 : t >= CLIMB ? 4.5 : t >= HIT && t < HEND ? 2 : 0;
     bulbs.forEach(({ o, h }, i) => { const on = !dark && !off && Math.sin(t * 2.2 + i * 1.7) > -0.75; o.visible = on || !dark; h.visible = on; });
     flakes.forEach((o) => { const q = o.userData, y = (q.y + 10 - t * q.v) % 1; o.position.set(-1.05 + q.x + 0.02 * Math.sin(t + q.y * 9), 1.05 + y, -2.84); });
