@@ -1,0 +1,302 @@
+[
+{
+"text": "The scarecrow is wearing my neighbour's coat.",
+"start": 0.05,
+"end": 2.631,
+"w": [
+[
+"the",
+0.05
+],
+[
+"scarecrow",
+0.25
+],
+[
+"is",
+0.75
+],
+[
+"wearing",
+1.13
+],
+[
+"my",
+1.41
+],
+[
+"neighbour's",
+1.69
+],
+[
+"coat",
+2.15
+]
+],
+"gaps": []
+},
+{
+"text": "He's been missing since Sunday. I only came for potatoes.",
+"start": 3.155,
+"end": 6.284,
+"w": [
+[
+"he's",
+3.155
+],
+[
+"been",
+3.315
+],
+[
+"missing",
+3.455
+],
+[
+"since",
+3.755
+],
+[
+"sunday",
+4.035
+],
+[
+"i",
+4.835
+],
+[
+"only",
+4.875
+],
+[
+"came",
+5.055
+],
+[
+"for",
+5.255
+],
+[
+"potatoes",
+5.455
+]
+],
+"gaps": []
+},
+{
+"text": "I look at my shed. I look back.",
+"start": 6.913,
+"end": 8.981,
+"w": [
+[
+"i",
+6.913
+],
+[
+"look",
+7.053
+],
+[
+"at",
+7.213
+],
+[
+"my",
+7.353
+],
+[
+"shed",
+7.513
+],
+[
+"i",
+8.133
+],
+[
+"look",
+8.173
+],
+[
+"back",
+8.333
+]
+],
+"gaps": []
+},
+{
+"text": "It's facing me now.",
+"start": 11.496,
+"end": 12.734,
+"w": [
+[
+"it's",
+11.496
+],
+[
+"facing",
+11.716
+],
+[
+"me",
+11.956
+],
+[
+"now",
+12.316
+]
+],
+"gaps": []
+},
+{
+"text": "The crows have gone quiet. And that soil was dug today.",
+"start": 13.572,
+"end": 17.215,
+"w": [
+[
+"the",
+13.572
+],
+[
+"crows",
+13.712
+],
+[
+"have",
+14.192
+],
+[
+"gone",
+14.352
+],
+[
+"quiet",
+14.592
+],
+[
+"and",
+15.352
+],
+[
+"that",
+15.412
+],
+[
+"soil",
+15.592
+],
+[
+"was",
+15.952
+],
+[
+"dug",
+16.272
+],
+[
+"today",
+16.532
+]
+],
+"gaps": []
+},
+{
+"text": "Under the hat, something's breathing.",
+"start": 17.844,
+"end": 20.06,
+"w": [
+[
+"under",
+17.844
+],
+[
+"the",
+18.104
+],
+[
+"hat",
+18.244
+],
+[
+"something's",
+18.944
+],
+[
+"breathing",
+19.504
+]
+],
+"gaps": []
+},
+{
+"text": "A, lift the hat. B, run to the gate.",
+"start": 22.994,
+"end": 26.086,
+"w": [
+[
+"a",
+22.994
+],
+[
+"lift",
+23.754
+],
+[
+"the",
+23.754
+],
+[
+"hat",
+23.914
+],
+[
+"b",
+24.714
+],
+[
+"run",
+25.114
+],
+[
+"to",
+25.274
+],
+[
+"the",
+25.494
+],
+[
+"gate",
+25.634
+]
+],
+"gaps": []
+},
+{
+"text": "Choose. The pole is empty.",
+"start": 26.714,
+"end": 28.5,
+"w": [
+[
+"choose",
+26.714
+],
+[
+"the",
+27.474
+],
+[
+"pole",
+27.554
+],
+[
+"is",
+27.794
+],
+[
+"empty",
+27.994
+]
+],
+"gaps": []
+}
+]
