@@ -1,0 +1,9 @@
+0.35 | Your advent calendar just opened by itself.
+0.2 | It came with one rule. Never close a door it opened.
+0.2 | Door twenty-six. That's your living room, right now.
+0.2 | Twenty-seven. Something's standing by your tree.
+0.2 | So you hide behind the sofa. But twenty-eight is you, hiding.
+0.4 | It can see you. So you slam the little door shut.
+0.7 | And now it's gone from the picture. You just shut it out here, with you.
+0.6 | Then the last door opens. It's your face, from inside the tree.
+0 | Stay hidden? Or scream?

@@ -1,0 +1,9 @@
+0.3 | You're holding your breath. Something in here isn't.
+0.1 | Something broke in, so you hid behind the shower curtain.
+0.15 | It's blind, but it hears you. So only breathe when it breathes.
+0.12 | It breathes in. You breathe in. It breathes out. So do you.
+0.95 | But then it waits too long, and you gasp.
+0.12 | It heard you. But the door clicks shut, so you think it's gone.
+0.5 | You breathe out. And right above you, it breathes out too.
+0.08 | It never left. It shut the door so you'd breathe.
+0 | Hide until you pass out? Or scream?

@@ -1,0 +1,414 @@
+[
+{
+"text": "Your advent calendar just opened by itself.",
+"start": 0.05,
+"end": 2.774,
+"w": [
+[
+"your",
+0.05
+],
+[
+"advent",
+0.21
+],
+[
+"calendar",
+0.59
+],
+[
+"just",
+1.17
+],
+[
+"opened",
+1.57
+],
+[
+"by",
+1.93
+],
+[
+"itself",
+2.21
+]
+],
+"gaps": []
+},
+{
+"text": "It came with one rule. Never close a door it opened.",
+"start": 3.154,
+"end": 6.616,
+"w": [
+[
+"it",
+3.154
+],
+[
+"came",
+3.294
+],
+[
+"with",
+3.514
+],
+[
+"one",
+3.734
+],
+[
+"rule",
+3.954
+],
+[
+"never",
+4.634
+],
+[
+"close",
+4.874
+],
+[
+"a",
+5.214
+],
+[
+"door",
+5.414
+],
+[
+"it",
+5.954
+],
+[
+"opened",
+6.054
+]
+],
+"gaps": []
+},
+{
+"text": "Door twenty-six. That's your living room, right now.",
+"start": 6.834,
+"end": 9.762,
+"w": [
+[
+"door",
+6.834
+],
+[
+"twentysix",
+7.014
+],
+[
+"that's",
+8.114
+],
+[
+"your",
+8.374
+],
+[
+"living",
+8.514
+],
+[
+"room",
+8.754
+],
+[
+"right",
+9.054
+],
+[
+"now",
+9.294
+]
+],
+"gaps": []
+},
+{
+"text": "Twenty-seven. Something's standing by your tree.",
+"start": 9.979,
+"end": 12.824,
+"w": [
+[
+"twentyseven",
+9.979
+],
+[
+"something's",
+11.119
+],
+[
+"standing",
+11.399
+],
+[
+"by",
+11.779
+],
+[
+"your",
+12.159
+],
+[
+"tree",
+12.359
+]
+],
+"gaps": []
+},
+{
+"text": "So you hide behind the sofa. But twenty-eight is you, hiding.",
+"start": 13.041,
+"end": 16.837,
+"w": [
+[
+"so",
+13.041
+],
+[
+"you",
+13.201
+],
+[
+"hide",
+13.321
+],
+[
+"behind",
+13.541
+],
+[
+"the",
+13.881
+],
+[
+"sofa",
+14.041
+],
+[
+"but",
+14.781
+],
+[
+"twentyeight",
+14.841
+],
+[
+"is",
+15.261
+],
+[
+"you",
+15.601
+],
+[
+"hiding",
+15.941
+]
+],
+"gaps": []
+},
+{
+"text": "It can see you. So you slam the little door shut.",
+"start": 17.054,
+"end": 19.94,
+"w": [
+[
+"it",
+17.054
+],
+[
+"can",
+17.194
+],
+[
+"see",
+17.374
+],
+[
+"you",
+17.634
+],
+[
+"so",
+18.034
+],
+[
+"you",
+18.274
+],
+[
+"slam",
+18.414
+],
+[
+"the",
+18.734
+],
+[
+"little",
+18.954
+],
+[
+"door",
+19.134
+],
+[
+"shut",
+19.414
+]
+],
+"gaps": []
+},
+{
+"text": "And now it's gone from the picture. You just shut it out here, with you.",
+"start": 20.375,
+"end": 24.037,
+"w": [
+[
+"and",
+20.375
+],
+[
+"now",
+20.495
+],
+[
+"it's",
+20.675
+],
+[
+"gone",
+20.875
+],
+[
+"from",
+21.035
+],
+[
+"the",
+21.255
+],
+[
+"picture",
+21.435
+],
+[
+"you",
+22.135
+],
+[
+"just",
+22.195
+],
+[
+"shut",
+22.375
+],
+[
+"it",
+22.615
+],
+[
+"out",
+22.775
+],
+[
+"here",
+22.955
+],
+[
+"with",
+23.335
+],
+[
+"you",
+23.735
+]
+],
+"gaps": []
+},
+{
+"text": "Then the last door opens. It's your face, from inside the tree.",
+"start": 24.798,
+"end": 28.656,
+"w": [
+[
+"then",
+24.798
+],
+[
+"the",
+24.938
+],
+[
+"last",
+25.058
+],
+[
+"door",
+25.258
+],
+[
+"opens",
+25.498
+],
+[
+"it's",
+26.398
+],
+[
+"your",
+26.538
+],
+[
+"face",
+26.758
+],
+[
+"from",
+27.158
+],
+[
+"inside",
+27.578
+],
+[
+"the",
+27.978
+],
+[
+"tree",
+28.198
+]
+],
+"gaps": []
+},
+{
+"text": "Stay hidden? Or scream?",
+"start": 29.308,
+"end": 31.0,
+"w": [
+[
+"stay",
+29.308
+],
+[
+"hidden",
+29.608
+],
+[
+"or",
+29.928
+],
+[
+"scream",
+30.388
+]
+],
+"gaps": []
+}
+]
