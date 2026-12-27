@@ -141,7 +141,7 @@ GROWTH RULES (27 Dec, from research the user asked for; wins over older lines ab
 - Do more of what did best: look at `python3 scripts/ttlive.py unlit13` and `... hideorscream` before choosing the next ideas, and say in one line what the best one did.
 - LENGTH stays 30 s (user). Honest note: brand-account data shows longer videos (60-90 s) getting more views, so the 5 January check decides.
 - Never: bought views, comment bots, fake votes, the same video on both TikToks.
-- USAGE: the chat's length is the cost. .claude/settings.json compacts chats at 200,000 tokens. One batch a day, about 25 calls a video, no messages between chats unless something is broken.
+- USAGE: the chat's length is the cost. .claude/settings.json compacts chats (window 400,000; 200,000 made a chat fail on 27 Dec, because the tools and rules alone nearly fill it: never go that low). One batch a day, about 25 calls a video, no messages between chats unless something is broken.
 
 FIRST SIX SECONDS (27 Dec, from our own retention curves, 28 @unlit13 videos since 14 Dec; adds to HOOK 2, both channels):
 - The loss: 49% are left at 2 s, 33% at 4 s, 23% at 6 s, 16% at 10 s, then it's nearly flat to the end. So the first 6 seconds decide the watch time; polish those before anything else.
@@ -155,6 +155,6 @@ FIRST SIX SECONDS (27 Dec, from our own retention curves, 28 @unlit13 videos sin
 - LEARN: before writing, run `python3 scripts/retain.py`. If a video beats the average at 4 s by 10 points, reuse its opening SHAPE (not its story); if it falls 10 below, name the reason here in one line. Judge 5 or more videos, never one.
 
 CHAT SWAP (user, 27 Dec: "when you're using too much usage, just swap to a new chat and delete the old one by giving the new chat a note to just continue on where we're from"):
-- When: at the end of a run or task, get_session shows used_tokens over 250,000, or the chat has gone through about a week of runs. Never in the middle of a video.
+- When: at the end of a run or task, get_session shows used_tokens over 280,000, or the chat has gone through about a week of runs. Never in the middle of a video.
 - How: 1) commit and push everything, and bring HANDOFF.md up to date (it is public: no keys, links with tokens or private details); 2) create_session with the same title, source_url of this repo, main, outcome_branch main, and a prompt that says: git pull --rebase, bash bootstrap.sh, read HANDOFF.md and the channel file, carry on; 3) make the same scheduled tasks for the new chat, then turn the old ones off (never both on); 4) archive the old chat, only when it is idle, has nothing unpushed and no finished video that exists only there. Archiving is the "delete" we have; it can be undone. 5) Tell the user in one line.
-- A new chat starts from an old copy of the repo, so the compaction setting only loads after a restart: once its first turn is over, archive and unarchive it once. get_session must then show a threshold of about 144,000.
+- A new chat starts from an old copy of the repo, so the compaction setting only loads after a restart: once its first turn is over, archive and unarchive it once. get_session must then show source "settings" and a threshold of about 300,000. If a chat says autocompact is thrashing, the window is too small.
