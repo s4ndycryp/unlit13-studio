@@ -1,0 +1,8 @@
+0.25 | The scarecrow is wearing my neighbour's coat.
+0.3 | He's been missing since Sunday. I only came for potatoes.
+1.2 | I look at my shed. I look back.
+0.4 | It's facing me now.
+0.3 | The crows have gone quiet. And that soil was dug today.
+1.4 | Under the hat, something's breathing.
+0.3 | A, lift the hat. B, run to the gate.
+0 | Choose. The pole is empty.
