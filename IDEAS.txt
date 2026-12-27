@@ -57,3 +57,4 @@ DONE (scheduled 16 Dec 21:00 both; TT 6b207e0bf1fe5b18f59f9e80, YT 6b207e0fc2363
 2026-12-14 | The 3AM Call From Your Own Number | HOOK: "Your phone is ringing. Look at the name. It's YOU." | FACT (say it in the video): Caller ID can be faked in seconds - it's called spoofing. | A/B: answer it / let it ring | posted via Zernio 18:30
 2026-12-13 Don't Open the Door (mimic mom + emergency alert) -> YouTube _A-ATdHNLd4
 2026-12-14 | What If You Fell Into a Black Hole? | v3 rescheduled via Zernio 2026-12-15 21:00 (TikTok + YouTube), space world, Brian voice, first person, 61.4 s
+DONE 30s: scheduled 27 Dec 21:00 both (TT 6b312cfa21530247cbebd988, YT 6b312cfd21530247cbebd9a9) | The Last Passenger, part 2 (user asked, 27 Dec: "B1" = B won) | ends on A: DRIVE OFF FAST / B: GET OUT AND RUN; if the user asks for part 3, count the comments first
