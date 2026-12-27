@@ -1,0 +1,681 @@
+[
+{
+"text": "It's counting again. And it's using your voice.",
+"start": 0.05,
+"end": 3.185,
+"w": [
+[
+"it's",
+0.05
+],
+[
+"counting",
+0.377
+],
+[
+"again",
+0.965
+],
+[
+"and",
+1.422
+],
+[
+"it's",
+1.683
+],
+[
+"using",
+2.01
+],
+[
+"your",
+2.402
+],
+[
+"voice",
+2.728
+]
+]
+},
+{
+"text": "You and Mara are hiding in your wardrobe.",
+"start": 3.785,
+"end": 6.521,
+"w": [
+[
+"you",
+3.785
+],
+[
+"and",
+4.046
+],
+[
+"mara",
+4.306
+],
+[
+"are",
+4.632
+],
+[
+"hiding",
+4.893
+],
+[
+"in",
+5.348
+],
+[
+"your",
+5.544
+],
+[
+"wardrobe",
+5.869
+]
+]
+},
+{
+"text": "She writes in the dust. Never hide in the same place twice.",
+"start": 6.921,
+"end": 10.857,
+"w": [
+[
+"she",
+6.921
+],
+[
+"writes",
+7.183
+],
+[
+"in",
+7.642
+],
+[
+"the",
+7.839
+],
+[
+"dust",
+8.102
+],
+[
+"never",
+8.495
+],
+[
+"hide",
+8.889
+],
+[
+"in",
+9.217
+],
+[
+"the",
+9.414
+],
+[
+"same",
+9.676
+],
+[
+"place",
+10.004
+],
+[
+"twice",
+10.398
+]
+]
+},
+{
+"text": "So she lifts a floorboard, and you both climb under.",
+"start": 11.357,
+"end": 14.826,
+"w": [
+[
+"so",
+11.357
+],
+[
+"she",
+11.553
+],
+[
+"lifts",
+11.815
+],
+[
+"a",
+12.208
+],
+[
+"floorboard",
+12.339
+],
+[
+"and",
+13.124
+],
+[
+"you",
+13.386
+],
+[
+"both",
+13.648
+],
+[
+"climb",
+13.975
+],
+[
+"under",
+14.368
+]
+]
+},
+{
+"text": "Down here, there are scratches in the wood. One for every night she's hidden.",
+"start": 15.326,
+"end": 20.463,
+"w": [
+[
+"down",
+15.326
+],
+[
+"here",
+15.655
+],
+[
+"there",
+16.05
+],
+[
+"are",
+16.445
+],
+[
+"scratches",
+16.709
+],
+[
+"in",
+17.367
+],
+[
+"the",
+17.565
+],
+[
+"wood",
+17.828
+],
+[
+"one",
+18.224
+],
+[
+"for",
+18.487
+],
+[
+"every",
+18.75
+],
+[
+"night",
+19.146
+],
+[
+"she's",
+19.541
+],
+[
+"hidden",
+19.936
+]
+]
+},
+{
+"text": "There are too many to count.",
+"start": 21.163,
+"end": 23.031,
+"w": [
+[
+"there",
+21.163
+],
+[
+"are",
+21.549
+],
+[
+"too",
+21.807
+],
+[
+"many",
+22.064
+],
+[
+"to",
+22.387
+],
+[
+"count",
+22.58
+]
+]
+},
+{
+"text": "Then it walks right over you.",
+"start": 23.931,
+"end": 25.865,
+"w": [
+[
+"then",
+23.931
+],
+[
+"it",
+24.253
+],
+[
+"walks",
+24.447
+],
+[
+"right",
+24.834
+],
+[
+"over",
+25.22
+],
+[
+"you",
+25.543
+]
+]
+},
+{
+"text": "Dust falls on your face. And you mustn't cough.",
+"start": 27.365,
+"end": 30.501,
+"w": [
+[
+"dust",
+27.365
+],
+[
+"falls",
+27.692
+],
+[
+"on",
+28.084
+],
+[
+"your",
+28.28
+],
+[
+"face",
+28.606
+],
+[
+"and",
+28.998
+],
+[
+"you",
+29.26
+],
+[
+"mustn't",
+29.521
+],
+[
+"cough",
+30.044
+]
+]
+},
+{
+"text": "It stops, right above you.",
+"start": 31.001,
+"end": 32.735,
+"w": [
+[
+"it",
+31.001
+],
+[
+"stops",
+31.194
+],
+[
+"right",
+31.643
+],
+[
+"above",
+32.029
+],
+[
+"you",
+32.414
+]
+]
+},
+{
+"text": "And it says hello, in your voice. Then it says it again, better.",
+"start": 34.435,
+"end": 38.705,
+"w": [
+[
+"and",
+34.435
+],
+[
+"it",
+34.698
+],
+[
+"says",
+34.895
+],
+[
+"hello",
+35.224
+],
+[
+"in",
+35.683
+],
+[
+"your",
+35.88
+],
+[
+"voice",
+36.209
+],
+[
+"then",
+36.669
+],
+[
+"it",
+36.997
+],
+[
+"says",
+37.194
+],
+[
+"it",
+37.523
+],
+[
+"again",
+37.72
+],
+[
+"better",
+38.179
+]
+]
+},
+{
+"text": "Every sound you make, it keeps.",
+"start": 39.305,
+"end": 41.373,
+"w": [
+[
+"every",
+39.305
+],
+[
+"sound",
+39.693
+],
+[
+"you",
+40.081
+],
+[
+"make",
+40.339
+],
+[
+"it",
+40.727
+],
+[
+"keeps",
+40.921
+]
+]
+},
+{
+"text": "Then, in the kitchen, your phone rings.",
+"start": 41.973,
+"end": 44.575,
+"w": [
+[
+"then",
+41.973
+],
+[
+"in",
+42.363
+],
+[
+"the",
+42.558
+],
+[
+"kitchen",
+42.819
+],
+[
+"your",
+43.404
+],
+[
+"phone",
+43.729
+],
+[
+"rings",
+44.12
+]
+]
+},
+{
+"text": "And the footsteps go to answer it.",
+"start": 45.475,
+"end": 47.743,
+"w": [
+[
+"and",
+45.475
+],
+[
+"the",
+45.734
+],
+[
+"footsteps",
+45.993
+],
+[
+"go",
+46.641
+],
+[
+"to",
+46.836
+],
+[
+"answer",
+47.03
+],
+[
+"it",
+47.484
+]
+]
+},
+{
+"text": "Yes, Mum, it says, as you. Come round.",
+"start": 48.343,
+"end": 50.878,
+"w": [
+[
+"yes",
+48.343
+],
+[
+"mum",
+48.668
+],
+[
+"it",
+48.993
+],
+[
+"says",
+49.188
+],
+[
+"as",
+49.578
+],
+[
+"you",
+49.773
+],
+[
+"come",
+50.098
+],
+[
+"round",
+50.423
+]
+]
+},
+{
+"text": "Hide, and she walks straight in. Scream, and it knows where you are.",
+"start": 52.178,
+"end": 56.715,
+"w": [
+[
+"hide",
+52.178
+],
+[
+"and",
+52.573
+],
+[
+"she",
+52.836
+],
+[
+"walks",
+53.099
+],
+[
+"straight",
+53.493
+],
+[
+"in",
+54.085
+],
+[
+"scream",
+54.348
+],
+[
+"and",
+54.874
+],
+[
+"it",
+55.137
+],
+[
+"knows",
+55.334
+],
+[
+"where",
+55.728
+],
+[
+"you",
+56.123
+],
+[
+"are",
+56.386
+]
+]
+},
+{
+"text": "Choose now.",
+"start": 57.215,
+"end": 57.948,
+"w": [
+[
+"choose",
+57.215
+],
+[
+"now",
+57.643
+]
+]
+},
+{
+"text": "She only lives five minutes away.",
+"start": 59.148,
+"end": 61.35,
+"w": [
+[
+"she",
+59.148
+],
+[
+"only",
+59.407
+],
+[
+"lives",
+59.731
+],
+[
+"five",
+60.12
+],
+[
+"minutes",
+60.443
+],
+[
+"away",
+60.961
+]
+]
+}
+]
