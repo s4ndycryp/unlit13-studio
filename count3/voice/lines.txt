@@ -1,4 +1,4 @@
-0.6 | It's counting again. And it's using your voice.
+0.6 | It's counting in your voice.
 0.4 | You and Mara are hiding in your wardrobe.
 0.5 | She writes in the dust. Never hide in the same place twice.
 0.5 | So she lifts a floorboard, and you both climb under.
