@@ -13,7 +13,7 @@ const c4 = (x: number) => x - 0.04;
 const ROW = c4(at(0, "dummies")), DRIP = c4(at(0, "ghost")), HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), HOME = c4(at(1, "the", 1)), PAINT = c4(at(2, "i")), SELF = E[2] - 0.35, NEW = c4(at(3, "and")), WRONG = c4(at(3, "wrong")), POT = c4(at(4, "and")), EYE = E[4] + 0.3, DARK = c4(at(5, "your")), TWENTY = c4(at(5, "to")), HES = c4(at(5, "he's")), LIGHT = c4(at(6, "to")), G6 = E[6] + 0.3, SEAT = c4(at(7, "with")), WARM = c4(at(7, "and")), G7 = E[7] + 0.35, HOOK = c4(at(8, "where")), GONE = c4(at(8, "that's")), G8 = E[8] + 0.3, LISTEN = c4(at(9, "and")), G9 = E[9] + 0.35, WHO = c4(at(10, "somebody's")), BOSS = c4(at(10, "it's")), STILL = c4(at(10, "he")), G10 = E[10] + 0.4, RIDE = c4(at(11, "b")), ROLL = E[11] - 0.1, GAP = c4(at(12, "now")), LUNGE = c4(at(12, "only"));
 // the track runs down the middle (x -0.2) into the mouth at z -2; I stand at x 0.8 z 0.2 (face y 1.52); the dummies stand at z -3.4, -4.6, -5.9 and he is ON the track at z -7.2 (face y 1.52)
 const MX = 0.8, MZ = 0.2, FY = 1.52, TX = -0.2, DZ = -7.2;
-const me = (t: number, d = 1.05, dx = 0.12, v = 46): ReturnType<typeof S> => S(t, [MX + dx, FY + 0.06, MZ - d], [MX + dx * 0.4, FY + 0.05, MZ - d + 0.24], [MX, FY - 0.05, MZ], [MX, FY - 0.02, MZ], v, [MX, FY, MZ], 6);
+const me = (t: number, d = 1.05, dx = 0.12, v = 46): ReturnType<typeof S> => S(t, [MX + dx, FY + 0.06, MZ - d], [MX + dx * 0.4, FY + 0.05, MZ - d + 0.24], [MX, FY - 0.15, MZ], [MX, FY - 0.12, MZ], v, [MX, FY, MZ], 6);
 const shots = [
   S(0, [-0.1, 1.35, -2.2], [-0.15, 1.4, -3.2], [-0.5, 1.25, -5], [-0.35, 1.3, -6.5], 58, [-0.6, 1.3, -4.5], 3),
   S(ROW, [0.0, 1.5, -5.4], [-0.1, 1.45, -5.9], [TX, 1.2, DZ], [TX, 1.25, DZ], 56, [TX, 1.3, DZ], 4),

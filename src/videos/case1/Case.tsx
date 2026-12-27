@@ -13,7 +13,7 @@ const c4 = (x: number) => x - 0.04;
 const LEAK = c4(at(0, "suitcase")), HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), NOB = c4(at(1, "there's")), DAYS = c4(at(2, "three")), WANT = c4(at(2, "nobody")), G2 = E[2] + 0.35, LINE = c4(at(3, "red")), G3 = E[3] + 0.35, NUM = c4(at(4, "every")), SCAN = c4(at(4, "so")), TYPE = c4(at(4, "so", 1)), G5 = E[5] + 0.3, KEY = c4(at(6, "i'm")), G6 = E[6] + 0.3, PILOT = c4(at(7, "it's")), EVERY = c4(at(7, "every")), G7 = E[7] + 0.35, GO = c4(at(8, "and")), G8 = E[8] + 0.3, OPEN = c4(at(9, "it's")), EMPTY = c4(at(9, "it's", 1)), G9 = E[9] + 0.3, INK = c4(at(10, "the", 1)), G10 = E[10] + 0.4, BACK = c4(at(11, "b")), DASH = E[11] - 0.1, HALT = c4(at(12, "the")), LUNGE = c4(at(12, "stopped"));
 // the belt runs along x at z -1.3 (top y 0.64), in from the flaps at x 2.4, out at x -2.4; I stand at x 0.45 z 0.2 with the belt behind me (face y 1.52); screens and key hooks are on the left wall x -2.55
 const MX = 0.45, MZ = 0.2, FY = 1.52, BZ = -1.3, BY = 0.64;
-const me = (t: number, d = 1.05, dx = 0.12, v = 46): ReturnType<typeof S> => S(t, [MX + dx, FY + 0.02, MZ + d], [MX + dx * 0.4, FY + 0.02, MZ + d - 0.24], [MX, FY - 0.03, MZ], [MX, FY, MZ], v, [MX, FY, MZ], 6);
+const me = (t: number, d = 1.05, dx = 0.12, v = 46): ReturnType<typeof S> => S(t, [MX + dx, FY + 0.02, MZ + d], [MX + dx * 0.4, FY + 0.02, MZ + d - 0.24], [MX, FY - 0.18, MZ], [MX, FY - 0.15, MZ], v, [MX, FY, MZ], 6);
 const ax = (t: number) => t < T[1] ? 0.25 - 0.08 * t : t < T[2] ? 1.0 : t < T[3] ? 1.35 - 0.34 * (t - T[2]) : t < G3 ? -0.1 - 0.22 * (t - T[3]) : t < GO ? 0.15 : t < T[9] ? 0.15 - 0.4 * (t - GO) : -1.45;
 const bx = (t: number) => 2.7 - 2.5 * ease((t - T[9]) / Math.max(1, G9 - T[9] + 0.4));
 const shots = [

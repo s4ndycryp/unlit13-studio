@@ -1,4 +1,4 @@
-0.6 | Somebody's knocking, from inside a lorry full of frozen meat.
+0.6 | Somebody's knocking from inside a frozen meat lorry.
 0.25 | I guard this lorry park at night, and the driver's missing. So I think he's locked in.
 0.3 | But these doors open from the inside. He could just walk out.
 0.3 | So I ring the driver's phone. It rings in there, and somebody picks up.
