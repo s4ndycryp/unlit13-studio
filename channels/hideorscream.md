@@ -1,4 +1,5 @@
 # CHANNEL: @hideorscream, "Hide or Scream | Horror Stories" (this file + AUTOPOST.md are all a new chat needs)
+NEW MACHINE? If remotion or the voice tools are missing after `git pull --rebase`, run `bash bootstrap.sh` once, first (safe to rerun).
 LENGTH (user, 27 Dec): every new video is 28-32 s, series episodes too. See LENGTH 30 at the end of AUTOPOST.md.
 SERIES (user, 26 Dec 22:11): the 18:30 TikTok / 20:30 YouTube slot is THE COUNTDOWN, episodes 2-5, 28-31 Dec (channels/SERIES_countdown.md), then SEVEN KNOCKS 1-7 Jan (channels/SERIES_seven_knocks.md). It wins over 'different villain and room each time' for that slot only. Anything already planned there moves to the next free slot.
 FORMAT, every night: second person "you", at home, something is in the house and you are hiding. One rule on screen by 10 s, one clock, last card always HIDE or SCREAM? (the story makes both bad). Different villain and room each time.
