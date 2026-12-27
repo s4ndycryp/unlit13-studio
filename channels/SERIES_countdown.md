@@ -19,3 +19,5 @@ WHAT IS REALLY GOING ON (never explained in one go): it is playing hide and seek
 DOES IT WORK? Judge on 2 Jan: followers gained and views per episode against the single stories of the same days. If episodes 3 and 4 both get under half of episode 1's views, tell the user plainly before starting Seven Knocks.
 
 MADE: episode 2 = count2 (countdown_2.mp4). In it YOU whispered to Mara ("how long have you been in here?"), so it learned your voice; the last line is "Tomorrow, you find out what it wants your voice for." So episode 3 opens on the voice and goes to the phone call. For 3-5: copy count2 (Count2.tsx, make.py, poses.py). The rooms are src/videos/kit/flat10.ts; Mara's cards are m_scare, m_calm, m_side, m_fear, m_sad, m_whisper; make.py already has the count in your voice.
+
+MADE: episode 3 = count3 (countdown_3.mp4). Ends with Mum's message "On my way, love! x" and "She only lives five minutes away." So episode 4 opens with Mum at the door. New cards there: v_phone, v_phoneO, v_phoneG, y_ring, y_text, soleL, soleR; the space under the floor is in Count3.tsx.
