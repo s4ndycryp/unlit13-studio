@@ -9,3 +9,7 @@ Horror storytelling, part 2 of The Last Passenger: you chose B, so I slammed the
 
 PINNED COMMENT
 A: drive off fast, or B: run inside to my wife? Would you go back inside for your wife?
+
+TESTS (27 Dec)
+One sentence: he is my taxi passenger with my address on his face, but his bag holds a key from every house he's been in, so when my wife rings he's already on my roof.
+One frame a second, sound off: 1 empty of 32 (the empty back seat, which is the scare). 81 words, 31.5 s, one silence.
