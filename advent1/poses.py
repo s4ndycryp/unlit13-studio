@@ -118,7 +118,7 @@ def cal(k,back=False):  # 1000x1300 held in your two hands; k = how many of the 
     return s
 def door(n,pic,a):  # 1000x1000: one door, close. a 0 shut, 1 ajar, 2 open; pic "eye"/"reach" for the hook
     s=f'<rect y="-400" width="1000" height="1800" fill="{CB}"/>'+soft("M 700 -400 H 1000 V 1400 H 900 Z",CBS,.8)+''.join(e((i*211)%1000,(i*331)%1760-380,8+i%6,8+i%6,"#fff",0,'opacity=".75"') for i in range(44))
-    for x,y,q in ((-120,250,"9"),(860,250,"4"),(330,-210,"13"),(330,890,"22"),(-120,-210,"2"),(860,-210,"11"),(-120,890,"6"),(860,890,"19")): s+=line(f"M {x} {y} h 300 v 300 h -300 Z",7,"#f4e6c6",.6)+f'<text x="{x+150}" y="{y+200}" font-family="DejaVu Serif" font-weight="bold" font-size="130" text-anchor="middle" fill="#f8e7b8">{q}</text>'
+    for x,y,q in ((-120,250,"9"),(860,250,"4"),(330,-210,""),(330,890,""),(-120,-210,"2"),(860,-210,"11"),(-120,890,"6"),(860,890,"19")): s+=line(f"M {x} {y} h 300 v 300 h -300 Z",7,"#f4e6c6",.6)+f'<text x="{x+150}" y="{y+200}" font-family="DejaVu Serif" font-weight="bold" font-size="130" text-anchor="middle" fill="#f8e7b8">{q}</text>'
     x,y,w=270,230,500
     inner=scene(pic) if pic in("room","you","thing","face") else '<rect width="600" height="600" fill="#04100c"/>'+f'<g transform="translate(-330 -260) scale(1.05)">{ever("grin")}</g>'
     s+=soft(f"M {x-30} {y-20} h {w+80} v {w+90} h {-w-60} Z","#0a1024",.7)+f'<svg x="{x}" y="{y}" width="{w}" height="{w}" viewBox="0 0 600 600">{inner}</svg>'+soft(f"M {x} {y} h {w} v 40 h {-w+40} v {w-40} h -40 Z","#000",.5)+line(f"M {x} {y} h {w} v {w} h {-w} Z",13,"#f4e6c6")+line(f"M {x-6} {y-6} h {w+12} v {w+12} h {-w-12} Z",5)

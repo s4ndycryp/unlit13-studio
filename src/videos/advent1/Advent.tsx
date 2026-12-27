@@ -37,7 +37,7 @@ const shots = [
   S(GRIN + 0.3, [TX, 1.25, -0.2], [TX, 1.22, -0.45], [TX, 1.12, TZ], [TX, 1.1, TZ], 52, [TX, 1.2, -1.5], 5),
   S(at(8, "watching") - 0.05, [TX - 0.1, 1.3, -0.75], [TX - 0.05, 1.3, -0.9], [TX, 1.24, -1.6], [TX, 1.24, -1.6], 48, [TX, 1.25, -1.5], 6),
   S(SCREAM, [0.1, 1.1, -1.0], [0.05, 1.08, -0.7], [0, 0.95, 0.55], [0, 0.95, 0.55], 44, ME, 4),
-  S(CLIMB, [TX, 1.25, 0.95], [TX, 1.22, 0.75], [TX, 1.12, -1.4], [TX, 1.1, -1.4], 56, [TX, 1.2, -0.8], 3),
+  S(CLIMB, [TX, 1.25, 0.95], [TX, 1.22, 0.75], [TX, 1.26, -1.4], [TX, 1.36, -1.4], 56, [TX, 1.2, -0.8], 3),
 ];
 const cards = (t: number): Record<string, Card> => {
   const b = (a: number, z: number) => t >= a && t < z, sh = Math.sin(t * 31), open = (n: number, a: number) => `d${n}_${t < a + 0.12 ? 0 : t < a + 0.24 ? 1 : 2}`;
@@ -82,7 +82,7 @@ const build = () => {
   const hemi = light(new THREE.HemisphereLight("#ffe6cc", "#4a3a68", 0.6), [0, 6, 0]), lamp = light(new THREE.PointLight("#ffc080", 5, 5, 1.1), [1.4, 1.3, -2.1]), treeL = light(new THREE.PointLight("#ffd9a0", 4, 4, 1.1), [TX, 1.5, -1.1]), me = light(new THREE.PointLight("#cfe0ff", 2.4, 3, 1.2), [0.2, 1.7, 1.1]), front = light(new THREE.PointLight("#bfe6c8", 0, 4, 1.1), [0, 1.4, -0.9]);
   return { root, update: (t: number) => {
     const inn = t < HIT, dark = (t >= HIT && t < HEND) || t >= REV - 0.05, off = t >= BLINK - 0.1 && t < E[5] + 1.6 && Math.sin(t * 33) > 0.2, rev = (t >= at(3, "hiding") - 0.05 && t < T[4]) || (t >= NOW && t < T[7]) || (t >= SCREAM && t < CLIMB);
-    hemi.intensity = dark ? 0.42 : 0.62; lamp.intensity = dark ? 1.4 : 4.6; treeL.intensity = dark ? 3.2 : off ? 2 : 3.6; me.intensity = inn ? 2.8 : 2.4; front.position.set(0, 1.4, t >= CLIMB ? 0.75 : -0.9); front.intensity = rev ? 5.5 : t >= CLIMB ? 4.5 : t >= HIT && t < HEND ? 2 : 0;
+    hemi.intensity = dark ? 0.42 : 0.62; lamp.intensity = dark ? 1.4 : 4.6; treeL.intensity = t >= CLIMB ? 0 : dark ? 3.2 : off ? 2 : 3.6; me.intensity = inn ? 2.8 : 2.4; front.position.set(0, 1.4, t >= CLIMB ? 0.75 : -0.9); front.intensity = rev ? 5.5 : t >= CLIMB ? 4.5 : t >= HIT && t < HEND ? 2 : 0;
     bulbs.forEach(({ o, h }, i) => { const on = !dark && !off && Math.sin(t * 2.2 + i * 1.7) > -0.75; o.visible = on || !dark; h.visible = on; });
     flakes.forEach((o) => { const q = o.userData, y = (q.y + 10 - t * q.v) % 1; o.position.set(-1.05 + q.x + 0.02 * Math.sin(t + q.y * 9), 1.05 + y, -2.84); });
   } };
