@@ -9,3 +9,7 @@ Horror storytelling: it's nearly two in the morning in the lost luggage room. On
 
 PINNED COMMENT
 A: grab my key and run, or B: hide behind the bags? (It's true: every checked bag gets its own ten-digit number, so machines can follow it from airport to airport.)
+
+TESTS (27 Dec, remade)
+One sentence: I run lost luggage and the same bleeding case comes back every night, so I check the cameras and see a pilot sending it; its owner never got off his plane, and now he's sent an empty case with my name on it.
+One frame a second, sound off: 0 empty of 32. 31.5 s, one silence.
