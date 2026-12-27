@@ -9,3 +9,7 @@ Horror storytelling: I run a ghost train on a pier in Blackpool. There are nine 
 
 PINNED COMMENT
 A: switch on all the lights, or B: lock myself in the booth? (It's true: your eyes keep getting used to the dark for twenty minutes or more.)
+
+TESTS (27 Dec, remade)
+One sentence: I built nine dummies for my ghost train but tonight there are ten, my boss went in to check and came back dead in the car, and now the tenth one is gone from its place because it's behind me.
+One frame a second, sound off: 1-2 empty of 31 (the bare track where the bleeding one stood, which is the scare). 31.3 s, one silence.
