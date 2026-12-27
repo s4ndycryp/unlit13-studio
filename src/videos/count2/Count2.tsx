@@ -8,18 +8,22 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end), at = words(lines);
 export const COUNT2_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // beats shared with count2/make.py
-const HIT = E[0] + 0.1, THING = at(1, "hide") - 0.05, CLAMP = at(2, "closes"), QUIET = at(3, "keeping") - 0.1, EAR = at(4, "listening") - 0.05, TAKE = at(6, "take") - 0.35, LETGO = at(9, "lets"), NAME = at(9, "her") - 0.05, HID = at(9, "she's") - 0.05, DOOR = at(10, "it") - 0.05, HOW = at(11, "how") - 0.05, NEVER = at(12, "you") - 0.05, OFF = E[14] + 0.75, SCREAM = at(15, "scream") - 0.05, LUNGE = E[17] + 0.05;
+const HIT = E[0] + 0.1, THING = at(1, "hide") - 0.05, CLOSE = at(0, "over") - 0.05, MA = at(0, "isn't") - 0.05, WH = HIT + 0.32, PULL = E[2] + 0.12, QUIET = at(3, "keeping") - 0.1, EAR = at(4, "listening") - 0.05, TAKE = at(6, "take") - 0.35, LETGO = at(9, "lets"), NAME = at(9, "her") - 0.05, HID = at(9, "she's") - 0.05, DOOR = at(10, "it") - 0.05, HOW = at(11, "how") - 0.05, NEVER = at(12, "you") - 0.05, OFF = E[14] + 0.75, SCREAM = at(15, "scream") - 0.05, LUNGE = E[17] + 0.05;
 const b = (t: number, a: number, z: number) => t >= a && t < z;
 const kitchen = (t: number) => b(t, THING, T[2]) || b(t, T[13], T[15]) || b(t, SCREAM, T[16]);
-const beside = (t: number) => t < T[1] || b(t, T[3], T[4]) || b(t, T[7], T[7] + 1.3) || b(t, T[9], HOW) || b(t, T[12], T[13]) || b(t, T[15], SCREAM);
+const pov = (t: number) => t < MA;   // hook: her hand slams over your mouth while the Counter grins through the gap
+const beside = (t: number) => b(t, MA, T[1]) || b(t, PULL, T[3]) || b(t, T[3], T[4]) || b(t, T[7], T[7] + 1.3) || b(t, T[9], HOW) || b(t, T[12], T[13]) || b(t, T[15], SCREAM);
 const outside = (t: number) => b(t, T[1], THING) || b(t, HOW, T[12]);
 const MX = BX - 0.62, SL = (x: number, y: number, x2: number, y2: number, fov: number, k = 6) => (t0: number, lx = -0.7, ly = 1.38) => S(t0, [BX + x, y, -2.4], [BX + x2, y2, -2.4], [BX + lx, ly, -2.42], [BX + lx, ly, -2.42], fov, [BX - 0.4, 1.4, -2.4], k);
 const shots = [
-  SL(0.5, 1.45, 0.34, 1.45, 48)(0),
+  S(0, [BX, 1.46, -2.72], [BX, 1.46, -2.69], [BX, 1.44, -1], [BX, 1.45, -1], 58, [BX, 1.45, -2.1], 9),
+  S(CLOSE, [BX, 1.52, -2.42], [BX, 1.56, -2.2], [BX + 0.02, 1.64, -0.9], [BX + 0.02, 1.68, -0.9], 40, [BX, 1.6, -1.1], 9),
+  SL(0.44, 1.45, 0.3, 1.45, 46, 8)(MA),
   SL(0.36, 1.43, 0.3, 1.43, 52, 8)(HIT, -0.7, 1.36),
   S(T[1], [BX + 1.0, 1.6, 2.2], [BX + 0.6, 1.55, 1.1], [BX, 1.15, -2], [BX, 1.2, -2], 56, [BX, 1.2, -2], 2),
   S(THING, [0.3, 1.55, 1.9], [0.15, 1.6, 0.4], [0, 1.4, -3], [0, 1.55, -3], 50, [0, 1.4, -3], 3),
   S(T[2], [BX, 1.45, -2.66], [BX, 1.45, -2.66], [BX, 1.42, 0], [BX, 1.42, 0], 60, [BX, 1.4, -1.9], 4),
+  SL(0.27, 1.47, 0.2, 1.47, 40, 8)(PULL, -0.7, 1.42),
   SL(0.42, 1.44, 0.36, 1.44, 46)(T[3]),
   SL(0.26, 1.47, 0.2, 1.47, 40, 7)(QUIET, -0.7, 1.42),
   S(T[4], [BX, 1.42, -2.6], [BX, 1.45, -2.46], [BX, 1.62, -0.6], [BX, 1.68, -0.6], 46, [BX, 1.7, -1.2], 6),
@@ -51,9 +55,10 @@ const shots = [
   S(LUNGE - 0.03, [BX, 1.5, -2.56], [BX, 1.5, -2.52], [BX, 1.6, -1.7], [BX, 1.6, -1.7], 50, [BX, 1.45, -1.75], 6),
 ];
 const cards = (t: number): Record<string, Card> => {
-  const br = 0.006 * Math.sin(t * 2.2), wob = 0.004 * Math.sin(t * 9), clamp = ease((t - CLAMP) / 0.18), lg = ease((t - LUNGE) / 0.2), hit = ease((t - HIT + 0.05) / 0.16);
+  const br = 0.006 * Math.sin(t * 2.2), wob = 0.004 * Math.sin(t * 9), clamp = pov(t) ? ease((t + 0.12) / 0.2) : 1, lg = ease((t - LUNGE) / 0.2), hit = ease((t - HIT + 0.05) / 0.16);
   let v: Card = { show: false, tex: "v_cover", pos: [0, br, -3.0], h: 2.28 };
-  if (kitchen(t)) {
+  if (pov(t)) v = { ...v, show: true, tex: "v_open", pos: [BX + 0.02 + 0.004 * Math.sin(t * 40), br, -1.12 + 0.0 - 0.3 * ease((t - 0.2) / 0.5)], h: 2.2, roll: 0.02 * Math.sin(t * 7) };
+  else if (kitchen(t)) {
     v = { ...v, show: true, tex: Math.sin(t * 5.2) > 0.1 ? "v_coverO" : "v_cover" };
     if (b(t, T[13], T[14])) v.tex = t > E[13] + 0.35 && t < E[13] + 0.8 ? "v_coverO" : "v_cover";
     if (b(t, T[14], T[15])) v = { ...v, tex: t >= OFF ? "v_open" : t > E[14] ? "v_coverO" : "v_cover", roll: t >= OFF ? -0.015 * ease((t - OFF) / 0.15) : 0.012 * Math.sin(t * 3) };
@@ -64,14 +69,14 @@ const cards = (t: number): Record<string, Card> => {
   else if (b(t, T[8], T[9])) { const s = (t - T[8]) * 1.5, st = Math.floor(s) + ease((s % 1) / 0.45); v = { ...v, show: true, tex: Math.floor(s) % 2 ? "v_listen" : "v_stand", pos: [BX + 0.02 + 0.09 * st, 0.02 * Math.abs(Math.sin(s * Math.PI)), -0.9 + 0.6 * st], h: 2.2, roll: 0.04 * Math.sin(st * Math.PI) }; }
   // Mara, in the coats
   let m = "m_calm", mp: V = [MX, 0.64 + br * 0.6, -2.42], mh = 1.1;
-  if (t < HIT - 0.03) m = t > at(0, "whispered") ? "m_whisper" : "m_calm"; else if (t < T[1]) { m = "m_scare"; mp = [MX + 0.3 * hit, 0.62, -2.42]; }
+  if (t < HIT - 0.03) m = "m_calm"; else if (t < T[1]) { m = t > WH ? "m_whisper" : "m_scare"; mp = [MX + 0.3 * hit, 0.62, -2.42]; }
   else if (b(t, T[3], QUIET)) m = "m_side"; else if (b(t, T[7], T[8])) m = "m_side"; else if (b(t, HID, T[10])) m = "m_sad";
   else if (b(t, T[12], NEVER)) m = t < T[12] + 0.35 ? "m_calm" : "m_fear"; else if (b(t, NEVER, T[13])) m = "m_side"; else if (t >= T[15]) m = "m_fear";
   if (b(t, NEVER, T[13]) || b(t, T[15], SCREAM)) mp = [mp[0] + 0.004 * Math.sin(t * 43), mp[1], mp[2]];
   const sn = Math.max(0, Math.min(1, (t - T[5] - 0.1) / (T[6] - T[5] - 0.3)));
   // the hand on your mouth: in front of the lens, low in the frame
-  const hs = beside(t), cam = hs && t >= T[3] ? (b(t, T[3], QUIET) ? 0.39 : b(t, T[9], NAME) ? 0.38 : 0.23) : 0, drop = b(t, T[9], NAME) ? 0.35 * ease((t - LETGO) / 0.4) : 0;
-  const handOn = b(t, CLAMP - 0.05, QUIET) || b(t, T[5], T[6]) || b(t, T[9], NAME), hy = b(t, T[5], T[6]) ? 1.5 - 0.65 * ((t - T[5]) / (T[6] - T[5])) : 1.44;
+  const hs = beside(t), cam = hs && t >= PULL ? (b(t, T[3], QUIET) ? 0.39 : b(t, T[9], NAME) ? 0.38 : 0.23) : 0, drop = b(t, T[9], NAME) ? 0.35 * ease((t - LETGO) / 0.4) : 0;
+  const handOn = pov(t) || b(t, T[2], QUIET) || b(t, T[5], T[6]) || b(t, T[9], NAME), hy = pov(t) ? 1.475 : b(t, T[5], T[6]) ? 1.5 - 0.65 * ((t - T[5]) / (T[6] - T[5])) : 1.44;
   return {
     v, w: { show: beside(t) && !b(t, T[10], T[11]), tex: m, pos: mp, h: mh, roll: 0.02 * Math.sin(t * 1.3) + wob },
 
@@ -87,8 +92,8 @@ const build = (maps: Maps) => {
     const A = kitchen(t), S_ = beside(t), O = outside(t), flick = Math.sin(t * 47) > 0.93 ? 0.55 : 1, hall = t >= SCREAM && A, close = b(t, T[14], T[15]);
     F.fridge.intensity = A ? 6.2 * flick : 0; F.fh.visible = A; F.rim.intensity = A ? 3.4 : 0; F.fill.intensity = A ? (close ? 3.4 : 1.8) : 0; if (close) F.fill.position.set(0.8, 2.0, -1.5); else F.fill.position.set(0.6, 1.7, 0.6);
     F.hallL.intensity = hall ? 9 : A ? 4 : 0; F.hallL.position.z = 3.8; F.feet.forEach((g) => { g.visible = false; }); F.tips.forEach((o) => { o.visible = O && t < T[2]; });
-    const gap = b(t, TAKE, T[7]) ? 0.075 + 0.1 * ease((t - TAKE) / 0.4) : t >= LUNGE ? 0.12 + 0.9 * ease((t - LUNGE) / 0.18) : 0.12; F.doors[0].rotation.y = O ? (t < T[2] ? -0.5 : -0.16) : -gap; F.doors[1].rotation.y = O ? 0.06 : gap;
-    F.front.forEach((o) => { o.visible = O; }); const part = t < T[1] ? 0.62 + 0.14 * ease((t - 0.1) / 0.5) + 0.24 * ease((t - HIT + 0.15) / 0.25) : 1;
+    const gap = pov(t) ? 0.12 + 0.07 * ease(t / 0.5) : b(t, TAKE, T[7]) ? 0.075 + 0.1 * ease((t - TAKE) / 0.4) : t >= LUNGE ? 0.12 + 0.9 * ease((t - LUNGE) / 0.18) : 0.12; F.doors[0].rotation.y = O ? (t < T[2] ? -0.5 : -0.16) : -gap; F.doors[1].rotation.y = O ? 0.06 : gap;
+    F.front.forEach((o) => { o.visible = O; }); const part = t < T[1] ? 0.62 + 0.14 * ease((t - MA) / 0.4) + 0.24 * ease((t - HIT + 0.15) / 0.25) : 1;
     F.side.forEach((o) => { const u = o.userData; o.visible = S_; o.position.z = u.z + u.s * (0.19 * part - 0.13 * (1 - part)); o.rotation.z = 0.03 * Math.sin(t * 1.7 + u.i) * (1 + 2 * (1 - Math.abs(2 * part - 1))); });
     F.bed.intensity = A ? 0 : 8; F.bed.position.z = b(t, T[2], T[3]) || b(t, T[8], T[9]) ? -1.5 : -0.7; F.doorL.intensity = A ? 0 : b(t, T[8], T[9]) || b(t, T[2], T[3]) ? 9 : 5; F.roomF.intensity = A ? 0 : t >= T[16] || b(t, T[5], T[6]) ? 9 : 5;
     if (t >= T[16] || b(t, T[5], T[6])) F.roomF.position.set(BX + 0.4, t >= T[16] ? 1.8 : 1.6 - 0.9 * ((t - T[5]) / (T[6] - T[5])), -2.0 + 0.5); else if (!O) F.roomF.position.set(BX + 0.5, 1.9, -1.7); else F.roomF.position.set(BX + 0.8, 2.2, 0.6);

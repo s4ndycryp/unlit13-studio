@@ -1,6 +1,6 @@
-0.6 | Something in your wardrobe just whispered, one.
+0.6 | The hand over your mouth isn't yours.
 0.35 | You only climbed in to hide from the thing that counts.
-0.5 | Now a cold hand closes over your mouth.
+0.5 | Its fingers are ice cold.
 0.9 | It isn't hurting you. It's keeping you quiet.
 0.6 | Because the thing that counts is right outside the door. Listening.
 1.4 | It sniffs, all the way down the gap.

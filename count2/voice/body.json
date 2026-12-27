@@ -1,36 +1,36 @@
 [
 {
-"text": "Something in your wardrobe just whispered, one.",
+"text": "The hand over your mouth isn't yours.",
 "start": 0.05,
-"end": 2.787,
+"end": 1.948,
 "w": [
 [
-"something",
+"the",
 0.05
 ],
 [
-"in",
-0.45
+"hand",
+0.19
+],
+[
+"over",
+0.39
 ],
 [
 "your",
 0.65
 ],
 [
-"wardrobe",
+"mouth",
 0.81
 ],
 [
-"just",
-1.29
+"isn't",
+1.07
 ],
 [
-"whispered",
-1.55
-],
-[
-"one",
-2.03
+"yours",
+1.45
 ]
 ],
 "gaps": []
@@ -38,7 +38,7 @@
 {
 "text": "You only climbed in to hide from the thing that counts.",
 "start": 3.322,
-"end": 6.197,
+"end": 6.196,
 "w": [
 [
 "you",
@@ -88,41 +88,29 @@
 "gaps": []
 },
 {
-"text": "Now a cold hand closes over your mouth.",
-"start": 6.509,
-"end": 8.999,
+"text": "Its fingers are ice cold.",
+"start": 6.52,
+"end": 8.46,
 "w": [
 [
-"now",
-6.509
+"its",
+6.52
 ],
 [
-"a",
-6.789
+"fingers",
+6.72
+],
+[
+"are",
+7.16
+],
+[
+"ice",
+7.6
 ],
 [
 "cold",
-7.029
-],
-[
-"hand",
-7.329
-],
-[
-"closes",
-7.609
-],
-[
-"over",
-8.069
-],
-[
-"your",
-8.389
-],
-[
-"mouth",
-8.609
+7.88
 ]
 ],
 "gaps": []
