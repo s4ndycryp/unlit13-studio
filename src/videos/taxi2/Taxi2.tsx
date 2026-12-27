@@ -9,7 +9,7 @@ const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
 export const TAXI2_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
-const BRK = c4(at(0, "brakes")), NOB = c4(at(0, "nobody")), HIT = E[0] + 0.1, BACK = c4(at(1, "the")), EMPT = c4(at(1, "still")), FULL = c4(at(2, "it's")), KEYS = c4(at(2, "house")), G2 = E[2] + 0.2, MINE = c4(at(3, "mine")), WIFE = c4(at(4, "it's")), HOME = c4(at(5, "you're")), WHO = c4(at(5, "but")), ROOF = c4(at(5, "on")), G5 = E[5] + 0.45, G5B = E[5] + 1.6, FAST = c4(at(6, "drive")), B_ = c4(at(6, "b")), WAIT = E[6] - 0.1, KNOCK = c4(at(7, "he's")), LUNGE = c4(at(7, "glass"));
+const BRK = c4(at(0, "brakes")), NOB = c4(at(0, "nobody")), HIT = E[0] + 0.1, BACK = c4(at(1, "the")), EMPT = c4(at(1, "still")), FULL = c4(at(2, "it's")), KEYS = c4(at(2, "house")), G2 = E[2] + 0.2, G2C = E[2] + 1.15, MINE = c4(at(3, "mine")), WIFE = c4(at(4, "it's")), HOME = c4(at(5, "you're")), WHO = c4(at(5, "but")), ROOF = c4(at(5, "on")), G5 = E[5] + 0.45, G5B = E[5] + 1.6, FAST = c4(at(6, "drive")), B_ = c4(at(6, "b")), WAIT = E[6] - 0.1, KNOCK = c4(at(7, "he's")), LUNGE = c4(at(7, "glass"));
 // inside: part 1's cab at the origin (driver x 0.36 z 0, partition z 0.5, back seat z 1.6). Outside: the same cab seen from the front at x 14, nose toward +z, he crouches on its roof (y 1.82)
 const MX = 0.36, MZ = 0, FY = 1.08, OX = 14, KP: V = [0.05, 0.5, 1.62], PH: V = [0.1, 0.95, -0.873];
 const out = (t: number, a: V, b: V, l: V, v = 50, l2: V = l): ReturnType<typeof S> => S(t, a, b, l, l2, v, l, 4);
@@ -18,7 +18,7 @@ const shots = [
   S(0, [0.02, 1.32, -0.82], [0.08, 1.3, -0.5], [0.16, 1.28, 0.2], [0.12, 1.28, 0.3], 62, [0.25, 1.3, 0.1], 4), S(BRK, [0.34, 1.16, -0.42], [0.36, 1.1, -0.54], [0.36, 0.86, -0.88], [0.36, 0.86, -0.88], 44, [0.36, 0.86, -0.88], 6), S(NOB, [0.05, 1.42, -0.35], [0.08, 1.36, 0.02], [0.18, 1.25, 0.6], [0.2, 1.22, 0.6], 54, [0.2, 1.25, 0.5], 4),
   S(HIT, [0.03, 1.2, 0.35], [0, 1.18, 0.2], [0, 1.16, 1.2], [0, 1.17, 1.2], 46, [0, 1.16, 1.1], 7),
   S(T[1], [-0.24, 1.08, -0.24], [-0.3, 1.02, -0.4], [-0.32, 0.885, -0.86], [-0.32, 0.885, -0.86], 40, [-0.32, 0.88, -0.86], 7), S(BACK, [0, 1.24, -0.8], [0, 1.24, -0.72], [0, 1.235, -0.35], [0, 1.235, -0.35], 40, [0, 0.9, 1.7], 3), S(EMPT, [-0.3, 1.35, 0.4], [0.05, 1.24, 0.7], [0, 0.55, 1.8], [0, 0.52, 1.8], 56, [0, 0.45, 1.6], 4),
-  S(T[2], [0.16, 1.15, 0.65], [0.08, 0.98, 0.85], [0, 0.56, 1.72], [0, 0.54, 1.72], 52, [0, 0.55, 1.72], 5), S(FULL, [-0.22, 0.98, 1.0], [-0.12, 0.88, 1.12], KP, KP, 48, KP, 6), S(KEYS, [0.2, 0.98, 1.26], [0.1, 0.92, 1.32], KP, KP, 46, KP, 7), drvr(G2),
+  S(T[2], [0.16, 1.15, 0.65], [0.08, 0.98, 0.85], [0, 0.56, 1.72], [0, 0.54, 1.72], 52, [0, 0.55, 1.72], 5), S(FULL, [-0.22, 0.98, 1.0], [-0.12, 0.88, 1.12], KP, KP, 48, KP, 6), S(KEYS, [0.2, 0.98, 1.26], [0.1, 0.92, 1.32], KP, KP, 46, KP, 7), drvr(G2), S(G2C, [0, 1.24, -0.8], [0, 1.24, -0.7], [0, 1.235, -0.35], [0, 1.24, -0.35], 38, [0, 1.3, 2.6], 2),
   S(T[3], [0.16, 0.86, 1.02], [0.12, 0.82, 1.1], [0.1, 0.6, 1.5], [0.1, 0.6, 1.5], 46, [0.1, 0.6, 1.5], 8), S(MINE, [-0.28, 1.22, -0.32], [-0.42, 1.18, -0.46], [-0.55, 1.11, -0.9], [-0.55, 1.11, -0.9], 42, [-0.55, 1.12, -0.88], 7),
   S(T[4], [0.05, 1.12, -0.38], [0.09, 1.05, -0.52], PH, PH, 42, PH, 7), drvr(WIFE, 0.3),
   S(T[5], [0.1, 1.42, 0.5], [0.05, 1.38, 0.2], [-0.5, 1.4, -4], [-0.6, 1.5, -4], 56, [-1, 1.5, -6], 2), S(HOME, [-0.1, 1.42, -0.5], [-0.3, 1.45, -1.1], [-1.5, 2.1, -8.6], [-1.6, 2.4, -8.6], 42, [-1.6, 2.2, -8.6], 3),
@@ -30,7 +30,7 @@ const shots = [
 const inR = (t: number, ...r: number[][]) => r.some(([a, b]) => t >= a && t < b);
 const cards = (t: number): Record<string, Card> => {
   const br = 0.006 * Math.sin(t * 4), sh = 0.003 * Math.sin(t * 43), fin = t >= LUNGE, l = ease((t - LUNGE) / 0.12), jerk = t < BRK ? 0.05 * ease(t / 0.3) : 0, up = inR(t, [WHO, G5B], [WAIT, T[7]], [KNOCK, LUNGE]);
-  const inn = t < BRK || inR(t, [G2, T[3]], [WIFE, T[5]], [G5B, T[6]], [T[7], KNOCK]);
+  const inn = t < BRK || inR(t, [G2, G2C], [WIFE, T[5]], [G5B, T[6]], [T[7], KNOCK]);
   return {
     me: { show: inn, tex: t < BRK ? "g_sideL" : t < T[3] ? "g_stare" : t < T[5] ? "g_look" : t < T[6] ? "g_stare" : "g_side", pos: [MX + sh - jerk * 0.4, -0.25 + br * 0.6, MZ - jerk * 2], h: 1.74, roll: -jerk },
     lean0: { show: t < BRK, tex: "p_lean", pos: [0.02, 0.36 + 0.06 * ease(t / 0.4), 0.42 - 0.12 * ease(t / 0.3)], h: 1.32, roll: 0.05 * Math.sin(t * 7) },
@@ -38,6 +38,7 @@ const cards = (t: number): Record<string, Card> => {
     bago: { show: inR(t, [T[2], G2]), tex: "bago", pos: [0, 0.42, 1.84], h: 0.42, roll: 0.02 * Math.sin(t * 9) * Math.exp(-(t - T[2]) * 2) },
     meout: { show: inR(t, [WHO, G5]) || inR(t, [KNOCK, 99]), tex: fin ? "g_sideL" : "g_stare", pos: [OX - 0.36 + sh, -0.07 + br, -0.12], h: 1.74 },
     roof: { show: up, tex: t >= G5 ? "r_face" : "r_hid", pos: [OX + 0.1, 1.46 + br * 0.5, -0.3], h: 1.4, roll: 0.02 * Math.sin(t * 1.6) },
+    climb: { show: inR(t, [G2C, T[3]]), tex: t < G2C + 0.75 ? "r_hid" : "r_face", pos: [0.04 * Math.sin(t * 9), -0.35 + 0.42 * ease((t - G2C) / 0.35) + 0.8 * ease((t - G2C - 0.95) / 0.35), 2.75], h: 1.9 },
     hang: { show: fin, tex: "p_lean", pos: [OX + 0.19, 2.72 - 0.34 * l, 0.5], h: 1.24, roll: Math.PI + 0.05 * Math.sin(t * 5) },
   };
 };
@@ -108,7 +109,7 @@ const build = (maps: Maps) => {
   const outL = light(new THREE.PointLight("#bcd0ff", 0, 9, 0.9), [OX + 1.4, 3.4, 3.2]), outK = light(new THREE.PointLight("#ffb860", 0, 5, 1.1), [OX, 2.3, 0.9]);
   return { root, update: (t: number) => {
     let i = 0; while (i + 1 < shots.length && t >= shots[i + 1].t) i++; const s = shots[i], u1 = i + 1 < shots.length ? shots[i + 1].t : 99, pos = s.a.map((v, k) => v + (s.b[k] - v) * clamp((t - s.t) / (u1 - s.t))), hook = t < T[1], fin = t >= LUNGE, ex = pos[0] > 6, D = t < BRK ? t * 9 : BRK * 9 + 2.2 * (1 - Math.exp(-(t - BRK) * 4));
-    const im = inR(t, [BACK, EMPT]); mir.visible = im; fresh.rotation.z = 0.35 * Math.sin(t * 6) * Math.exp(-(t - BACK) * 0.8); part.visible = t < BRK || inR(t, [NOB, HIT], [G2, T[3]], [WIFE, T[5]], [G5B, T[6]], [T[7], KNOCK]); slide.position.x = -0.14; paw.visible = true; fingers.forEach((g) => { g.visible = false; });
+    const im = inR(t, [BACK, EMPT], [G2C, T[3]]); mir.visible = im; fresh.rotation.z = 0.35 * Math.sin(t * 6) * Math.exp(-(t - BACK) * 0.8); part.visible = t < BRK || inR(t, [NOB, HIT], [G2, G2C], [WIFE, T[5]], [G5B, T[6]], [T[7], KNOCK]); slide.position.x = -0.14; paw.visible = true; fingers.forEach((g) => { g.visible = false; });
     fm.forEach(({ m, s: q }) => { m.offset.x = q * (D / 12) % 1; }); dash.forEach(({ o, i: k }) => { o.position.z = mod(k * 4 + D, 48) - 36; }); lamps.forEach(({ g, i: k }) => { g.position.z = mod(k * 5 + D, 50) - 38; }); house.visible = wH.visible = t >= T[5] - 0.05;
     sweep.position.set(1.2, 1.75, -0.4); sweep.intensity = t < BRK ? 2.6 : 0.7; drops.forEach((d) => { d.o.visible = false; rip[d.i].visible = false; }); pool.visible = true; pool.scale.set(1.05, 1.05, 1); stain.visible = true; tagL.visible = false; strap.rotation.z = 0.3 * Math.sin(t * 4.2);
     keyG.visible = t >= T[2] - 0.05; mineK.visible = t >= T[3] && t < MINE; mineK.position.y = 0.62 + (inR(t, [T[3], MINE]) ? 0.012 * Math.sin(t * 5) : 0); mH.material.opacity = inR(t, [T[3], MINE]) ? 0.15 : 0; const ring = t >= T[4] && t < T[5]; phone2.visible = pH.visible = ring; phone2.rotation.z = ring ? 0.05 * Math.sin(t * 70) * (Math.sin(t * 6) > -0.2 ? 1 : 0) : 0; pH.material.opacity = 0.35 + 0.2 * Math.sin(t * 12);

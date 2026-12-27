@@ -17,7 +17,7 @@ def ring(at, n_=2):    # my phone buzzing on the dash
     for k in range(n_): m = int(.42 * SR); u = np.arange(m) / SR; add(at + k * .62, (np.tanh(4 * np.sin(2 * np.pi * 148 * u)) * .5 + .5 * np.sin(2 * np.pi * 880 * u) * (np.sin(2 * np.pi * 21 * u) > 0)) * np.hanning(m) ** .3, .055)
 hook(HIT); skid(BRK - .1, 1.2, .07); add(BRK, snd("slam"), .5); add(NOB, snd("boom"), .4)
 ends(T[1] + .1, snd("rev"), .22); add(T[1], snd("click"), .5); add(BACK, snd("whoosh"), .15); add(EMPT, snd("creak", 0, .5, .3), .3)
-add(T[2], snd("cloth", 0, .7, .3), .5); [add(FULL + .07 * k, snd("metal", 0, .22, .1), .32 - .02 * k) for k in range(9)]; add(KEYS, snd("boom"), .4); beats(G2, T[3], .5, .55)     # keys spilling
+add(T[2], snd("cloth", 0, .7, .3), .5); [add(FULL + .07 * k, snd("metal", 0, .22, .1), .32 - .02 * k) for k in range(9)]; add(KEYS, snd("boom"), .4); beats(G2, T[3], .5, .55); add(END_[2] + 1.15, snd("boom"), .5); add(END_[2] + 1.9, snd("screech", 0, .5, .3), .13); add(END_[2] + 2.1, thud(70, .5, 3), .6)     # keys spilling; he climbs past the back window
 add(T[3], snd("metal", 0, .4, .2), .4); add(MINE, snd("subdrop", 0, 1.5, .8), .5); add(MINE, snd("screech", 0, .6, .4), .14)
 ring(T[4] - .1, 3); add(WIFE, snd("breath", 0, .8, .3), .3)
 add(HOME, snd("whooshslow"), .2); add(WHO, snd("subdrop", 0, 1.6, .8), .45); add(ROOF, snd("boom"), .55); drip_(ROOF, T[6], .55, .6); add(G5, snd("creak", 0, .8, .3), .5); add(G5, snd("screech", 0, .6, .4), .13); beats(G5B - .4, T[6], .55, .6)      # GAP: the roof creaks
