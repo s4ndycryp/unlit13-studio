@@ -1,0 +1,442 @@
+[
+{
+"text": "You're holding your breath. Something in here isn't.",
+"start": 0.05,
+"end": 2.836,
+"w": [
+[
+"you're",
+0.05
+],
+[
+"holding",
+0.25
+],
+[
+"your",
+0.57
+],
+[
+"breath",
+0.79
+],
+[
+"something",
+1.43
+],
+[
+"in",
+1.63
+],
+[
+"here",
+1.97
+],
+[
+"isn't",
+2.23
+]
+],
+"gaps": []
+},
+{
+"text": "Something broke in, so you hid behind the shower curtain.",
+"start": 3.139,
+"end": 6.177,
+"w": [
+[
+"something",
+3.139
+],
+[
+"broke",
+3.519
+],
+[
+"in",
+3.819
+],
+[
+"so",
+4.359
+],
+[
+"you",
+4.559
+],
+[
+"hid",
+4.679
+],
+[
+"behind",
+4.839
+],
+[
+"the",
+5.179
+],
+[
+"shower",
+5.339
+],
+[
+"curtain",
+5.619
+]
+],
+"gaps": []
+},
+{
+"text": "It's blind, but it hears you. So only breathe when it breathes.",
+"start": 6.278,
+"end": 10.166,
+"w": [
+[
+"it's",
+6.278
+],
+[
+"blind",
+6.458
+],
+[
+"but",
+7.238
+],
+[
+"it",
+7.338
+],
+[
+"hears",
+7.458
+],
+[
+"you",
+7.698
+],
+[
+"so",
+8.178
+],
+[
+"only",
+8.358
+],
+[
+"breathe",
+8.638
+],
+[
+"when",
+8.998
+],
+[
+"it",
+9.418
+],
+[
+"breathes",
+9.578
+]
+],
+"gaps": []
+},
+{
+"text": "It breathes in. You breathe in. It breathes out. So do you.",
+"start": 10.317,
+"end": 14.171,
+"w": [
+[
+"it",
+10.317
+],
+[
+"breathes",
+10.457
+],
+[
+"in",
+10.937
+],
+[
+"you",
+11.437
+],
+[
+"breathe",
+11.617
+],
+[
+"in",
+11.877
+],
+[
+"it",
+12.557
+],
+[
+"breathes",
+12.597
+],
+[
+"out",
+12.957
+],
+[
+"so",
+13.597
+],
+[
+"do",
+13.677
+],
+[
+"you",
+13.857
+]
+],
+"gaps": []
+},
+{
+"text": "But then it waits too long, and you gasp.",
+"start": 14.291,
+"end": 16.973,
+"w": [
+[
+"but",
+14.291
+],
+[
+"then",
+14.451
+],
+[
+"it",
+14.591
+],
+[
+"waits",
+14.711
+],
+[
+"too",
+14.971
+],
+[
+"long",
+15.311
+],
+[
+"and",
+15.771
+],
+[
+"you",
+16.191
+],
+[
+"gasp",
+16.371
+]
+],
+"gaps": []
+},
+{
+"text": "It heard you. But the door clicks shut, so you think it's gone.",
+"start": 17.93,
+"end": 21.102,
+"w": [
+[
+"it",
+17.93
+],
+[
+"heard",
+18.05
+],
+[
+"you",
+18.33
+],
+[
+"but",
+18.73
+],
+[
+"the",
+18.89
+],
+[
+"door",
+19.01
+],
+[
+"clicks",
+19.23
+],
+[
+"shut",
+19.43
+],
+[
+"so",
+19.99
+],
+[
+"you",
+20.19
+],
+[
+"think",
+20.31
+],
+[
+"it's",
+20.43
+],
+[
+"gone",
+20.69
+]
+],
+"gaps": []
+},
+{
+"text": "You breathe out. And right above you, it breathes out too.",
+"start": 21.222,
+"end": 25.058,
+"w": [
+[
+"you",
+21.222
+],
+[
+"breathe",
+21.542
+],
+[
+"out",
+21.922
+],
+[
+"and",
+22.562
+],
+[
+"right",
+22.782
+],
+[
+"above",
+22.982
+],
+[
+"you",
+23.262
+],
+[
+"it",
+23.862
+],
+[
+"breathes",
+23.962
+],
+[
+"out",
+24.382
+],
+[
+"too",
+24.562
+]
+],
+"gaps": []
+},
+{
+"text": "It never left. It shut the door so you'd breathe.",
+"start": 25.561,
+"end": 28.688,
+"w": [
+[
+"it",
+25.561
+],
+[
+"never",
+25.681
+],
+[
+"left",
+25.941
+],
+[
+"it",
+26.741
+],
+[
+"shut",
+26.821
+],
+[
+"the",
+27.081
+],
+[
+"door",
+27.301
+],
+[
+"so",
+27.581
+],
+[
+"you'd",
+27.861
+],
+[
+"breathe",
+28.101
+]
+],
+"gaps": []
+},
+{
+"text": "Hide until you pass out? Or scream?",
+"start": 28.769,
+"end": 31.0,
+"w": [
+[
+"hide",
+28.769
+],
+[
+"until",
+29.009
+],
+[
+"you",
+29.309
+],
+[
+"pass",
+29.489
+],
+[
+"out",
+29.689
+],
+[
+"or",
+30.029
+],
+[
+"scream",
+30.389
+]
+],
+"gaps": []
+}
+]

@@ -13,7 +13,7 @@ cd "$R"; [ -d node_modules/remotion ] || npm ci --no-audit --no-fund --loglevel=
 uv pip install -q --python "$S/tts/bin/python" -r kit/env/tts.txt
 [ -x "$S/cb/bin/python" ] || uv venv -q --python 3.11 "$S/cb"
 uv pip install -q --python "$S/cb/bin/python" --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu -r kit/env/cb.txt
-"$S/tts/bin/python" -c "import numpy, soundfile, faster_whisper"
+"$S/tts/bin/python" -c "import numpy, scipy, soundfile, faster_whisper"
 "$S/cb/bin/python" -c "import chatterbox.tts"
 [ -s brand/george_panic_ref.wav ] && npx remotion versions >/dev/null 2>&1 || { echo "voice sample or remotion missing"; exit 1; }
 npx -y hyperframes@0.10.15 --version >/dev/null 2>&1 || { echo "caption tool missing"; exit 1; }

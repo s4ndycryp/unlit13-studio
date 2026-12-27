@@ -2,7 +2,7 @@
 Usage: chatter venv python chatter_direct.py <proj>:<seed>[:line,line] ...  -> <proj>/voice/cb/<line>_<seed>.wav (24 kHz). Pick + fit with scripts/voice_fit.py."""
 import sys, os, re, glob, numpy as np, soundfile as sf, torch
 from chatterbox.tts import ChatterboxTTS
-torch.set_num_threads(3); ref = "brand/george_panic_ref.wav"
+torch.set_num_threads(int(os.environ.get("THREADS", 3))); ref = "brand/george_panic_ref.wav"
 if not os.path.exists(ref):
     x = []
     for f in sorted(glob.glob("voice_test/higgs_cache/*.wav"), key=lambda f: -os.path.getsize(f))[:3]:

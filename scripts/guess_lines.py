@@ -1,6 +1,6 @@
-"""Rough lines.json from <proj>/voice/lines.txt, so the pictures can be checked before the voice is ready (voice_new.py overwrites it). Usage: guess_lines.py <proj>"""
+"""Rough lines.json from <proj>/voice/lines.txt, so the pictures can be checked before the voice is ready (voice_new.py overwrites it). Usage: guess_lines.py <proj> [seconds, 30]"""
 import sys, json, re
-p = sys.argv[1]; L = [l.split("|") for l in open(f"{p}/voice/lines.txt") if l.strip()]; k = 61.3; ch = sum(len(b.strip()) for _, b in L); r = (k - sum(float(a) for a, _ in L)) / ch; t = .05; o = []
+p = sys.argv[1]; L = [l.split("|") for l in open(f"{p}/voice/lines.txt") if l.strip()]; k = float(sys.argv[2]) if len(sys.argv) > 2 else 30.0; ch = sum(len(b.strip()) for _, b in L); r = (k - sum(float(a) for a, _ in L)) / ch; t = .05; o = []
 for a, b in L:
     b = b.strip(); w = b.split(); n = [0]
     for x in w: n.append(n[-1] + len(x) + 1)

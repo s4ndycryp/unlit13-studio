@@ -1,0 +1,9 @@
+0.35 | The hand over your mouth isn't yours.
+0.2 | You hid in the wardrobe from a thing that hunts by sound.
+0.2 | But somebody was already in here. Her name's Mara.
+0.25 | She has one rule. Never speak. It steals your voice.
+0.3 | So you both stay silent, and it sniffs right past the door.
+0.3 | But there's a key round her neck. It's your front door key.
+0.4 | So you whisper, how long have you been in here?
+1.1 | Mara doesn't answer. But outside, something does. In your voice.
+0 | Stay hidden? Or scream?

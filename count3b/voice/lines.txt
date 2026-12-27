@@ -1,0 +1,9 @@
+0.3 | Something in your kitchen is talking in your voice.
+0.2 | It hunts by sound, and it copies every voice it hears.
+0.25 | So you're under the floor with Mara. She's survived for years, by staying silent.
+0.25 | Now it's right above you, and dust falls on your face.
+0.8 | You need to cough. But you hold it in.
+0.2 | Then, in the kitchen, your phone rings. So it answers.
+0.6 | Hello, Mum, it says, in your voice. Come round.
+0.3 | Shout, and it finds you. Stay quiet, and she walks right in.
+0 | Hide? Or scream?
