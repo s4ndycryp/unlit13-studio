@@ -129,3 +129,5 @@ LENGTH 30 (user, 27 Dec: "Make all new ones 30s"; both channels; wins over every
 - One idea per video. If it needs explaining, it is two videos (or two episodes).
 - `scripts/auto.py voice <proj>` is now 30 s by default; add `long` for 61-63 s. Same drawings, sound, thumbnail and checks as before.
 - Creator Rewards needs videos over 1 minute AND 10,000 followers. Bring long ones back when the account is near 10,000.
+
+WEEK OF 21-27 DEC (stats check): no "What If" in YouTube titles; plain titles that name the odd thing did better (see the medians in the 27 Dec report). TikTok finish rate rose with the killer stories and new hooks, so keep both and change only the length this coming week.
