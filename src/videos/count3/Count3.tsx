@@ -9,16 +9,16 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end), at = words(lines);
 export const COUNT3_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // beats shared with count3/make.py
-const CUT1 = 0.85, CUT2 = at(0, "using") - 0.05, HIT = E[0] + 0.1, NEVER = at(2, "never") - 0.05, CLIMB = at(3, "both") - 0.1, ONEFOR = at(4, "one") - 0.05, COUGH = at(7, "and") - 0.05, STOP = at(8, "stops") - 0.05, POKE = E[8] + 0.45, HELLO = at(9, "hello") - 0.05, AGAIN = at(9, "then") - 0.05, PHONE = at(11, "phone") - 0.05, ANSWER = at(12, "answer") - 0.05, COME = at(13, "come") - 0.05, GRIN = E[13] + 0.3, SCREAM = at(14, "scream") - 0.05, LUNGE = E[16] + 0.05;
+const CUT1 = 0.5, CUT2 = 1.08, HIT = E[0] + 0.1, NEVER = at(2, "never") - 0.05, CLIMB = at(3, "both") - 0.1, ONEFOR = at(4, "one") - 0.05, COUGH = at(7, "and") - 0.05, STOP = at(8, "stops") - 0.05, POKE = E[8] + 0.45, HELLO = at(9, "hello") - 0.05, AGAIN = at(9, "then") - 0.05, PHONE = at(11, "phone") - 0.05, ANSWER = at(12, "answer") - 0.05, COME = at(13, "come") - 0.05, GRIN = E[13] + 0.3, SCREAM = at(14, "scream") - 0.05, LUNGE = E[16] + 0.05;
 const b = (t: number, a: number, z: number) => t >= a && t < z, UX = 80;
 const kitchen = (t: number) => b(t, CUT1, CUT2) || b(t, T[11], T[12]) || b(t, T[13], T[14]) || t >= T[15];
 const bedroom = (t: number) => t < CUT1 || b(t, CUT2, CLIMB);
 const beside = (t: number) => b(t, CUT2, HIT) || b(t, at(1, "mara") - 0.1, T[2]);
 const up = (t: number) => b(t, T[6], T[7]) || b(t, COUGH - 0.9, COUGH) || b(t, T[8], AGAIN) || b(t, T[12], T[13]) || b(t, SCREAM, T[15]);
 const shots = [
-  S(0, [BX, 1.45, -2.66], [BX, 1.45, -2.6], [BX, 1.42, -1], [BX, 1.42, -1], 54, [BX, 1.42, -2.2], 4),
-  S(CUT1, [0.1, 1.62, -1.75], [0.03, 1.62, -2.1], [0, 1.68, -3], [0, 1.68, -3], 40, [0, 1.7, -3], 7),
-  S(CUT2, [BX + 0.4, 1.45, -2.4], [BX + 0.25, 1.45, -2.4], [BX - 0.7, 1.4, -2.42], [BX - 0.7, 1.4, -2.42], 48, [BX - 0.4, 1.4, -2.4], 6),
+  S(0, [BX, 1.46, -2.7], [BX, 1.47, -2.6], [BX, 1.45, -1], [BX, 1.47, -1], 56, [BX, 1.45, -2.1], 9),
+  S(CUT1, [0.06, 1.64, -2.0], [0.02, 1.64, -2.3], [0, 1.68, -3], [0, 1.68, -3], 40, [0, 1.7, -3], 7),
+  S(CUT2, [BX + 0.46, 1.46, -2.4], [BX + 0.22, 1.47, -2.4], [BX - 0.7, 1.4, -2.42], [BX - 0.7, 1.4, -2.42], 48, [BX - 0.4, 1.4, -2.4], 6),
   S(HIT, [BX, 1.5, -2.62], [BX, 1.5, -2.54], [BX, 1.5, -1.7], [BX, 1.5, -1.7], 50, [BX, 1.45, -1.75], 8),
   S(T[1], [BX + 0.9, 1.5, 1.7], [BX + 0.5, 1.45, 0.7], [BX, 1.15, -2], [BX, 1.2, -2], 54, [BX, 1.2, -2], 2),
   S(at(1, "mara") - 0.1, [BX + 0.42, 1.44, -2.4], [BX + 0.32, 1.44, -2.4], [BX - 0.7, 1.38, -2.42], [BX - 0.7, 1.38, -2.42], 46, [BX - 0.4, 1.4, -2.4], 6),
@@ -55,8 +55,8 @@ const shots = [
 const cards = (t: number): Record<string, Card> => {
   const br = 0.006 * Math.sin(t * 2.2), wob = 0.004 * Math.sin(t * 9), shake = 0.004 * Math.sin(t * 43), lg = ease((t - LUNGE) / 0.2), hl = ease((t - HIT + 0.05) / 0.15), talk = Math.sin(t * 15) > -0.1;
   let v: Card = { show: false, tex: "v_cover", pos: [0, br, -3.0], h: 2.28 };
-  if (b(t, CUT1, CUT2)) v = { ...v, show: true, tex: Math.sin((t - CUT1) * 12 + 0.6) > -0.2 ? "v_open" : "v_stand" };
-  else if (t < CUT1) v = { ...v, show: true, tex: "v_open", pos: [BX + 0.02, br, -1.0], h: 2.2 };
+  if (b(t, CUT1, CUT2)) v = { ...v, show: true, tex: "v_open", pos: [0, br, -3.0 + 0.12 * ease((t - CUT1) / 0.5)], roll: 0.012 * Math.sin(t * 34) };
+  else if (t < CUT1) v = { ...v, show: true, tex: "v_open", pos: [BX - 0.02 + 0.004 * Math.sin(t * 40), br, -1.1 - 0.3 * ease(t / 0.4)], h: 2.2, roll: 0.02 * Math.sin(t * 9) };
   else if (b(t, T[13], T[14])) v = { ...v, show: true, tex: t < at(13, "says") ? (talk ? "v_phoneO" : "v_phone") : t >= GRIN ? "v_phoneG" : t < E[13] && talk ? "v_phoneO" : "v_phone", roll: 0.012 * Math.sin(t * 2) };
   else if (b(t, T[15], T[16])) v = { ...v, show: true, tex: "v_phoneG", roll: 0.012 * Math.sin(t * 2) };
   else if (t >= LUNGE - 0.03) v = { ...v, show: true, tex: "v_open", pos: [0, -0.04 * lg, -3.0 + 0.6 * lg] };
@@ -66,8 +66,8 @@ const cards = (t: number): Record<string, Card> => {
   const ring = b(t, T[11], T[12]) ? 0.05 * Math.sin(t * 60) * (Math.sin(t * 5.2) > 0 ? 1 : 0) : 0, poke = b(t, POKE, T[9]) ? ease((t - POKE) / 0.35) : 0;
   return {
     v, w: { show: beside(t) || un, tex: m, pos: un ? [UX - 0.6 + (b(t, COUGH, T[8]) ? shake : 0), -0.36 + br, 0] : [BX - 0.62 + shake, 0.64 + br * 0.6, -2.42], h: 1.1, roll: 0.02 * Math.sin(t * 1.3) + wob + (un ? 0.07 : 0) },
-    grab: { show: t < CUT1 || b(t, HIT - 0.05, T[1]), tex: t < CUT1 ? "v_reach" : "f_open", pos: t < CUT1 ? [BX + 0.03 * Math.sin(t * 7), 0.92 + 0.12 * ease(t / 0.4), -2.1 - 0.14 * ease((t + 0.1) / 0.65)] : [BX + 0.01 * Math.sin(t * 40), 1.08, -1.72 - 0.42 * hl], h: t < CUT1 ? 0.52 : 0.74, roll: t < CUT1 ? 0.25 * Math.sin(t * 7) : 0.06 * Math.sin(t * 30) },
-    clamp: { show: b(t, COUGH, T[8]) || b(t, T[10], T[11]), tex: "m_hand", pos: [UX + (b(t, COUGH, T[8]) ? 0.06 : 0.0), 0.33 - 0.1 * (1 - ease((t - (t > T[10] ? T[10] : COUGH)) / 0.25)) + shake, 0], h: 0.1, roll: 0.02 * Math.sin(t * 2) },
+    grab: { show: t < CUT1 || b(t, HIT - 0.05, T[1]), tex: t < CUT1 ? "v_reach" : "f_open", pos: t < CUT1 ? [BX + 0.075, 1.08 + 0.1 * ease((t + 0.12) / 0.2) + 0.006 * Math.sin(t * 38), -2.26 - 0.12 * ease((t - 0.12) / 0.2)] : [BX + 0.01 * Math.sin(t * 40), 1.08, -1.72 - 0.42 * hl], h: t < CUT1 ? 0.36 : 0.74, roll: t < CUT1 ? 0.2 - 0.12 * ease(t / 0.3) : 0.06 * Math.sin(t * 30) },
+    clamp: { show: b(t, CUT2, HIT - 0.05) || b(t, COUGH, T[8]) || b(t, T[10], T[11]), tex: "m_hand", pos: t < HIT ? [BX + 0.1, 1.335 - 0.12 * (1 - ease((t - CUT2) / 0.15)) + shake, -2.42] : [UX + (b(t, COUGH, T[8]) ? 0.06 : 0.0), 0.33 - 0.1 * (1 - ease((t - (t > T[10] ? T[10] : COUGH)) / 0.25)) + shake, 0], h: 0.1, roll: 0.02 * Math.sin(t * 2) },
     nails: { show: b(t, POKE, T[9]) || b(t, SCREAM + 0.9, T[15]), tex: "v_reachL", pos: [UX + 0.04 + 0.02 * Math.sin(t * 2.3), (t > SCREAM ? 2.39 - 0.42 * ease((t - SCREAM - 0.9) / 0.25) : 2.39 - 0.36 * poke) + 0.02 * Math.sin(t * 5), 0.06], h: -1.62, roll: 0.05 * Math.sin(t * 3) },
     ring: { show: b(t, T[11], T[12]) || b(t, T[16], LUNGE - 0.03), tex: t < T[12] ? "y_ring" : "y_text", pos: [1.45, 0.95 + Math.abs(ring) * 0.1, -2.62], h: 0.42, roll: ring },
   };
@@ -95,7 +95,7 @@ const build = (maps: Maps) => {
   return { root, update: (t: number) => {
     const A = kitchen(t), R = bedroom(t), U = !A && !R, S_ = beside(t), O = b(t, T[1], at(1, "mara") - 0.1), flick = Math.sin(t * 47) > 0.93 ? 0.55 : 1, close = A;
     F.fridge.intensity = A ? 6.2 * flick : 0; F.fh.visible = A; F.rim.intensity = A ? 3.4 : 0; F.fill.intensity = A ? 3.6 : 0; F.fill.position.set(close && (b(t, T[11], T[12]) || b(t, T[16], LUNGE)) ? 0.7 : 0.8, 2.0, -1.5); F.hallL.intensity = A ? 4 : 0; F.feet.forEach((g) => { g.visible = false; }); F.tips.forEach((o) => { o.visible = false; });
-    const gap = t < CUT1 ? 0.1 + 0.28 * ease(t / 0.5) : b(t, HIT - 0.05, T[1]) ? 0.12 + 0.9 * ease((t - HIT + 0.05) / 0.15) : b(t, T[2], T[3]) ? 0.0 : 0.1; F.doors[0].rotation.y = O ? -0.16 : -gap; F.doors[1].rotation.y = O ? 0.06 : gap;
+    const gap = t < CUT1 ? 0.16 + 0.2 * ease(t / 0.4) : b(t, HIT - 0.05, T[1]) ? 0.12 + 0.9 * ease((t - HIT + 0.05) / 0.15) : b(t, T[2], T[3]) ? 0.0 : 0.1; F.doors[0].rotation.y = O ? -0.16 : -gap; F.doors[1].rotation.y = O ? 0.06 : gap;
     F.front.forEach((o) => { o.visible = O; }); F.side.forEach((o) => { const u = o.userData; o.visible = S_; o.position.z = u.z + u.s * 0.19; o.rotation.z = 0.03 * Math.sin(t * 1.7 + u.i); });
     dust.visible = b(t, T[2], T[3]); grip.visible = b(t, T[3], CLIMB); shoes.forEach((o) => { o.visible = !grip.visible; }); (dust.material as THREE.MeshBasicMaterial).opacity = 0.35 + 0.65 * ease((t - T[2]) / 1.2); lidG.rotation.z = b(t, T[3], CLIMB) ? 1.15 * ease((t - T[3] - 0.4) / 0.9) : 0;
     F.bed.intensity = R ? 8 : 0; F.doorL.intensity = R ? 5 : 0; F.roomF.intensity = R ? 6 : 0; if (O) F.roomF.position.set(BX + 0.8, 2.2, 0.6); else F.roomF.position.set(BX + 0.5, 1.9, -1.7);
