@@ -1,8 +1,8 @@
 0.6 | One of the dummies on my ghost train is bleeding.
 0.25 | I run this ride, and I built nine dummies. Tonight, there are ten.
 0.3 | And this one's eye just moved, so he isn't a dummy.
-0.3 | My boss went in to check. He never came out, so I send a car.
-0.3 | It comes back with him in it. He isn't moving.
+0.3 | My boss went in to check. He never came out, so I send an empty car in.
+0.3 | It comes back with my boss inside. But he isn't moving.
 1.5 | So I count the dummies again. Nine. The bleeding one's gone.
 0.3 | A, switch on all the lights. B, lock myself in the booth.
 0 | Choose. Something's dripping behind me.
