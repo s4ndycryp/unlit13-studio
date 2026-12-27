@@ -1,5 +1,5 @@
 """SEVEN KNOCKS, night one (@hideorscream). Run from the repo root."""
-NAME, OUT, STAMP, Q, A, B = "knock7", "seven_knocks_7.mp4", "SEVEN KNOCKS\n7 LEFT", "HIDE OR SCREAM?", "HIDE IN THE COATS", "SCREAM FOR HELP"
+NAME, OUT, STAMP, Q, A, B = "knock7", "seven_knocks_7.mp4", "SEVEN KNOCKS\n7 LEFT", "HIDE OR SCREAM?", "KEEP HIDING", "SCREAM FOR HELP"
 CARD = dict(sa="", sb="", cta="COMMENT HIDE OR SCREAM")
 exec(open("kit/snd_head.py").read())
 HIT, N1, N2, N3, N4, N5, N6, TURN, SEEN, FLAP, GONE, NEAR, SCREAM, WAIT, LUNGE = END_[0] + .1, at_(3, "one"), at_(3, "two"), at_(3, "three"), at_(5, "four"), at_(5, "five"), at_(5, "six"), at_(6, "turn"), END_[6] + .55, at_(9, "letterbox"), at_(11, "gone"), END_[12] + .35, at_(13, "scream") - .05, END_[14] + .1, END_[15] + .05   # same beats as Knock.tsx
