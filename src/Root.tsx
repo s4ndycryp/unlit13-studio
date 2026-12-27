@@ -1,3 +1,4 @@
+import { EscapeShort, ESCAPE_FRAMES } from "./videos/escape1/Escape";
 import { DriveShort, DRIVE_FRAMES } from "./videos/drive1/Drive";
 import { TatShort, TAT_FRAMES } from "./videos/tat1/Tat";
 import { Lift2Short, LIFT2_FRAMES } from "./videos/lift2/Lift2";
@@ -115,6 +116,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Aqua1" component={AquaShort} durationInFrames={AQUA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Rain1" component={RainShort} durationInFrames={RAIN_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Wash1" component={WashShort} durationInFrames={WASH_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Escape1" component={EscapeShort} durationInFrames={ESCAPE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Drive1" component={DriveShort} durationInFrames={DRIVE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Tat1" component={TatShort} durationInFrames={TAT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Lift2" component={Lift2Short} durationInFrames={LIFT2_FRAMES} fps={30} width={1080} height={1920} />
