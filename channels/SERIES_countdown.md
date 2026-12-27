@@ -1,5 +1,5 @@
 # THE COUNTDOWN: the continuing story that runs FIRST on @hideorscream (user, 26 Dec 22:11: "do the highest viewed one")
-LENGTH: 28-32 s an episode (user, 27 Dec), from episode 3; episode 2 is finished at 62 s. Each night below holds more than fits: keep the HOOK, the RULE or the ONE strongest beat, the CLIFF and the last line, and drop the rest.
+LENGTH: 28-32 s an episode (user, 27 Dec). Each night below holds more than fits: keep the HOOK, the RULE or the ONE strongest beat, the CLIFF and the last line, and drop the rest.
 Episode 1 is already out (The Countdown in the Kitchen, count1, 572 views on 26 Dec, the most on the account). Four more: 28, 29, 30, 31 Dec, 18:30 TikTok (user posts it), 20:30 YouTube. SEVEN KNOCKS moves to 1-7 Jan, same slot.
 
 RULES FOR EVERY EPISODE
