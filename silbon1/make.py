@@ -22,7 +22,7 @@ for a, b, v in ((HIT + .3, T[1] - .05, .05), (STOP, SHUT, .4), (SHUT, DROP - .12
 gate = np.convolve(gate, np.ones(2880) / 2880, "same")
 under += (bed("wind", .010) + .012 * crickets * curve((0, 1), (SHUT, 1), (SHUT + .1, 0), (BT, 0)) + bed("dread", .028) * curve((0, .8), (T[1], .4), (T[4], .5), (LEAVE, .1), (T[5], .7), (T[6], 1.2), (BT, 1.6))) * gate
 def beats(a, b, g0, g1, per=.95): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, per)]
-HOOK_HIT = HIT; hook(HIT); add(.0, whistle(0, 6, .2, .6), .7); [add(NEAR + (HIT - NEAR) * i / 9, snd("click"), .12 + .03 * i) for i in range(1, 9)]; add(NEARER, whistle(5, 2, .22), .14)
+HOOK_HIT = HIT; hook(HIT); add(.0, whistle(0, 6, .2, .6), .28); [add(NEAR + (HIT - NEAR) * i / 9, snd("click"), .12 + .03 * i) for i in range(1, 9)]; add(NEARER, whistle(5, 2, .22), .14)
 add(T[1], snd("cloth", 0, .7, .3), .35); add(T[1] + .1, snd("jingle", 0, .6, .2), .16); add(WHO, snd("whoosh"), .14); add(WHO + .1, whistle(0, 7, max(.16, (NEARER - WHO) / 8), .7), .3)
 add(BAD, snd("grab"), .35); add(FAR, whistle(0, 7, max(.16, (QUIET - FAR) / 7), 1.0), .62); add(QUIET, snd("whoosh"), .1); add(QUIET + .05, whistle(0, 7, .28), .1); beats(QUIET, T[3], .4, .6)   # loud is far, quiet is close
 add(T[3], snd("whooshslow"), .14); add(T[3] + .1, snd("bones", 0, .9, .3), .5); add(DOGS, snd("jingle", 0, .7, .3), .2); add(DOGS + .15, snd("cloth", 0, .5, .2), .2)
