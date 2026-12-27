@@ -1,7 +1,7 @@
 0.25 | The actor in my escape room isn't my actor.
 0.3 | I watch the cameras. Our actor called in sick.
 1.2 | So who's in the butcher's mask?
-0.4 | The players clap. They think he's fake.
+0.4 | The players clap. They think he's fake. But our mask is still on my desk.
 0.3 | Every clue they solve locks another door.
 1.4 | And he just looked up, right at my camera.
 0.3 | A, open every door. B, cut the lights.

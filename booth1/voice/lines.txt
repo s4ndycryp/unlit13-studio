@@ -1,7 +1,7 @@
 0.25 | Who's standing behind the bride in every photo?
 0.3 | I run the photo booth. Nobody here knows him.
-1.2 | First strip, he's at the back.
-0.4 | Second strip, he's right beside her.
+1.2 | First strip, he's at the back, holding flowers.
+0.4 | Second strip, he's right beside her. No flowers.
 0.3 | And his white gloves are red now.
 1.4 | Last strip. No bride. He's looking at me.
 0.3 | A, pull the curtain. B, take one more photo.

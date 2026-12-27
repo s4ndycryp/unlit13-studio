@@ -1,0 +1,306 @@
+[
+{
+"text": "The actor in my escape room isn't my actor.",
+"start": 0.05,
+"end": 2.396,
+"w": [
+[
+"the",
+0.05
+],
+[
+"actor",
+0.21
+],
+[
+"in",
+0.39
+],
+[
+"my",
+0.59
+],
+[
+"escape",
+0.75
+],
+[
+"room",
+1.05
+],
+[
+"isn't",
+1.33
+],
+[
+"my",
+1.75
+],
+[
+"actor",
+1.93
+]
+],
+"gaps": []
+},
+{
+"text": "I watch the cameras. Our actor called in sick.",
+"start": 2.936,
+"end": 6.091,
+"w": [
+[
+"i",
+2.936
+],
+[
+"watch",
+3.056
+],
+[
+"the",
+3.256
+],
+[
+"cameras",
+3.496
+],
+[
+"our",
+4.296
+],
+[
+"actor",
+4.436
+],
+[
+"called",
+4.936
+],
+[
+"in",
+5.436
+],
+[
+"sick",
+5.656
+]
+],
+"gaps": []
+},
+{
+"text": "So who's in the butcher's mask?",
+"start": 6.74,
+"end": 8.644,
+"w": [
+[
+"so",
+6.74
+],
+[
+"who's",
+7.0
+],
+[
+"in",
+7.38
+],
+[
+"the",
+7.52
+],
+[
+"butcher's",
+7.64
+],
+[
+"mask",
+8.06
+]
+],
+"gaps": []
+},
+{
+"text": "The players clap. They think he's fake.",
+"start": 11.24,
+"end": 13.46,
+"w": [
+[
+"the",
+11.24
+],
+[
+"players",
+11.38
+],
+[
+"clap",
+11.66
+],
+[
+"they",
+12.38
+],
+[
+"think",
+12.5
+],
+[
+"he's",
+12.74
+],
+[
+"fake",
+13.0
+]
+],
+"gaps": []
+},
+{
+"text": "Every clue they solve locks another door.",
+"start": 14.325,
+"end": 16.999,
+"w": [
+[
+"every",
+14.325
+],
+[
+"clue",
+14.645
+],
+[
+"they",
+14.965
+],
+[
+"solve",
+15.205
+],
+[
+"locks",
+15.885
+],
+[
+"another",
+16.145
+],
+[
+"door",
+16.485
+]
+],
+"gaps": []
+},
+{
+"text": "And he just looked up, right at my camera.",
+"start": 17.648,
+"end": 19.923,
+"w": [
+[
+"and",
+17.648
+],
+[
+"he",
+17.768
+],
+[
+"just",
+17.888
+],
+[
+"looked",
+18.068
+],
+[
+"up",
+18.348
+],
+[
+"right",
+18.708
+],
+[
+"at",
+19.068
+],
+[
+"my",
+19.268
+],
+[
+"camera",
+19.428
+]
+],
+"gaps": []
+},
+{
+"text": "A, open every door. B, cut the lights.",
+"start": 22.951,
+"end": 25.829,
+"w": [
+[
+"a",
+22.951
+],
+[
+"open",
+23.711
+],
+[
+"every",
+23.711
+],
+[
+"door",
+23.971
+],
+[
+"b",
+24.251
+],
+[
+"cut",
+24.951
+],
+[
+"the",
+25.151
+],
+[
+"lights",
+25.311
+]
+],
+"gaps": []
+},
+{
+"text": "Choose. My door just locked.",
+"start": 26.478,
+"end": 28.5,
+"w": [
+[
+"choose",
+26.478
+],
+[
+"my",
+27.318
+],
+[
+"door",
+27.438
+],
+[
+"just",
+27.718
+],
+[
+"locked",
+27.958
+]
+],
+"gaps": []
+}
+]

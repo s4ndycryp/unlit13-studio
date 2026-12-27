@@ -18,6 +18,7 @@ def probe(f):
 def voice(p, *o):
     seeds = next((x for x in o if x not in ("short", "long")), "1,2"); end = [] if "long" in o else ["28.5"]  # 30 s is the normal length (user, 27 Dec)
     n = len([l for l in open(f"{p}/voice/lines.txt") if l.strip()]); run(p + "_takes", CB, "scripts/chatter_direct.py", *[f"{p}:{s}" for s in seeds.split(",")])
+    os.makedirs(f"src/videos/{p}", exist_ok=True)
     print("\n".join(run(p + "_fit", TTS, *(["scripts/voice_new.py", p, *end])).strip().splitlines()[-n - 3:])[-1500:])
 def finish(p, comp, mp4, *o):
     lines = json.load(open(f"src/videos/{p}/lines.json")); src = max(glob.glob(f"src/videos/{p}/*") + glob.glob(f"public/{p}/*"), key=os.path.getmtime)

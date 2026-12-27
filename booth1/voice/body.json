@@ -1,0 +1,302 @@
+[
+{
+"text": "Who's standing behind the bride in every photo?",
+"start": 0.05,
+"end": 2.603,
+"w": [
+[
+"who's",
+0.05
+],
+[
+"standing",
+0.27
+],
+[
+"behind",
+0.47
+],
+[
+"the",
+0.83
+],
+[
+"bride",
+0.99
+],
+[
+"in",
+1.31
+],
+[
+"every",
+1.75
+],
+[
+"photo",
+1.97
+]
+],
+"gaps": []
+},
+{
+"text": "I run the photo booth. Nobody here knows him.",
+"start": 3.233,
+"end": 5.967,
+"w": [
+[
+"i",
+3.233
+],
+[
+"run",
+3.353
+],
+[
+"the",
+3.493
+],
+[
+"photo",
+3.673
+],
+[
+"booth",
+4.013
+],
+[
+"nobody",
+4.753
+],
+[
+"here",
+4.933
+],
+[
+"knows",
+5.293
+],
+[
+"him",
+5.553
+]
+],
+"gaps": []
+},
+{
+"text": "First strip, he's at the back.",
+"start": 6.723,
+"end": 8.024,
+"w": [
+[
+"first",
+6.723
+],
+[
+"strip",
+6.983
+],
+[
+"he's",
+7.263
+],
+[
+"at",
+7.483
+],
+[
+"the",
+7.583
+],
+[
+"back",
+7.663
+]
+],
+"gaps": []
+},
+{
+"text": "Second strip, he's right beside her.",
+"start": 11.049,
+"end": 13.072,
+"w": [
+[
+"second",
+11.049
+],
+[
+"strip",
+11.429
+],
+[
+"he's",
+11.809
+],
+[
+"right",
+12.169
+],
+[
+"beside",
+12.369
+],
+[
+"her",
+12.729
+]
+],
+"gaps": []
+},
+{
+"text": "And his white gloves are red now.",
+"start": 14.081,
+"end": 15.619,
+"w": [
+[
+"and",
+14.081
+],
+[
+"his",
+14.181
+],
+[
+"white",
+14.301
+],
+[
+"gloves",
+14.541
+],
+[
+"are",
+14.821
+],
+[
+"red",
+15.001
+],
+[
+"now",
+15.181
+]
+],
+"gaps": []
+},
+{
+"text": "Last strip. No bride. He's looking at me.",
+"start": 16.375,
+"end": 19.027,
+"w": [
+[
+"last",
+16.375
+],
+[
+"strip",
+16.575
+],
+[
+"no",
+17.115
+],
+[
+"bride",
+17.315
+],
+[
+"he's",
+18.115
+],
+[
+"looking",
+18.315
+],
+[
+"at",
+18.495
+],
+[
+"me",
+18.675
+]
+],
+"gaps": []
+},
+{
+"text": "A, pull the curtain. B, take one more photo.",
+"start": 22.557,
+"end": 25.551,
+"w": [
+[
+"a",
+22.557
+],
+[
+"pull",
+23.057
+],
+[
+"the",
+23.097
+],
+[
+"curtain",
+23.257
+],
+[
+"b",
+24.177
+],
+[
+"take",
+24.337
+],
+[
+"one",
+24.517
+],
+[
+"more",
+24.777
+],
+[
+"photo",
+24.957
+]
+],
+"gaps": []
+},
+{
+"text": "Choose. The flash just went off.",
+"start": 26.307,
+"end": 28.5,
+"w": [
+[
+"choose",
+26.307
+],
+[
+"the",
+27.227
+],
+[
+"flash",
+27.307
+],
+[
+"just",
+27.567
+],
+[
+"went",
+27.787
+],
+[
+"off",
+28.047
+]
+],
+"gaps": []
+}
+]

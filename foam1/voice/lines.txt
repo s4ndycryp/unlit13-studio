@@ -1,7 +1,7 @@
 0.25 | Four people drove in. Only three came out.
 0.3 | I run a car wash. It's late, and I'm alone.
 1.2 | I check the camera. Nothing but foam.
-0.4 | Then the foam turns red.
+0.4 | Then the foam turns red. Our soap is blue.
 0.3 | He only moves when the brushes move.
 1.4 | And wet footprints lead right to my booth.
 0.3 | A, stop the brushes. B, let it finish.
