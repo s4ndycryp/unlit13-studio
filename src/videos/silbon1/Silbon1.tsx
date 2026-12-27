@@ -3,22 +3,23 @@ import React from "react";
 import * as THREE from "three";
 import { CardShort, Card, Cfg, S, V, NOINK, ease, rnd, tex, toon, painted, glow, halo, Maps } from "../kit/Stage";
 import { mk, planks, words } from "../kit/build";
+import { ThreatCard } from "../kit/ThreatCard";
 import lines from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end), at = words(lines);
 export const SILBON1_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // beats shared with silbon1/make.py
-const NEAR = at(0, "is") - 0.05, NEARER = at(0, "quieter") - 0.05, BAD = at(0, "that's") - 0.05, HIT = E[0] + 0.02, WHO = at(1, "and") - 0.05, QUIET = at(2, "quiet") - 0.05, DOGS = at(3, "and") - 0.05, LOUD = at(4, "and") - 0.05, LEAVE = at(4, "he's") - 0.05, STOP = at(5, "and") - 0.05, SHUT = E[5] - 0.1, DROP = at(6, "drops") - 0.05, SACK = at(6, "it's") - 0.05, WAKE = at(7, "and") - 0.05, HIDE = at(7, "hide") - 0.05, SHORT = at(7, "he's") - 0.05, SCREAM = at(8, "or") - 0.05, LUNGE = E[8] + 0.05;
+const NEAR = at(0, "threat") - 0.05, HIT = at(0, "nine") + 0.04, NEARER = at(1, "quieter") - 0.05, BAD = T[2], FAR = at(2, "they") - 0.05, WHO = at(1, "and") - 0.05, QUIET = at(2, "quiet") - 0.05, DOGS = at(3, "but") - 0.05, LOUD = at(4, "and") - 0.05, LEAVE = at(4, "gets") - 0.05, STOP = at(5, "and") - 0.05, SHUT = E[5] - 0.1, DROP = at(6, "drops") - 0.05, SACK = at(6, "it's") - 0.05, WAKE = at(7, "and") - 0.05, HIDE = at(7, "hide") - 0.05, SHORT = at(7, "he's") - 0.05, SCREAM = at(8, "or") - 0.05, LUNGE = E[8] + 0.05;
 const b = (t: number, a: number, z: number) => t >= a && t < z, WX = -1.35;
 const shots = [
   S(0, [0.12, 1.5, 0.1], [0.06, 1.5, -0.5], [0, 1.3, -6], [0, 1.35, -6], 46, [0, 1.6, -7], 3),
   S(NEAR, [-0.08, 1.5, -0.9], [-0.04, 1.55, -1.3], [0, 1.6, -5], [0, 1.68, -5], 42, [0, 1.7, -5], 4),
-  S(NEARER, [WX + 0.12, 1.5, -1.0], [WX + 0.06, 1.52, -1.4], [WX, 1.5, -3.3], [WX, 1.52, -3.3], 46, [WX, 1.5, -3.3], 6),
-  S(BAD, [0.05, 1.42, -2.6], [0.03, 1.44, -2.3], [0, 1.42, -1.2], [0, 1.44, -1.2], 38, [0, 1.4, -1.2], 6),
   S(HIT, [0, 1.5, -1.25], [0, 1.52, -1.5], [0, 1.62, -3], [0, 1.64, -3], 50, [0, 1.6, -2.9], 6),
   S(T[1], [-0.75, 1.35, -3.6], [-0.5, 1.35, -3.3], [0.15, 1.0, -1.2], [0.15, 1.05, -1.2], 50, [0, 1.2, -1.2], 3),
   S(WHO, [0.3, 1.5, -2.2], [0.15, 1.5, -2.7], [0, 1.45, -6], [0, 1.5, -6], 40, [0, 1.5, -6], 3),
-  S(T[2], [0.2, 1.45, -0.6], [0.14, 1.45, -1.2], [0.15, 1.7, -14], [0.15, 1.7, -14], 40, [0, 1.5, -14], 2),
+  S(NEARER, [WX + 0.12, 1.5, -1.0], [WX + 0.06, 1.52, -1.4], [WX, 1.5, -3.3], [WX, 1.52, -3.3], 46, [WX, 1.5, -3.3], 6),
+  S(BAD, [0.05, 1.42, -2.6], [0.03, 1.44, -2.3], [0, 1.42, -1.2], [0, 1.44, -1.2], 38, [0, 1.4, -1.2], 6),
+  S(FAR, [0.2, 1.45, -0.6], [0.14, 1.45, -1.2], [0.15, 1.7, -14], [0.15, 1.7, -14], 40, [0, 1.5, -14], 2),
   S(QUIET, [WX + 0.4, 1.5, -1.0], [WX + 0.16, 1.52, -1.6], [WX, 1.5, -3.3], [WX, 1.52, -3.3], 44, [WX, 1.5, -3.3], 7),
   S(T[3], [0.45, 1.75, -3.2], [0.5, 1.72, -3.55], [0.42, 1.72, -5], [0.45, 1.68, -5], 44, [0.4, 1.7, -5], 6),
   S(DOGS, [0.4, 0.75, -4.0], [0.36, 0.76, -3.75], [0.32, 0.72, -2.8], [0.32, 0.74, -2.8], 46, [0.32, 0.7, -2.8], 5),
@@ -42,9 +43,9 @@ const cards = (t: number): Record<string, Card> => {
   // the Whistler, whole
   let w: Card = { show: false, tex: "w_carry", pos: [0, 0, -7], h: 2.55, roll: 0.012 * Math.sin(t * 1.7) };
   if (t < NEAR) w = { ...w, show: true, pos: [0, 0, -7 + 0.15 * t] };
-  else if (t < NEARER) w = { ...w, show: true, pos: [0, 0, -5] };
-  else if (b(t, WHO, T[2])) w = { ...w, show: true, pos: [0, walk(WHO), -6.4 + 0.5 * (t - WHO)] };
-  else if (b(t, T[2], QUIET)) w = { ...w, show: true, pos: [0.15, 0, -14] };
+  else if (t < HIT) w = { ...w, show: true, pos: [0, 0, -5] };
+  else if (b(t, WHO, NEARER)) w = { ...w, show: true, pos: [0, walk(WHO), -6.4 + 0.5 * (t - WHO)] };
+  else if (b(t, FAR, QUIET)) w = { ...w, show: true, pos: [0.15, 0, -14] };
   else if (b(t, T[3], DOGS)) w = { ...w, show: true, pos: [0, 0, -5] };
   else if (b(t, LOUD, LEAVE)) w = { ...w, show: true, pos: [0.1, walk(LOUD), -8 - 3 * (t - LOUD)], roll: 0.04 * Math.sin((t - LOUD) * 5) };
   else if (b(t, SACK, T[7])) w = { ...w, show: true, tex: "w_low", pos: [0.1, 0, -2.6] };
@@ -53,11 +54,11 @@ const cards = (t: number): Record<string, Card> => {
   // his face
   let f: Card = { show: false, tex: "f_whistle", pos: [WX, 0.72 + br, -3.3], h: 1.3, roll: 0.02 * Math.sin(t * 1.9) };
   if (b(t, NEARER, BAD) || b(t, QUIET, T[3])) f = { ...f, show: true };
-  else if (b(t, HIT, T[1])) f = { ...f, show: true, tex: "f_grin", pos: [0, 0.86, -3.2 + 0.4 * hl], roll: 0.012 * Math.sin(t * 34) };
+  else if (b(t, HIT, T[1])) f = { ...f, show: true, tex: "f_grin", h: 0.95, pos: [0, 1.37, -3.2 + 0.4 * hl], roll: 0.012 * Math.sin(t * 34) };
   else if (b(t, STOP, SHUT + 0.45)) f = { ...f, show: true, tex: t < SHUT ? "f_whistle" : "f_shut" };
   else if (t >= SCREAM) f = { ...f, show: true, tex: "f_grin", pos: [0, 0.84 + br, -2.8 + 0.45 * lg], h: 1.3 * (1 + 0.15 * lg), roll: 0.03 * Math.sin(t * 2) + 0.02 * lg * Math.sin(t * 40) };
   // you
-  const front = b(t, BAD, HIT) || b(t, T[1], WHO) || b(t, T[4], LOUD) || b(t, LEAVE, T[5]) || b(t, T[7], WAKE) || b(t, T[8], SCREAM), alone = b(t, SHUT + 0.45, SACK);
+  const front = b(t, BAD, FAR) || b(t, T[1], WHO) || b(t, T[4], LOUD) || b(t, LEAVE, T[5]) || b(t, T[7], WAKE) || b(t, T[8], SCREAM), alone = b(t, SHUT + 0.45, SACK);
   const yt = b(t, T[1], WHO) || b(t, LEAVE, T[5]) ? "y_look" : b(t, T[4], LOUD) || (alone && t < DROP + 0.12) ? "y_side" : b(t, T[7], WAKE) ? "y_scream" : "y_shock";
   const fall = ease((t - DROP + 0.2) / 0.22);
   return {
@@ -110,13 +111,13 @@ const build = (maps: Maps) => {
   return { root, update: (t: number) => {
     const fk = 1 + 0.08 * Math.sin(t * 13) + 0.05 * Math.sin(t * 29), look = (v: V) => fill.position.set(...v);
     lamp.intensity = 7 * fk; fl.scale.x = fk; hemi.intensity = 0.75;
-    const back = b(t, BAD, HIT) || b(t, T[1], WHO) || b(t, DOGS, LOUD) || b(t, LEAVE, T[5]) || b(t, T[7], WAKE) || b(t, T[8], SCREAM);
+    const back = b(t, BAD, FAR) || b(t, T[1], WHO) || b(t, DOGS, LOUD) || b(t, LEAVE, T[5]) || b(t, T[7], WAKE) || b(t, T[8], SCREAM);
     if (back) look([0.5, 1.7, -3.4]); else if (b(t, NEARER, BAD) || b(t, QUIET, T[3]) || b(t, STOP, SHUT + 0.45)) look([WX + 0.35, 1.7, -2.3]); else if (b(t, SHUT + 0.45, SACK)) look([0.5, 1.8, 0.4]); else look([0.35, 1.6, -1.4]);
-    fill.intensity = t < NEARER || b(t, WHO, QUIET) || b(t, LOUD, LEAVE) ? 1.5 : 5; out.intensity = b(t, T[2], QUIET) || b(t, LOUD, LEAVE) ? 26 : 14; out.position.set(0.8, 2.6, b(t, T[2], QUIET) ? -11.5 : b(t, LOUD, LEAVE) ? -7 : -3.4);
+    fill.intensity = t < HIT || b(t, WHO, NEARER) || b(t, FAR, QUIET) || b(t, LOUD, LEAVE) ? 1.5 : 5; out.intensity = b(t, FAR, QUIET) || b(t, LOUD, LEAVE) ? 26 : 14; out.position.set(0.8, 2.6, b(t, FAR, QUIET) ? -11.5 : b(t, LOUD, LEAVE) ? -7 : -3.4);
     door.rotation.y = -0.35 + 0.03 * Math.sin(t * 0.9); palms.forEach((o, i) => { o.rotation.z = 0.015 * Math.sin(t * 1.1 + i); }); tufts.forEach((o) => { o.rotation.z = 0.07 * Math.sin(t * 1.6 + o.userData.p); });
-    const far = b(t, T[2], QUIET) ? 1 : b(t, LOUD, LEAVE) ? 1 : 0, W0: [boolean, V, number] = t < NEAR ? [true, [0, 2.16, -6.85], 0.85] : t < NEARER ? [true, [0, 2.16, -4.85], 0.42] : t < BAD ? [true, [WX, 1.2, -3.22], 0.13] : b(t, WHO, T[2]) ? [true, [0, 2.16, -6.0], 0.6] : b(t, T[2], QUIET) ? [true, [0.15, 2.16, -13.8], 2.9] : b(t, QUIET, T[3]) ? [true, [WX, 1.2, -3.22], 0.13] : b(t, LOUD, LEAVE) ? [true, [0.1, 2.16, -8 - 3 * (t - LOUD)], 2.4] : b(t, STOP, SHUT) ? [true, [WX, 1.2, -3.22], 0.07] : [false, [0, 0, 0], 1];
+    const far = b(t, FAR, QUIET) ? 1 : b(t, LOUD, LEAVE) ? 1 : 0, W0: [boolean, V, number] = t < NEAR ? [true, [0, 2.16, -6.85], 0.85] : t < HIT ? [true, [0, 2.16, -4.85], 0.42] : b(t, NEARER, BAD) ? [true, [WX, 1.2, -3.22], 0.13] : b(t, WHO, NEARER) ? [true, [0, 2.16, -6.0], 0.6] : b(t, FAR, QUIET) ? [true, [0.15, 2.16, -13.8], 2.9] : b(t, QUIET, T[3]) ? [true, [WX, 1.2, -3.22], 0.13] : b(t, LOUD, LEAVE) ? [true, [0.1, 2.16, -8 - 3 * (t - LOUD)], 2.4] : b(t, STOP, SHUT) ? [true, [WX, 1.2, -3.22], 0.07] : [false, [0, 0, 0], 1];
     rings.forEach((o, i) => { const k = (t * (far ? 0.9 : 0.8) + i / 4) % 1; o.visible = W0[0]; o.position.set(...W0[1]); o.scale.setScalar(Math.max(0.01, k * W0[2])); (o.material as THREE.MeshBasicMaterial).opacity = 0.75 * (1 - k); });
   } };
 };
 const cfg: Cfg = { dir: "silbon1", names: ["f_whistle", "f_shut", "f_grin", "w_carry", "w_low", "w_reach", "sack", "count", "l_sit", "l_bark", "l_sleep", "y_look", "y_shock", "y_scream", "y_side"], frames: SILBON1_FRAMES, shots, cards, build, dim: /^none$/, kick: LUNGE, hit: HIT, bg: "#0c1c4a", dust: "#ffdca0", rim: ["#6b3510", "#1b3d78"], grade: { ky: [0, 0.09, 0.26, 0.56, 0.83, 0.95, 1], sat: [1.0, 1.14, 1.12] } };
-export const Silbon1Short: React.FC = () => <CardShort cfg={cfg} />;
+export const Silbon1Short: React.FC = () => <><CardShort cfg={cfg} /><ThreatCard name="EL SILBÓN" aka="THE WHISTLER" place="VENEZUELA" level={9} word="DEADLY" from={NEAR} hit={HIT} until={T[1]} /></>;

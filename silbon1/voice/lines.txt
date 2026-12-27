@@ -1,8 +1,8 @@
 0.1 | The Whistler. Threat level: nine out of ten.
-0.25 | You're alone on a farm in Venezuela, and his whistle is getting quieter.
-0.2 | That's bad. They say loud means far, and quiet means close.
-0.2 | He carries a sack of bones, and he's only scared of dogs.
-0.2 | So your dog Luna barks, and the whistle gets loud. He's leaving.
+0.25 | You're alone on a farm, and his whistle is getting quieter.
+0.2 | That's bad. They say loud is far, and quiet is close.
+0.2 | He carries a sack of bones, but he's scared of dogs.
+0.2 | So your dog, Luna, barks, and the whistle gets loud.
 0.3 | But then Luna goes quiet. And so does he.
 1.0 | Something heavy drops behind you. It's his sack.
 0.3 | Scream, and Luna might wake. Hide, and he counts his bones. He's one short.

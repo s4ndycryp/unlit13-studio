@@ -1,0 +1,414 @@
+[
+{
+"text": "The Whistler. Threat level: nine out of ten.",
+"start": 0.05,
+"end": 2.763,
+"w": [
+[
+"the",
+0.05
+],
+[
+"whistler",
+0.251
+],
+[
+"threat",
+0.74
+],
+[
+"level",
+1.042
+],
+[
+"nine",
+1.359
+],
+[
+"out",
+2.001
+],
+[
+"of",
+2.168
+],
+[
+"ten",
+2.318
+]
+],
+"gaps": []
+},
+{
+"text": "You're alone on a farm, and his whistle is getting quieter.",
+"start": 2.878,
+"end": 6.003,
+"w": [
+[
+"you're",
+2.878
+],
+[
+"alone",
+3.078
+],
+[
+"on",
+3.298
+],
+[
+"a",
+3.518
+],
+[
+"farm",
+3.638
+],
+[
+"and",
+3.958
+],
+[
+"his",
+4.398
+],
+[
+"whistle",
+4.518
+],
+[
+"is",
+4.878
+],
+[
+"getting",
+5.158
+],
+[
+"quieter",
+5.358
+]
+],
+"gaps": []
+},
+{
+"text": "That's bad. They say loud is far, and quiet is close.",
+"start": 6.291,
+"end": 9.93,
+"w": [
+[
+"that's",
+6.291
+],
+[
+"bad",
+6.571
+],
+[
+"they",
+7.231
+],
+[
+"say",
+7.311
+],
+[
+"loud",
+7.531
+],
+[
+"is",
+7.771
+],
+[
+"far",
+7.991
+],
+[
+"and",
+8.371
+],
+[
+"quiet",
+8.811
+],
+[
+"is",
+9.091
+],
+[
+"close",
+9.371
+]
+],
+"gaps": []
+},
+{
+"text": "He carries a sack of bones, but he's scared of dogs.",
+"start": 10.161,
+"end": 13.031,
+"w": [
+[
+"he",
+10.161
+],
+[
+"carries",
+10.261
+],
+[
+"a",
+10.581
+],
+[
+"sack",
+10.741
+],
+[
+"of",
+10.921
+],
+[
+"bones",
+11.101
+],
+[
+"but",
+11.881
+],
+[
+"he's",
+11.961
+],
+[
+"scared",
+12.141
+],
+[
+"of",
+12.341
+],
+[
+"dogs",
+12.521
+]
+],
+"gaps": []
+},
+{
+"text": "So your dog, Luna, barks, and the whistle gets loud.",
+"start": 13.262,
+"end": 16.631,
+"w": [
+[
+"so",
+13.262
+],
+[
+"your",
+13.482
+],
+[
+"dog",
+13.742
+],
+[
+"luna",
+14.022
+],
+[
+"barks",
+14.422
+],
+[
+"and",
+15.222
+],
+[
+"the",
+15.542
+],
+[
+"whistle",
+15.662
+],
+[
+"gets",
+15.862
+],
+[
+"loud",
+16.162
+]
+],
+"gaps": []
+},
+{
+"text": "But then Luna goes quiet. And so does he.",
+"start": 16.862,
+"end": 19.517,
+"w": [
+[
+"but",
+16.862
+],
+[
+"then",
+17.022
+],
+[
+"luna",
+17.222
+],
+[
+"goes",
+17.502
+],
+[
+"quiet",
+17.822
+],
+[
+"and",
+18.642
+],
+[
+"so",
+18.762
+],
+[
+"does",
+18.962
+],
+[
+"he",
+19.182
+]
+],
+"gaps": []
+},
+{
+"text": "Something heavy drops behind you. It's his sack.",
+"start": 19.863,
+"end": 23.031,
+"w": [
+[
+"something",
+19.863
+],
+[
+"heavy",
+20.243
+],
+[
+"drops",
+20.603
+],
+[
+"behind",
+20.963
+],
+[
+"you",
+21.423
+],
+[
+"it's",
+22.083
+],
+[
+"his",
+22.303
+],
+[
+"sack",
+22.423
+]
+],
+"gaps": []
+},
+{
+"text": "Scream, and Luna might wake. Hide, and he counts his bones. He's one short.",
+"start": 24.185,
+"end": 29.335,
+"w": [
+[
+"scream",
+24.185
+],
+[
+"and",
+25.005
+],
+[
+"luna",
+25.165
+],
+[
+"might",
+25.385
+],
+[
+"wake",
+25.645
+],
+[
+"hide",
+26.465
+],
+[
+"and",
+26.985
+],
+[
+"he",
+27.025
+],
+[
+"counts",
+27.125
+],
+[
+"his",
+27.365
+],
+[
+"bones",
+27.605
+],
+[
+"he's",
+28.405
+],
+[
+"one",
+28.565
+],
+[
+"short",
+28.765
+]
+],
+"gaps": []
+},
+{
+"text": "Hide? Or scream?",
+"start": 29.681,
+"end": 31.0,
+"w": [
+[
+"hide",
+29.681
+],
+[
+"or",
+30.021
+],
+[
+"scream",
+30.441
+]
+],
+"gaps": []
+}
+]
