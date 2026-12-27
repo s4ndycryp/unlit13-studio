@@ -3,10 +3,11 @@ import React from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CardShort, Card, Cfg, S, V, NOINK, clamp, ease, glow, halo, painted, pbr, rnd, tex, toon, Maps } from "../kit/Stage";
-import lines from "./lines.json";
+import lines from "./lines_long.json";
+import nl from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
-export const FREEZE_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
+export const FREEZE_FRAMES = Math.round((nl[nl.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
 const INS = c4(at(0, "inside")), FULL = c4(at(0, "full")), HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), RUN = c4(at(1, "one")), NOD = c4(at(1, "and")), WARM = c4(at(2, "it's")), G2 = E[2] + 0.3, UP = c4(at(3, "the", 1)), G3 = E[3] + 0.35, K3 = c4(at(4, "three")), FROM = c4(at(4, "from")), G4 = E[4] + 0.3, INH = c4(at(5, "walkin")), LOCK = c4(at(5, "so")), OUT = c4(at(5, "he")), G5 = E[5] + 0.3, QUIET = c4(at(6, "and")), G6 = E[6] + 0.3, HAND = c4(at(7, "right")), G7 = E[7] + 0.3, RED = c4(at(8, "it's")), HEAR = c4(at(9, "i", 1)), G9 = E[9] + 0.3, BREATH = c4(at(10, "and")), G10 = E[10] + 0.4, DRIVE = c4(at(11, "b")), DASH = E[11] - 0.1, LUNGE = c4(at(12, "turning"));
@@ -113,5 +114,10 @@ const build = (maps: Maps) => {
     const fl2 = (t > T[9] && Math.sin(t * 29) > 0.93) ? 0.5 : 1, bolt = (t >= HIT && t < HIT + 0.08) || (t >= LUNGE && t < LUNGE + 0.08) ? 1 : 0; hemi.intensity = (inside ? 0.55 : 1.05) + 1.3 * bolt; moon.intensity = inside ? 0.2 : 0.95; lampL.intensity = 11 * fl2; tail.intensity = 2.6 * (0.75 + 0.25 * Math.sin(t * 3)); inL.intensity = (inR(t, [FROM, G4]) ? 3.2 : fin ? 9 : 5) * fl2; inG2.intensity = inR(t, [INH, OUT]) ? 2.0 : 0.5; key.position.set(pos[0] + 0.2, pos[1] + 0.25, pos[2]); key.intensity = (hook && t >= HIT ? 0.9 : fin ? 1.7 : inR(t, [FROM, G4]) ? 0.35 : 1.2);
   } };
 };
-const cfg: Cfg = { dir: "freeze1", names: ["face", "glove", "b_stand", "b_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: FREEZE_FRAMES, shots, cards, build, dim: /him|face|grab/, hit: HIT, kick: LUNGE, bg: "#0a1226", grade: { sat: [0.98, 1.05, 1.04] }, sway: () => 0.003, dust: "#e4f2ff" };
+// 27 Dec re-cut: the scene below still runs on the long version's timeline (lines_long.json); PLAY shows its shots under the new voice (lines.json)
+const T2 = nl.map((l) => l.start), E2 = nl.map((l) => l.end), n = (i: number, k: string, q = 0) => (((nl as any)[i].w.filter((x: any) => x[0] === k)[q]?.[1] ?? T2[i]) as number) - 0.04;
+const H2 = E2[0] + 0.05, PLAY: [number, number, number?][] = [[0, 0], [n(0, "inside"), INS], [n(0, "full"), FULL], [H2, HIT], [T2[1], T[1]], [n(1, "night"), NOD], [n(1, "driver's"), T[2]], [n(1, "missing"), WARM], [n(1, "so"), G2], [n(1, "locked"), K3],
+  [T2[2], INH], [n(2, "he"), OUT], [T2[3], T[9]], [n(3, "it"), HEAR], [n(3, "and"), T[10]], [T2[4], BREATH], [n(4, "and"), T[8]], [n(4, "red"), RED], [E2[4] + 0.45, G9], [E2[4] + 1.0, DASH],
+  [T2[5], FROM], [n(5, "but"), K3], [n(5, "knocking"), BREATH], [T2[6], T[11]], [n(6, "b"), DRIVE], [T2[7], G10], [n(7, "handle's"), T[12]], [n(7, "turning"), LUNGE]];
+const cfg: Cfg = { dir: "freeze1", names: ["face", "glove", "b_stand", "b_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: FREEZE_FRAMES, shots, cards, build, dim: /him|face|grab/, play: PLAY, hit: H2, kick: n(7, "turning"), rim: ["#6b3510", "#1b3d78"], bg: "#0a1226", grade: { sat: [0.98, 1.05, 1.04] }, sway: () => 0.003, dust: "#e4f2ff" };
 export const FreezeShort: React.FC = () => <CardShort cfg={cfg} />;

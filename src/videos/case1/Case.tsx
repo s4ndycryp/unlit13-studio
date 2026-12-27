@@ -3,10 +3,11 @@ import React from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CardShort, Card, Cfg, S, V, NOINK, clamp, ease, glow, halo, painted, pbr, rnd, tex, toon, Maps } from "../kit/Stage";
-import lines from "./lines.json";
+import lines from "./lines_long.json";
+import nl from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
-export const CASE_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
+export const CASE_FRAMES = Math.round((nl[nl.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
 const LEAK = c4(at(0, "suitcase")), HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), NOB = c4(at(1, "there's")), DAYS = c4(at(2, "three")), WANT = c4(at(2, "nobody")), G2 = E[2] + 0.35, LINE = c4(at(3, "red")), G3 = E[3] + 0.35, NUM = c4(at(4, "every")), SCAN = c4(at(4, "so")), TYPE = c4(at(4, "so", 1)), G5 = E[5] + 0.3, KEY = c4(at(6, "i'm")), G6 = E[6] + 0.3, PILOT = c4(at(7, "it's")), EVERY = c4(at(7, "every")), G7 = E[7] + 0.35, GO = c4(at(8, "and")), G8 = E[8] + 0.3, OPEN = c4(at(9, "it's")), EMPTY = c4(at(9, "it's", 1)), G9 = E[9] + 0.3, INK = c4(at(10, "the", 1)), G10 = E[10] + 0.4, BACK = c4(at(11, "b")), DASH = E[11] - 0.1, HALT = c4(at(12, "the")), LUNGE = c4(at(12, "stopped"));
@@ -112,5 +113,10 @@ const build = (maps: Maps) => {
     const dim = t >= T[12] ? 0.62 : t >= T[8] ? 0.78 : 1, fl = (hook && Math.sin(t * 27) > 0.95) || (t >= T[8] && Math.sin(t * 29) > 0.92) ? 0.45 : 1, bolt2 = (t >= HIT && t < HIT + 0.08) || (t >= LUNGE && t < LUNGE + 0.08) ? 1 : 0; tubes.forEach(({ m, h, i: k }) => { const o = dim * (k === 1 ? fl : 1); m.color.set("#eaf6ff").multiplyScalar(0.1 + 1.5 * o); h.material.opacity = 0.35 * o; }); hemi.intensity = 0.95 * dim * fl + 1.3 * bolt2 + (fin ? 0.35 : 0); dl.intensity = 0.6 * dim; top.intensity = 6.5 * dim * fl; key.position.set(pos[0] + 0.2, pos[1] + 0.25, pos[2]); key.intensity = (hook && t >= HIT ? 0.8 : fin ? 1.8 : 1.1) * fl;
   } };
 };
-const cfg: Cfg = { dir: "case1", names: ["face", "k_stand", "k_reach", ...["blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: CASE_FRAMES, shots, cards, build, dim: /him|face|grab/, hit: HIT, kick: LUNGE, bg: "#0e1620", grade: { sat: [0.98, 1.05, 1.04] }, sway: () => 0.003, dust: "#e4f2ff" };
+// 27 Dec re-cut: the scene below still runs on the long version's timeline (lines_long.json); PLAY shows its shots under the new voice (lines.json)
+const T2 = nl.map((l) => l.start), E2 = nl.map((l) => l.end), n = (i: number, k: string, q = 0) => (((nl as any)[i].w.filter((x: any) => x[0] === k)[q]?.[1] ?? T2[i]) as number) - 0.04;
+const H2 = E2[0] + 0.05, PLAY: [number, number, number?][] = [[0, LEAK], [n(0, "suitcase"), 0], [n(0, "nobody's"), DAYS], [H2, HIT], [T2[1], T[1]], [n(1, "airport"), NOB], [n(1, "every"), T[2]], [n(1, "case"), WANT],
+  [T2[2], KEY], [n(2, "so"), G6], [n(2, "cameras"), T[7]], [T2[3], PILOT], [n(3, "every"), EVERY], [n(3, "he"), T[3]], [T2[4], NUM], [n(4, "she"), T[5]], [T2[5], T[8]], [n(5, "and"), GO], [n(5, "second"), T[9]], [n(5, "an"), EMPTY],
+  [E2[5] + 0.1, G9], [E2[5] + 0.85, BACK], [T2[6], T[10]], [n(6, "name"), INK], [T2[7], KEY], [n(7, "b"), T[1]], [T2[8], G10], [n(8, "he's"), HALT], [n(8, "here"), LUNGE]];
+const cfg: Cfg = { dir: "case1", names: ["face", "k_stand", "k_reach", ...["blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: CASE_FRAMES, shots, cards, build, dim: /him|face|grab/, play: PLAY, hit: H2, kick: n(8, "here"), rim: ["#6b3510", "#1b3d78"], bg: "#0e1620", grade: { sat: [0.98, 1.05, 1.04] }, sway: () => 0.003, dust: "#e4f2ff" };
 export const CaseShort: React.FC = () => <CardShort cfg={cfg} />;

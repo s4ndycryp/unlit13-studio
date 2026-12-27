@@ -1,320 +1,412 @@
 [
 {
-"text": "I slammed the brakes. Nobody hit the glass.",
+"text": "My passenger just gave me my own address.",
 "start": 0.05,
-"end": 2.548,
+"end": 2.753,
 "w": [
 [
-"i",
+"my",
 0.05
 ],
 [
-"slammed",
-0.17
+"passenger",
+0.21
 ],
 [
-"the",
-0.41
+"just",
+0.59
 ],
 [
-"brakes",
-0.61
+"gave",
+0.91
 ],
 [
-"nobody",
-1.39
-],
-[
-"hit",
-1.61
-],
-[
-"the",
-1.91
-],
-[
-"glass",
-2.07
-]
-],
-"gaps": []
-},
-{
-"text": "You chose B. The back seat's still empty.",
-"start": 3.094,
-"end": 5.839,
-"w": [
-[
-"you",
-3.094
-],
-[
-"chose",
-3.334
-],
-[
-"b",
-3.674
-],
-[
-"the",
-4.394
-],
-[
-"back",
-4.474
-],
-[
-"seat's",
-4.714
-],
-[
-"still",
-5.154
-],
-[
-"empty",
-5.314
-]
-],
-"gaps": []
-},
-{
-"text": "But his bag burst open. It's full of house keys.",
-"start": 6.495,
-"end": 9.249,
-"w": [
-[
-"but",
-6.495
-],
-[
-"his",
-6.595
-],
-[
-"bag",
-6.715
-],
-[
-"burst",
-6.955
-],
-[
-"open",
-7.315
-],
-[
-"it's",
-8.035
-],
-[
-"full",
-8.215
-],
-[
-"of",
-8.375
-],
-[
-"house",
-8.575
-],
-[
-"keys",
-8.715
-]
-],
-"gaps": []
-},
-{
-"text": "And one of them is mine.",
-"start": 11.872,
-"end": 13.639,
-"w": [
-[
-"and",
-11.872
-],
-[
-"one",
-12.052
-],
-[
-"of",
-12.312
-],
-[
-"them",
-12.472
-],
-[
-"is",
-12.712
-],
-[
-"mine",
-13.072
-]
-],
-"gaps": []
-},
-{
-"text": "Then my phone rings. It's my wife.",
-"start": 14.514,
-"end": 16.718,
-"w": [
-[
-"then",
-14.514
+"me",
+1.17
 ],
 [
 "my",
-14.714
+1.49
 ],
 [
-"phone",
-14.914
+"own",
+1.85
 ],
 [
-"rings",
-15.174
-],
-[
-"it's",
-15.854
-],
-[
-"my",
-16.094
-],
-[
-"wife",
-16.254
+"address",
+2.11
 ]
 ],
 "gaps": []
 },
 {
-"text": "She says, you're home. But who's that on your roof?",
-"start": 17.374,
-"end": 20.29,
+"text": "I drive a night taxi. He's dripping blood, and he asked if my wife's home.",
+"start": 3.452,
+"end": 7.65,
 "w": [
 [
-"she",
-17.374
-],
-[
-"says",
-17.534
-],
-[
-"you're",
-18.114
-],
-[
-"home",
-18.454
-],
-[
-"but",
-19.054
-],
-[
-"who's",
-19.134
-],
-[
-"that",
-19.374
-],
-[
-"on",
-19.514
-],
-[
-"your",
-19.654
-],
-[
-"roof",
-19.854
-]
-],
-"gaps": []
-},
-{
-"text": "A, drive off fast. B, get out and run.",
-"start": 22.913,
-"end": 25.845,
-"w": [
-[
-"a",
-22.913
+"i",
+3.452
 ],
 [
 "drive",
-23.393
+3.572
 ],
 [
-"off",
-23.533
+"a",
+3.832
 ],
 [
-"fast",
-23.773
+"night",
+4.012
 ],
 [
-"b",
-24.093
+"taxi",
+4.212
 ],
 [
-"get",
-24.913
+"he's",
+5.052
 ],
 [
-"out",
-25.033
+"dripping",
+5.252
+],
+[
+"blood",
+5.532
 ],
 [
 "and",
-25.233
+6.252
+],
+[
+"he",
+6.312
+],
+[
+"asked",
+6.412
+],
+[
+"if",
+6.612
+],
+[
+"my",
+6.792
+],
+[
+"wife's",
+6.952
+],
+[
+"home",
+7.332
+]
+],
+"gaps": []
+},
+{
+"text": "You chose B, so I braked. Nobody hit the glass.",
+"start": 7.941,
+"end": 10.953,
+"w": [
+[
+"you",
+7.941
+],
+[
+"chose",
+8.081
+],
+[
+"b",
+8.341
+],
+[
+"so",
+8.861
+],
+[
+"i",
+9.021
+],
+[
+"braked",
+9.141
+],
+[
+"nobody",
+9.921
+],
+[
+"hit",
+10.101
+],
+[
+"the",
+10.341
+],
+[
+"glass",
+10.501
+]
+],
+"gaps": []
+},
+{
+"text": "The back seat's empty, but his bag is full of house keys.",
+"start": 11.303,
+"end": 14.776,
+"w": [
+[
+"the",
+11.303
+],
+[
+"back",
+11.423
+],
+[
+"seat's",
+11.643
+],
+[
+"empty",
+12.083
+],
+[
+"but",
+12.743
+],
+[
+"his",
+12.823
+],
+[
+"bag",
+13.003
+],
+[
+"is",
+13.363
+],
+[
+"full",
+13.603
+],
+[
+"of",
+13.843
+],
+[
+"house",
+14.043
+],
+[
+"keys",
+14.243
+]
+],
+"gaps": []
+},
+{
+"text": "One from every house he's been in. And one of them is mine.",
+"start": 15.125,
+"end": 18.802,
+"w": [
+[
+"one",
+15.125
+],
+[
+"from",
+15.405
+],
+[
+"every",
+15.745
+],
+[
+"house",
+16.025
+],
+[
+"he's",
+16.305
+],
+[
+"been",
+16.605
+],
+[
+"in",
+16.825
+],
+[
+"and",
+17.065
+],
+[
+"one",
+17.425
+],
+[
+"of",
+17.605
+],
+[
+"them",
+17.745
+],
+[
+"is",
+17.965
+],
+[
+"mine",
+18.305
+]
+],
+"gaps": []
+},
+{
+"text": "Then my wife rings, from our window. She says, who's that on your roof?",
+"start": 20.666,
+"end": 24.721,
+"w": [
+[
+"then",
+20.666
+],
+[
+"my",
+20.826
+],
+[
+"wife",
+21.006
+],
+[
+"rings",
+21.326
+],
+[
+"from",
+21.606
+],
+[
+"our",
+22.106
+],
+[
+"window",
+22.286
+],
+[
+"she",
+23.046
+],
+[
+"says",
+23.066
+],
+[
+"who's",
+23.706
+],
+[
+"that",
+23.826
+],
+[
+"on",
+24.006
+],
+[
+"your",
+24.126
+],
+[
+"roof",
+24.286
+]
+],
+"gaps": []
+},
+{
+"text": "A, drive off fast. B, run inside to her.",
+"start": 25.07,
+"end": 28.261,
+"w": [
+[
+"a",
+25.07
+],
+[
+"drive",
+25.67
+],
+[
+"off",
+25.77
+],
+[
+"fast",
+26.01
+],
+[
+"b",
+26.31
 ],
 [
 "run",
-25.433
+27.31
+],
+[
+"inside",
+27.39
+],
+[
+"to",
+27.77
+],
+[
+"her",
+28.01
 ]
 ],
 "gaps": []
 },
 {
 "text": "Choose. He's knocking on the glass.",
-"start": 26.501,
-"end": 28.5,
+"start": 28.611,
+"end": 30.6,
 "w": [
 [
 "choose",
-26.501
+28.611
 ],
 [
 "he's",
-26.921
+29.451
 ],
 [
 "knocking",
-27.401
+29.551
 ],
 [
 "on",
-27.661
+29.771
 ],
 [
 "the",
-27.861
+29.991
 ],
 [
 "glass",
-27.981
+30.131
 ]
 ],
 "gaps": []

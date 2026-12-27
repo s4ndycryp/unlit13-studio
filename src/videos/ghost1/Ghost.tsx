@@ -3,10 +3,11 @@ import React from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CardShort, Card, Cfg, S, V, NOINK, clamp, ease, glow, halo, painted, pbr, rnd, tex, toon, Maps } from "../kit/Stage";
-import lines from "./lines.json";
+import lines from "./lines_long.json";
+import nl from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
-export const GHOST_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
+export const GHOST_FRAMES = Math.round((nl[nl.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
 const ROW = c4(at(0, "dummies")), DRIP = c4(at(0, "ghost")), HIT = E[0] + 0.1, CLOCK = c4(at(1, "it's")), HOME = c4(at(1, "the", 1)), PAINT = c4(at(2, "i")), SELF = E[2] - 0.35, NEW = c4(at(3, "and")), WRONG = c4(at(3, "wrong")), POT = c4(at(4, "and")), EYE = E[4] + 0.3, DARK = c4(at(5, "your")), TWENTY = c4(at(5, "to")), HES = c4(at(5, "he's")), LIGHT = c4(at(6, "to")), G6 = E[6] + 0.3, SEAT = c4(at(7, "with")), WARM = c4(at(7, "and")), G7 = E[7] + 0.35, HOOK = c4(at(8, "where")), GONE = c4(at(8, "that's")), G8 = E[8] + 0.3, LISTEN = c4(at(9, "and")), G9 = E[9] + 0.35, WHO = c4(at(10, "somebody's")), BOSS = c4(at(10, "it's")), STILL = c4(at(10, "he")), G10 = E[10] + 0.4, RIDE = c4(at(11, "b")), ROLL = E[11] - 0.1, GAP = c4(at(12, "now")), LUNGE = c4(at(12, "only"));
@@ -123,5 +124,10 @@ const build = (maps: Maps) => {
     hemi.intensity = (0.85 * (inT ? 0.35 + 0.65 * nite : 1) + 1.3 * bolt) * sd; warm.intensity = 7 * sd * (t >= T[12] && !fin ? 0.5 : 1); deskL.intensity = 2.2; backL.intensity = 3; key.position.set(pos[0] + 0.15, pos[1] + 0.2, pos[2]); key.intensity = (hook && t >= HIT ? 0.8 : fin ? 1.5 : inR(t, [DARK, HES]) ? 0.1 : 1.0) * fl;
   } };
 };
-const cfg: Cfg = { dir: "ghost1", names: ["face", "mask", "boss", "d0", "d1", "d2", "t_stand", "t_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: GHOST_FRAMES, shots, cards, build, dim: /him|face|grab/, hit: HIT, kick: LUNGE, bg: "#0c0818", grade: { sat: [1.0, 1.05, 1.04] }, sway: () => 0.003, dust: "#d8d0ff" };
+// 27 Dec re-cut: the scene below still runs on the long version's timeline (lines_long.json); PLAY shows its shots under the new voice (lines.json)
+const T2 = nl.map((l) => l.start), E2 = nl.map((l) => l.end), n = (i: number, k: string, q = 0) => (((nl as any)[i].w.filter((x: any) => x[0] === k)[q]?.[1] ?? T2[i]) as number) - 0.04;
+const H2 = E2[0] + 0.05, PLAY: [number, number, number?][] = [[0, 0], [n(0, "dummies"), ROW], [n(0, "train"), DRIP], [H2, HIT], [T2[1], T[1]], [n(1, "built"), T[2]], [n(1, "nine"), PAINT], [n(1, "dummies"), SELF], [n(1, "tonight"), T[3]], [n(1, "ten"), NEW],
+  [T2[2], EYE], [n(2, "so"), WRONG], [n(2, "dummy"), HES], [T2[3], G9], [n(3, "he"), LISTEN], [n(3, "so"), T[6]], [n(3, "car"), LIGHT], [T2[4], T[10]], [n(4, "him"), BOSS], [n(4, "he"), STILL], [E2[4] + 0.1, G10], [E2[4] + 0.85, DARK],
+  [T2[5], T[2]], [n(5, "dummies"), PAINT], [n(5, "nine"), ROLL], [n(5, "bleeding"), T[12]], [T2[6], T[11]], [n(6, "b"), HOME], [T2[7], G7], [n(7, "something's"), GAP], [n(7, "behind"), LUNGE]];
+const cfg: Cfg = { dir: "ghost1", names: ["face", "mask", "boss", "d0", "d1", "d2", "t_stand", "t_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: GHOST_FRAMES, shots, cards, build, dim: /him|face|grab/, play: PLAY, hit: H2, kick: n(7, "behind"), rim: ["#6b3510", "#1b3d78"], bg: "#0c0818", grade: { sat: [1.0, 1.05, 1.04] }, sway: () => 0.003, dust: "#d8d0ff" };
 export const GhostShort: React.FC = () => <CardShort cfg={cfg} />;

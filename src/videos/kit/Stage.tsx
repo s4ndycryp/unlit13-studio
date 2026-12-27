@@ -32,7 +32,7 @@ const rimLight = (m: THREE.MeshLambertMaterial, [warm, cool]: [string, string]) 
   };
   m.customProgramCacheKey = () => "rim" + warm + cool;
 };
-export type Cfg = { dir: string; names: string[]; frames: number; shots: Shot[]; cards: (t: number) => Record<string, Card>; build: (maps: Maps) => World; dim: RegExp; kick: number; hit?: number; bg: string; grade?: Partial<GradeParams>; dust?: string; rim?: [string, string]; sway?: (t: number) => number };
+export type Cfg = { dir: string; names: string[]; frames: number; shots: Shot[]; cards: (t: number) => Record<string, Card>; build: (maps: Maps) => World; dim: RegExp; kick: number; hit?: number; bg: string; grade?: Partial<GradeParams>; dust?: string; rim?: [string, string]; play?: [number, number, number?][]; sway?: (t: number) => number };
 let seed = 7; export const reseed = () => { seed = 7; }; export const rnd = (a: number, b: number) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
 export const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, rx = 1, ry = 1) => {
   const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!);
@@ -64,8 +64,10 @@ const useMaps = (cfg: Cfg) => {
   return maps;
 };
 
+/** play: an old scene re-cut under a new voice. [new start, old start, old end?]; each piece shows that stretch of the old timeline (old end defaults to the end of that shot) */
+const playAt = (cfg: Cfg, t: number) => { const P = cfg.play!; let i = 0; while (i + 1 < P.length && t >= P[i + 1][0]) i++; const [n, a, b] = P[i], e = b ?? (cfg.shots.find((s) => s.t > a + 0.002)?.t ?? a + 1.2) - 0.02, d = (i + 1 < P.length ? P[i + 1][0] : cfg.frames / 30) - n; return a + 0.002 + (e - a) * Math.min(1, (t - n) / Math.max(d, 0.8 * (e - a))); };
 const Inner: React.FC<{ maps: Maps; cfg: Cfg }> = ({ maps, cfg }) => {
-  const f = useCurrentFrame(), t = f / 30;
+  const f = useCurrentFrame(), t = cfg.play ? playAt(cfg, f / 30) : f / 30;
   const { camera, scene, advance } = useThree();
   const [wait] = useState(() => delayRender("composer"));
   useEffect(() => { const id = setTimeout(() => { advance(performance.now()); continueRender(wait); }, 150); return () => clearTimeout(id); }, [f, advance, wait]);
