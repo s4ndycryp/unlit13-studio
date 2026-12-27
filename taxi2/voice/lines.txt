@@ -1,0 +1,8 @@
+0.25 | I slammed the brakes. Nobody hit the glass.
+0.3 | You chose B. The back seat's still empty.
+1.2 | But his bag burst open. It's full of house keys.
+0.4 | And one of them is mine.
+0.3 | Then my phone rings. It's my wife.
+1.2 | She says, you're home. But who's that on your roof?
+0.3 | A, drive off fast. B, get out and run.
+0 | Choose. He's knocking on the glass.
