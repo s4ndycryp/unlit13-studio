@@ -1,0 +1,370 @@
+[
+{
+"text": "Your advent calendar just opened by itself.",
+"start": 0.05,
+"end": 2.774,
+"w": [
+[
+"your",
+0.05
+],
+[
+"advent",
+0.21
+],
+[
+"calendar",
+0.61
+],
+[
+"just",
+1.17
+],
+[
+"opened",
+1.57
+],
+[
+"by",
+1.93
+],
+[
+"itself",
+2.21
+]
+],
+"gaps": []
+},
+{
+"text": "Door twenty-six. It's a tiny picture of your living room.",
+"start": 3.17,
+"end": 6.511,
+"w": [
+[
+"door",
+3.17
+],
+[
+"twentysix",
+3.35
+],
+[
+"it's",
+4.61
+],
+[
+"a",
+4.69
+],
+[
+"tiny",
+4.83
+],
+[
+"picture",
+5.03
+],
+[
+"of",
+5.41
+],
+[
+"your",
+5.67
+],
+[
+"living",
+5.81
+],
+[
+"room",
+6.07
+]
+],
+"gaps": []
+},
+{
+"text": "Twenty-seven. That's you, hiding behind the sofa.",
+"start": 6.749,
+"end": 10.078,
+"w": [
+[
+"twentyseven",
+7.609
+],
+[
+"that's",
+8.494
+],
+[
+"you",
+8.798
+],
+[
+"hiding",
+8.901
+],
+[
+"behind",
+9.181
+],
+[
+"the",
+9.449
+],
+[
+"sofa",
+9.582
+]
+],
+"gaps": []
+},
+{
+"text": "Twenty-eight. Something is standing by the tree.",
+"start": 10.395,
+"end": 13.123,
+"w": [
+[
+"twentyeight",
+10.395
+],
+[
+"something",
+11.415
+],
+[
+"is",
+11.615
+],
+[
+"standing",
+11.855
+],
+[
+"by",
+12.175
+],
+[
+"the",
+12.575
+],
+[
+"tree",
+12.735
+]
+],
+"gaps": []
+},
+{
+"text": "Never close a door it opened.",
+"start": 13.519,
+"end": 15.524,
+"w": [
+[
+"never",
+13.519
+],
+[
+"close",
+13.839
+],
+[
+"a",
+14.099
+],
+[
+"door",
+14.339
+],
+[
+"it",
+14.879
+],
+[
+"opened",
+14.959
+]
+],
+"gaps": []
+},
+{
+"text": "So you look at the tree. Nobody's there.",
+"start": 15.841,
+"end": 17.89,
+"w": [
+[
+"so",
+15.841
+],
+[
+"you",
+16.041
+],
+[
+"look",
+16.181
+],
+[
+"at",
+16.341
+],
+[
+"the",
+16.481
+],
+[
+"tree",
+16.601
+],
+[
+"nobody's",
+17.201
+],
+[
+"there",
+17.561
+]
+],
+"gaps": []
+},
+{
+"text": "Then the last door opens. It's your face, right now.",
+"start": 19.158,
+"end": 22.6,
+"w": [
+[
+"then",
+19.158
+],
+[
+"the",
+19.318
+],
+[
+"last",
+19.458
+],
+[
+"door",
+19.638
+],
+[
+"opens",
+19.898
+],
+[
+"it's",
+20.738
+],
+[
+"your",
+20.998
+],
+[
+"face",
+21.218
+],
+[
+"right",
+21.598
+],
+[
+"now",
+22.058
+]
+],
+"gaps": []
+},
+{
+"text": "And the picture was taken from inside the tree.",
+"start": 23.314,
+"end": 25.852,
+"w": [
+[
+"and",
+23.314
+],
+[
+"the",
+23.434
+],
+[
+"picture",
+23.534
+],
+[
+"was",
+23.794
+],
+[
+"taken",
+24.014
+],
+[
+"from",
+24.394
+],
+[
+"inside",
+24.794
+],
+[
+"the",
+25.214
+],
+[
+"tree",
+25.434
+]
+],
+"gaps": []
+},
+{
+"text": "Hide, and it keeps watching. Scream, and it climbs out.",
+"start": 26.883,
+"end": 30.6,
+"w": [
+[
+"hide",
+26.883
+],
+[
+"and",
+27.663
+],
+[
+"it",
+27.683
+],
+[
+"keeps",
+27.783
+],
+[
+"watching",
+27.963
+],
+[
+"scream",
+28.943
+],
+[
+"and",
+29.683
+],
+[
+"it",
+29.703
+],
+[
+"climbs",
+29.843
+],
+[
+"out",
+30.083
+]
+],
+"gaps": []
+}
+]

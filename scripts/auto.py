@@ -58,13 +58,13 @@ def status():
             for x in q["platforms"]: T.setdefault((w.date(), x["platform"], w.strftime("%H:%M")), []).append((x.get("status") or q["status"], q["_id"], (q.get("title") or q["content"])[:44]))
     for day in (now.date(), now.date() + dt.timedelta(1)):
         print(day)
-        for ch, pl, hs in (("unlit13 TikTok ", "tiktok", ("10:00", "14:00", "18:30")), ("unlit13 YouTube", "youtube", ("10:00", "14:00", "18:30")), ("HideOrScream YT", "youtube", ("12:00", "16:00", "20:30"))):
+        for ch, pl, hs in (("unlit13 TikTok ", "tiktok", ("10:00", "14:00", "18:30")), ("unlit13 YouTube", "youtube", ("10:00", "14:00", "18:30")), ("HideOrScream YT", "youtube", ("16:00", "20:30"))):
             for h in hs:
                 r = T.get((day, pl, h)); print(f"  {ch} {h}  " + ("; ".join(" ".join(x) for x in r) if r else "EMPTY"))
     good = {("tiktok", h) for h in ("10:00", "14:00", "18:30")} | {("youtube", h) for h in ("10:00", "14:00", "18:30", "12:00", "16:00", "20:30")}
     for (d, pl, h), r in sorted(T.items(), key=str):
         if d >= now.date() and (pl, h) not in good: print(f"  WRONG TIME {d} {pl} {h}  " + "; ".join(" ".join(x) for x in r))
-    print("  @hideorscream TikTok is posted by hand by the user (26 Dec): send them mp4, cover, caption.")
+    print("  @hideorscream TikTok goes through Buffer at 14:00 and 18:30 (27 Dec): check it with Buffer list_posts and scripts/ttlive.py.")
 if __name__ == "__main__":
     c = sys.argv[1:] or [""]
     if c[0] not in ("voice", "finish", "cover", "status"): sys.exit(__doc__)

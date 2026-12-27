@@ -22,6 +22,7 @@ import { Knock7Short, KNOCK7_FRAMES } from "./videos/knock7/Knock";
 import { Count2Short, COUNT2_FRAMES } from "./videos/count2/Count2";
 import { Count3Short, COUNT3_FRAMES } from "./videos/count3/Count3";
 import { BreathShort, BREATH_FRAMES } from "./videos/breath1/Breath";
+import { AdventShort, ADVENT_FRAMES } from "./videos/advent1/Advent";
 import { UpsShort, UPS_FRAMES } from "./videos/ups1/Ups";
 import { BabyShort, BABY_FRAMES } from "./videos/baby1/Baby";
 import { BagsShort, BAGS_FRAMES } from "./videos/bags1/Bags";
@@ -140,6 +141,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Knock7" component={Knock7Short} durationInFrames={KNOCK7_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Count2" component={Count2Short} durationInFrames={COUNT2_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Count3" component={Count3Short} durationInFrames={COUNT3_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Advent1" component={AdventShort} durationInFrames={ADVENT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Breath1" component={BreathShort} durationInFrames={BREATH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Ups1" component={UpsShort} durationInFrames={UPS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Baby1" component={BabyShort} durationInFrames={BABY_FRAMES} fps={30} width={1080} height={1920} />
