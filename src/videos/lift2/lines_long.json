@@ -1,0 +1,294 @@
+[
+{
+"text": "What's dripping from the roof of your lift?",
+"start": 0.05,
+"end": 2.144,
+"w": [
+[
+"what's",
+0.05
+],
+[
+"dripping",
+0.39
+],
+[
+"from",
+0.67
+],
+[
+"the",
+1.01
+],
+[
+"roof",
+1.17
+],
+[
+"of",
+1.35
+],
+[
+"your",
+1.53
+],
+[
+"lift",
+1.69
+]
+],
+"gaps": []
+},
+{
+"text": "I fix lifts. It's midnight, and I came alone.",
+"start": 2.738,
+"end": 5.518,
+"w": [
+[
+"i",
+2.738
+],
+[
+"fix",
+2.858
+],
+[
+"lifts",
+3.038
+],
+[
+"it's",
+3.818
+],
+[
+"midnight",
+4.018
+],
+[
+"and",
+4.338
+],
+[
+"i",
+4.638
+],
+[
+"came",
+4.738
+],
+[
+"alone",
+4.938
+]
+],
+"gaps": []
+},
+{
+"text": "So whose tool bag is that?",
+"start": 6.231,
+"end": 7.887,
+"w": [
+[
+"so",
+6.231
+],
+[
+"whose",
+6.411
+],
+[
+"tool",
+6.631
+],
+[
+"bag",
+6.931
+],
+[
+"is",
+7.191
+],
+[
+"that",
+7.391
+]
+],
+"gaps": []
+},
+{
+"text": "I press stop. It keeps going down.",
+"start": 10.738,
+"end": 12.793,
+"w": [
+[
+"i",
+10.738
+],
+[
+"press",
+10.898
+],
+[
+"stop",
+11.098
+],
+[
+"it",
+11.678
+],
+[
+"keeps",
+11.778
+],
+[
+"going",
+11.958
+],
+[
+"down",
+12.318
+]
+],
+"gaps": []
+},
+{
+"text": "Past the ground floor. Past the basement.",
+"start": 13.743,
+"end": 16.233,
+"w": [
+[
+"past",
+13.743
+],
+[
+"the",
+13.923
+],
+[
+"ground",
+14.163
+],
+[
+"floor",
+14.423
+],
+[
+"past",
+15.263
+],
+[
+"the",
+15.363
+],
+[
+"basement",
+15.583
+]
+],
+"gaps": []
+},
+{
+"text": "And somebody's humming, right above me.",
+"start": 16.946,
+"end": 19.082,
+"w": [
+[
+"and",
+16.946
+],
+[
+"somebody's",
+17.086
+],
+[
+"humming",
+17.626
+],
+[
+"right",
+17.906
+],
+[
+"above",
+18.446
+],
+[
+"me",
+18.726
+]
+],
+"gaps": []
+},
+{
+"text": "A, open the hatch. B, wait for the doors.",
+"start": 22.409,
+"end": 25.801,
+"w": [
+[
+"a",
+22.409
+],
+[
+"open",
+23.329
+],
+[
+"the",
+23.329
+],
+[
+"hatch",
+23.509
+],
+[
+"b",
+23.849
+],
+[
+"wait",
+24.909
+],
+[
+"for",
+24.949
+],
+[
+"the",
+25.149
+],
+[
+"doors",
+25.249
+]
+],
+"gaps": []
+},
+{
+"text": "Choose. The hatch just moved.",
+"start": 26.514,
+"end": 28.5,
+"w": [
+[
+"choose",
+26.514
+],
+[
+"the",
+27.294
+],
+[
+"hatch",
+27.394
+],
+[
+"just",
+27.614
+],
+[
+"moved",
+27.894
+]
+],
+"gaps": []
+}
+]

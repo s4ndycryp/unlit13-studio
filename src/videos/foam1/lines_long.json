@@ -1,0 +1,314 @@
+[
+{
+"text": "Four people drove in. Only three came out.",
+"start": 0.05,
+"end": 2.646,
+"w": [
+[
+"four",
+0.05
+],
+[
+"people",
+0.31
+],
+[
+"drove",
+0.65
+],
+[
+"in",
+0.91
+],
+[
+"only",
+1.49
+],
+[
+"three",
+1.71
+],
+[
+"came",
+2.05
+],
+[
+"out",
+2.31
+]
+],
+"gaps": []
+},
+{
+"text": "I run a car wash. It's late, and I'm alone.",
+"start": 3.142,
+"end": 5.989,
+"w": [
+[
+"i",
+3.142
+],
+[
+"run",
+3.262
+],
+[
+"a",
+3.382
+],
+[
+"car",
+3.542
+],
+[
+"wash",
+3.782
+],
+[
+"it's",
+4.402
+],
+[
+"late",
+4.622
+],
+[
+"and",
+4.862
+],
+[
+"i'm",
+5.322
+],
+[
+"alone",
+5.542
+]
+],
+"gaps": []
+},
+{
+"text": "I check the camera. Nothing but foam.",
+"start": 6.584,
+"end": 8.77,
+"w": [
+[
+"i",
+6.584
+],
+[
+"check",
+6.704
+],
+[
+"the",
+6.904
+],
+[
+"camera",
+7.104
+],
+[
+"nothing",
+7.844
+],
+[
+"but",
+7.984
+],
+[
+"foam",
+8.264
+]
+],
+"gaps": []
+},
+{
+"text": "Then the foam turns red. Our soap is blue.",
+"start": 11.149,
+"end": 13.782,
+"w": [
+[
+"then",
+11.149
+],
+[
+"the",
+11.289
+],
+[
+"foam",
+11.449
+],
+[
+"turns",
+11.709
+],
+[
+"red",
+12.049
+],
+[
+"our",
+12.709
+],
+[
+"soap",
+12.849
+],
+[
+"is",
+13.129
+],
+[
+"blue",
+13.349
+]
+],
+"gaps": []
+},
+{
+"text": "He only moves when the brushes move.",
+"start": 14.575,
+"end": 17.002,
+"w": [
+[
+"he",
+14.575
+],
+[
+"only",
+14.695
+],
+[
+"moves",
+15.015
+],
+[
+"when",
+15.535
+],
+[
+"the",
+15.955
+],
+[
+"brushes",
+16.115
+],
+[
+"move",
+16.395
+]
+],
+"gaps": []
+},
+{
+"text": "And wet footprints lead right to my booth.",
+"start": 17.597,
+"end": 19.956,
+"w": [
+[
+"and",
+17.597
+],
+[
+"wet",
+17.757
+],
+[
+"footprints",
+17.997
+],
+[
+"lead",
+18.477
+],
+[
+"right",
+18.917
+],
+[
+"to",
+19.237
+],
+[
+"my",
+19.417
+],
+[
+"booth",
+19.517
+]
+],
+"gaps": []
+},
+{
+"text": "A, stop the brushes. B, let it finish.",
+"start": 22.732,
+"end": 25.683,
+"w": [
+[
+"a",
+22.732
+],
+[
+"stop",
+23.452
+],
+[
+"the",
+23.472
+],
+[
+"brushes",
+23.652
+],
+[
+"b",
+24.312
+],
+[
+"let",
+24.812
+],
+[
+"it",
+25.012
+],
+[
+"finish",
+25.192
+]
+],
+"gaps": []
+},
+{
+"text": "Choose. The brushes just stopped.",
+"start": 26.278,
+"end": 28.5,
+"w": [
+[
+"choose",
+26.278
+],
+[
+"the",
+27.058
+],
+[
+"brushes",
+27.158
+],
+[
+"just",
+27.438
+],
+[
+"stopped",
+27.818
+]
+],
+"gaps": []
+}
+]

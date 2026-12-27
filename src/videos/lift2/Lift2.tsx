@@ -3,10 +3,11 @@ import React from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CardShort, Card, Cfg, S, V, NOINK, clamp, ease, glow, halo, painted, pbr, rnd, tex, toon, Maps } from "../kit/Stage";
-import lines from "./lines.json";
+import lines from "./lines_long.json";
+import nl from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
-export const LIFT2_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
+export const LIFT2_FRAMES = Math.round((nl[nl.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
 const ROOF = c4(at(0, "roof")), HIT = E[0] + 0.1, MID = c4(at(1, "it's")), ALONE = c4(at(1, "and")), G1 = E[1] + 0.2, G2 = E[2] + 0.25, G2B = E[2] + 1.6, KEEPS = c4(at(3, "it")), G3 = E[3] + 0.15, PAST = c4(at(4, "past", 1)), RIGHT = c4(at(5, "right")), G5 = E[5] + 0.3, G5B = E[5] + 1.7, HATCH = c4(at(6, "open")), DOORS = c4(at(6, "b")), WAIT = E[6] - 0.15, MOVES = c4(at(7, "the")), LUNGE = c4(at(7, "moved"));
@@ -84,5 +85,10 @@ const build = (maps: Maps) => {
     const fl = Math.sin(t * 27) > 0.9 || (t >= T[4] && Math.sin(t * 41) > 0.75) ? 0.35 : 1, dim = t >= PAST ? 0.62 : 1, bolt = (t >= HIT && t < HIT + 0.08) || (t >= LUNGE && t < LUNGE + 0.08) ? 1 : 0; lamps.forEach(({ m, h }) => { m.color.set("#f4fbff").multiplyScalar(0.1 + 1.5 * dim * fl); h.material.opacity = 0.35 * dim * fl; }); hemi.intensity = 0.95 * dim * fl + 1.3 * bolt + (fin ? 0.45 : 0); top.intensity = 5 * dim * fl; bagL.intensity = inR(t, [G1, G2], [G2B, T[3]]) ? 1.9 : 0.6; key.position.set(pos[0] + 0.15, pos[1] + 0.2, pos[2]); key.intensity = (hook && t >= HIT ? 2.6 : fin ? 1.8 : 1.15) * fl;
   } };
 };
-const cfg: Cfg = { dir: "lift2", names: ["face", "fing", "tbag", "l_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: LIFT2_FRAMES, shots, cards, build, dim: /peek/, hit: HIT, kick: LUNGE, bg: "#0c1018", grade: { sat: [0.98, 1.05, 1.04] }, sway: (t) => (t > 3 ? 0.005 : 0.004), dust: "#e4ecf4" };
+// 27 Dec re-cut: the scene below still runs on the long version's timeline (lines_long.json); PLAY shows its shots under the new voice (lines.json)
+const T2 = nl.map((l) => l.start), E2 = nl.map((l) => l.end), n = (i: number, k: string, q = 0) => (((nl as any)[i].w.filter((x: any) => x[0] === k)[q]?.[1] ?? T2[i]) as number) - 0.04;
+const H2 = E2[0] + 0.05, PLAY: [number, number, number?][] = [[0, 0], [n(0, "roof"), ROOF], [H2, HIT], [T2[1], T[1]], [n(1, "came"), ALONE], [n(1, "but"), G1], [n(1, "bag"), T[2]], [T2[2], G2B], [n(2, "and"), G2],
+  [T2[3], T[3]], [n(3, "keeps"), KEEPS], [n(3, "down"), G3], [T2[4], T[4]], [n(4, "past", 1), WAIT], [E2[4] - 0.6, G5B], [E2[4] + 0.75, T[6]], [T2[5], RIGHT], [n(5, "driving"), ROOF], [n(5, "and"), G5], [n(5, "humming"), T[5]],
+  [T2[6], HATCH], [n(6, "b"), DOORS], [T2[7], T[7]], [n(7, "hatch"), MOVES], [n(7, "moved"), LUNGE]];
+const cfg: Cfg = { dir: "lift2", names: ["face", "fing", "tbag", "l_reach", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: LIFT2_FRAMES, shots, cards, build, dim: /peek/, play: PLAY, hit: H2, kick: n(7, "moved"), rim: ["#6b3510", "#1b3d78"], bg: "#0c1018", grade: { ky: [0, 0.09, 0.26, 0.56, 0.83, 0.95, 1], sat: [1.0, 1.14, 1.12] }, sway: (t) => (t > 3 ? 0.005 : 0.004), dust: "#e4ecf4" };
 export const Lift2Short: React.FC = () => <CardShort cfg={cfg} />;

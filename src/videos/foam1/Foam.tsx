@@ -3,10 +3,11 @@ import React from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CardShort, Card, Cfg, S, V, NOINK, clamp, ease, glow, halo, painted, pbr, rnd, tex, toon, Maps } from "../kit/Stage";
-import lines from "./lines.json";
+import lines from "./lines_long.json";
+import nl from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end);
-export const FOAM_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
+export const FOAM_FRAMES = Math.round((nl[nl.length - 1].end + 0.9) * 30);
 const at = (i: number, k: string, n = 0) => ((lines as any)[i].w?.filter((x: any) => x[0] === k)?.[n]?.[1] ?? T[i]) as number;
 const c4 = (x: number) => x - 0.04;
 const DROVE = c4(at(0, "drove")), ONLY = c4(at(0, "only")), HIT = E[0] + 0.1, LATE = c4(at(1, "it's")), ALONE = c4(at(1, "and")), CAMR = c4(at(2, "the")), NOTH = c4(at(2, "nothing")), G2 = E[2] + 0.2, G2B = E[2] + 1.3, RED = c4(at(3, "turns")), SOAP = c4(at(3, "our")), G3 = E[3] + 0.1, WHEN = c4(at(4, "when")), FOOT = c4(at(5, "and")) + 0.02, LEAD = c4(at(5, "right")), G5 = E[5] + 0.25, G5B = E[5] + 1.6, STOP = c4(at(6, "stop")), B_ = c4(at(6, "b")), WAIT = E[6] - 0.1, BR = c4(at(7, "the")), LUNGE = c4(at(7, "stopped"));
@@ -85,5 +86,10 @@ const build = (maps: Maps) => {
     key.position.set(pos[0] + 0.15, pos[1] + 0.2, pos[2]); key.intensity = inR(t, [HIT, T[1]]) ? 2.0 : fin ? 1.8 : 1.1;
   } };
 };
-const cfg: Cfg = { dir: "foam1", names: ["k_stand", "k_reach", "faceo", "foamw", "foamr", "prints", "g_flip", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: FOAM_FRAMES, shots, cards, build, dim: /^$/, hit: HIT, kick: LUNGE, bg: "#0a1420", grade: { sat: [1.03, 1.02, 1.04] }, sway: (t) => (t > 3 ? 0.005 : 0.004), dust: "#e4f4ff" };
+// 27 Dec re-cut: the scene below still runs on the long version's timeline (lines_long.json); PLAY shows its shots under the new voice (lines.json)
+const T2 = nl.map((l) => l.start), E2 = nl.map((l) => l.end), n = (i: number, k: string, q = 0) => (((nl as any)[i].w.filter((x: any) => x[0] === k)[q]?.[1] ?? T2[i]) as number) - 0.04;
+const H2 = E2[0] + 0.05, PLAY: [number, number, number?][] = [[0, 0], [n(0, "my"), DROVE], [n(0, "three"), ONLY], [H2, HIT], [T2[1], T[1]], [n(1, "night"), ALONE], [n(1, "so"), T[2]], [n(1, "camera"), CAMR], [n(1, "foam"), NOTH],
+  [T2[2], T[3]], [n(2, "turns"), RED], [n(2, "but"), SOAP], [n(2, "blue"), G3], [T2[3], G2B], [n(3, "there's"), G2], [n(3, "brushes"), T[4]], [T2[4], WHEN], [n(4, "but"), STOP], [n(4, "customer's"), ONLY], [n(4, "him"), WAIT], [E2[4] + 0.3, G5B], [E2[4] + 1.0, FOOT],
+  [n(5, "wet"), LEAD], [n(5, "booth"), G5], [T2[6], STOP], [n(6, "b"), B_], [T2[7], T[7]], [n(7, "brushes"), BR], [n(7, "stopped"), LUNGE]];
+const cfg: Cfg = { dir: "foam1", names: ["k_stand", "k_reach", "faceo", "foamw", "foamr", "prints", "g_flip", ...["look", "blink", "side", "stare", "sideL", "calm"].map((n) => `g_${n}`)], frames: FOAM_FRAMES, shots, cards, build, dim: /^$/, play: PLAY, hit: H2, kick: n(7, "stopped"), rim: ["#6b3510", "#1b3d78"], bg: "#0a1420", grade: { ky: [0, 0.09, 0.26, 0.56, 0.83, 0.95, 1], sat: [1.0, 1.14, 1.12] }, sway: (t) => (t > 3 ? 0.005 : 0.004), dust: "#e4f4ff" };
 export const FoamShort: React.FC = () => <CardShort cfg={cfg} />;
