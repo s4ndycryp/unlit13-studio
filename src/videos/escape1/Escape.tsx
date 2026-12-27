@@ -31,7 +31,7 @@ const cards = (t: number): Record<string, Card> => {
   const br = 0.006 * Math.sin(t * 4), sh = 0.003 * Math.sin(t * 43), fin = t >= LUNGE, l = ease((t - LUNGE) / 0.12), clap = inR(t, [T[3], FAKE]) ? 0.02 * Math.abs(Math.sin(t * 13)) : 0;
   const ctl = inR(t, [T[1], CAMS], [G2B, T[3]], [G3, T[4]], [G5B, T[6]], [T[7], DOOR]) || fin, pl = inR(t, [0, ROOM], [G2, G2B], [T[3], FAKE], [T[5], RIGHT]);
   return {
-    me: { show: ctl, tex: t < CAMS ? (Math.floor(t * 30) % 60 < 4 ? "g_blink" : "g_calm") : t < T[3] ? "g_side" : t < T[4] ? "g_stare" : t < T[7] ? "g_stare" : fin ? "g_flip" : "g_look", pos: [CX + sh, -0.12 + br * 0.6, 0], h: 1.74 },
+    me: { show: ctl, tex: t < CAMS ? (Math.floor(t * 30) % 60 < 4 ? "g_blink" : "g_calm") : t < T[3] ? "g_side" : t < T[4] ? "g_stare" : t < T[7] ? "g_stare" : fin ? "g_sideL" : "g_look", pos: [CX + sh, -0.12 + br * 0.6, 0], h: 1.74 },
     p1: { show: pl, tex: "p1", pos: [-0.44, -0.12 + clap, 0.35], h: 1.6, roll: 0.02 * Math.sin(t * 6) }, p2: { show: pl, tex: "p2", pos: [0.58, -0.12 + clap, 0.3], h: 1.66, roll: 0.02 * Math.sin(t * 6 + 1) },
     pig: { show: !(t >= HIT && t < T[1]) && !fin, tex: t < ROOM ? "k_reach" : "k_stand", pos: [P[0], -0.03 + br, P[2]], h: t < ROOM ? 1.98 : 1.9, roll: t < ROOM ? 0.05 * Math.sin(t * 9) : 0.02 * Math.sin(t * 1.7) },
     face: { show: inR(t, [HIT, T[1]]), tex: "faceo", pos: [0.1, 1.06, 0 + 0.24 * ease((t - HIT) / 0.1)], h: 0.86, roll: 0.07 * Math.sin(t * 9) * Math.exp(-(t - HIT) * 2) },
