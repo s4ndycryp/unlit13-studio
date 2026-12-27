@@ -124,6 +124,7 @@ HOOK 2 (user, 26 Dec: "better hooks with louder sounds at the start"; wins over 
 - HOOK SHAPE THAT REPLACED A WEAK ONE (user, 27 Dec: "make the hook better", Countdown 2): the first version was one sad face for 2.9 s. Now: the threat TOUCHES the viewer in frame 0 (a hand over your mouth) with the monster's teeth in the same frame, teeth close-up at 0.4 s, eyes between the coats at 1.0 s, slam and scream at 2.0 s, then a whispered word in the silence. Copy that shape: 3 shots before the slam, never one held face.
 
 LENGTH 30 (user, 27 Dec: "Make all new ones 30s"; both channels; wins over every 61-63 s and ~145-word line in this repo):
+- WORD COUNT CHANGED the same evening: 75-90 words and one silence. See MAKE SENSE, NOT EMPTY at the end of this file.
 - Every video is 28-32 s, finished ones too (user, 27 Dec: "make all the videos 30 seconds long"). Nothing longer is ever scheduled. A finished long one is cut with `scripts/cut30.py` (whole spoken lines, in order; check every join, the hook's slam and the caption text). Never speed the narrator up.
 - About 65 words in all. Hook of 6-9 words with the slam at about 2 s; one line of place or past; ONE turn; the cliffhanger or twist; HIDE/SCREAM or A/B card of 3 s or less. 2 silent gaps, about 4-5 s of silence in all. A new shot at least every 2 s.
 - One idea per video. If it needs explaining, it is two videos (or two episodes).
@@ -133,7 +134,7 @@ LENGTH 30 (user, 27 Dec: "Make all new ones 30s"; both channels; wins over every
 WEEK OF 21-27 DEC (stats check): no "What If" in YouTube titles; plain titles that name the odd thing did better (see the medians in the 27 Dec report). TikTok finish rate rose with the killer stories and new hooks, so keep both and change only the length this coming week.
 
 GROWTH RULES (27 Dec, from research the user asked for; wins over older lines about slots, stock and hashtags):
-- Before every script, read FIRST SIX SECONDS (the section after this one) and run scripts/retain.py.
+- Before every script, read FIRST SIX SECONDS (the section after this one) and run scripts/retain.py. Then MAKE SENSE, NOT EMPTY (the last section).
 - 2 videos a day per channel, 14:00 and 18:30 UK TikTok. Buffer's study of 11.4M posts: more posts a week raise the chance of one breaking out, but the usual views per post stay flat; nothing found that says 3 a day beats 2, and the user wants less usage. A weak video is worse than an empty slot.
 - Automatic posting is not what holds views back: Zernio's 55.9M-post study (they sell posting) finds about 11% fewer views for accounts under 1,000 followers, not zero. Our own best post since 11 Dec (Last Passenger, 225 views in 5 hours) went out automatically.
 - Hashtags: up to 5, all about the story or horror storytelling (Buffer, 9.5M posts: about +18% reach at 5). Vary them.
@@ -166,3 +167,13 @@ LOOK 2 (27 Dec, from taxi part 2; use in every new video):
 - Thumbnail: take the upright close-up of the face, not an upside-down or side one the words would cover.
 - Change the video of a post that is still scheduled: `python3 scripts/swapvid.py <mp4> <id> <id>` (time, text and settings stay).
 - voice/body.wav is not on GitHub (*.wav is ignored), so a new machine can redraw a video but not remix its sound. Same voice timing? Reuse the finished video's sound and add to it: see taxi2/remix.py.
+
+MAKE SENSE, NOT EMPTY (user, 27 Dec, after watching that day's three videos: "make the videos make more sense. They seem a bit like just empty almost"; both channels; wins over LENGTH 30's word count and any older line that disagrees; length stays 28-32 s):
+- WHAT WAS WRONG: the 30 s cuts kept the scares and dropped the links. Last Photo: we never hear who "me" is, and "he" turns up with no introduction. The Breathing: the rule is given but never used, and about 12 of 29 seconds show an empty bathroom or a closed door. Taxi 2: opens on "you chose B" for people who never saw part 1, and nobody says who he is or why he has keys.
+- WORDS: 75-90, not 65. At most ONE silence of about 1.5 s, before the turn. The rest is story.
+- FIVE THINGS a stranger must know by the end, each in plain words or an unmissable picture: 1) who I am and what I'm doing here (by 6 s, in half a line: "I drive a night taxi"); 2) what the thing is or does (one clear fact); 3) the rule or what it wants; 4) what I did about it, and that it went wrong; 5) why the ending follows from 1-4.
+- LINKS: every line must join to the one before with "so", "but" or "because" (said or felt). If two lines only join with "and then", rewrite. Never "he", "it" or "the bag" before we know who or what that is. One mystery per video: anything not explained by the end and not the cliffhanger comes out.
+- SERIES: part 2 and later must work alone. First 6 s: the danger now plus one line of what happened ("A man with no face got in my taxi, and he wants my address"). "You chose B" may come after that, never before.
+- PICTURES: every shot shows what the line says, with somebody or something DOING something in it. No bare wall, closed door, empty room or flat colour as the main thing for more than 1.5 s in a row, or 3 s in the whole video. An empty place is allowed once, when emptiness IS the scare, and something in it must move.
+- FILL THE FRAME: front, middle and back in every wide shot (something near the lens, the subject, a lived-in background), at least 5 things that belong there and tell us about the person or the danger. Under captions too. Sound the same: room tone plus one real sound per shot.
+- TEST before voicing: read only the script and write one sentence: "X is ..., but ..., so ...". Can't? Rewrite. TEST before posting: a contact sheet with one frame a second, sound off. Say what is happening in each frame; count the empty ones (3 at most). Write both results in the video's POSTING text.
