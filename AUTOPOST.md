@@ -122,3 +122,10 @@ HOOK 2 (user, 26 Dec: "better hooks with louder sounds at the start"; wins over 
 - LOUDER: built in. hook(hit) adds a slam and a scream on frame 0 and snd_tail lifts the opening after loudness levelling. `python3 scripts/hookloud.py <mp4>` must say OK (first half second at least 2 dB over the video's average); auto.py finish prints it. Louder than this only distorts.
 - Finished video with the old quiet opening: `python3 scripts/hookboost.py <proj> <in.mp4> <out.mp4>`, picture untouched.
 - HOOK SHAPE THAT REPLACED A WEAK ONE (user, 27 Dec: "make the hook better", Countdown 2): the first version was one sad face for 2.9 s. Now: the threat TOUCHES the viewer in frame 0 (a hand over your mouth) with the monster's teeth in the same frame, teeth close-up at 0.4 s, eyes between the coats at 1.0 s, slam and scream at 2.0 s, then a whispered word in the silence. Copy that shape: 3 shots before the slam, never one held face.
+
+LENGTH 30 (user, 27 Dec: "Make all new ones 30s"; both channels; wins over every 61-63 s and ~145-word line in this repo):
+- Every video not voiced yet is 28-32 s. One already voiced at full length is finished and posted as it is. Never cut a long one down, never speed the narrator up.
+- About 65 words in all. Hook of 6-9 words with the slam at about 2 s; one line of place or past; ONE turn; the cliffhanger or twist; HIDE/SCREAM or A/B card of 3 s or less. 2 silent gaps, about 4-5 s of silence in all. A new shot at least every 2 s.
+- One idea per video. If it needs explaining, it is two videos (or two episodes).
+- `scripts/auto.py voice <proj>` is now 30 s by default; add `long` for 61-63 s. Same drawings, sound, thumbnail and checks as before.
+- Creator Rewards needs videos over 1 minute AND 10,000 followers. Bring long ones back when the account is near 10,000.

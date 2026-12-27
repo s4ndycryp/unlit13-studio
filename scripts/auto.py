@@ -1,5 +1,5 @@
 """One command for every step that needs no thinking (user, 26 Dec: python scripts do the work, few tokens, high quality). Prints a short report only.
-  python3 scripts/auto.py voice  <proj> [seeds, default 1,2] [short]    (short = 30 s video) narrator takes + best-take pick + word timings
+  python3 scripts/auto.py voice  <proj> [seeds, default 1,2] [long]    (30 s video; long = 61-63 s) narrator takes + best-take pick + word timings
   python3 scripts/auto.py finish <proj> <Comp> <final.mp4> [--redo 11-19,42-47]   render (only the seconds in --redo if given), sound, captions, all checks, one picture to look at
   python3 scripts/auto.py cover  <proj> <second> "TOP|RED" <final.mp4> [brightness] [px up]   thumbnail; once per final
   python3 scripts/auto.py status                                        what is scheduled, failed or empty, today and tomorrow
@@ -16,7 +16,7 @@ def probe(f):
     d = json.loads(sp.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", f], capture_output=True, text=True).stdout)
     v = next(s for s in d["streams"] if s["codec_type"] == "video"); return v["width"], v["height"], float(d["format"]["duration"]), any(s["codec_type"] == "audio" for s in d["streams"])
 def voice(p, *o):
-    seeds = next((x for x in o if x != "short"), "1,2"); end = ["28.5"] if "short" in o else []  # short = the 30 s test
+    seeds = next((x for x in o if x not in ("short", "long")), "1,2"); end = [] if "long" in o else ["28.5"]  # 30 s is the normal length (user, 27 Dec)
     n = len([l for l in open(f"{p}/voice/lines.txt") if l.strip()]); run(p + "_takes", CB, "scripts/chatter_direct.py", *[f"{p}:{s}" for s in seeds.split(",")])
     print("\n".join(run(p + "_fit", TTS, *(["scripts/voice_new.py", p, *end])).strip().splitlines()[-n - 3:])[-1500:])
 def finish(p, comp, mp4, *o):

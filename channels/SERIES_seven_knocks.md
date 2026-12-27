@@ -1,4 +1,5 @@
 # SEVEN KNOCKS: the SECOND continuing story on @hideorscream, after The Countdown (user, 26 Dec: "let's start doing continuing stories")
+LENGTH: 28-32 s an episode (user, 27 Dec). Each night below holds more than fits: keep the HOOK, the RULE or the ONE strongest beat, the CLIFF and the last line, and drop the rest.
 One episode a day, 18:30 TikTok (user posts it), 20:30 YouTube, 1 to 7 Jan. The other two videos a day stay single stories.
 WHY IT PULLS PEOPLE BACK: every night he knocks one time fewer. Seven, six, five... Everyone wants to know what happens at zero.
 
