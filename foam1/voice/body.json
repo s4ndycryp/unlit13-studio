@@ -1,8 +1,8 @@
 [
 {
-"text": "Four people drove in. Only three came out.",
+"text": "Four people drove into my car wash. Three came out.",
 "start": 0.05,
-"end": 2.646,
+"end": 3.272,
 "w": [
 [
 "four",
@@ -10,303 +10,395 @@
 ],
 [
 "people",
-0.31
+0.29
 ],
 [
 "drove",
 0.65
 ],
 [
-"in",
-0.91
-],
-[
-"only",
-1.49
-],
-[
-"three",
-1.71
-],
-[
-"came",
-2.05
-],
-[
-"out",
-2.31
-]
-],
-"gaps": []
-},
-{
-"text": "I run a car wash. It's late, and I'm alone.",
-"start": 3.142,
-"end": 5.989,
-"w": [
-[
-"i",
-3.142
-],
-[
-"run",
-3.262
-],
-[
-"a",
-3.382
-],
-[
-"car",
-3.542
-],
-[
-"wash",
-3.782
-],
-[
-"it's",
-4.402
-],
-[
-"late",
-4.622
-],
-[
-"and",
-4.862
-],
-[
-"i'm",
-5.322
-],
-[
-"alone",
-5.542
-]
-],
-"gaps": []
-},
-{
-"text": "I check the camera. Nothing but foam.",
-"start": 6.584,
-"end": 8.77,
-"w": [
-[
-"i",
-6.584
-],
-[
-"check",
-6.704
-],
-[
-"the",
-6.904
-],
-[
-"camera",
-7.104
-],
-[
-"nothing",
-7.844
-],
-[
-"but",
-7.984
-],
-[
-"foam",
-8.264
-]
-],
-"gaps": []
-},
-{
-"text": "Then the foam turns red. Our soap is blue.",
-"start": 11.149,
-"end": 13.782,
-"w": [
-[
-"then",
-11.149
-],
-[
-"the",
-11.289
-],
-[
-"foam",
-11.449
-],
-[
-"turns",
-11.709
-],
-[
-"red",
-12.049
-],
-[
-"our",
-12.709
-],
-[
-"soap",
-12.849
-],
-[
-"is",
-13.129
-],
-[
-"blue",
-13.349
-]
-],
-"gaps": []
-},
-{
-"text": "He only moves when the brushes move.",
-"start": 14.575,
-"end": 17.002,
-"w": [
-[
-"he",
-14.575
-],
-[
-"only",
-14.695
-],
-[
-"moves",
-15.015
-],
-[
-"when",
-15.535
-],
-[
-"the",
-15.955
-],
-[
-"brushes",
-16.115
-],
-[
-"move",
-16.395
-]
-],
-"gaps": []
-},
-{
-"text": "And wet footprints lead right to my booth.",
-"start": 17.597,
-"end": 19.956,
-"w": [
-[
-"and",
-17.597
-],
-[
-"wet",
-17.757
-],
-[
-"footprints",
-17.997
-],
-[
-"lead",
-18.477
-],
-[
-"right",
-18.917
-],
-[
-"to",
-19.237
+"into",
+0.95
 ],
 [
 "my",
-19.417
+1.25
+],
+[
+"car",
+1.41
+],
+[
+"wash",
+1.69
+],
+[
+"three",
+2.25
+],
+[
+"came",
+2.49
+],
+[
+"out",
+2.77
+]
+],
+"gaps": []
+},
+{
+"text": "I run it alone at night, so I check the camera. It's all foam.",
+"start": 4.034,
+"end": 7.682,
+"w": [
+[
+"i",
+4.034
+],
+[
+"run",
+4.134
+],
+[
+"it",
+4.274
+],
+[
+"alone",
+4.374
+],
+[
+"at",
+4.614
+],
+[
+"night",
+4.794
+],
+[
+"so",
+5.394
+],
+[
+"i",
+5.534
+],
+[
+"check",
+5.854
+],
+[
+"the",
+6.014
+],
+[
+"camera",
+6.174
+],
+[
+"it's",
+6.874
+],
+[
+"all",
+6.994
+],
+[
+"foam",
+7.114
+]
+],
+"gaps": []
+},
+{
+"text": "Then the foam turns red. But our soap is blue.",
+"start": 7.999,
+"end": 11.236,
+"w": [
+[
+"then",
+7.999
+],
+[
+"the",
+8.219
+],
+[
+"foam",
+8.399
+],
+[
+"turns",
+8.719
+],
+[
+"red",
+9.119
+],
+[
+"but",
+9.799
+],
+[
+"our",
+9.919
+],
+[
+"soap",
+10.119
+],
+[
+"is",
+10.439
+],
+[
+"blue",
+10.659
+]
+],
+"gaps": []
+},
+{
+"text": "So I look closer. There's a man standing in the brushes.",
+"start": 11.617,
+"end": 15.084,
+"w": [
+[
+"so",
+11.617
+],
+[
+"i",
+11.837
+],
+[
+"look",
+12.037
+],
+[
+"closer",
+12.237
+],
+[
+"there's",
+13.097
+],
+[
+"a",
+13.297
+],
+[
+"man",
+13.437
+],
+[
+"standing",
+13.657
+],
+[
+"in",
+14.097
+],
+[
+"the",
+14.357
+],
+[
+"brushes",
+14.477
+]
+],
+"gaps": []
+},
+{
+"text": "He only moves when they move. But if I stop them, my customer's stuck in there with him.",
+"start": 15.465,
+"end": 20.052,
+"w": [
+[
+"he",
+15.465
+],
+[
+"only",
+15.585
+],
+[
+"moves",
+15.765
+],
+[
+"when",
+16.165
+],
+[
+"they",
+16.405
+],
+[
+"move",
+16.565
+],
+[
+"but",
+17.065
+],
+[
+"if",
+17.205
+],
+[
+"i",
+17.325
+],
+[
+"stop",
+17.445
+],
+[
+"them",
+17.745
+],
+[
+"my",
+18.425
+],
+[
+"customer's",
+18.485
+],
+[
+"stuck",
+19.025
+],
+[
+"in",
+19.185
+],
+[
+"there",
+19.385
+],
+[
+"with",
+19.565
+],
+[
+"him",
+19.725
+]
+],
+"gaps": []
+},
+{
+"text": "And now there are wet footprints outside my booth.",
+"start": 20.433,
+"end": 23.232,
+"w": [
+[
+"and",
+20.433
+],
+[
+"now",
+20.573
+],
+[
+"there",
+20.833
+],
+[
+"are",
+21.073
+],
+[
+"wet",
+21.233
+],
+[
+"footprints",
+21.453
+],
+[
+"outside",
+21.993
+],
+[
+"my",
+22.433
 ],
 [
 "booth",
-19.517
+22.773
 ]
 ],
 "gaps": []
 },
 {
 "text": "A, stop the brushes. B, let it finish.",
-"start": 22.732,
-"end": 25.683,
+"start": 25.137,
+"end": 28.083,
 "w": [
 [
 "a",
-22.732
+25.137
 ],
 [
 "stop",
-23.452
+25.897
 ],
 [
 "the",
-23.472
+25.897
 ],
 [
 "brushes",
-23.652
+26.077
 ],
 [
 "b",
-24.312
+26.997
 ],
 [
 "let",
-24.812
+27.217
 ],
 [
 "it",
-25.012
+27.417
 ],
 [
 "finish",
-25.192
+27.577
 ]
 ],
 "gaps": []
 },
 {
 "text": "Choose. The brushes just stopped.",
-"start": 26.278,
-"end": 28.5,
+"start": 28.464,
+"end": 30.6,
 "w": [
 [
 "choose",
-26.278
+28.464
 ],
 [
 "the",
-27.058
+29.304
 ],
 [
 "brushes",
-27.158
+29.344
 ],
 [
 "just",
-27.438
+29.624
 ],
 [
 "stopped",
-27.818
+30.004
 ]
 ],
 "gaps": []

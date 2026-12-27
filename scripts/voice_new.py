@@ -35,6 +35,8 @@ for (ps, t), (_, f, x, _, ww), G in zip(L, pick, GAP):
     y = .12 * x / (np.sqrt(np.mean(x ** 2)) + 1e-9); y = y * np.minimum(1, np.minimum(np.arange(len(y)) / 120, np.arange(len(y))[::-1] / 480)); disp = t.split(); st = [w[1] for w in ww]
     if len(ww) != len(disp):
         cw = np.cumsum([0] + [len(w[0]) + 1 for w in ww]); s2 = st + [ww[-1][2]]; ct = np.cumsum([0] + [len(d) + 1 for d in disp])[:-1] * cw[-1] / sum(len(d) + 1 for d in disp); st = [float(np.interp(c, cw, s2)) for c in ct]
+    for j, d in enumerate(disp[:-1]):                            # whisper marks the choice's "B" at the start of the pause before it
+        if j and d == "B,": st[j] = max(st[j], st[j + 1] - .62)
     gaps = []
     for w, g in reversed(G):                                     # open the quietest point just before that word
         c = int(st[w] * SR); lo = max(0, c - int(.3 * SR)); e = np.convolve(y[lo:c + int(.12 * SR)] ** 2, np.ones(1200), "same"); cut = lo + int(np.argmin(e)); n0 = int(g * k * SR)

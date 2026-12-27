@@ -1,292 +1,392 @@
 [
 {
-"text": "What's dripping from the roof of your lift?",
+"text": "There's blood dripping through the roof of this lift.",
 "start": 0.05,
-"end": 2.144,
+"end": 2.393,
 "w": [
 [
-"what's",
+"there's",
 0.05
 ],
 [
-"dripping",
-0.39
+"blood",
+0.29
 ],
 [
-"from",
-0.67
+"dripping",
+0.53
+],
+[
+"through",
+0.95
 ],
 [
 "the",
-1.01
+1.23
 ],
 [
 "roof",
-1.17
+1.37
 ],
 [
 "of",
-1.35
+1.59
 ],
 [
-"your",
-1.53
+"this",
+1.77
 ],
 [
 "lift",
-1.69
+1.93
 ]
 ],
 "gaps": []
 },
 {
-"text": "I fix lifts. It's midnight, and I came alone.",
-"start": 2.738,
-"end": 5.518,
+"text": "I fix lifts, and I came alone. But there's another engineer's bag in here.",
+"start": 3.449,
+"end": 7.588,
 "w": [
 [
 "i",
-2.738
+3.449
 ],
 [
 "fix",
-2.858
+3.589
 ],
 [
 "lifts",
-3.038
-],
-[
-"it's",
-3.818
-],
-[
-"midnight",
-4.018
+3.829
 ],
 [
 "and",
-4.338
+4.189
 ],
 [
 "i",
-4.638
+4.649
 ],
 [
 "came",
-4.738
+4.769
 ],
 [
 "alone",
-4.938
-]
-],
-"gaps": []
-},
-{
-"text": "So whose tool bag is that?",
-"start": 6.231,
-"end": 7.887,
-"w": [
-[
-"so",
-6.231
+4.969
 ],
 [
-"whose",
-6.411
+"but",
+5.629
 ],
 [
-"tool",
-6.631
+"there's",
+5.769
+],
+[
+"another",
+6.009
+],
+[
+"engineer's",
+6.269
 ],
 [
 "bag",
-6.931
+6.869
 ],
 [
-"is",
-7.191
+"in",
+7.029
 ],
 [
-"that",
-7.391
+"here",
+7.229
 ]
 ],
 "gaps": []
 },
 {
-"text": "I press stop. It keeps going down.",
-"start": 10.738,
-"end": 12.793,
+"text": "He came to fix it last night. And he never went home.",
+"start": 8.028,
+"end": 10.624,
 "w": [
 [
-"i",
-10.738
+"he",
+8.028
 ],
 [
-"press",
-10.898
+"came",
+8.128
 ],
 [
-"stop",
-11.098
+"to",
+8.248
+],
+[
+"fix",
+8.428
 ],
 [
 "it",
-11.678
+8.648
+],
+[
+"last",
+8.848
+],
+[
+"night",
+9.008
+],
+[
+"and",
+9.568
+],
+[
+"he",
+9.668
+],
+[
+"never",
+9.768
+],
+[
+"went",
+9.928
+],
+[
+"home",
+10.168
+]
+],
+"gaps": []
+},
+{
+"text": "So I press stop. But the lift keeps going down.",
+"start": 11.152,
+"end": 13.878,
+"w": [
+[
+"so",
+11.152
+],
+[
+"i",
+11.332
+],
+[
+"press",
+11.492
+],
+[
+"stop",
+11.712
+],
+[
+"but",
+12.392
+],
+[
+"the",
+12.472
+],
+[
+"lift",
+12.612
 ],
 [
 "keeps",
-11.778
+12.832
 ],
 [
 "going",
-11.958
+13.072
 ],
 [
 "down",
-12.318
+13.392
 ]
 ],
 "gaps": []
 },
 {
-"text": "Past the ground floor. Past the basement.",
-"start": 13.743,
-"end": 16.233,
+"text": "Past the ground floor. Past the basement. There aren't any floors down here.",
+"start": 14.406,
+"end": 18.935,
 "w": [
 [
 "past",
-13.743
+14.406
 ],
 [
 "the",
-13.923
+14.626
 ],
 [
 "ground",
-14.163
+14.846
 ],
 [
 "floor",
-14.423
+15.066
 ],
 [
 "past",
-15.263
+15.886
 ],
 [
 "the",
-15.363
+16.046
 ],
 [
 "basement",
-15.583
+16.266
+],
+[
+"there",
+17.166
+],
+[
+"aren't",
+17.246
+],
+[
+"any",
+17.526
+],
+[
+"floors",
+17.726
+],
+[
+"down",
+18.066
+],
+[
+"here",
+18.406
 ]
 ],
 "gaps": []
 },
 {
-"text": "And somebody's humming, right above me.",
-"start": 16.946,
-"end": 19.082,
+"text": "So somebody on the roof is driving. And he's humming.",
+"start": 19.463,
+"end": 22.5,
 "w": [
 [
-"and",
-16.946
+"so",
+19.463
 ],
 [
-"somebody's",
-17.086
+"somebody",
+19.843
+],
+[
+"on",
+20.243
+],
+[
+"the",
+20.463
+],
+[
+"roof",
+20.583
+],
+[
+"is",
+20.783
+],
+[
+"driving",
+20.983
+],
+[
+"and",
+21.323
+],
+[
+"he's",
+21.923
 ],
 [
 "humming",
-17.626
-],
-[
-"right",
-17.906
-],
-[
-"above",
-18.446
-],
-[
-"me",
-18.726
+22.103
 ]
 ],
 "gaps": []
 },
 {
 "text": "A, open the hatch. B, wait for the doors.",
-"start": 22.409,
-"end": 25.801,
+"start": 25.14,
+"end": 28.084,
 "w": [
 [
 "a",
-22.409
+25.14
 ],
 [
 "open",
-23.329
+25.86
 ],
 [
 "the",
-23.329
+25.86
 ],
 [
 "hatch",
-23.509
+26.04
 ],
 [
 "b",
-23.849
+26.66
 ],
 [
 "wait",
-24.909
+27.28
 ],
 [
 "for",
-24.949
+27.3
 ],
 [
 "the",
-25.149
+27.48
 ],
 [
 "doors",
-25.249
+27.6
 ]
 ],
 "gaps": []
 },
 {
 "text": "Choose. The hatch just moved.",
-"start": 26.514,
-"end": 28.5,
+"start": 28.613,
+"end": 30.6,
 "w": [
 [
 "choose",
-26.514
+28.613
 ],
 [
 "the",
-27.294
+29.393
 ],
 [
 "hatch",
-27.394
+29.513
 ],
 [
 "just",
-27.614
+29.733
 ],
 [
 "moved",
-27.894
+30.013
 ]
 ],
 "gaps": []
