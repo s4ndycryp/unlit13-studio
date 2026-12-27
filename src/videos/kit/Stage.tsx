@@ -19,7 +19,20 @@ export const S = (t: number, a: V, b: V, l: V, m: V, v: number, f: V, c = 6): Sh
 export type Card = { show: boolean; tex: string; pos: V; h: number; roll?: number };
 export type Maps = Record<string, THREE.Texture>;
 export type World = { root: THREE.Group; update: (t: number) => void };
-export type Cfg = { dir: string; names: string[]; frames: number; shots: Shot[]; cards: (t: number) => Record<string, Card>; build: (maps: Maps) => World; dim: RegExp; kick: number; hit?: number; bg: string; grade?: Partial<GradeParams>; dust?: string; sway?: (t: number) => number };
+// Coloured edge light on a cut-out card: warm from the left, cool from the right (opt-in with cfg.rim).
+const rimLight = (m: THREE.MeshLambertMaterial, [warm, cool]: [string, string]) => {
+  const v = (c: string) => { const k = new THREE.Color(c); return `vec3(${k.r.toFixed(4)}, ${k.g.toFixed(4)}, ${k.b.toFixed(4)})`; };
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+#ifdef USE_MAP
+  float rl = 1.0 - smoothstep(0.2, 0.8, texture2D(map, vMapUv + vec2(-0.009, 0.002)).a);
+  float rr = 1.0 - smoothstep(0.2, 0.8, texture2D(map, vMapUv + vec2(0.009, 0.002)).a);
+  totalEmissiveRadiance += ${v(warm)} * rl + ${v(cool)} * rr;
+#endif`);
+  };
+  m.customProgramCacheKey = () => "rim" + warm + cool;
+};
+export type Cfg = { dir: string; names: string[]; frames: number; shots: Shot[]; cards: (t: number) => Record<string, Card>; build: (maps: Maps) => World; dim: RegExp; kick: number; hit?: number; bg: string; grade?: Partial<GradeParams>; dust?: string; rim?: [string, string]; sway?: (t: number) => number };
 let seed = 7; export const reseed = () => { seed = 7; }; export const rnd = (a: number, b: number) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
 export const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, rx = 1, ry = 1) => {
   const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!);
@@ -63,6 +76,7 @@ const Inner: React.FC<{ maps: Maps; cfg: Cfg }> = ({ maps, cfg }) => {
     for (const n of Object.keys(cfg.cards(0))) {
       const geo = new THREE.PlaneGeometry(1, 1); geo.translate(0, 0.5, 0);
       const o = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ alphaTest: 0.5, side: THREE.DoubleSide, emissive: new THREE.Color(...(cfg.dim.test(n) ? [0.1, 0.11, 0.13] : [0.17, 0.19, 0.2]) as V) }));
+      if (cfg.rim) rimLight(o.material as THREE.MeshLambertMaterial, cfg.rim);
       o.layers.set(NOINK); o.castShadow = true; world.root.add(o); card[n] = o;
       const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: puff(), color: "#05030c", transparent: true, opacity: 0.85, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.layers.set(NOINK); world.root.add(sh); shade[n] = sh;
     }
