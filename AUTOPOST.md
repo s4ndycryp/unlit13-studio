@@ -131,3 +131,13 @@ LENGTH 30 (user, 27 Dec: "Make all new ones 30s"; both channels; wins over every
 - Creator Rewards needs videos over 1 minute AND 10,000 followers. Bring long ones back when the account is near 10,000.
 
 WEEK OF 21-27 DEC (stats check): no "What If" in YouTube titles; plain titles that name the odd thing did better (see the medians in the 27 Dec report). TikTok finish rate rose with the killer stories and new hooks, so keep both and change only the length this coming week.
+
+GROWTH RULES (27 Dec, from research the user asked for; wins over older lines about slots, stock and hashtags):
+- 2 videos a day per channel, 14:00 and 18:30 UK TikTok. Buffer's study of 11.4M posts: more posts a week raise the chance of one breaking out, but the usual views per post stay flat; nothing found that says 3 a day beats 2, and the user wants less usage. A weak video is worse than an empty slot.
+- Automatic posting is not what holds views back: Zernio's 55.9M-post study (they sell posting) finds about 11% fewer views for accounts under 1,000 followers, not zero. Our own best post since 11 Dec (Last Passenger, 225 views in 5 hours) went out automatically.
+- Hashtags: up to 5, all about the story or horror storytelling (Buffer, 9.5M posts: about +18% reach at 5). Vary them.
+- Plots, places, villains and ENDINGS must really differ: YouTube won't pay for templated, mass-produced videos with the same situation and outcome. Keep gore implied: TikTok can keep graphic fictional violence off For You.
+- Do more of what did best: look at `python3 scripts/ttlive.py unlit13` and `... hideorscream` before choosing the next ideas, and say in one line what the best one did.
+- LENGTH stays 30 s (user). Honest note: brand-account data shows longer videos (60-90 s) getting more views, so the 5 January check decides.
+- Never: bought views, comment bots, fake votes, the same video on both TikToks.
+- USAGE: the chat's length is the cost. .claude/settings.json compacts chats at 200,000 tokens. One batch a day, about 25 calls a video, no messages between chats unless something is broken.

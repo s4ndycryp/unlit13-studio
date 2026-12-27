@@ -1,4 +1,5 @@
 # CHANNEL: @unlit13 (this file + AUTOPOST.md are all a new chat needs)
+SLOTS (27 Dec): 2 a day from 31 Dec, 14:00 and 18:30 UK (AUTOPOST.md GROWTH RULES). 28, 29 and 30 Dec are already full with 3 each: make nothing until the evening of 30 Dec.
 POSTING (user, 26 Dec evening): @unlit13 stays FULLY AUTOMATIC on TikTok and YouTube. The TikTok Studio test is cancelled; the four TikToks of 27 Dec and 28 Dec 10:00 are scheduled again in Zernio with the same ids, with new captions.
 LENGTH (user, 27 Dec): every new video is 28-32 s. See LENGTH 30 at the end of AUTOPOST.md. This replaces the one-a-day test.
 FORMAT: first person "I", someone alone at work or in a strange place; one impossible thing; a real fact; a choice. What If worlds belong here.
