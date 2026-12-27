@@ -158,3 +158,11 @@ CHAT SWAP (user, 27 Dec: "when you're using too much usage, just swap to a new c
 - When: at the end of a run or task, get_session shows used_tokens over 280,000, or the chat has gone through about a week of runs. Never in the middle of a video.
 - How: 1) commit and push everything, and bring HANDOFF.md up to date (it is public: no keys, links with tokens or private details); 2) create_session with the same title, source_url of this repo, main, outcome_branch main, and a prompt that says: git pull --rebase, bash bootstrap.sh, read HANDOFF.md and the channel file, carry on; 3) make the same scheduled tasks for the new chat, then turn the old ones off (never both on); 4) archive the old chat, only when it is idle, has nothing unpushed and no finished video that exists only there. Archiving is the "delete" we have; it can be undone. 5) Tell the user in one line.
 - A new chat starts from an old copy of the repo, so the compaction setting only loads after a restart: once its first turn is over, archive and unarchive it once. get_session must then show source "settings" and a threshold of about 300,000. If a chat says autocompact is thrashing, the window is too small.
+
+LOOK 2 (27 Dec, from taxi part 2; use in every new video):
+- `rim: ["#6b3510", "#1b3d78"]` in the scene's cfg gives characters a warm and a cool edge light (kit/Stage.tsx); with it `grade: { ky: [0, 0.09, 0.26, 0.56, 0.83, 0.95, 1], sat: [1.0, 1.14, 1.12] }` for brighter faces.
+- Put a halo BEHIND a lit sign or a villain, never in front: in front it washes out the words. Light halos on phones and screens stay at 0.1 or less.
+- Walls get real bricks (each its own colour), not lines. A still object in a shot should twitch. Hide one small thing to spot (eyes in a window, a second figure).
+- Thumbnail: take the upright close-up of the face, not an upside-down or side one the words would cover.
+- Change the video of a post that is still scheduled: `python3 scripts/swapvid.py <mp4> <id> <id>` (time, text and settings stay).
+- voice/body.wav is not on GitHub (*.wav is ignored), so a new machine can redraw a video but not remix its sound. Same voice timing? Reuse the finished video's sound and add to it: see taxi2/remix.py.

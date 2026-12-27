@@ -1,1 +1,1 @@
-{"words": "taxi2/voice/words_fixed.json", "hook": "", "dur": 29.4, "vend": 26.4, "phone": [], "top": 1440, "end_top": true, "embeds": [[3.094, "GLASGOW TAXI\n3:58 AM"]], "q": "WHAT DO YOU DO?", "a": "DRIVE OFF FAST", "b": "GET OUT AND RUN"}
+{"words": "taxi2/voice/words_fixed.json", "hook": "", "dur": 29.4, "vend": 26.4, "phone": [], "top": 1440, "end_top": true, "embeds": [], "q": "WHAT DO YOU DO?", "a": "DRIVE OFF FAST", "b": "GET OUT AND RUN"}
