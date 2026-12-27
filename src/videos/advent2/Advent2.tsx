@@ -8,7 +8,7 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end), at = words(lines);
 export const ADVENT2_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // beats shared with advent2/make.py
-const HIT = E[0] + 0.03, CUT1 = T[0] + 0.5, CUT2 = T[0] + 1.2, RULE = T[1] + 0.3, SEE = at(2, "that's") - 0.05, REAL = at(2, "right") - 0.05, BY = at(3, "something's") - 0.05, D28 = at(4, "but") - 0.05, YOU2 = at(4, "you", 1) - 0.05, SLAM = at(5, "slam") - 0.05, SHOCK = at(5, "shut") + 0.2, LOOK = at(6, "you") - 0.05, BLINK = at(6, "with") - 0.05, D29 = at(7, "last") - 0.05, FACE = at(7, "face") - 0.2, INS = at(7, "from") - 0.05, REV = E[7] + 0.05, GRIN = REV + 0.35, SCREAM = at(8, "or") - 0.05, CLIMB = SCREAM + 0.55, LUNGE = E[8] + 0.05;
+const HIT = E[0] + 0.03, CUT1 = T[0] + 0.5, CUT2 = T[0] + 1.2, RULE = T[1] + 0.3, CLAW = at(1, "door") - 0.05, SEE = at(2, "that's") - 0.05, REAL = at(2, "right") - 0.05, BY = at(3, "something's") - 0.05, D28 = at(4, "but") - 0.05, YOU2 = at(4, "you", 1) - 0.05, SLAM = at(5, "slam") - 0.05, SHOCK = at(5, "shut") + 0.2, LOOK = at(6, "you") - 0.05, BLINK = at(6, "with") - 0.05, D29 = at(7, "last") - 0.05, FACE = at(7, "face") - 0.2, INS = at(7, "from") - 0.05, REV = E[7] + 0.05, GRIN = REV + 0.35, SCREAM = at(8, "or") - 0.05, CLIMB = SCREAM + 0.55, LUNGE = E[8] + 0.05;
 // you kneel behind the sofa (z 1, eyes 1.2); your hands and the sofa's back at z 0.35; the tree at z -2; the calendar is held at z 0.3
 const TZ = -2.0, TX = 0.12, EYE: V = [TX, 1.32, TZ], D: V = [0, 1.27, 0.3], ME: V = [0, 0.95, 0.55];
 const shots = [
@@ -17,6 +17,7 @@ const shots = [
   S(CUT2, [0.02, 1.28, 0.86], [0.01, 1.28, 0.62], [0.01, 1.28, 0.3], [0.01, 1.28, 0.3], 46, D, 5),
   S(HIT, [TX, 1.25, 0.25], [TX, 1.22, 0.02], [TX, 1.14, TZ], [TX, 1.12, TZ], 52, [TX, 1.3, -1.5], 5),
   S(RULE, [0, 1.3, 1.6], [0, 1.36, 1.2], [0, 1.29, 0.3], [0, 1.31, 0.3], 50, D, 5),
+  S(CLAW, [-0.16, 1.2, 0.98], [-0.08, 1.2, 0.76], [0.01, 1.2, 0.3], [0.01, 1.2, 0.3], 50, D, 7),
   S(T[2], [0.05, 1.26, 1.1], [0.03, 1.25, 0.9], [0.01, 1.2, 0.3], [0.01, 1.22, 0.3], 48, D, 5),
   S(SEE, [0.04, 1.27, 0.88], [0.03, 1.29, 0.7], [0.04, 1.26, 0.3], [0.06, 1.28, 0.3], 46, D, 5),
   S(REAL, [-0.25, 1.4, 0.7], [-0.1, 1.38, 0.3], [TX - 0.1, 1.1, TZ], [TX, 1.1, TZ], 56, EYE, 2),
@@ -42,12 +43,12 @@ const shots = [
 const cards = (t: number): Record<string, Card> => {
   const b = (a: number, z: number) => t >= a && t < z, sh = Math.sin(t * 31), open = (n: number, a: number) => `d${n}_${t < a + 0.12 ? 0 : t < a + 0.24 ? 1 : 2}`;
   const hook = b(HIT, RULE), back = b(T[4], D28) || b(SHOCK, T[6]) || b(INS, REV) || b(SCREAM, CLIMB), out = hook || (t >= REV && !back), cl = ease((t - CLIMB) / 0.9), lg = ease((t - LUNGE) / 0.22), up = hook ? 1 : ease((t - REV) / 0.5);
-  const dc = t < CUT1 || b(CUT2, HIT) || b(T[2], REAL) || b(T[3], T[4]) || b(D28, SHOCK) || b(T[6], LOOK) || b(T[7], INS), cal = b(CUT1, CUT2) || b(RULE, T[2]), g = (a: number) => t < a + 0.12 ? 0 : t < a + 0.24 ? 1 : 2;
+  const dc = t < CUT1 || b(CUT2, HIT) || b(CLAW, REAL) || b(T[3], T[4]) || b(D28, SHOCK) || b(T[6], LOOK) || b(T[7], INS), cal = b(CUT1, CUT2) || b(RULE, CLAW), g = (a: number) => t < a + 0.12 ? 0 : t < a + 0.24 ? 1 : 2;
   const bl = t >= BLINK + 0.3 && t < T[7] ? (t < BLINK + 0.42 ? "t_half" : "t_eyes") : "t_tree";
   const fz = hook ? -1.45 + 0.35 * ease((t - HIT) / 0.3) : TZ + 0.35 * up + 0.75 * cl + 0.45 * lg, fh = hook ? 1.25 : 1.05 + 0.15 * up + 0.12 * cl;
   return {
     tree: { show: !back && !dc, tex: bl, pos: [TX, 0, TZ], h: 2.25, roll: 0.006 * Math.sin(t * 1.7) + (t > REV - 0.1 ? 0.02 * Math.sin(t * 24) * (1 - cl) : 0) },
-    door: { show: dc, tex: t < CUT1 ? "reach" : t < HIT ? "eye" : t < T[3] ? open(26, T[2] - 0.05) : t < T[4] ? `b27_${g(T[3] - 0.02)}` : t < SLAM + 0.2 ? `b28_${g(D28 - 0.02)}` : t < SHOCK ? `b28_${t < SLAM + 0.3 ? 1 : 0}` : t < T[7] ? (g(T[6] + 0.05) < 2 ? `b28_${g(T[6] + 0.05)}` : "g28_2") : open(29, D29), pos: [0.004 * sh, 0.63 + 0.003 * Math.sin(t * 19), 0.3], h: 1.056, roll: 0.012 * Math.sin(t * 2.3) },
+    door: { show: dc, tex: t < CUT1 || b(CLAW, T[2]) ? "reach" : t < HIT ? "eye" : t < T[3] ? open(26, T[2] - 0.05) : t < T[4] ? `b27_${g(T[3] - 0.02)}` : t < SLAM + 0.2 ? `b28_${g(D28 - 0.02)}` : t < SHOCK ? `b28_${t < SLAM + 0.3 ? 1 : 0}` : t < T[7] ? (g(T[6] + 0.05) < 2 ? `b28_${g(T[6] + 0.05)}` : "g28_2") : open(29, D29), pos: [0.004 * sh, 0.63 + 0.003 * Math.sin(t * 19), 0.3], h: 1.056, roll: 0.012 * Math.sin(t * 2.3) },
     cal: { show: cal, tex: t < HIT ? "cal1" : "back", pos: [0.003 * sh + (t < CUT2 ? 0.012 * Math.sin(t * 47) : 0), 0.85, 0.3], h: 0.8, roll: 0.01 * Math.sin(t * 2.1) + (t < CUT2 ? 0.03 * Math.sin(t * 38) : 0) },
     hold: { show: b(LOOK, BLINK) || t >= CLIMB, tex: "y_hold", pos: [t >= CLIMB ? TX : 0, 0.68 + 0.003 * Math.sin(t * 27), 0.35], h: 0.5 },
     me: { show: back, tex: t < D28 ? "you_look" : "you", pos: [0.004 * sh, -0.3 + (t < D28 ? -0.05 * Math.sin(t * 2) : 0) + (t >= SCREAM ? 0.1 * ease((t - SCREAM) / 0.3) : 0), 0.6], h: 1.62 },

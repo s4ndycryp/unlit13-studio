@@ -16,7 +16,7 @@ under += (bed("wind", .007) + bed("dread", .030) * curve((0, .8), (T[1], .4), (T
 def beats(a, b, g0, g1, per=.95): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, per)]
 def step_(at, g): add(at, snd("soft", 0, .5, .3), g); add(at + .015, thud(75, .16, 26), g * .5); add(at + .03, snd("creak", .3, .4, .2), g * .3)
 def sniffs(at, g): x = snd("breath", 0, .34, .1)[::-1]; add(at, x, g); add(at + .24, x, g * .8)
-hook(HIT); add(0, snd("grab"), .9); add(.1, snd("cloth", 0, .6, .3), .6); add(.3, snd("bones", 0, .6, .2), .5); add(CLOSE, snd("whoosh"), .3); add(MA, snd("cloth", 0, .5, .2), .5); add(MA, snd("boom"), .4)
+hook(HIT); sfx[:int(.5 * SR)] *= 1.4; add(0, snd("grab"), .9); add(.1, snd("cloth", 0, .6, .3), .6); add(.3, snd("bones", 0, .6, .2), .5); add(CLOSE, snd("whoosh"), .3); add(MA, snd("cloth", 0, .5, .2), .5); add(MA, snd("boom"), .4)
 [step_(T[1] + k / 1.7 + .2, .5) for k in range(3) if T[1] + k / 1.7 + .2 < HUNT + .2]; add(HUNT, snd("whoosh"), .14); add(EAR, snd("bones", 0, .5, .2), .4); add(EAR, snd("boom"), .35)
 add(T[2], snd("cloth", 0, .7, .3), .4); add(T[2], snd("whooshslow"), .14); add(NAME_, snd("subdrop", 0, 1.2, .8), .2)
 add(NEVER, snd("grab"), .7); add(NEVER, snd("cloth", 0, .5, .2), .3); add(STEAL, snd("creak", 0, .7, .3), .5); add(STEAL + .1, snd("metal"), .3); add(STEAL + .12, snd("bones", 0, .8, .3), .4)

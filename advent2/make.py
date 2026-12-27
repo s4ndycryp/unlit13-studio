@@ -13,8 +13,8 @@ under += (bed("wind", .008) + bed("dread", .030) * curve((0, .6), (T[1], .25), (
 def paper(a, g=.5): add(a, snd("grab", 0, .3, .1), g); add(a + .12, snd("cloth", 0, .35, .15), g * .6); add(a + .2, snd("creak", 0, .35, .12), g * .55)   # a cardboard door pulled open
 def rustle(a, d, g): add(a, snd("pom", .2, d, d * .4), g)   # needles moving
 def beats(a, b, g0, g1, per=.95): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s - a) / max(.1, b - a)) for s in np.arange(a, b - .5, per)]
-hook(HIT); paper(.02, .5); add(CUT1, snd("cloth", 0, .5, .2), .4); add(CUT1 + .3, snd("cloth", 0, .4, .2), .35); rustle(CUT2, .8, .4); rustle(HIT, 1.0, .4)
-add(RULE, snd("cloth", 0, .5, .2), .3); add(at_(1, "never") - .03, snd("boom"), .4)
+hook(HIT); sfx[:int(.5 * SR)] *= 1.4; paper(.02, .5); add(CUT1, snd("cloth", 0, .5, .2), .4); add(CUT1 + .3, snd("cloth", 0, .4, .2), .35); rustle(CUT2, .8, .4); rustle(HIT, 1.0, .4)
+add(RULE, snd("cloth", 0, .5, .2), .3); add(at_(1, "never") - .03, snd("boom"), .4); add(at_(1, "door") - .05, snd("bones", 0, .7, .2), .45); add(at_(1, "door") - .05, snd("whoosh"), .15)   # the claw, out of the door it opened
 paper(T[2] - .05, .6); add(REAL, snd("whooshslow"), .16)
 paper(T[3], .6); add(BY, snd("boom"), .42); add(BY, snd("subdrop", 0, 1.4, .8), .3)
 add(T[4], snd("whoosh"), .16); add(T[4] + .05, snd("cloth", 0, .5, .2), .3); paper(D28, .65); add(YOU2, snd("metal"), .26)

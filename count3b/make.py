@@ -14,7 +14,7 @@ def ring(at, g, n=2):  # your phone, buzzing on the worktop
     for k in range(n):
         for j, fr in enumerate((784, 988, 784, 988, 1175)): u = np.arange(int(.2 * SR)) / SR; add(at + k * 1.15 + j * .13, (np.sin(2 * np.pi * fr * u) + .3 * np.sin(4 * np.pi * fr * u)) * np.exp(-u * 13) * np.minimum(1, u * 400), g)
         u = np.arange(int(.7 * SR)) / SR; add(at + k * 1.15, np.sign(np.sin(2 * np.pi * 148 * u)) * np.sin(2 * np.pi * 27 * u) ** 2 * np.minimum(1, (.7 - u) * 20), g * .16)
-hook(HIT); add(0, snd("grab"), .8); add(.15, snd("bones", 0, .6, .2), .5); add(TALK, snd("whoosh"), .3); add(TALK, snd("boom"), .4)
+hook(HIT); sfx[:int(.5 * SR)] *= 1.4; add(0, snd("grab"), .8); add(.15, snd("bones", 0, .6, .2), .5); add(TALK, snd("whoosh"), .3); add(TALK, snd("boom"), .4)
 add(HEAR, snd("whoosh"), .14); add(HEAR + .05, snd("bones", 0, .6, .2), .45); add(COPY, snd("boom"), .35)
 add(T[2], snd("whooshslow"), .14); add(T[2], snd("cloth", 0, .7, .3), .4); [add(YEARS + q, snd("scratchwood", .2, .22, .06), .35) for q in (.1, .4, .7)]; add(SILENT, snd("cloth", 0, .5, .2), .35)
 [step_(T[3] + k / 1.9 + .1, g) for k, g in zip(range(4), (.7, .85, 1.0, 1.1)) if T[3] + k / 1.9 + .1 < DUST]; [add(DUST + q, noise(.6, 3, 7), .09) for q in (.05, .5)]; beats(END_[3] + .02, T[4], .6, .7)   # it stops above you
