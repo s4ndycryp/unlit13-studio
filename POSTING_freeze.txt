@@ -9,3 +9,7 @@ Horror storytelling: it's three in the morning at a lorry park near Dover. One l
 
 PINNED COMMENT
 A: open the doors, or B: lock them and run? (It's true: walk-in freezers have a way to open the door from the inside, so nobody gets trapped.)
+
+TESTS (27 Dec, remade)
+One sentence: I guard a lorry park and thought the missing driver was knocking from inside his freezer lorry, but the doors open from the inside and somebody else answers his phone, so whoever is knocking isn't him.
+One frame a second, sound off: 0 empty of 31. 30.9 s, one silence.
