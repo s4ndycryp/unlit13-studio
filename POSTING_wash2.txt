@@ -9,3 +9,7 @@ Horror storytelling: I'm alone at the car wash, and it's nearly midnight. The ca
 
 PINNED COMMENT
 A: stop the brushes, or B: let it finish? Remember, he only moves when the brushes move.
+
+TESTS (remake, 28 Dec)
+One sentence: four people drive into my car wash, three come out, and the man in the brushes has now walked to my booth.
+Empty frames: 0 of 31. 30.9 s, -16.0 LUFS, slam at 2.9 s. Cover: 4 WENT IN / 3 CAME OUT.
