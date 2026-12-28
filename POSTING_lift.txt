@@ -9,3 +9,7 @@ Horror storytelling: it's midnight, I came to fix this lift alone, and there's a
 
 PINNED COMMENT
 A: open the hatch, or B: wait for the doors? (It's true: many lift roof hatches are locked from the outside, so only rescuers can open them.)
+
+TESTS (remake, 28 Dec)
+One sentence: a lift engineer finds a missing engineer's bag, and what took them is now driving the lift from the roof.
+Empty frames: 0 of 30. 29.7 s, -16.3 LUFS, slam at 2.9 s. Cover: IT'S DRIVING THIS LIFT.
