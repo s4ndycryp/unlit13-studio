@@ -9,7 +9,7 @@ import lines from "./lines.json";
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end), at = words(lines);
 export const COUNT3B_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // beats shared with count3b/make.py
-const TALK = at(0, "talking") - 0.05, HIT = E[0] + 0.05, HEAR = at(1, "by") - 0.05, COPY = at(1, "copies") - 0.05, YEARS = at(2, "survived") - 0.05, SILENT = at(2, "by") - 0.05, DUST = at(3, "dust") - 0.05, HOLD = at(4, "but") - 0.05, PHONE = at(5, "phone") - 0.05, PICK = at(5, "so") - 0.05, SAYS = at(6, "it") - 0.05, COME = at(6, "come") - 0.05, GRIN = E[6] + 0.08, FIND = at(7, "it") - 0.05, STAY = at(7, "stay") - 0.05, WALKS = at(7, "she") - 0.05, SCREAM = at(8, "or") - 0.05, LUNGE = E[8] + 0.05;
+const TALK = at(0, "talking") - 0.05, HIT = E[0] + 0.05, HEAR = at(1, "by") - 0.05, COPY = at(1, "copies") - 0.05, YEARS = at(2, "survived") - 0.05, SILENT = at(2, "by") - 0.05, DUST = at(3, "dust") - 0.05, HOLD = at(4, "but") - 0.05, PHONE = at(5, "phone") - 0.05, PICK = at(5, "so") - 0.05, SAYS = at(6, "it") - 0.05, COME = at(6, "come") - 0.05, GRIN = E[6] + 0.08, FIND = at(7, "it") - 0.05, STAY = at(7, "stay") - 0.05, WALKS = at(7, "she") - 0.05, SCREAM = at(8, "scream") - 0.05, LUNGE = E[8] + 0.05;
 const b = (t: number, a: number, z: number) => t >= a && t < z, UX = 80;
 const kitchen = (t: number) => t < T[2] || b(t, T[5], T[7]) || b(t, STAY, T[8]);
 const up = (t: number) => b(t, T[3], DUST) || b(t, HOLD, T[5]) || b(t, FIND, STAY) || t >= SCREAM;
