@@ -1,4 +1,4 @@
-"""Where viewers leave: the last @unlit13 TikToks beside our average since 14 Dec (free, Zernio). @hideorscream has no curve here.
+"""Where viewers leave: the last @unlit13 TikToks beside our average since 14 Dec (free, Zernio). @hideorscream has no curve: use Buffer list_posts with includeMetrics (averageTimeWatched).
 Usage: python3 scripts/retain.py [how many, default 6]"""
 import json, sys, urllib.request as u, statistics as s
 r = u.Request("https://zernio.com/api/v1/analytics?limit=100&platform=tiktok", headers={"Authorization": "Bearer x"})
