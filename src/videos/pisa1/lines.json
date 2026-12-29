@@ -1,0 +1,454 @@
+[
+{
+"text": "She Who Steps. Threat level: seven out of ten.",
+"start": 0.05,
+"end": 3.235,
+"w": [
+[
+"she",
+0.05
+],
+[
+"who",
+0.35
+],
+[
+"steps",
+0.77
+],
+[
+"threat",
+1.15
+],
+[
+"level",
+1.67
+],
+[
+"seven",
+2.03
+],
+[
+"out",
+2.53
+],
+[
+"of",
+2.73
+],
+[
+"ten",
+2.87
+]
+],
+"gaps": []
+},
+{
+"text": "In Brazil, they say she sits on your roof, and watches you eat.",
+"start": 3.555,
+"end": 7.204,
+"w": [
+[
+"in",
+3.555
+],
+[
+"brazil",
+3.715
+],
+[
+"they",
+4.435
+],
+[
+"say",
+4.555
+],
+[
+"she",
+4.815
+],
+[
+"sits",
+5.035
+],
+[
+"on",
+5.255
+],
+[
+"your",
+5.495
+],
+[
+"roof",
+5.655
+],
+[
+"and",
+5.935
+],
+[
+"watches",
+6.295
+],
+[
+"you",
+6.595
+],
+[
+"eat",
+6.855
+]
+],
+"gaps": []
+},
+{
+"text": "She only wants people who go to bed full, and sleep on their backs.",
+"start": 7.47,
+"end": 11.149,
+"w": [
+[
+"she",
+7.47
+],
+[
+"only",
+7.63
+],
+[
+"wants",
+7.85
+],
+[
+"people",
+8.15
+],
+[
+"who",
+8.51
+],
+[
+"go",
+8.73
+],
+[
+"to",
+8.91
+],
+[
+"bed",
+9.07
+],
+[
+"full",
+9.21
+],
+[
+"and",
+9.53
+],
+[
+"sleep",
+9.93
+],
+[
+"on",
+10.21
+],
+[
+"their",
+10.43
+],
+[
+"backs",
+10.61
+]
+],
+"gaps": []
+},
+{
+"text": "Tonight, you had two dinners. And you're on your back.",
+"start": 11.469,
+"end": 14.336,
+"w": [
+[
+"tonight",
+11.469
+],
+[
+"you",
+11.809
+],
+[
+"had",
+12.029
+],
+[
+"two",
+12.189
+],
+[
+"dinners",
+12.469
+],
+[
+"and",
+12.849
+],
+[
+"you're",
+13.329
+],
+[
+"on",
+13.529
+],
+[
+"your",
+13.609
+],
+[
+"back",
+13.809
+]
+],
+"gaps": []
+},
+{
+"text": "So a tile slides open, and she steps onto your chest.",
+"start": 14.815,
+"end": 18.06,
+"w": [
+[
+"so",
+14.815
+],
+[
+"a",
+14.995
+],
+[
+"tile",
+15.095
+],
+[
+"slides",
+15.395
+],
+[
+"open",
+15.875
+],
+[
+"and",
+16.235
+],
+[
+"she",
+16.675
+],
+[
+"steps",
+16.815
+],
+[
+"onto",
+17.115
+],
+[
+"your",
+17.395
+],
+[
+"chest",
+17.615
+]
+],
+"gaps": []
+},
+{
+"text": "Now you're awake, but you can't move. And she's getting heavier.",
+"start": 18.7,
+"end": 21.953,
+"w": [
+[
+"now",
+18.7
+],
+[
+"you're",
+18.88
+],
+[
+"awake",
+19.12
+],
+[
+"but",
+19.7
+],
+[
+"you",
+19.86
+],
+[
+"can't",
+20.0
+],
+[
+"move",
+20.34
+],
+[
+"and",
+20.58
+],
+[
+"she's",
+21.06
+],
+[
+"getting",
+21.28
+],
+[
+"heavier",
+21.44
+]
+],
+"gaps": []
+},
+{
+"text": "They say one noise can save you, if it wakes your sister.",
+"start": 22.273,
+"end": 26.064,
+"w": [
+[
+"they",
+22.273
+],
+[
+"say",
+22.413
+],
+[
+"one",
+22.753
+],
+[
+"noise",
+23.253
+],
+[
+"can",
+23.613
+],
+[
+"save",
+23.853
+],
+[
+"you",
+24.153
+],
+[
+"if",
+24.473
+],
+[
+"it",
+24.833
+],
+[
+"wakes",
+24.973
+],
+[
+"your",
+25.273
+],
+[
+"sister",
+25.513
+]
+],
+"gaps": []
+},
+{
+"text": "But if she sleeps through it, those nails are at your mouth.",
+"start": 26.384,
+"end": 29.415,
+"w": [
+[
+"but",
+26.384
+],
+[
+"if",
+26.504
+],
+[
+"she",
+26.604
+],
+[
+"sleeps",
+26.744
+],
+[
+"through",
+27.044
+],
+[
+"it",
+27.384
+],
+[
+"those",
+27.844
+],
+[
+"nails",
+28.004
+],
+[
+"are",
+28.384
+],
+[
+"at",
+28.684
+],
+[
+"your",
+28.784
+],
+[
+"mouth",
+28.944
+]
+],
+"gaps": []
+},
+{
+"text": "Hide? Or scream?",
+"start": 29.681,
+"end": 31.0,
+"w": [
+[
+"hide",
+29.681
+],
+[
+"or",
+30.021
+],
+[
+"scream",
+30.441
+]
+],
+"gaps": []
+}
+]
