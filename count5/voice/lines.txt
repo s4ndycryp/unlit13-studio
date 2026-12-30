@@ -1,0 +1,10 @@
+.3 | There's only one way to beat it. You start counting.
+.25 | It can see you now, so hiding won't save you.
+.3 | But in hide and seek, whoever counts is the seeker. Everyone else has to hide.
+.35 | So you shut your eyes, and you count out loud, from twenty.
+.45 | Its footsteps stop. Then they run. Away from you.
+.5 | Three. Two. One.
+.3 | It's morning. And Mara walks out of the front door, free.
+.35 | You search every room, but you never find it.
+.35 | So it's still hiding.
+0 | When did you last look inside your wardrobe?

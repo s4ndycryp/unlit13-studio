@@ -1,0 +1,19 @@
+// YOUR front hall: wallpaper, the red door standing open (it opens inwards, hinge on the right), the street outside. From count4; day = early morning.
+import * as THREE from "three";
+import { NOINK, glow, halo, painted, rnd, tex, toon } from "./Stage";
+import { mk, planks } from "./build";
+export const frontHall = (root: THREE.Group, H: number, day = false) => {
+  const B = mk(root), sky = day ? ["#6aa8d8", "#ffd0a0", "#ffb070"] : ["#0c1440", "#3a5a90", "#7a90a8"];
+  // --- the front hall: wallpaper, a door standing open, the street outside
+  const paper = toon("#ffffff", painted("#5a4660", 512, 512, 1.6, (g) => { for (let y = 0; y < 512; y += 64) for (let x = (y / 64) % 2 ? 0 : 32; x < 512; x += 64) { g.fillStyle = "rgba(230,180,150,.24)"; g.beginPath(); g.ellipse(x, y + 32, 9, 20, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 32, 20, 6, 0, 0, 7); g.fill(); } }, 2, 1)), trim = toon("#ffffff", planks("#8a5a3a", 2)), red = toon("#ffffff", planks("#a83a34", 4)), brass = toon("#d0a34a");
+  const seg = (x0: number, x1: number, y0: number, y1: number) => B.box([H + (x0 + x1) / 2, (y0 + y1) / 2, -3], [x1 - x0, y1 - y0, 0.14], paper); seg(-2.2, -0.95, 0, 2.7); seg(0.15, 2.2, 0, 2.7); seg(-0.95, 0.15, 2.2, 2.7);
+  for (const x of [-0.98, 0.18]) B.box([H + x, 1.12, -2.93], [0.1, 2.26, 0.12], trim); B.box([H - 0.4, 2.24, -2.93], [1.26, 0.1, 0.12], trim); B.box([H + 1.2, 0.1, -2.9], [2.0, 0.2, 0.05], trim); B.box([H - 1.6, 0.1, -2.9], [1.2, 0.2, 0.05], trim);
+  for (const s of [-1, 1]) B.box([H + s * 1.5, 1.35, -1], [0.1, 2.7, 4.2], paper); B.box([H, -0.05, -1], [3.2, 0.1, 4.2], toon("#ffffff", planks("#8a5638", 7))); B.box([H, 2.72, -1], [3.2, 0.06, 4.2], toon("#6a5a6a")); B.box([H - 0.4, 0.015, -2.35], [0.95, 0.03, 0.55], toon("#ffffff", painted("#8a6a34", 128, 128, 2)));
+  const door = B.group([H + 0.14, 0, -2.9]); door.rotation.y = -1.36; B.box([0.52, 1.1, 0], [1.04, 2.16, 0.06], red, door); for (const y of [0.55, 1.5]) for (const z of [-0.04, 0.04]) B.box([0.52, y, z], [0.7, 0.62, 0.02], toon("#c8564a"), door); for (const z of [-0.07, 0.07]) B.ball([0.94, 1.05, z], 0.045, brass, door);
+  for (let i = 0; i < 3; i++) { B.ball([H + 1.42, 1.75, -2.2 + i * 0.45], 0.04, brass); } B.box([H + 1.18, 1.7, -2.9], [0.36, 0.46, 0.04], trim); B.sheet([H + 1.18, 1.7, -2.87], 0.27, 0.37, toon("#7fa08c"));
+  const night = tex(1024, 1024, (g) => { const q = g.createLinearGradient(0, 0, 0, 1024); q.addColorStop(0, sky[0]); q.addColorStop(0.7, sky[1]); q.addColorStop(1, sky[2]); g.fillStyle = q; g.fillRect(0, 0, 1024, 1024); if (!day) for (let i = 0; i < 120; i++) { g.fillStyle = `rgba(255,250,225,${rnd(0.3, 0.9)})`; g.fillRect(rnd(0, 1024), rnd(0, 620), 3, 3); } });
+  { const s = new THREE.Mesh(new THREE.PlaneGeometry(40, 26), new THREE.MeshBasicMaterial({ map: night, fog: false })); s.position.set(H, 8, -30); s.layers.set(NOINK); root.add(s); } B.box([H, -0.08, -13], [30, 0.1, 20], toon("#ffffff", painted("#4a5468", 512, 512, 1.8, undefined as any, 6, 5))); B.box([H - 0.4, -0.02, -6], [1.5, 0.05, 6], toon("#ffffff", painted("#8a8490", 256, 256, 2)));
+  for (let i = 0; i < 6; i++) { const x = H - 8.6 + i * 3.3; B.box([x, 1.9, -19], [3.0, 4.2, 1], toon(["#8a4a44", "#6a5a7a", "#9a6a44", "#5a6a7a", "#8a4a5a", "#6a4a3a"][i])); const r = B.box([x, 4.2, -19], [3.1, 1.2, 1.1], toon("#2a2438")); r.scale.x = 0.9; for (const k of [-0.8, 0.8]) B.sheet([x + k, 2.6, -18.45], 0.8, 0.9, day ? glow("#b8d8e8", 0.8) : glow(i % 2 === (k > 0 ? 1 : 0) ? "#ffd27a" : "#2a3a5a", 1.1)); B.box([x, 0.8, -18.45], [0.7, 1.7, 0.05], toon("#2f4a5a")); }
+  B.cyl([H - 1.6, 1.9, -9], 0.05, 3.9, toon("#1c2230")); B.ball([H - 1.6, 3.9, -9], 0.17, glow("#ffe2a0", day ? 0.7 : 2.2)); if (!day) { const h = halo("#ffd890", 0.8, 3.6, 0.45); h.position.set(H - 1.6, 3.9, -9); root.add(h); }
+  return { door };
+};
