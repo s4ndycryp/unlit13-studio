@@ -9,17 +9,17 @@ const { T, E, at } = timing(lines as any[]);
 export const COAT_FRAMES = Math.round((E[E.length - 1] + 0.9) * 30);
 const COATS = at(0, "coats"), HIS = at(0, "none"), HIT = E[0] + 0.1, WET = at(1, "wet"), ONE = at(1, "he"), PARTY = at(2, "at"), MUS = at(2, "but"), WHERE = at(3, "where"), SAYS = at(3, "he"), NEED = at(3, "needing"), LEFT = at(4, "left"), GIRL = at(4, "a"), HID = at(4, "hiding"), SHAK = at(4, "she's"), ATME = at(4, "at"), GIVE = at(5, "give"), B_ = at(5, "b"), LOST = at(5, "lost"), TKT = at(6, "her"), HAND = at(6, "in"), LUNGE = E[6] - 0.02;
 // I stand at 0,0 behind the counter (z -1.05..-0.55, top 1.0); he stands at z -1.35; party doors behind him on z -4.6; the coat rail is behind me at z 1.15
-const FY = 1.5, HZ = -1.35, HY = 1.5, BRD: V = [0.42, 1.3, -0.98], CO: V = [-0.5, 1.2, 1.0], TK: V = [0.0, 1.27, -0.9];
+const FY = 1.5, HZ = -1.35, HY = 1.5, BRD: V = [0.42, 1.3, -0.98], CO: V = [-0.5, 1.2, 1.0], TK: V = [0.0, 1.2, -0.9];
 const me = (t: number, d = 1.0, dx = 0.12, v = 46) => S(t, [dx, FY, -d], [dx * 0.4, FY, -d + 0.18], [0, FY - 0.07, 0], [0, FY - 0.05, 0], v, [0, FY, 0], 4);
 const him = (t: number, d = 1.15, dx = 0.1, v = 46, y = HY) => S(t, [dx, y + 0.05, HZ + d], [dx * 0.4, y + 0.03, HZ + d - 0.2], [0, y - 0.07, HZ], [0, y - 0.05, HZ], v, [0, y, HZ], 5);
 const low = (t: number, a: V, b: V, l: V, v = 46, c = 5, m = l) => S(t, a, b, l, m, v, l, c);
 const shots = [
-  low(0, [0.14, 1.62, 0.12], [0.04, 1.58, -0.08], [0, 1.42, -1.3], 52), low(COATS, [-0.32, 1.5, -0.12], [-0.22, 1.42, -0.28], [0, 1.24, -1.0], 48), him(HIS, 0.95, 0.12, 44),
-  S(HIT, [0, HY, HZ + 0.95], [0, HY, HZ + 0.78], [0, HY - 0.06, HZ], [0, HY - 0.04, HZ], 46, [0, HY, HZ + 0.2], 6),
+  low(0, [0.14, 1.62, 0.12], [0.04, 1.58, -0.08], [0, 1.42, -1.3], 52), low(COATS, [-0.32, 1.56, 0.06], [-0.24, 1.5, -0.08], [0, 1.33, -1.0], 50), him(HIS, 0.95, 0.12, 44),
+  S(HIT, [0, HY, HZ + 1.3], [0, HY, HZ + 1.12], [0, HY - 0.08, HZ], [0, HY - 0.06, HZ], 48, [0, HY, HZ + 0.2], 6),
   low(T[1], [0.3, 1.4, -0.2], [0.36, 1.36, -0.32], [0.42, 1.27, -0.98], 48), low(WET, [0.36, 1.36, -0.5], [0.4, 1.32, -0.56], [0.36, 1.3, -0.98], 42, 6), low(ONE, [0.46, 1.28, -0.5], [0.5, 1.25, -0.6], [0.55, 1.2, -0.98], 42, 6),
-  me(T[2], 0.95, 0.14), low(PARTY, [0.7, 1.75, -1.7], [0.45, 1.7, -2.1], [0, 1.72, -4.6], 58, 3), low(MUS, [0.2, 1.25, -2.9], [0.08, 1.2, -3.3], [0, 1.18, -4.6], 50, 4),
-  him(T[3], 1.15, -0.16, 46), me(WHERE, 0.92, -0.12, 44), him(SAYS, 0.95, 0.1, 44), him(NEED, 0.72, -0.04, 40, 1.47),
-  low(T[4], [0.45, 1.62, -0.4], [0.1, 1.55, -0.2], [-0.45, 1.35, 1.0], 58, 3), low(GIRL, [-0.15, 1.5, 0.0], [-0.2, 1.48, 0.18], [-0.3, 1.32, 1.0], 50, 5), low(SHAK, [-0.12, 1.45, 0.3], [-0.13, 1.44, 0.4], [-0.14, 1.32, 1.1], 46, 6), me(ATME, 0.92, 0.1, 44),
+  me(T[2], 0.95, 0.14), low(PARTY, [0.7, 1.75, -1.7], [0.45, 1.7, -2.1], [0, 1.72, -4.6], 58, 3), low(MUS, [0.24, 1.5, -1.9], [0.1, 1.46, -2.3], [0, 1.36, -4.6], 50, 4),
+  him(T[3], 1.15, -0.16, 46), me(WHERE, 0.92, -0.12, 44), him(SAYS, 0.95, 0.1, 44), him(NEED, 0.85, -0.04, 42, 1.48),
+  low(T[4], [0.45, 1.62, -0.4], [0.1, 1.55, -0.2], [-0.45, 1.35, 1.0], 58, 3), low(GIRL, [0.4, 1.5, 0.0], [0.3, 1.48, 0.14], [-0.22, 1.32, 1.05], 50, 5), low(SHAK, [-0.12, 1.45, 0.3], [-0.13, 1.44, 0.4], [-0.14, 1.32, 1.1], 46, 6), me(ATME, 0.92, 0.1, 44),
   low(T[5], [0.1, 1.5, -0.1], [-0.1, 1.45, 0.02], [-0.42, 1.25, 1.0], 52, 4), him(B_, 0.9, 0.12, 44),
   me(T[6], 0.92, -0.1, 44), low(TKT, [0.06, 1.36, -0.32], [0.02, 1.33, -0.44], [0, 1.3, -0.9], 46, 5),
   S(LUNGE, [0, 1.48, -0.02], [0, 1.48, -0.1], [0, 1.47, -1], [0, 1.49, -1], 64, [0, 1.5, -0.95], 4),
@@ -29,11 +29,11 @@ const cards = (t: number): Record<string, Card> => {
   const sh = t >= SHAK - 0.1 && t < ATME ? Math.sin((t - SHAK) * 11) : 0, tk = t >= TKT && !fin;
   return {
     me: { show: !away && !inR(t, [T[4], ATME], [T[5], B_]), tex: t < T[3] ? "g_calm" : t < T[4] ? "g_look" : "g_stare", pos: [0.003 * Math.sin(t * 43), -0.12 + br * 0.6, 0], h: 1.74 },
-    him: { show: away && !face && !fin && !party, tex: "k_stand", pos: [0.012 * Math.sin(t * 2.3), -0.1 + br + (t < HIT ? 0.014 * Math.abs(Math.sin(t * 7)) : 0), HZ], h: 2.24, roll: inR(t, [SAYS, T[4]]) ? 0.1 * ease((t - SAYS) / 1.2) : t < HIT ? 0.03 * Math.sin(t * 6) : 0.015 * Math.sin(t * 1.9) },
-    face: { show: face, tex: t < HIT + 0.09 ? "face" : "faceo", pos: [0, 1.04, HZ + 0.05 + 0.22 * ease((t - HIT) / 0.1)], h: 1.22, roll: 0.07 * Math.sin(t * 9) * Math.exp(-(t - HIT) * 2) },
+    him: { show: away && !face && !fin && !party, tex: "k_stand", pos: [0.012 * Math.sin(t * 2.3), -0.1 + br + (t < HIT ? 0.014 * Math.abs(Math.sin(t * 7)) : 0), HZ], h: 2.24, roll: inR(t, [SAYS, T[4]]) ? 0.035 * ease((t - SAYS) / 1.2) : t < HIT ? 0.03 * Math.sin(t * 6) : 0.015 * Math.sin(t * 1.9) },
+    face: { show: face, tex: t < HIT + 0.09 ? "face" : "faceo", pos: [0, 1.06, HZ + 0.05 + 0.22 * ease((t - HIT) / 0.1)], h: 0.88, roll: 0.07 * Math.sin(t * 9) * Math.exp(-(t - HIT) * 2) },
     coat: { show: !away, tex: "coat", pos: [CO[0], 0.52, CO[2]], h: 1.42, roll: 0.012 * Math.sin(t * 5) }, girl: { show: !away && t >= T[4], tex: sh > 0.25 ? "girlR" : sh < -0.25 ? "girlL" : "girl", pos: [-0.13 + 0.025 * sh - 0.16 * (1 - ease((t - GIRL) / 0.4)), -0.1, 1.12], h: 1.62 },
     hold: { show: tk, tex: "hand", pos: [0.0, TK[1] - 0.02, TK[2] - 0.03], h: 0.34, roll: Math.PI },
-    grab: { show: fin, tex: "k_reach", pos: [0, -0.08 - 0.25 * (1 - l), HZ + 0.55 * l], h: 2.24, roll: 0.03 * Math.sin(t * 7) },
+    grab: { show: fin, tex: "k_reach", pos: [0, -0.16 - 0.25 * (1 - l), HZ + 0.55 * l], h: 2.24, roll: 0.03 * Math.sin(t * 7) },
     take: { show: inR(t, [GIVE, B_]), tex: "hand", pos: [0.12 - 0.3 * ease((t - GIVE) / 1.2), 1.12, 0.62], h: 0.36, roll: -1.25 },
   };
 };
