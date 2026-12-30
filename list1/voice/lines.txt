@@ -1,0 +1,7 @@
+0.35 | This man's shopping list says rope, tape, bleach, and me.
+0.3 | He's ticked the first three, and now he's asking when my till closes.
+0.4 | So I lie. I say my manager's out the back.
+0.4 | But he shakes his head, and he puts a name badge on my counter. It's my manager's, and it's still wet.
+0.5 | The doors lock themselves at midnight, and that's in one minute.
+0.4 | A, serve him. B, run for the stock room.
+0 | Choose. He just ticked the last box.

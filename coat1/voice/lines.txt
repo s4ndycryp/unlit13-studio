@@ -1,0 +1,7 @@
+0.35 | He's picked up eleven coats. None of them are his.
+0.3 | Every ticket's wet and red, and he only needs one more.
+0.4 | I run the cloakroom at a New Year's party, but the music stopped an hour ago.
+0.4 | So I ask him where everyone is. He says, they won't be needing them.
+0.6 | There's one coat left on my rail, and a girl's hiding behind it. She's shaking her head at me.
+0.4 | A, give him the coat. B, say it's lost.
+0 | Choose. Her ticket's already in his hand.
