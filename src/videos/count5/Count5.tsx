@@ -36,7 +36,7 @@ const shots = [
   S(BUT, [BX + 0.02, 1.35, 1.75], [BX + 0.02, 1.38, 1.5], [BX, 1.3, -1.5], [BX, 1.32, -1.5], 50, [BX - 0.2, 1.3, 0.2], 4),
   S(T[8], [BX + 0.55, 1.3, 1.6], [BX + 0.3, 1.3, 0.7], [BX - 0.1, 1.15, -2], [BX - 0.12, 1.2, -2], 50, [BX, 1.2, -2], 3),
   S(T[9], [BX + 0.12, 1.4, 0.4], [BX, 1.55, -0.3], [BX, 1.4, -2.1], [BX, 1.55, -2.1], 46, [BX - 0.1, 1.5, -2.1], 5),
-  S(EYES, [BX, 1.58, -0.3], [BX, 1.6, -0.62], [BX, 1.58, -2.1], [BX, 1.6, -2.1], 34, [BX - 0.16, 1.55, -2.2], 7),
+  S(EYES, [BX, 1.64, -0.42], [BX, 1.63, -0.66], [BX, 1.64, -2.1], [BX, 1.63, -2.1], 32, [BX - 0.16, 1.55, -2.2], 7),
   S(LUNGE - 0.03, [BX, 1.5, -0.75], [BX, 1.5, -0.82], [BX, 1.5, -2.1], [BX, 1.5, -2.1], 46, [BX, 1.5, -1.8], 7),
 ];
 const isYou = (t: number) => b(t, HIT, T[1]) || b(t, T[2], ELSE) || b(t, T[3], RUN) || b(t, C3, T[6]) || b(t, T[7], T[8]), morn = (t: number) => t >= T[6], front = (t: number) => b(t, T[6], T[7]), bed = (t: number) => t >= ROOM;
@@ -71,7 +71,7 @@ const build = (maps: Maps) => {
     F.hemi.intensity = A ? 2.3 : D ? 1.2 : 0.5; F.fridge.intensity = hallN ? 6 : 0; F.fh.visible = hallN; F.rim.intensity = hallN ? 3.4 : 0; F.fill.intensity = hallN ? 1.8 : 0; F.hallL.intensity = hallN ? 3.4 : 0; F.hallL.position.set(0, 2.4, t < HIT || b(t, T[1], T[2]) ? 3.0 : 2.4);
     me.intensity = hallN && isYou(t) ? 2.6 : 0; grn.intensity = b(t, NOHIDE, T[2]) || b(t, ELSE, T[3]) || t < HIT || b(t, T[1], NOHIDE) || b(t, T[4], C3) ? 3.4 : 0; grn.position.set(0.45, 1.9, t < HIT ? 2.9 : b(t, T[4], C3) ? 3.7 : 3.0);
     sun.intensity = A ? 4 : 0; amb.intensity = A ? 1.5 : 0; amb.target.position.set(H, 0, -10); amb.target.updateMatrixWorld(); hallW.intensity = A ? 3.2 : 0; kd.intensity = b(t, T[7], ROOM) ? 9 : 0; kd.position.set(0.7, 1.9, -0.9);
-    const dusk = B ? ease((t - T[8]) / (EYES - T[8])) : 0; day.intensity = B ? 9 - 5.5 * dusk : 0; F.hemi.intensity -= B ? 0.45 * dusk : 0; F.bed.intensity = B ? 2 : 0; F.doorL.intensity = 0; F.roomF.intensity = B ? 3 - 1.2 * dusk : 0; F.roomF.position.set(BX - 0.5, 1.9, -0.9); F.inL.intensity = t >= LUNGE ? 1.6 : t >= EYES ? 0.55 + 0.35 * ease((t - EYES) / 0.6) : 0; F.inL.color.set("#8effd0"); F.inL.position.set(BX - 0.1, 1.75, -2.05);
+    const dusk = B ? ease((t - T[8]) / (EYES - T[8])) : 0; day.intensity = B ? 9 - 5.5 * dusk : 0; F.hemi.intensity -= B ? 0.45 * dusk : 0; F.bed.intensity = B ? 2 : 0; F.doorL.intensity = 0; F.roomF.intensity = B ? 3 - 1.2 * dusk : 0; F.roomF.position.set(BX - 0.5, 1.9, -0.9); F.inL.intensity = t >= LUNGE ? 1.6 : t >= EYES ? 0.35 + 0.3 * ease((t - EYES) / 0.6) : 0; F.inL.color.set("#8effd0"); F.inL.position.set(BX - 0.1, 1.75, -2.05);
     const a = t < T[8] ? 0.02 : 0.02 + 0.34 * ease((t - T[8] - 0.2) / 0.9) + 0.24 * ease((t - T[9]) / (EYES - T[9])) + 1.1 * lgate(t); F.doors[0].rotation.y = -a; F.doors[1].rotation.y = a * 0.96;
   } };
 };
