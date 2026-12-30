@@ -2,7 +2,7 @@
 NAME, OUT, STAMP, Q, A, B = "count5", "countdown_5.mp4", "", "", "", ""
 exec(open("kit/snd_head.py").read())
 CARD = dict(vend=None)   # no vote card: the last line is the question
-HIT, NOHIDE, WHO, ELSE, LOUD, RUN, AWAY, C3, C2, C1, MARA, FREE, ROOM, BUT, EYES, LUNGE = at_(0, "you") - .02, at_(1, "so") - .05, at_(2, "whoever") - .05, at_(2, "everyone") - .05, at_(3, "and") - .05, at_(4, "then") - .05, at_(4, "away") - .05, at_(5, "three") - .03, at_(5, "two") - .03, at_(5, "one") - .03, at_(6, "walks") - .05, at_(6, "free") - .2, at_(7, "room") - .05, at_(7, "but") - .05, at_(9, "inside") - .05, END_[9] + .25   # same beats as Count5.tsx
+HIT, NOHIDE, WHO, ELSE, LOUD, RUN, AWAY, C3, C2, C1, MARA, FREE, ROOM, BUT, EYES, LUNGE = at_(0, "you") - .02, at_(1, "so") - .05, at_(2, "whoever") - .05, at_(2, "everyone") - .05, at_(3, "and") - .05, at_(4, "then") - .05, at_(4, "away") - .05, at_(5, "three") - .03, at_(5, "two") - .03, at_(5, "one") - .03, at_(6, "walks") - .05, at_(6, "free") - .2, at_(7, "room") - .05, at_(7, "but") - .05, at_(9, "inside") - .05, END_[9] + .12   # same beats as Count5.tsx
 EXTRA = []
 gate = np.ones(N)
 for a, b, v in ((HIT + .3, T[1] - .05, .05), (END_[2], T[3], .15), (END_[3], T[4], .1), (at_(4, "stop"), RUN, .0), (C3 - .2, C1 + .6, .15), (END_[8], T[9], .2), (END_[9], LUNGE, .0)): gate[(t > a) & (t < b)] = v

@@ -9,9 +9,9 @@ import { frontHall } from "../kit/fronthall";
 import lines from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end), at = words(lines);
-export const COUNT5_FRAMES = Math.round((lines[lines.length - 1].end + 1.5) * 30);
+export const COUNT5_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // beats shared with count5/make.py
-const HIT = at(0, "you") - 0.02, NOHIDE = at(1, "so") - 0.05, WHO = at(2, "whoever") - 0.05, ELSE = at(2, "everyone") - 0.05, LOUD = at(3, "and") - 0.05, RUN = at(4, "then") - 0.05, AWAY = at(4, "away") - 0.05, C3 = at(5, "three") - 0.03, C2 = at(5, "two") - 0.03, C1 = at(5, "one") - 0.03, MARA = at(6, "walks") - 0.05, FREE = at(6, "free") - 0.2, ROOM = at(7, "room") - 0.05, BUT = at(7, "but") - 0.05, EYES = at(9, "inside") - 0.05, LUNGE = E[9] + 0.25;
+const HIT = at(0, "you") - 0.02, NOHIDE = at(1, "so") - 0.05, WHO = at(2, "whoever") - 0.05, ELSE = at(2, "everyone") - 0.05, LOUD = at(3, "and") - 0.05, RUN = at(4, "then") - 0.05, AWAY = at(4, "away") - 0.05, C3 = at(5, "three") - 0.03, C2 = at(5, "two") - 0.03, C1 = at(5, "one") - 0.03, MARA = at(6, "walks") - 0.05, FREE = at(6, "free") - 0.2, ROOM = at(7, "room") - 0.05, BUT = at(7, "but") - 0.05, EYES = at(9, "inside") - 0.05, LUNGE = E[9] + 0.12;
 const b = (t: number, a: number, z: number) => t >= a && t < z, H = 120, YZ = 3.9;
 const meS = (t0: number, d0: number, d1: number, fov: number, k = 6) => S(t0, [0.02, 1.36, YZ + d0], [0, 1.38, YZ + d1], [0, 1.3, YZ], [0, 1.32, YZ], fov, [0, 1.3, YZ], k);
 const shots = [

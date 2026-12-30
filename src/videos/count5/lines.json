@@ -1,1 +1,446 @@
-[{"text": "There's only one way to beat it. You start counting.", "start": 0.05, "end": 2.9850000000000003, "w": [["there's", 0.05], ["only", 0.465], ["one", 0.745], ["way", 0.98], ["to", 1.215], ["beat", 1.405], ["it", 1.685], ["you", 1.92], ["start", 2.155], ["counting", 2.48]], "gaps": []}, {"text": "It can see you now, so hiding won't save you.", "start": 3.285, "end": 5.905000000000001, "w": [["it", 3.285], ["can", 3.475], ["see", 3.71], ["you", 3.945], ["now", 4.18], ["so", 4.46], ["hiding", 4.65], ["won't", 5.02], ["save", 5.345], ["you", 5.625]], "gaps": []}, {"text": "But in hide and seek, whoever counts is the seeker. Everyone else has to hide.", "start": 6.155000000000001, "end": 10.535, "w": [["but", 6.155], ["in", 6.39], ["hide", 6.58], ["and", 6.86], ["seek", 7.095], ["whoever", 7.42], ["counts", 7.835], ["is", 8.205], ["the", 8.395], ["seeker", 8.63], ["everyone", 9.045], ["else", 9.505], ["has", 9.785], ["to", 10.02], ["hide", 10.21]], "gaps": []}, {"text": "So you shut your eyes, and you count out loud, from twenty.", "start": 10.835, "end": 14.194999999999993, "w": [["so", 10.835], ["you", 11.025], ["shut", 11.26], ["your", 11.54], ["eyes", 11.82], ["and", 12.145], ["you", 12.38], ["count", 12.615], ["out", 12.94], ["loud", 13.175], ["from", 13.5], ["twenty", 13.78]], "gaps": []}, {"text": "Its footsteps stop. Then they run. Away from you.", "start": 14.544999999999993, "end": 17.289999999999996, "w": [["its", 14.545], ["footsteps", 14.78], ["stop", 15.285], ["then", 15.61], ["they", 15.89], ["run", 16.17], ["away", 16.45], ["from", 16.73], ["you", 17.01]], "gaps": []}, {"text": "Three. Two. One.", "start": 17.739999999999995, "end": 18.669999999999998, "w": [["three", 17.74], ["two", 18.11], ["one", 18.39]], "gaps": []}, {"text": "It's morning. And Mara walks out of the front door, free.", "start": 19.169999999999998, "end": 22.384999999999998, "w": [["it's", 19.17], ["morning", 19.45], ["and", 19.91], ["mara", 20.145], ["walks", 20.425], ["out", 20.75], ["of", 20.985], ["the", 21.175], ["front", 21.41], ["door", 21.735], ["free", 22.06]], "gaps": []}, {"text": "You search every room, but you never find it.", "start": 22.685, "end": 25.249999999999996, "w": [["you", 22.685], ["search", 22.92], ["every", 23.29], ["room", 23.615], ["but", 23.94], ["you", 24.175], ["never", 24.41], ["find", 24.735], ["it", 25.015]], "gaps": []}, {"text": "So it's still hiding.", "start": 25.599999999999998, "end": 26.81, "w": [["so", 25.6], ["it's", 25.79], ["still", 26.07], ["hiding", 26.395]], "gaps": []}, {"text": "When did you last look inside your wardrobe?", "start": 27.16, "end": 29.625000000000004, "w": [["when", 27.16], ["did", 27.44], ["you", 27.675], ["last", 27.91], ["look", 28.19], ["inside", 28.47], ["your", 28.84], ["wardrobe", 29.12]], "gaps": []}]
+[
+{
+"text": "There's only one way to beat it. You start counting.",
+"start": 0.05,
+"end": 2.671,
+"w": [
+[
+"there's",
+0.05
+],
+[
+"only",
+0.21
+],
+[
+"one",
+0.37
+],
+[
+"way",
+0.59
+],
+[
+"to",
+0.77
+],
+[
+"beat",
+0.95
+],
+[
+"it",
+1.17
+],
+[
+"you",
+1.65
+],
+[
+"start",
+1.77
+],
+[
+"counting",
+2.03
+]
+],
+"gaps": []
+},
+{
+"text": "It can see you now, so hiding won't save you.",
+"start": 2.925,
+"end": 5.711,
+"w": [
+[
+"it",
+2.925
+],
+[
+"can",
+3.045
+],
+[
+"see",
+3.205
+],
+[
+"you",
+3.485
+],
+[
+"now",
+3.685
+],
+[
+"so",
+4.325
+],
+[
+"hiding",
+4.365
+],
+[
+"won't",
+4.725
+],
+[
+"save",
+5.205
+],
+[
+"you",
+5.365
+]
+],
+"gaps": []
+},
+{
+"text": "But in hide and seek, whoever counts is the seeker. Everyone else has to hide.",
+"start": 5.923,
+"end": 10.397,
+"w": [
+[
+"but",
+5.923
+],
+[
+"in",
+6.043
+],
+[
+"hide",
+6.183
+],
+[
+"and",
+6.423
+],
+[
+"seek",
+6.643
+],
+[
+"whoever",
+7.163
+],
+[
+"counts",
+7.343
+],
+[
+"is",
+7.783
+],
+[
+"the",
+8.063
+],
+[
+"seeker",
+8.223
+],
+[
+"everyone",
+8.883
+],
+[
+"else",
+9.203
+],
+[
+"has",
+9.523
+],
+[
+"to",
+9.763
+],
+[
+"hide",
+9.963
+]
+],
+"gaps": []
+},
+{
+"text": "So you shut your eyes, and you count out loud, from twenty.",
+"start": 10.651,
+"end": 14.742,
+"w": [
+[
+"so",
+10.651
+],
+[
+"you",
+10.871
+],
+[
+"shut",
+11.051
+],
+[
+"your",
+11.351
+],
+[
+"eyes",
+11.551
+],
+[
+"and",
+11.971
+],
+[
+"you",
+12.451
+],
+[
+"count",
+12.611
+],
+[
+"out",
+12.931
+],
+[
+"loud",
+13.231
+],
+[
+"from",
+13.651
+],
+[
+"twenty",
+14.091
+]
+],
+"gaps": []
+},
+{
+"text": "Its footsteps stop. Then they run. Away from you.",
+"start": 15.039,
+"end": 18.342,
+"w": [
+[
+"its",
+15.039
+],
+[
+"footsteps",
+15.239
+],
+[
+"stop",
+15.679
+],
+[
+"then",
+16.479
+],
+[
+"they",
+16.599
+],
+[
+"run",
+16.839
+],
+[
+"away",
+17.419
+],
+[
+"from",
+17.679
+],
+[
+"you",
+17.979
+]
+],
+"gaps": []
+},
+{
+"text": "Three. Two. One.",
+"start": 18.724,
+"end": 20.254,
+"w": [
+[
+"three",
+18.724
+],
+[
+"two",
+19.264
+],
+[
+"one",
+19.744
+]
+],
+"gaps": []
+},
+{
+"text": "It's morning. And Mara walks out of the front door, free.",
+"start": 20.678,
+"end": 23.655,
+"w": [
+[
+"it's",
+20.678
+],
+[
+"morning",
+20.878
+],
+[
+"and",
+21.578
+],
+[
+"mara",
+21.638
+],
+[
+"walks",
+21.918
+],
+[
+"out",
+22.218
+],
+[
+"of",
+22.478
+],
+[
+"the",
+22.578
+],
+[
+"front",
+22.678
+],
+[
+"door",
+22.858
+],
+[
+"free",
+23.158
+]
+],
+"gaps": []
+},
+{
+"text": "You search every room, but you never find it.",
+"start": 23.909,
+"end": 26.483,
+"w": [
+[
+"you",
+23.909
+],
+[
+"search",
+24.089
+],
+[
+"every",
+24.469
+],
+[
+"room",
+24.949
+],
+[
+"but",
+25.569
+],
+[
+"you",
+25.669
+],
+[
+"never",
+25.769
+],
+[
+"find",
+25.929
+],
+[
+"it",
+26.269
+]
+],
+"gaps": []
+},
+{
+"text": "So it's still hiding.",
+"start": 26.78,
+"end": 27.927,
+"w": [
+[
+"so",
+26.78
+],
+[
+"it's",
+26.94
+],
+[
+"still",
+27.14
+],
+[
+"hiding",
+27.32
+]
+],
+"gaps": []
+},
+{
+"text": "When did you last look inside your wardrobe?",
+"start": 28.224,
+"end": 30.4,
+"w": [
+[
+"when",
+28.224
+],
+[
+"did",
+28.364
+],
+[
+"you",
+28.544
+],
+[
+"last",
+28.684
+],
+[
+"look",
+28.864
+],
+[
+"inside",
+29.124
+],
+[
+"your",
+29.484
+],
+[
+"wardrobe",
+29.744
+]
+],
+"gaps": []
+}
+]
