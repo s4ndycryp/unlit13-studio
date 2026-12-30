@@ -1,0 +1,414 @@
+[
+{
+"text": "He rows half a boat. Threat level: eight out of ten.",
+"start": 0.05,
+"end": 3.363,
+"w": [
+[
+"he",
+0.05
+],
+[
+"rows",
+0.19
+],
+[
+"half",
+0.45
+],
+[
+"a",
+0.77
+],
+[
+"boat",
+0.95
+],
+[
+"threat",
+1.57
+],
+[
+"level",
+1.73
+],
+[
+"eight",
+2.09
+],
+[
+"out",
+2.57
+],
+[
+"of",
+2.81
+],
+[
+"ten",
+2.97
+]
+],
+"gaps": []
+},
+{
+"text": "In Norway, they say he's a drowned fisherman, with seaweed where his face should be.",
+"start": 3.725,
+"end": 8.703,
+"w": [
+[
+"in",
+3.725
+],
+[
+"norway",
+3.905
+],
+[
+"they",
+4.785
+],
+[
+"say",
+4.925
+],
+[
+"he's",
+5.225
+],
+[
+"a",
+5.485
+],
+[
+"drowned",
+5.625
+],
+[
+"fisherman",
+5.905
+],
+[
+"with",
+6.385
+],
+[
+"seaweed",
+6.905
+],
+[
+"where",
+7.525
+],
+[
+"his",
+7.725
+],
+[
+"face",
+7.905
+],
+[
+"should",
+8.125
+],
+[
+"be",
+8.365
+]
+],
+"gaps": []
+},
+{
+"text": "Tonight, you and your brother are rowing home in the dark.",
+"start": 9.004,
+"end": 12.345,
+"w": [
+[
+"tonight",
+9.004
+],
+[
+"you",
+9.724
+],
+[
+"and",
+9.984
+],
+[
+"your",
+10.264
+],
+[
+"brother",
+10.484
+],
+[
+"are",
+10.744
+],
+[
+"rowing",
+11.044
+],
+[
+"home",
+11.344
+],
+[
+"in",
+11.584
+],
+[
+"the",
+11.744
+],
+[
+"dark",
+11.864
+]
+],
+"gaps": []
+},
+{
+"text": "Then he pulls up beside you, and he calls your name.",
+"start": 12.706,
+"end": 15.269,
+"w": [
+[
+"then",
+12.706
+],
+[
+"he",
+12.826
+],
+[
+"pulls",
+12.906
+],
+[
+"up",
+13.126
+],
+[
+"beside",
+13.326
+],
+[
+"you",
+13.706
+],
+[
+"and",
+14.026
+],
+[
+"he",
+14.306
+],
+[
+"calls",
+14.406
+],
+[
+"your",
+14.626
+],
+[
+"name",
+14.826
+]
+],
+"gaps": []
+},
+{
+"text": "They say you must never answer. Answer him, and your boat goes over.",
+"start": 15.81,
+"end": 19.853,
+"w": [
+[
+"they",
+15.81
+],
+[
+"say",
+15.95
+],
+[
+"you",
+16.17
+],
+[
+"must",
+16.35
+],
+[
+"never",
+16.49
+],
+[
+"answer",
+16.85
+],
+[
+"answer",
+17.71
+],
+[
+"him",
+17.93
+],
+[
+"and",
+18.21
+],
+[
+"your",
+18.63
+],
+[
+"boat",
+18.79
+],
+[
+"goes",
+19.07
+],
+[
+"over",
+19.35
+]
+],
+"gaps": []
+},
+{
+"text": "So you say nothing. You keep rowing. And he's gone.",
+"start": 20.215,
+"end": 23.184,
+"w": [
+[
+"so",
+20.215
+],
+[
+"you",
+20.375
+],
+[
+"say",
+20.515
+],
+[
+"nothing",
+20.695
+],
+[
+"you",
+21.475
+],
+[
+"keep",
+21.515
+],
+[
+"rowing",
+21.735
+],
+[
+"and",
+22.195
+],
+[
+"he's",
+22.555
+],
+[
+"gone",
+22.755
+]
+],
+"gaps": []
+},
+{
+"text": "But two of you went out tonight. And three of you are rowing.",
+"start": 23.666,
+"end": 26.559,
+"w": [
+[
+"but",
+23.666
+],
+[
+"two",
+23.786
+],
+[
+"of",
+23.986
+],
+[
+"you",
+24.106
+],
+[
+"went",
+24.226
+],
+[
+"out",
+24.386
+],
+[
+"tonight",
+24.586
+],
+[
+"and",
+25.346
+],
+[
+"three",
+25.466
+],
+[
+"of",
+25.686
+],
+[
+"you",
+25.826
+],
+[
+"are",
+25.946
+],
+[
+"rowing",
+26.106
+]
+],
+"gaps": []
+},
+{
+"text": "Hide? Or scream?",
+"start": 27.161,
+"end": 28.5,
+"w": [
+[
+"hide",
+27.161
+],
+[
+"or",
+27.481
+],
+[
+"scream",
+27.881
+]
+],
+"gaps": []
+}
+]

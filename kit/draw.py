@@ -139,6 +139,7 @@ def hero(mode,c,style="bob",pose=None,extra="",under_svg=""):
         arms=sleeve("M 214 420 C 176 520 176 600 190 690")+sleeve("M 488 420 C 528 520 528 600 514 690")
         hands=hand(192,712,4,sk,1,.12,True)+hand(512,712,-4,sk,-1,.12,True); cuffs=[("M 156 686 L 226 676 L 228 712 L 162 722 Z"),("M 478 676 L 548 686 L 542 722 L 476 712 Z")]
         fold="M 170 560 q 24 14 46 2 M 172 584 q 20 10 38 2 M 488 562 q 24 12 46 -2 M 494 586 q 20 8 36 -2"
+    elif pose=="none": cuffs=[]; fold="M 0 0"  # no arms: the video draws its own
     elif pose=="grabbed":  # screen-left arm pinned down, the other hand up by the chest
         arms=sleeve("M 488 420 C 552 540 552 600 514 610 C 488 600 476 540 462 470")
         d+=sleeve("M 214 420 C 176 520 176 600 190 690")+hand(192,712,4,sk,1,.45,True)+p("M 156 686 L 226 676 L 228 712 L 162 722 Z",JS,5)
