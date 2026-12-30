@@ -1,0 +1,446 @@
+[
+{
+"text": "There's only one way to beat it. You start counting.",
+"start": 0.05,
+"end": 2.671,
+"w": [
+[
+"there's",
+0.05
+],
+[
+"only",
+0.21
+],
+[
+"one",
+0.37
+],
+[
+"way",
+0.59
+],
+[
+"to",
+0.77
+],
+[
+"beat",
+0.95
+],
+[
+"it",
+1.17
+],
+[
+"you",
+1.65
+],
+[
+"start",
+1.77
+],
+[
+"counting",
+2.03
+]
+],
+"gaps": []
+},
+{
+"text": "It can see you now, so hiding won't save you.",
+"start": 2.925,
+"end": 5.711,
+"w": [
+[
+"it",
+2.925
+],
+[
+"can",
+3.045
+],
+[
+"see",
+3.205
+],
+[
+"you",
+3.485
+],
+[
+"now",
+3.685
+],
+[
+"so",
+4.325
+],
+[
+"hiding",
+4.365
+],
+[
+"won't",
+4.725
+],
+[
+"save",
+5.205
+],
+[
+"you",
+5.365
+]
+],
+"gaps": []
+},
+{
+"text": "But in hide and seek, whoever counts is the seeker. Everyone else has to hide.",
+"start": 5.923,
+"end": 10.397,
+"w": [
+[
+"but",
+5.923
+],
+[
+"in",
+6.043
+],
+[
+"hide",
+6.183
+],
+[
+"and",
+6.423
+],
+[
+"seek",
+6.643
+],
+[
+"whoever",
+7.163
+],
+[
+"counts",
+7.343
+],
+[
+"is",
+7.783
+],
+[
+"the",
+8.063
+],
+[
+"seeker",
+8.223
+],
+[
+"everyone",
+8.883
+],
+[
+"else",
+9.203
+],
+[
+"has",
+9.523
+],
+[
+"to",
+9.763
+],
+[
+"hide",
+9.963
+]
+],
+"gaps": []
+},
+{
+"text": "So you shut your eyes, and you count out loud, from twenty.",
+"start": 10.651,
+"end": 14.742,
+"w": [
+[
+"so",
+10.651
+],
+[
+"you",
+10.871
+],
+[
+"shut",
+11.051
+],
+[
+"your",
+11.351
+],
+[
+"eyes",
+11.551
+],
+[
+"and",
+11.971
+],
+[
+"you",
+12.451
+],
+[
+"count",
+12.611
+],
+[
+"out",
+12.931
+],
+[
+"loud",
+13.231
+],
+[
+"from",
+13.651
+],
+[
+"twenty",
+14.091
+]
+],
+"gaps": []
+},
+{
+"text": "Its footsteps stop. Then they run. Away from you.",
+"start": 15.039,
+"end": 18.342,
+"w": [
+[
+"its",
+15.039
+],
+[
+"footsteps",
+15.239
+],
+[
+"stop",
+15.679
+],
+[
+"then",
+16.479
+],
+[
+"they",
+16.599
+],
+[
+"run",
+16.839
+],
+[
+"away",
+17.419
+],
+[
+"from",
+17.679
+],
+[
+"you",
+17.979
+]
+],
+"gaps": []
+},
+{
+"text": "Three. Two. One.",
+"start": 18.724,
+"end": 20.254,
+"w": [
+[
+"three",
+18.724
+],
+[
+"two",
+19.264
+],
+[
+"one",
+19.744
+]
+],
+"gaps": []
+},
+{
+"text": "It's morning. And Mara walks out of the front door, free.",
+"start": 20.678,
+"end": 23.655,
+"w": [
+[
+"it's",
+20.678
+],
+[
+"morning",
+20.878
+],
+[
+"and",
+21.578
+],
+[
+"mara",
+21.638
+],
+[
+"walks",
+21.918
+],
+[
+"out",
+22.218
+],
+[
+"of",
+22.478
+],
+[
+"the",
+22.578
+],
+[
+"front",
+22.678
+],
+[
+"door",
+22.858
+],
+[
+"free",
+23.158
+]
+],
+"gaps": []
+},
+{
+"text": "You search every room, but you never find it.",
+"start": 23.909,
+"end": 26.483,
+"w": [
+[
+"you",
+23.909
+],
+[
+"search",
+24.089
+],
+[
+"every",
+24.469
+],
+[
+"room",
+24.949
+],
+[
+"but",
+25.569
+],
+[
+"you",
+25.669
+],
+[
+"never",
+25.769
+],
+[
+"find",
+25.929
+],
+[
+"it",
+26.269
+]
+],
+"gaps": []
+},
+{
+"text": "So it's still hiding.",
+"start": 26.78,
+"end": 27.927,
+"w": [
+[
+"so",
+26.78
+],
+[
+"it's",
+26.94
+],
+[
+"still",
+27.14
+],
+[
+"hiding",
+27.32
+]
+],
+"gaps": []
+},
+{
+"text": "When did you last look inside your wardrobe?",
+"start": 28.224,
+"end": 30.4,
+"w": [
+[
+"when",
+28.224
+],
+[
+"did",
+28.364
+],
+[
+"you",
+28.544
+],
+[
+"last",
+28.684
+],
+[
+"look",
+28.864
+],
+[
+"inside",
+29.124
+],
+[
+"your",
+29.484
+],
+[
+"wardrobe",
+29.744
+]
+],
+"gaps": []
+}
+]

@@ -9,9 +9,9 @@ import { frontHall } from "../kit/fronthall";
 import lines from "./lines.json";
 
 const T = lines.map((l) => l.start), E = lines.map((l) => l.end), at = words(lines);
-export const COUNT5_FRAMES = Math.round((lines[lines.length - 1].end + 1.5) * 30);
+export const COUNT5_FRAMES = Math.round((lines[lines.length - 1].end + 0.9) * 30);
 // beats shared with count5/make.py
-const HIT = at(0, "you") - 0.02, NOHIDE = at(1, "so") - 0.05, WHO = at(2, "whoever") - 0.05, ELSE = at(2, "everyone") - 0.05, LOUD = at(3, "and") - 0.05, RUN = at(4, "then") - 0.05, AWAY = at(4, "away") - 0.05, C3 = at(5, "three") - 0.03, C2 = at(5, "two") - 0.03, C1 = at(5, "one") - 0.03, MARA = at(6, "walks") - 0.05, FREE = at(6, "free") - 0.2, ROOM = at(7, "room") - 0.05, BUT = at(7, "but") - 0.05, EYES = at(9, "inside") - 0.05, LUNGE = E[9] + 0.25;
+const HIT = at(0, "you") - 0.02, NOHIDE = at(1, "so") - 0.05, WHO = at(2, "whoever") - 0.05, ELSE = at(2, "everyone") - 0.05, LOUD = at(3, "and") - 0.05, RUN = at(4, "then") - 0.05, AWAY = at(4, "away") - 0.05, C3 = at(5, "three") - 0.03, C2 = at(5, "two") - 0.03, C1 = at(5, "one") - 0.03, MARA = at(6, "walks") - 0.05, FREE = at(6, "free") - 0.2, ROOM = at(7, "room") - 0.05, BUT = at(7, "but") - 0.05, EYES = at(9, "inside") - 0.05, LUNGE = E[9] + 0.12;
 const b = (t: number, a: number, z: number) => t >= a && t < z, H = 120, YZ = 3.9;
 const meS = (t0: number, d0: number, d1: number, fov: number, k = 6) => S(t0, [0.02, 1.36, YZ + d0], [0, 1.38, YZ + d1], [0, 1.3, YZ], [0, 1.32, YZ], fov, [0, 1.3, YZ], k);
 const shots = [
@@ -46,6 +46,7 @@ const cards = (t: number): Record<string, Card> => {
   let v: Card = { show: false, tex: "v_eye", pos: [0, br, 1.6], h: 2.28, roll: 0.012 * Math.sin(t * 2) };
   if (t < HIT) { const s = t * 2.2; v = { ...v, show: true, pos: [0.05 * Math.sin(s * Math.PI), 0.03 * Math.abs(Math.sin(s * Math.PI)), 0.3 + 2.0 * (t / HIT)], roll: 0.045 * Math.sin(s * Math.PI) }; }
   else if (b(t, T[1], NOHIDE)) { const s = (t - T[1]) * 1.8; v = { ...v, show: true, pos: [0, 0.03 * Math.abs(Math.sin(s * Math.PI)), 1.4 + 0.5 * ease((t - T[1]) / 1.2)], roll: 0.04 * Math.sin(s * Math.PI) }; }
+  else if (b(t, T[3], T[4])) { const u = (t - T[3]) / (T[4] - T[3]), q = t * 1.6; v = { ...v, show: true, pos: [0.42 + 0.03 * Math.sin(q * Math.PI), 0.03 * Math.abs(Math.sin(q * Math.PI)), -1.2 + 4.0 * u], roll: 0.03 * Math.sin(q * Math.PI) }; }
   else if (b(t, T[4], RUN)) v = { ...v, show: true, tex: "v_eye", pos: [0.3, br, 3.0], h: 2.36, roll: -0.04 };
   else if (b(t, RUN, C3)) { const u = t - RUN; v = { ...v, show: true, tex: "v_run", pos: [0.06 * Math.sin(u * 9), 0.1 * Math.abs(Math.sin(u * 10)), t < AWAY ? 2.4 - 2.6 * u : 0.4 - 2.6 * (t - AWAY)], h: 2.25, roll: 0.08 * Math.sin(u * 10) }; }
   const near = b(t, NOHIDE, T[2]) || b(t, ELSE, T[3]), gap = t >= EYES;
@@ -69,7 +70,7 @@ const build = (maps: Maps) => {
     const D = morn(t), A = front(t), B = bed(t), hallN = !D;
     dawn.visible = D; F.feet.forEach((g) => { g.visible = false; }); F.tips.forEach((o) => { o.visible = false; }); F.side.forEach((o) => { o.visible = false; }); F.front.forEach((o, i) => { o.visible = B && !(t >= T[9] && i > 0 && i < 4); });
     F.hemi.intensity = A ? 2.3 : D ? 1.2 : 0.5; F.fridge.intensity = hallN ? 6 : 0; F.fh.visible = hallN; F.rim.intensity = hallN ? 3.4 : 0; F.fill.intensity = hallN ? 1.8 : 0; F.hallL.intensity = hallN ? 3.4 : 0; F.hallL.position.set(0, 2.4, t < HIT || b(t, T[1], T[2]) ? 3.0 : 2.4);
-    me.intensity = hallN && isYou(t) ? 2.6 : 0; grn.intensity = b(t, NOHIDE, T[2]) || b(t, ELSE, T[3]) || t < HIT || b(t, T[1], NOHIDE) || b(t, T[4], C3) ? 3.4 : 0; grn.position.set(0.45, 1.9, t < HIT ? 2.9 : b(t, T[4], C3) ? 3.7 : 3.0);
+    me.intensity = hallN && isYou(t) ? 2.6 : 0; grn.intensity = b(t, NOHIDE, T[2]) || b(t, ELSE, T[3]) || t < HIT || b(t, T[1], NOHIDE) || b(t, T[3], C3) ? 3.4 : 0; grn.position.set(0.45, 1.9, t < HIT ? 2.9 : b(t, T[4], C3) ? 3.7 : 3.0);
     sun.intensity = A ? 4 : 0; amb.intensity = A ? 1.5 : 0; amb.target.position.set(H, 0, -10); amb.target.updateMatrixWorld(); hallW.intensity = A ? 3.2 : 0; kd.intensity = b(t, T[7], ROOM) ? 9 : 0; kd.position.set(0.7, 1.9, -0.9);
     const dusk = B ? ease((t - T[8]) / (EYES - T[8])) : 0; day.intensity = B ? 9 - 5.5 * dusk : 0; F.hemi.intensity -= B ? 0.45 * dusk : 0; F.bed.intensity = B ? 2 : 0; F.doorL.intensity = 0; F.roomF.intensity = B ? 3 - 1.2 * dusk : 0; F.roomF.position.set(BX - 0.5, 1.9, -0.9); F.inL.intensity = t >= LUNGE ? 1.6 : t >= EYES ? 0.35 + 0.3 * ease((t - EYES) / 0.6) : 0; F.inL.color.set("#8effd0"); F.inL.position.set(BX - 0.1, 1.75, -2.05);
     const a = t < T[8] ? 0.02 : 0.02 + 0.34 * ease((t - T[8] - 0.2) / 0.9) + 0.24 * ease((t - T[9]) / (EYES - T[9])) + 1.1 * lgate(t); F.doors[0].rotation.y = -a; F.doors[1].rotation.y = a * 0.96;
