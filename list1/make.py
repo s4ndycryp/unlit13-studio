@@ -13,7 +13,7 @@ def beats(a, b, g0, g1): [add(s, snd("heart", 0, 1.1, .1), g0 + (g1 - g0) * (s -
 def pen(at, g=.5):      # a pen on paper: two quick scratches, the second longer
     x = np.r_[noise(.07, 3, 12), np.zeros(int(.02 * SR)), noise(.16, 2, 9)]; add(at, x / np.abs(x).max(), g)
 def beep(at, f=1150, d=.11, g=.14): u = np.arange(int(d * SR)) / SR; add(at, np.sin(2 * np.pi * f * u) * np.minimum(1, u * 400) * np.minimum(1, (d - u) * 200), g)
-hook(HIT); [pen(x + .12, .7) for x in (ROPE, TAPE, BL)]; add(MEW, snd("boom"), .5)
+hook(HIT); [pen(x + .16, .26) for x in (ROPE, TAPE, BL)]; add(MEW, snd("boom"), .5)
 ends(T[1] + .1, snd("rev"), .2); [add(T[1] + .1 + i * .28, snd("soft", 0, .4, .2), .3) for i in range(3)]; add(ASK, snd("creak", 0, .6, .3), .25); [beep(TILL + i * .22) for i in range(3)]
 add(T[2], snd("breath", 0, .7, .3), .3); add(SAY, snd("whoosh"), .13); add(OUTB, snd("creak", 0, 1.0, .4), .5); [add(s, snd("drop1", 2, .5, .2), .5) for s in np.arange(OUTB, T[3], .45)]
 add(SHAKE, snd("cloth", 0, .5, .2), .4); add(PUTS, snd("whoosh"), .13); add(PUTS + .5, snd("click"), .6); add(PUTS + .5, snd("soft", 0, .5, .3), .5); add(ITS, snd("boom"), .5); add(WET, snd("squish", 0, .6, .3), .45); [add(s, snd("drop1", 2, .5, .2), .6) for s in np.arange(WET + .3, T[4] + .2, .4)]; add(G3, snd("subdrop", 0, 1.4, .7), .35)
