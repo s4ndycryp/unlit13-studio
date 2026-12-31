@@ -1,4 +1,6 @@
 import { ListShort, LIST_FRAMES } from "./videos/list1/List";
+import { KeyShort, KEY_FRAMES } from "./videos/key1/Key";
+import { ToothShort, TOOTH_FRAMES } from "./videos/tooth1/Tooth";
 import { CoatShort, COAT_FRAMES } from "./videos/coat1/Coat";
 import { Taxi2Short, TAXI2_FRAMES } from "./videos/taxi2/Taxi2";
 import { BoothShort, BOOTH_FRAMES } from "./videos/booth1/Booth";
@@ -137,6 +139,8 @@ export const Root: React.FC = () => (<>
   <Composition id="Escape1" component={EscapeShort} durationInFrames={ESCAPE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Drive1" component={DriveShort} durationInFrames={DRIVE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="List1" component={ListShort} durationInFrames={LIST_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Key1" component={KeyShort} durationInFrames={KEY_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Tooth1" component={ToothShort} durationInFrames={TOOTH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Coat1" component={CoatShort} durationInFrames={COAT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Tat1" component={TatShort} durationInFrames={TAT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Lift2" component={Lift2Short} durationInFrames={LIFT2_FRAMES} fps={30} width={1080} height={1920} />

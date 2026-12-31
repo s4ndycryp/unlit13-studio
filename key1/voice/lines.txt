@@ -1,0 +1,7 @@
+0.35 | He wants a key copied. It's my house key.
+0.3 | He says it's his second copy. His brother's already got the first.
+0.35 | I cut keys at the station, and I'm the last stall open.
+0.4 | So I ask whose key it is. He opens his coat. There's a hundred keys in there, and every one has a name.
+0.4 | Then my phone rings. It's my sister. She says, somebody's unlocking our front door.
+0.4 | A, cut him a bad key. B, run home.
+0 | Choose. He's just pulled my shutter down.
