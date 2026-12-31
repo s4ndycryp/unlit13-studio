@@ -6,14 +6,14 @@ W,H,FPS=1080,1920,30; K=10.0   # K: crop centres are written on a 384-wide scale
 YEL,WHT,RED,GRN=(255,222,30),(255,255,255),(255,45,75),(60,240,130)
 # seg: (in, out, layout, centres[(t,x)], extra)   layouts: full, split, hero
 C={
-'A':dict(head=['the answer was BURN DOWN','THE CITY... then it HIT 😭🔥'],card=87.0,price=1286.08,name='MEGA GENGAR EX',segs=[
-  (73.74,78.42,'full',[(73.7,196),(74.8,200),(75.2,212),(76,200),(76.45,186),(76.9,195),(77.25,240),(77.67,298),(78.1,305),(78.45,230)],{}),
+'A':dict(fire=1,head=['“if we hit another one,','what you gonna do?” 😭🔥'],card=87.0,price=1286.08,name='MEGA GENGAR EX',segs=[
+  (75.94,78.42,'full',[(75.9,226),(76.78,222),(76.82,132),(77.16,132),(77.25,240),(77.67,298),(78.1,305),(78.45,230)],{}),
   (78.90,84.05,'split',[(78.9,240),(84,250)],{'stop':83.0,'cut':(79.5,80.4),'broll':(80.0,82.75,1.6,[(1.6,170),(2.6,200),(4.4,250)])}),
   (84.05,85.75,'hero',[(84,235),(85.2,228),(85.7,200)],{}),
   (86.35,88.02,'full',[(86.35,248),(86.83,204),(87.25,192),(87.67,232),(88,240)],{'badge':1}),
   (93.72,94.95,'full',[(93.7,205),(95,209)],{'badge':1}),
   (91.55,92.72,'full',[(91.5,270),(92,287),(92.7,290)],{'badge':1})],
- say=[(73.76,'IF WE HIT'),(74.24,'ANOTHER'),(74.52,'ONE'),(74.80,"WHAT YOU"),(75.03,'GONNA DO?!'),(75.98,'BURN'),(76.28,'DOWN'),(76.52,'THE CITY!!',RED),(77.12,"NO! WE'RE NOT"),(77.8,'BURNING'),(78.1,'THE CITY!!'),(94.0,'GET IT!!',YEL),(91.62,'YEAHHH!!',YEL)],
+ say=[(75.94,'BURN',YEL),(76.28,'DOWN',YEL),(76.52,'THE CITY!!',RED),(77.12,"NO! WE'RE NOT"),(77.8,'BURNING'),(78.1,'THE CITY!!'),(94.0,'GET IT!!',YEL),(91.62,'YEAHHH!!',YEL)],
  tag=[]),
 'B':dict(head=["said they'd LOSE THEIR MIND",'over a Pikachu... then THIS 😭'],card=117.3,price=1299.20,name='MEW EX',segs=[
   (104.36,106.80,'full',[(104.36,160),(104.83,150),(105.25,156),(105.67,168),(106.08,186),(106.5,203),(106.8,205)],{}),
@@ -24,28 +24,27 @@ C={
  say=[(104.38,'IF IT\'S A'),(105.06,'PIKACHU',YEL),(105.86,"I'MA LOSE"),(106.36,'MY MIND!!',RED),(115.95,'THIS IS'),(116.35,'WHAT I'),(116.75,'WANTED!!',YEL),(118.85,'I LOVE'),(119.4,'THIS'),(119.8,'GAME!!',YEL)],
  tag=[(120.4,122.35,'NOT THE POPCORN')]),
 'C':dict(head=['the WHOLE ROOM lost it when','the gold one landed 💀🔥'],card=38.0,price=2337.40,name='HAUNTER  GEM MINT 10',segs=[
-  (36.72,37.95,'full',[(36.7,176),(37.3,176),(37.73,187),(38,195)],{}),
+  (129.08,129.63,'full',[(129,205),(129.22,204),(129.33,192),(129.44,171),(129.63,174)],{}),
   (26.70,35.00,'split',[(26.7,240),(28.3,250),(29,240),(35,235)],{'stop':33.7,'broll':(32.1,33.65,151.7,[(151.7,122),(152,106),(152.5,110)],.5,1700),'rew':1,'cut':(28.6,30.6)}),
   (35.25,36.75,'hero',[(35.2,240),(36.8,180)],{}),
-  (37.95,38.75,'full',[(37.95,195),(38.7,205)],{'badge':1}),
-  (129.0,130.1,'full',[(129,170),(130.1,175)],{'badge':1}),
+  (37.80,38.75,'full',[(37.8,186),(37.95,195),(38.7,205)],{'badge':1}),
   (130.55,131.75,'full',[(130.5,222),(131,226),(131.7,215)],{'badge':1})],
- say=[(129.1,'AAAHHH!!',YEL)],
+ capy=950,punch=.08,say=[(129.08,'AAAHHH!!',YEL)],
  tag=[(26.72,27.9,'10 SECONDS EARLIER')]),
 'D':dict(head=['POV: a whole cinema is','SCREAMING at your pack 😭🔥'],card=61.0,price=1698.25,name='ALAKAZAM STAR',segs=[
-  (48.30,49.10,'full',[(48.3,118),(48.75,118),(48.95,250),(49.1,253)],{}),
-  (50.00,58.20,'split',[(50,250),(57,250),(58.2,275)],{'stop':57.1,'cut':(51.2,54.8),'broll':(55.3,56.9,49.1,[(49.1,253),(49.6,274),(49.9,278)],.5,1500)}),
+  (48.40,49.00,'full',[(48.3,84),(49.1,84)],{}),
+  (50.16,58.20,'split',[(50,250),(57,250),(58.2,275)],{'stop':57.1,'cut':(51.2,54.8),'broll':(55.3,56.9,49.1,[(49.1,253),(49.6,274),(49.9,278)],.5,1500)}),
   (58.70,60.10,'hero',[(58.7,170),(60.1,250)],{}),
   (60.75,61.95,'full',[(60.75,335),(60.95,300),(61.2,170),(61.4,230),(61.6,305),(61.95,310)],{'badge':1}),
   (67.05,68.60,'full',[(67.05,232),(68,197),(68.6,195)],{'badge':1})],
- say=[(48.32,'SPIN IT!!',YEL),(50.8,"LET'S GO!!"),(67.08,'I LIKE'),(67.6,'KAZAM!!',YEL)],tag=[]),
-'E':dict(head=['the scream when PIKACHU','finally landed 😭🔥'],card=20.0,price=1271,name='PIKACHU EX',segs=[
-  (19.35,20.05,'full',[(19.35,215),(19.8,200),(20.05,200)],{}),
+ capy=1420,say=[(48.40,'SPIN IT!!',YEL),(50.8,"LET'S GO!!"),(67.08,'I LIKE'),(67.6,'KAZAM!!',YEL)],tag=[]),
+'E':dict(head=['this is what pulling your','DREAM CARD sounds like 😭🔥'],card=20.0,price=1271,name='PIKACHU EX',segs=[
+  (19.56,20.14,'full',[(19.55,209),(19.66,197),(20.15,198)],{}),
   (10.00,17.95,'split',[(10,240),(16.9,240),(17,225),(17.95,240)],{'stop':17.0,'rew':1,'cut':(10.9,14.3),'broll':(15.2,16.8,125.2,[(125.2,186),(126,176)],.5,1700)}),
   (18.10,19.35,'hero',[(18.1,240),(19.35,215)],{}),
   (20.45,21.60,'full',[(20.45,207),(20.6,207),(21,215),(21.4,169),(21.6,165)],{'badge':1}),
   (23.10,23.75,'full',[(23.1,200),(23.4,161),(23.75,190)],{'badge':1})],
- say=[(20.5,'OH MY'),(20.95,'GODDD!!',YEL)],tag=[(10.02,10.9,'8 SECONDS EARLIER')]),
+ capy=960,say=[(19.56,'AAAHHH!!',YEL),(20.5,'OH MY'),(20.95,'GODDD!!',YEL)],tag=[(10.02,10.9,'8 SECONDS EARLIER')]),
 }
 name=sys.argv[1];D=C[name];stills=[float(x) for x in sys.argv[2:]]
 # ---- timeline: split cuts out of the spin so it stays tight
@@ -129,12 +128,33 @@ random.seed(4);conf=[(random.uniform(-1,1),random.uniform(-1.5,.1),random.choice
 def kx(kf,s): return float(np.interp(s,[k[0] for k in kf],[k[1] for k in kf]))*K
 TOP=np.clip(np.linspace(-.15,1.1,420),.12,1)[:,None,None].astype(np.float32)
 HEAD=headline(D['head'])
+# ---- hook graphics: hidden card, speed lines, flames, shake that follows the voice
+hid=card.copy();q=cv2.GaussianBlur(card[...,:3],(0,0),46);hid[...,:3]=np.clip(q*.34+np.array([34,14,62]),0,255)
+_w=wave.open('a48.wav');_w.setpos(int(S[0]['a']*_w.getframerate()));_a=np.frombuffer(_w.readframes(int(S[0]['n']/FPS*_w.getframerate())),np.int16).astype(np.float32)
+env=np.array([np.sqrt((c**2).mean()) for c in np.array_split(_a,S[0]['n'])]);env/=env.max()+1e-6
+hy,hx=np.mgrid[0:H//3,0:W//3].astype(np.float32);HA=np.arctan2(hy-270,hx-180);HR=np.hypot((hx-180)*1.25,hy-270)
+def speed(fr,j,al):
+    g=np.random.default_rng(j//2+7).random(150);k=((HA+math.pi)/(2*math.pi)*150);n=k.astype(int)%150;edge=1-np.abs(k%1-.5)*2
+    m=(g[n]>.62)*np.clip(edge*1.7-.35,0,1)*np.clip((HR-205-110*g[(n*7)%150])/170,0,1)
+    m=cv2.resize(m.astype(np.float32),(W,H))[...,None]*al;return (fr*(1-m)+255*m).astype(np.uint8)
+_g=np.random.default_rng(3);NO=[cv2.normalize(cv2.GaussianBlur(np.tile(_g.random((256,180)).astype(np.float32),(3,3)),(0,0),sg,sigmaY=sg*1.9)[256:512,180:360],None,0,1,cv2.NORM_MINMAX) for sg in (9,4)]
+ram=np.array([[0,0,0],[150,14,0],[255,80,0],[255,180,20],[255,245,170]],np.float32)
+EMB=[(_g.random(),_g.random(),_g.random()) for _ in range(46)]
+def flames(fr,i,h,al=1):   # h: height as a share of the screen
+    fh=int(H*h/6);y=np.linspace(0,1,fh)[:,None]
+    n=.6*np.roll(NO[0],-i*5,0)[:fh]+.55*np.roll(np.roll(NO[1],-i*9,0),int(6*math.sin(i*.2)),1)[:fh]
+    v=np.clip((n-.98+y*1.0)*2.3,0,1).astype(np.float32);v=cv2.resize(v,(W,fh*6),interpolation=cv2.INTER_CUBIC).clip(0,1)
+    col=np.stack([np.interp(v,np.linspace(0,1,5),ram[:,c]) for c in range(3)],2);a=np.clip(v*2.2,0,1)[...,None]*al;q=fr[H-fh*6:]
+    q[:]=np.clip(q*(1-a*.8)+col*a,0,255).astype(np.uint8)
+    for a0,b0,c0 in EMB:
+        t=(b0+i/FPS*(.5+c0*.6))%1;px=int((a0+.03*math.sin(i*.2+b0*9))*W);py=int(H-t*H*h*1.5);z=int(3+7*c0*(1-t))
+        cv2.circle(fr,(px,py),z,(255,int(120+110*c0),30),-1,cv2.LINE_AA)
 def frame(i):
     s=next(q for q in S if q['f0']<=i<q['f0']+q['n']);j=i-s['f0'];src=s['a']+j/FPS;x=s['x'];l=s['l']
     im=grab(cap,src);xm=1132 if (im[1900:2100,100:1000].mean()<14 and im[150:320,300:1090].max()>235 and im[200:300,300:1090].mean()>50) else 0
     cx=kx(s['kf'],src);first=min(j/4,1)
     if l=='full':
-        hit=max([max(0,1-(i-out(q[0]))/12) for q in D['say'] if len(q)>2 and out(q[0]) is not None and i>=out(q[0])]+[0]);w=1215*(1-.05*min(j/40,1))*(1-.10*(1-first))*(1-.14*hit); fr=lift(crop(im,cx,1000,w,W,H,xm))
+        hit=max([max(0,1-(i-out(q[0]))/12) for q in D['say'] if len(q)>2 and out(q[0]) is not None and i>=out(q[0])]+[0]);w=1215*(1-.05*min(j/40,1))*(1-(D.get('punch',.22)*max(0,1-j/7)**2 if i<S[0]['n'] else .10*(1-first)))*(1-.14*hit); fr=lift(crop(im,cx,1000,w,W,H,xm))
     elif l=='split':
         fr=np.zeros((H,W,3),np.uint8);u=(src-s['x'].get('t0',D['segs'][1][0]))/(x['stop']-D['segs'][1][0]);u=min(max(u,0),1)
         w=1060-430*u**1.5
@@ -165,13 +185,22 @@ def frame(i):
         blit(fr,card,170,640,.31*(pop(j/FPS) if s is S[S.index(hero)+1] else 1))
         blit(fr,sprite(f"${D['price']:,.0f}",58,GRN),170,785)
     fr=(fr*vig).astype(np.uint8) if l!='split' else fr
+    if D.get('fire') and l=='full':
+        if s is S[0]:   # city burns on the line, goes out on "NO!"
+            z=out(77.12);k=1 if i<z else max(0,1-(i-z)/5)
+            if k: flames(fr,i,.40+.18*min(i/24,1),k)
+        else: flames(fr,i,.30)
+    if s is S[0] and name!='B':
+        ev=float(env[min(j,len(env)-1)]);fr=speed(fr,j,.25+.5*ev)
+        a=16*ev;fr=cv2.warpAffine(fr,np.float32([[1.03,0,-.015*W+a*math.sin(i*2.9)],[0,1.03,-.015*H+a*math.cos(i*3.7)]]),(W,H),borderMode=cv2.BORDER_REFLECT)
+        pu=1+.06*math.sin(j*.9);blit(fr,hid,180,650,.36*pu);blit(fr,sprite('?',190,YEL),180,650,pu);blit(fr,sprite('$?,???',62,GRN),180,822)
     # speech captions
-    cyc=1300 if l=='full' else 1080
+    cyc=(D.get('capy',1300) if s is S[0] else 1300) if l=='full' else 1080
     for n,q in enumerate(D['say']):
         o=out(q[0])
         if o is None: continue
         nxt=min([out(p[0]) for p in D['say'] if (out(p[0]) or 0)>o]+[o+27,next(z['f0']+z['n'] for z in S if z['f0']<=o<z['f0']+z['n'])]) if l!='hero' else o+20
-        if o<=i<nxt: blit(fr,sprite(q[1],128,q[2] if len(q)>2 else WHT),W/2,cyc if l!='hero' else 1650,pop((i-o)/FPS,.13))
+        if o<=i<nxt: blit(fr,sprite(q[1],164 if s is S[0] and name!='B' else 128,q[2] if len(q)>2 else WHT,None,960),W/2,cyc if l!='hero' else 1650,pop((i-o)/FPS+(.09 if o==0 else 0),.13))
     for a,b,tx in D['tag']:
         o=out(a);
         if o is not None and o-.5<=i and s['a']-.02<=src<b and src>=a-.02 and l!='hero':
@@ -202,8 +231,8 @@ def add(x,t,g=1):
     if k<0: x=x[-k:];k=0
     e=min(k+len(x),len(mix));mix[k:e]+=x[:e-k]*g
 for s in S:
-    x=A48[int(s['a']*SR):int((s['a']+s['n']/FPS)*SR)].copy();f=int(.012*SR);x[:f]*=np.linspace(0,1,f)[:,None];x[-f:]*=np.linspace(1,0,f)[:,None]
-    x*=min(4,(.17 if s['l']=='split' else .26)/(np.sqrt((x**2).mean())+1e-6))
+    x=A48[int(s['a']*SR):int((s['a']+s['n']/FPS)*SR)].copy();f=int(.012*SR);f0=int(.002*SR) if s is S[0] else f;x[:f0]*=np.linspace(0,1,f0)[:,None];x[-f:]*=np.linspace(1,0,f)[:,None]
+    x*=min(4,(.17 if s['l']=='split' else .30 if s is S[0] else .26)/(np.sqrt((x**2).mean())+1e-6))
     if name=='C' and s['l']=='split':   # muffle the crowd before the landing (tension, and hides swearing)
         a,b=int((32.2-s['a'])*SR),int((34.5-s['a'])*SR)
         if 0<a<len(x):
@@ -220,7 +249,7 @@ while q<land-.05: add(tone([2100,3300],.05,90),q,.11);u=(q-sp0)/(land-sp0);d=.07
 b=sp0+.5
 while b<land: add(tone([62,55],.22,16),b,.42);add(tone([62,55],.2,18),b+.2,.26);b+=.85-.35*(b-sp0)/(land-sp0)
 add(r2,HT-len(r2)/SR,.42);add(imp,land,.6);add(tone([1320,1980,2640],.7,6),land,.13)
-add(boom,HT,1.15);add(sub,HT,.8);add(imp,0,.35)
+add(boom,HT,1.15);add(sub,HT,.8);add(imp,0,.6 if name!='B' else .35)
 for n in range(14): add(tone([1500+n*90],.05,60),HT+.17+n*.052,.12)
 for n,f in enumerate([1568,2093,2637,3136]): add(tone([f,f*2],.9,5),HT+.9+n*.06,.13)
 for s in S[1:]:
