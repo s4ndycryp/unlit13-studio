@@ -60,5 +60,5 @@ DONE (scheduled 16 Dec 21:00 both; TT 6b207e0bf1fe5b18f59f9e80, YT 6b207e0fc2363
 2026-12-13 Don't Open the Door (mimic mom + emergency alert) -> YouTube _A-ATdHNLd4
 2026-12-14 | What If You Fell Into a Black Hole? | v3 rescheduled via Zernio 2026-12-15 21:00 (TikTok + YouTube), space world, Brian voice, first person, 61.4 s
 DONE 30s: scheduled 27 Dec 21:00 both (TT 6b312cfa21530247cbebd988, YT 6b312cfd21530247cbebd9a9) | The Last Passenger, part 2 (user asked, 27 Dec: "B1" = B won) | ends on A: DRIVE OFF FAST / B: GET OUT AND RUN; if the user asks for part 3, count the comments first
-IN PROGRESS key1 | Copy Two | HOOK: "He wants a key copied. It's my house key." | PLANT: his brother already has the first copy | A/B: CUT A BAD KEY / RUN HOME
-IN PROGRESS tooth1 | One Missing | HOOK: "He wants new teeth. He's brought somebody else's." | PLANT: the gold tooth I fitted an hour ago; six pairs of shoes | A/B: FIT THE TEETH / USE THE GAS
+DONE 30s: scheduled 1 Jan 14:00 both (TT 6b36be7c55c402a9a2c7888a, YT 6b36be7f55c402a9a2c7889c) | Copy Two | HOOK: "He wants a key copied. It's my house key." | PLANT: his brother already has the first copy | A/B: CUT A BAD KEY / RUN HOME
+DONE 30s: scheduled 1 Jan 18:30 both (TT 6b36c4a9f155d7ec58eaca7d, YT 6b36c4ac9ce018d5c6460983) | One Missing | HOOK: "He wants new teeth. He's brought somebody else's." | PLANT: the gold tooth I fitted an hour ago; six pairs of shoes | A/B: FIT THE TEETH / USE THE GAS
