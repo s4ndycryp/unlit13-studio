@@ -1,5 +1,5 @@
 """Vertical clip editor for the Modo Rips footage. Run in a work folder holding dl/footage.mp4, a48.wav, sfx/, Montserrat-900.ttf
-usage: python3 modo.py <A|B|C> [still times...]   (stills only when times are given)"""
+usage: python3 modo.py <A|B|C|D|E> [still times...]   (stills only when times are given)"""
 import cv2,numpy as np,sys,subprocess,wave,math,random
 from PIL import Image,ImageDraw,ImageFont
 W,H,FPS=1080,1920,30; K=10.0   # K: crop centres are written on a 384-wide scale
@@ -32,6 +32,20 @@ C={
   (130.55,131.75,'full',[(130.5,222),(131,226),(131.7,215)],{'badge':1})],
  say=[(129.1,'AAAHHH!!',YEL)],
  tag=[(26.72,27.9,'10 SECONDS EARLIER')]),
+'D':dict(head=['POV: a whole cinema is','SCREAMING at your pack 😭🔥'],card=61.0,price=1698.25,name='ALAKAZAM STAR',segs=[
+  (48.30,49.10,'full',[(48.3,118),(48.75,118),(48.95,250),(49.1,253)],{}),
+  (50.00,58.20,'split',[(50,250),(57,250),(58.2,275)],{'stop':57.1,'cut':(51.2,54.8),'broll':(55.3,56.9,49.1,[(49.1,253),(49.6,274),(49.9,278)],.5,1500)}),
+  (58.70,60.10,'hero',[(58.7,170),(60.1,250)],{}),
+  (60.75,61.95,'full',[(60.75,335),(60.95,300),(61.2,170),(61.4,230),(61.6,305),(61.95,310)],{'badge':1}),
+  (67.05,68.60,'full',[(67.05,232),(68,197),(68.6,195)],{'badge':1})],
+ say=[(48.32,'SPIN IT!!',YEL),(50.8,"LET'S GO!!"),(67.08,'I LIKE'),(67.6,'KAZAM!!',YEL)],tag=[]),
+'E':dict(head=['the scream when PIKACHU','finally landed 😭🔥'],card=20.0,price=1271,name='PIKACHU EX',segs=[
+  (19.35,20.05,'full',[(19.35,215),(19.8,200),(20.05,200)],{}),
+  (10.00,17.95,'split',[(10,240),(16.9,240),(17,225),(17.95,240)],{'stop':17.0,'rew':1,'cut':(10.9,14.3),'broll':(15.2,16.8,125.2,[(125.2,186),(126,176)],.5,1700)}),
+  (18.10,19.35,'hero',[(18.1,240),(19.35,215)],{}),
+  (20.45,21.60,'full',[(20.45,207),(20.6,207),(21,215),(21.4,169),(21.6,165)],{'badge':1}),
+  (23.10,23.75,'full',[(23.1,200),(23.4,161),(23.75,190)],{'badge':1})],
+ say=[(20.5,'OH MY'),(20.95,'GODDD!!',YEL)],tag=[(10.02,10.9,'8 SECONDS EARLIER')]),
 }
 name=sys.argv[1];D=C[name];stills=[float(x) for x in sys.argv[2:]]
 # ---- timeline: split cuts out of the spin so it stays tight
@@ -104,6 +118,7 @@ def lift(im):  # dark cinema: raise shadows, more in darker shots
 lift.m=None
 cc=cv2.VideoCapture('dl/footage.mp4');still=grab(cc,D['card'])[:,:,::-1]
 card=still[612:1280,342:786].copy()
+if name=='E': card[622:656,90:360]=card[622:656,60:61]   # price was still counting up in this frame
 ca=np.dstack([card,np.full(card.shape[:2],255,np.uint8)]).astype(np.float32)
 mk=Image.new('L',(444,668),0);ImageDraw.Draw(mk).rounded_rectangle((3,3,440,664),18,fill=255);ca[...,3]=np.array(mk)
 card=cv2.resize(ca,None,fx=1.55,fy=1.55,interpolation=cv2.INTER_CUBIC).clip(0,255)
@@ -139,7 +154,7 @@ def frame(i):
         c=cv2.resize(card,None,fx=max(.25,math.cos(max(0,1-j/7)*math.pi*1.5)**2 if j<7 else math.cos(wob)),fy=1);blit(fr,c,W/2,870,max(sc*.86,.05))
         v=D['price']*(1-(1-min(max(j-5,0)/22,1))**3);ps=1+.18*max(0,1-abs(j-27)/5)
         blit(fr,sprite(D['name'],58,WHT),W/2,1355,pop((j-5)/FPS))
-        blit(fr,sprite(f'${v:,.2f}',150,GRN),W/2,1480,pop((j-3)/FPS)*ps)
+        blit(fr,sprite(f'${v:,.0f}' if D['price']==int(D['price']) else f'${v:,.2f}',150,GRN),W/2,1480,pop((j-3)/FPS)*ps)
         if j<5: fr=np.clip(fr.astype(np.float32)+255*(1-j/5),0,255).astype(np.uint8)
     ht=(i-HF)/FPS
     if 0<=ht<2.6:
