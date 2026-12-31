@@ -1,5 +1,5 @@
 # STOPPED, 31 Dec 17:25 (user: "just stop doing horror clips altogether and then make the channel about clipping")
-@hideorscream on TikTok is now a CLIPPING channel. Make and post NO horror for it. The daily horror run is switched off; don't switch it back on unless the user asks. HQ makes the clips: clipping/modo.py and the CLIPPING line in HANDOFF.md. The last Countdown episode is kept as a draft in Buffer. Everything below is the old horror plan, kept for reference.
+@hideorscream on TikTok is now a CLIPPING channel. Make and post NO horror for it. The daily horror run is switched off; don't switch it back on unless the user asks. HQ makes the clips, 2 a day at 18:00 and 22:00 UK: clipping/modo.py, clipping/pick.py and the CLIPPING lines in HANDOFF.md. The last Countdown episode is kept as a draft in Buffer. Everything below is the old horror plan, kept for reference.
 
 # CHANNEL: @hideorscream, "Hide or Scream | Horror Stories" (this file + AUTOPOST.md are all a new chat needs)
 NEW MACHINE? If remotion or the voice tools are missing after `git pull --rebase`, run `bash bootstrap.sh` once, first (safe to rerun).
