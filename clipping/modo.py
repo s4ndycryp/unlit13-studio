@@ -1,0 +1,209 @@
+"""Vertical clip editor for the Modo Rips footage. Run in a work folder holding dl/footage.mp4, a48.wav, sfx/, Montserrat-900.ttf
+usage: python3 modo.py <A|B|C> [still times...]   (stills only when times are given)"""
+import cv2,numpy as np,sys,subprocess,wave,math,random
+from PIL import Image,ImageDraw,ImageFont
+W,H,FPS=1080,1920,30; K=10.0   # K: crop centres are written on a 384-wide scale
+YEL,WHT,RED,GRN=(255,222,30),(255,255,255),(255,45,75),(60,240,130)
+# seg: (in, out, layout, centres[(t,x)], extra)   layouts: full, split, hero
+C={
+'A':dict(card=87.0,price=1286.08,name='MEGA GENGAR EX',segs=[
+  (73.74,78.42,'full',[(73.7,196),(74.8,200),(75.2,212),(76,200),(76.45,186),(76.9,195),(77.25,240),(77.67,298),(78.1,305),(78.45,230)],{}),
+  (78.90,84.05,'split',[(78.9,240),(84,250)],{'stop':83.0,'broll':(80.0,82.75,1.6,[(1.6,170),(2.6,200),(4.4,250)])}),
+  (84.05,85.75,'hero',[(84,235),(85.2,228),(85.7,200)],{}),
+  (86.35,88.02,'full',[(86.35,248),(86.83,204),(87.25,192),(87.67,232),(88,240)],{'badge':1}),
+  (93.72,94.95,'full',[(93.7,205),(95,209)],{'badge':1}),
+  (91.55,92.72,'full',[(91.5,270),(92,287),(92.7,290)],{'badge':1})],
+ say=[(73.76,'IF WE HIT'),(74.24,'ANOTHER'),(74.52,'ONE'),(74.80,"WHAT YOU"),(75.03,'GONNA DO?!'),(75.98,'BURN'),(76.28,'DOWN'),(76.52,'THE CITY!!',RED),(77.12,"NO! WE'RE NOT"),(77.8,'BURNING'),(78.1,'THE CITY!!'),(94.0,'GET IT!!',YEL),(91.62,'YEAHHH!!',YEL)],
+ tag=[(73.74,76.0,'WAIT FOR THE ANSWER'),(78.95,80.6,'OK... SPIN IT'),(80.8,82.9,"DON'T BLINK"),(86.4,88.0,'THE WHOLE ROOM LOST IT'),(91.6,92.72,'ONE MORE?')]),
+'B':dict(card=117.3,price=1299.20,name='MEW EX',segs=[
+  (104.36,106.80,'full',[(104.36,160),(104.83,150),(105.25,156),(105.67,168),(106.08,186),(106.5,203),(106.8,205)],{}),
+  (106.84,114.62,'split',[(106.84,236),(108.6,245),(109.4,262),(114.6,240)],{'stop':113.45,'cut':(107.9,109.3)}),
+  (114.70,116.25,'hero',[(114.7,182),(115.25,228),(115.7,186),(116.25,183)],{}),
+  (116.25,118.18,'full',[(116.25,184),(116.5,205),(116.75,176),(117,186),(117.25,220),(117.5,190),(117.75,176),(118.1,215)],{'badge':1}),
+  (118.55,122.35,'full',[(118.5,222),(119,210),(119.75,203),(120.5,206),(121,190),(121.3,203),(122.3,192)],{'badge':1})],
+ say=[(104.38,'IF IT\'S A'),(105.06,'PIKACHU',YEL),(105.86,"I'MA LOSE"),(106.36,'MY MIND!!',RED),(115.95,'THIS IS'),(116.35,'WHAT I'),(116.75,'WANTED!!',YEL),(118.85,'I LOVE'),(119.4,'THIS'),(119.8,'GAME!!',YEL)],
+ tag=[(104.36,106.8,'CAREFUL WHAT YOU WISH FOR'),(106.9,107.9,'RIP IT'),(109.4,111.4,'SLOWING DOWN...'),(111.5,113.4,'IS IT PIKACHU??'),(116.3,118.1,'NOT PIKACHU. EVEN BETTER'),(120.4,122.35,'NOT THE POPCORN')]),
+'C':dict(card=38.0,price=2337.40,name='HAUNTER  GEM MINT 10',segs=[
+  (36.72,37.95,'full',[(36.7,176),(37.3,176),(37.73,187),(38,195)],{}),
+  (26.70,35.00,'split',[(26.7,240),(28.3,250),(29,240),(35,235)],{'stop':33.7,'rew':1,'cut':(29.05,29.9)}),
+  (35.25,36.75,'hero',[(35.2,240),(36.8,180)],{}),
+  (37.95,38.75,'full',[(37.95,195),(38.7,205)],{'badge':1}),
+  (129.0,130.1,'full',[(129,170),(130.1,175)],{'badge':1}),
+  (130.55,131.75,'full',[(130.5,222),(131,226),(131.7,215)],{'badge':1})],
+ say=[(129.1,'AAAHHH!!',YEL)],
+ tag=[(36.72,37.95,'THEY JUST PULLED WHAT?!'),(26.72,27.9,'10 SECONDS EARLIER'),(28.0,29.05,'WATCH THE GOLD ONE'),(30.0,31.9,'SLOWING DOWN...'),(32.0,33.65,'DOES IT LAND??'),(37.95,38.75,'BIGGEST PULL IN THE ROOM'),(130.55,131.75,'RUN IT BACK')]),
+}
+name=sys.argv[1];D=C[name];stills=[float(x) for x in sys.argv[2:]]
+# ---- timeline: split cuts out of the spin so it stays tight
+S=[];t=0
+for a,b,l,kf,x in D['segs']:
+    parts=[(a,b)]
+    if 'cut' in x: parts=[(a,x['cut'][0]),(x['cut'][1],b)]
+    for p,q in parts:
+        n=round((q-p)*FPS); S.append(dict(a=p,n=n,f0=t,l=l,kf=kf,x=x)); t+=n
+N=t
+def out(src,layouts=None):
+    for s in S:
+        if s['a']-1e-3<=src<s['a']+s['n']/FPS+1e-3: return s['f0']+(src-s['a'])*FPS
+hero=next(s for s in S if s['l']=='hero'); HF=hero['f0']
+# ---- drawing
+F={}
+def font(z): return F.setdefault(z,ImageFont.truetype('Montserrat-900.ttf',z))
+cache={}
+def sprite(txt,z,col,box=None,maxw=900,rot=0):
+    k=(txt,z,col,box,rot)
+    if k in cache: return cache[k]
+    while font(z).getlength(txt)>maxw: z-=4
+    f=font(z);x0,y0,x1,y1=f.getbbox(txt);st=0 if box else max(6,z//9);p=st+(34 if box else 22)
+    im=Image.new('RGBA',(int(x1-x0+2*p),int(y1-y0+2*p)));d=ImageDraw.Draw(im)
+    if box:
+        d.rounded_rectangle((8,8,im.width-9,im.height-9),22,fill=box+(255,))
+    else:
+        d.text((p-x0+5,p-y0+9),txt,font=f,fill=(0,0,0,170),stroke_width=st,stroke_fill=(0,0,0,170))
+    d.text((p-x0,p-y0),txt,font=f,fill=col+(255,),stroke_width=st,stroke_fill=(0,0,0,255))
+    if rot: im=im.rotate(rot,expand=True,resample=Image.BICUBIC)
+    a=np.array(im).astype(np.float32);cache[k]=a;return a
+def blit(fr,sp,cx,cy,s=1,al=1):
+    if s<=.02 or al<=0: return
+    if abs(s-1)>.004: sp=cv2.resize(sp,None,fx=s,fy=s,interpolation=cv2.INTER_AREA if s<1 else cv2.INTER_LINEAR)
+    h,w=sp.shape[:2];x=int(cx-w/2);y=int(cy-h/2);x0,y0=max(x,0),max(y,0);x1,y1=min(x+w,W),min(y+h,H)
+    if x1<=x0 or y1<=y0: return
+    q=sp[y0-y:y1-y,x0-x:x1-x];m=q[...,3:]/255*al;r=fr[y0:y1,x0:x1]
+    r[:]=(r*(1-m)+q[...,:3]*m).astype(np.uint8)
+def pop(u,d=.16):   # overshoot 0->1
+    if u<0: return 0
+    v=min(u/d,1);return 1+2.4*(v-1)**3+1.4*(v-1)**2
+cap=cv2.VideoCapture('dl/footage.mp4');SF=30000/1001;pos=-1
+def grab(cp,src):
+    want=int(round(src*SF));cur=int(cp.get(cv2.CAP_PROP_POS_FRAMES))
+    if want<cur-1 or want>cur+45: cp.set(cv2.CAP_PROP_POS_FRAMES,want);cur=want
+    im=grab.last.get(id(cp))
+    while cur<=want or im is None: ok,im=cp.read();cur+=1
+    grab.last[id(cp)]=im;return im
+grab.last={}
+def crop(im,cx,cy,w,ow,oh,xmin=0):
+    h=w*oh/ow
+    if h>2160: h=2160;w=h*ow/oh
+    x=min(max(cx-w/2,xmin),3840-w);y=min(max(cy-h/2,0),2160-h)
+    return cv2.resize(im[int(y):int(y+h),int(x):int(x+w)],(ow,oh),interpolation=cv2.INTER_AREA if w>ow else cv2.INTER_CUBIC)
+def lift(im):  # dark cinema: raise shadows, more in darker shots
+    m=float(im[::16,::16].mean());m=lift.m=lift.m*.8+m*.2 if lift.m else m;g=min(1,max(.62,.62+(m-14)/90))
+    lut=(255*(np.arange(256)/255)**g).astype(np.uint8);o=cv2.LUT(im,lut).astype(np.float32);gy=o.mean(2,keepdims=True)
+    return np.clip(gy+(o-gy)*1.12,0,255).astype(np.uint8)
+lift.m=None
+cc=cv2.VideoCapture('dl/footage.mp4');still=grab(cc,D['card'])[:,:,::-1]
+card=still[612:1280,342:786].copy()
+ca=np.dstack([card,np.full(card.shape[:2],255,np.uint8)]).astype(np.float32)
+mk=Image.new('L',(444,668),0);ImageDraw.Draw(mk).rounded_rectangle((3,3,440,664),18,fill=255);ca[...,3]=np.array(mk)
+card=cv2.resize(ca,None,fx=1.55,fy=1.55,interpolation=cv2.INTER_CUBIC).clip(0,255)
+lg=still[100:365,20:1110];la=np.clip((lg.max(2).astype(np.float32)-35)*2.2,0,255);logo=cv2.resize(np.dstack([lg.astype(np.float32),la]),None,fx=.42,fy=.42,interpolation=cv2.INTER_AREA)
+yy,xx=np.mgrid[0:H//4,0:W//4].astype(np.float32);ang=np.arctan2(yy-190,xx-135);rad=np.hypot(yy-190,xx-135)
+vig=np.clip(1.12-(((np.mgrid[0:H,0:W][0]-H/2)/H)**2+((np.mgrid[0:H,0:W][1]-W/2)/W)**2)*.75,0,1)[...,None].astype(np.float32)
+random.seed(4);conf=[(random.uniform(-1,1),random.uniform(-1.5,.1),random.choice([YEL,(255,150,20),WHT,(120,90,255)]),random.randint(8,20),random.random()*6) for _ in range(110)]
+def kx(kf,s): return float(np.interp(s,[k[0] for k in kf],[k[1] for k in kf]))*K
+def frame(i):
+    s=next(q for q in S if q['f0']<=i<q['f0']+q['n']);j=i-s['f0'];src=s['a']+j/FPS;x=s['x'];l=s['l']
+    im=grab(cap,src);xm=1132 if (im[1900:2100,100:1000].mean()<14 and im[150:320,300:1090].max()>235 and im[200:300,300:1090].mean()>50) else 0
+    cx=kx(s['kf'],src);first=min(j/4,1)
+    if l=='full':
+        w=1215*(1-.05*min(j/40,1))*(1-.10*(1-first)); fr=lift(crop(im,cx,1000,w,W,H,xm))
+    elif l=='split':
+        fr=np.zeros((H,W,3),np.uint8);u=(src-s['x'].get('t0',D['segs'][1][0]))/(x['stop']-D['segs'][1][0]);u=min(max(u,0),1)
+        w=1060-430*u**1.5
+        landed=src>=x['stop']; w=w*(1-.12*pop(src-x['stop'],.2)) if landed else w
+        fr[:930]=crop(im,565,1130 if src-D['segs'][1][0]>1.0 or name=='A' else 960,w,W,930)
+        b=x.get('broll')
+        if b and b[0]<=src<b[1]: q=b[2]+src-b[0];bi=grab(cc,q);fr[930:]=lift(crop(bi,kx(b[3],q),1080,2250,W,990))
+        else: fr[930:]=lift(crop(im,cx,1080,2300,W,990,xm))
+        fr[924:936]=YEL[::-1]
+    else:
+        bg=lift(crop(im,cx,1000,1215,W,H,xm));sm=cv2.GaussianBlur(cv2.resize(bg,(W//4,H//4)),(0,0),3);fr=(cv2.resize(sm,(W,H))*.55).astype(np.uint8)
+    fr=fr[:,:,::-1].copy()
+    if l=='hero':
+        r=np.clip(np.sin(ang*14+j*.09)*5+.3,0,1)*np.clip(1-rad/330,0,1);r=cv2.resize(r.astype(np.float32),(W,H))[...,None]
+        fr=np.clip(fr+r*np.array([255,175,30])*.62,0,255).astype(np.uint8)
+        sc=pop(j/FPS,.22)*(1+.05*j/s['n']);wob=math.sin(j*.22)*.07
+        c=cv2.resize(card,None,fx=max(.25,math.cos(max(0,1-j/7)*math.pi*1.5)**2 if j<7 else math.cos(wob)),fy=1);blit(fr,c,W/2,770,max(sc,.05))
+        v=D['price']*(1-(1-min(max(j-5,0)/22,1))**3);ps=1+.18*max(0,1-abs(j-27)/5)
+        blit(fr,sprite(D['name'],58,WHT),W/2,1355,pop((j-5)/FPS))
+        blit(fr,sprite(f'${v:,.2f}',150,GRN if j>=27 else WHT),W/2,1480,pop((j-3)/FPS)*ps)
+        if j<5: fr=np.clip(fr.astype(np.float32)+255*(1-j/5),0,255).astype(np.uint8)
+    ht=(i-HF)/FPS
+    if 0<=ht<2.6:
+        for vx,vy,col,z,ph in conf:
+            px=int(540+vx*760*min(ht*1.6,1.5)**.7);py=int(800+vy*900*ht+950*ht*ht);h2=max(2,int(z*abs(math.cos(ph+ht*9))))
+            if 0<=py<H: cv2.rectangle(fr,(px,py),(px+z,py+h2),col,-1)
+    if x.get('badge'):
+        k=max(1-.0*j,1);blit(fr,card,170,440,.31*(pop(j/FPS) if s is S[S.index(hero)+1] else 1))
+        blit(fr,sprite(f"${D['price']:,.0f}",58,GRN),170,585)
+    fr=(fr*vig).astype(np.uint8) if l!='split' else fr
+    if l!='split': blit(fr,logo,W/2,170)
+    # speech captions
+    cyc=1300 if l=='full' else 1080
+    for n,q in enumerate(D['say']):
+        o=out(q[0])
+        if o is None: continue
+        nxt=min([out(p[0]) for p in D['say'] if (out(p[0]) or 0)>o]+[o+27,next(z['f0']+z['n'] for z in S if z['f0']<=o<z['f0']+z['n'])]) if l!='hero' else o+20
+        if o<=i<nxt: blit(fr,sprite(q[1],128,q[2] if len(q)>2 else WHT),W/2,cyc if l!='hero' else 1650,pop((i-o)/FPS,.13))
+    for a,b,tx in D['tag']:
+        o=out(a);
+        if o is not None and o-.5<=i and s['a']-.02<=src<b and src>=a-.02 and l!='hero':
+            y=930 if l=='split' else (305 if not x.get('badge') else 1530)
+            if name=='A' and l=='full' and x.get('badge') is None: y=305
+            blit(fr,sprite(tx,66,(15,15,20),YEL,900,2),W/2,y,pop((i-o)/FPS,.18))
+    if x.get('rew') and s['a']==D['segs'][1][0] and j<9:
+        fr=np.roll(fr,int(90*math.sin(j*2.2)*(1-j/9)),1);fr[::6]=(fr[::6]*.35).astype(np.uint8)
+    # shake on reveal / on landing, flash on cuts
+    A=0
+    if 0<=ht<.6: A=34*(1-ht/.6)
+    if l=='split' and 0<=src-x['stop']<.3: A=20*(1-(src-x['stop'])/.3)
+    if A: fr=cv2.warpAffine(fr,np.float32([[1.05,0,-.025*W+A*math.sin(i*2.7)],[0,1.05,-.025*H+A*math.cos(i*3.3)]]),(W,H),borderMode=cv2.BORDER_REFLECT)
+    if j<3 and i>0 and l!='hero' and not(l=='split' and s['a']!=D['segs'][1][0]): fr=np.clip(fr.astype(np.float32)+90*(1-j/3),0,255).astype(np.uint8)
+    return fr
+if stills:
+    ims=[]
+    for z in stills: ims.append(cv2.resize(frame(min(N-1,int(z*FPS))),(360,640),interpolation=cv2.INTER_AREA))
+    cv2.imwrite(f'st_{name}.jpg',np.hstack(ims)[:,:,::-1]);print(name,N/FPS);sys.exit()
+# ---- sound
+SR=48000
+def rd(p):
+    r=subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout
+    return np.frombuffer(r,np.float32).reshape(-1,2).copy()
+A48=rd('a48.wav');mix=np.zeros((int(N/FPS*SR)+SR,2),np.float32);T=N/FPS
+def add(x,t,g=1):
+    k=int(t*SR)
+    if k<0: x=x[-k:];k=0
+    e=min(k+len(x),len(mix));mix[k:e]+=x[:e-k]*g
+for s in S:
+    x=A48[int(s['a']*SR):int((s['a']+s['n']/FPS)*SR)].copy();f=int(.012*SR);x[:f]*=np.linspace(0,1,f)[:,None];x[-f:]*=np.linspace(1,0,f)[:,None]
+    x*=min(3,.16/(np.sqrt((x**2).mean())+1e-6))
+    if name=='C' and s['l']=='split':   # muffle the crowd before the landing (tension, and hides swearing)
+        a,b=int((32.2-s['a'])*SR),int((34.5-s['a'])*SR)
+        if 0<a<len(x):
+            m=x[a:b].copy();n=len(m);X=np.fft.rfft(m,axis=0);fq=np.fft.rfftfreq(n,1/SR);X/=(1+(fq/170)**4)[:,None];x[a:b]=np.fft.irfft(X,n,axis=0)*.8
+    add(x,s['f0']/FPS)
+fx=lambda n:rd(f'sfx/{n}.wav')
+def norm(x): return x/(np.abs(x).max()+1e-6)
+boom,imp,who,rev,r2,sub=[norm(fx(p)) for p in ('booms-and-bass/boom-hit-strong','impacts/impact-deep-hard','whooshes/whoosh-fast-medium','reverse-whooshes/reverse-whoosh-medium-strong','risers-and-fallers/riser-2s-strong','booms-and-bass/bass-sub-drop-long')]
+def tone(fr,d,dec,g=1): 
+    q=np.arange(int(d*SR))/SR;w=sum(np.sin(2*np.pi*f*q)/(n+1) for n,f in enumerate(fr))*np.exp(-q*dec)*g;return np.repeat(w[:,None],2,1).astype(np.float32)
+HT=HF/FPS;st=[s for s in S if s['l']=='split'];land=out(st[-1]['x']['stop'])/FPS;sp0=st[0]['f0']/FPS
+q=sp0+.25;d=.075
+while q<land-.05: add(tone([2100,3300],.05,90),q,.16);u=(q-sp0)/(land-sp0);d=.075+.5*u**2.4;q+=d
+b=sp0+.5
+while b<land: add(tone([62,55],.22,16),b,.42);add(tone([62,55],.2,18),b+.2,.26);b+=.85-.35*(b-sp0)/(land-sp0)
+add(r2,HT-len(r2)/SR,.42);add(imp,land,.6);add(tone([1320,1980,2640],.7,6),land,.13)
+add(boom,HT,.95);add(sub,HT,.5)
+for n in range(14): add(tone([1500+n*90],.05,60),HT+.17+n*.052,.12)
+for n,f in enumerate([1568,2093,2637,3136]): add(tone([f,f*2],.9,5),HT+.9+n*.06,.13)
+for s in S[1:]:
+    if s['l']!='hero': add(who,s['f0']/FPS-.12,.4)
+for a,_,_ in D['tag']:
+    o=out(a)
+    if o: add(tone([700,1050],.09,40),o/FPS,.14)
+e=norm(rev);add(e,T-len(e)/SR,.35)     # sucks back into the first frame for the loop
+mix=np.tanh(mix[:int(T*SR)]*1.1)
+wv=wave.open(f'm_{name}.wav','wb');wv.setnchannels(2);wv.setsampwidth(2);wv.setframerate(SR);wv.writeframes((mix*32000).astype(np.int16).tobytes());wv.close()
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',f'm_{name}.wav','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',f'modo_{name}.mp4'],stdin=subprocess.PIPE)
+for i in range(N): p.stdin.write(frame(i).tobytes())
+p.stdin.close();p.wait();print(name,round(T,2),'s')
