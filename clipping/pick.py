@@ -14,10 +14,10 @@ def getcard(t):
     if t==20.0: a[622:656,90:360]=a[622:656,60:61]
     q=np.dstack([a,np.full(a.shape[:2],255,np.uint8)]).astype(np.float32);q[...,3]=np.array(mk);return q
 CARDS=[getcard(p[2]) for p in P]
-R=.42;L=.98;E=1.75;n0=round(R*FPS);n1=round(L*FPS);n2=round(E*FPS);N=n0+5*n1+n2;T=N/FPS
+R=.42;L=.98;E=1.6;n0=round(R*FPS);n1=round(L*FPS);n2=round(E*FPS);N=n0+5*n1+n2;T=N/FPS
 def pane(i):   # top: reel, bottom: face
     fr=np.zeros((H,W,3),np.uint8)
-    if i<n0: j=i;top=50.52+j/FPS;f=(48.3+j/FPS,[(48.25,130),(48.4,155),(48.8,160)],2300);cy=750;w=1060
+    if i<n0: j=i;top=50.52+j/FPS;f=(106.1+j/FPS,[(106,165),(106.5,165)],1700);cy=750;w=1060
     else: k,j=divmod(i-n0,n1);p=P[k];top=p[3]-.12+j/FPS;f=(p[4]+j/FPS,p[5],p[6]);cy=1085;w=800-60*pop(j/FPS,.2)
     im=grab(cap,top);fr[:930]=crop(im,565,cy,w,W,930)
     im=grab(cc,f[0]);xm=1132 if (im[1900:2100,100:1000].mean()<14 and im[150:320,300:1090].max()>235 and im[200:300,300:1090].mean()>50) else 0
@@ -31,10 +31,10 @@ def frame(i):
             k,j=divmod(i-n0,n1);u=j/FPS
             blit(fr,sprite(str(k+1),230,YEL),150,560,pop(u,.15));blit(fr,sprite(f'${P[k][1]:,}',128,GRN),W/2,932,pop(u-.1,.15))
             if j<6: A=18*(1-j/6);fr=cv2.warpAffine(fr,np.float32([[1.03,0,-.015*W+A*math.sin(i*2.7)],[0,1.03,-.015*H+A*math.cos(i*3.3)]]),(W,H),borderMode=cv2.BORDER_REFLECT)
-        else: blit(fr,sprite('SPIN IT!!',128,YEL),W/2,932,pop(i/FPS+.1,.13))
+        else: blit(fr,sprite('PICK ONE!!',128,YEL),W/2,932,pop(i/FPS+.1,.13))
         last=fr if i<n0+5*n1-1 else fr.copy()
     else:
-        j=i-n0-5*n1;fr=(cv2.resize(cv2.GaussianBlur(cv2.resize(last,(W//8,H//8)),(0,0),3),(W,H))*.35).astype(np.uint8)
+        j=i-n0-5*n1;fr=(crop(grab(cc,P[4][4]+(n1+j)/FPS),200,1080,2300,W,H)[:,:,::-1]*.42).astype(np.uint8)
         for k in range(5):
             x,y=[(215,640),(540,640),(865,640),(355,1190),(725,1190)][k];s=pop(j/FPS-k*.07,.16);wob=1+.015*math.sin(j*.3+k)
             blit(fr,CARDS[k],x,y,.68*s*wob);blit(fr,sprite(str(k+1),130,YEL),x-120,y-190,s);blit(fr,sprite(f'${P[k][1]:,}',62,GRN),x,y+248,s)
@@ -45,10 +45,10 @@ a=src.index('# ---- sound');b=src.index('for s in S:',a);exec(src[a:b]);A=A48
 def cut(t,d,g):
     x=A[int(t*SR):int((t+d)*SR)].copy();f=int(.008*SR);x[:f]*=np.linspace(0,1,f)[:,None];x[-f:]*=np.linspace(1,0,f)[:,None];return x*min(4,g/(np.sqrt((x**2).mean())+1e-6))
 c=src.index('fx=lambda n',b);d=src.index('HT=HF/FPS',c);exec(src[c:d])
-add(cut(48.3,n0/FPS,.27),0);add(imp,0,.5)
+add(cut(106.1,n0/FPS,.27),0);add(imp,0,.5)
 for k,p in enumerate(P):
     t=(n0+k*n1)/FPS;add(cut(p[4],n1/FPS,.25),t);add(imp,t+.1,.7+.08*k);add(sub,t+.1,.3);add(tone([1175*2**(k*2/12),2350*2**(k*2/12)],.6,7),t+.1,.16);add(who,t-.12,.35)
-t=(n0+5*n1)/FPS;add(cut(130.9,E,.10),t);add(boom,t,.8)
+t=(n0+5*n1)/FPS;add(cut(P[4][4]+n1/FPS,E,.24),t);add(boom,t,.8)
 for k in range(5): add(tone([1500+k*150],.06,50),t+k*.07,.16)
 e=norm(rev);add(e,T-len(e)/SR,.35)
 mix=np.tanh(mix[:int(T*SR)]*1.1);name='F'
